@@ -1,0 +1,650 @@
+[
+  {
+    "id": "cet6-listen-a1",
+    "title": "Workplace Stress & Health Check-up",
+    "section": "Section A 长对话",
+    "source": "2023.12 职场健康场景精听训练",
+    "topic": "职场压力与健康管理",
+    "audio_url": "",
+    "duration_hint": "约 2 分 10 秒",
+    "segments": [
+      {
+        "speaker": "Doctor (W)",
+        "accent": "en-GB",
+        "en": "Good morning, Mr. Evans. I've just reviewed your full check-up report, and overall the results are reassuring.",
+        "cn": "早上好，埃文斯先生。我刚看了您的全面体检报告，总体来说结果令人安心。",
+        "signals": []
+      },
+      {
+        "speaker": "Mr. Evans (M)",
+        "accent": "en-US",
+        "en": "That's a huge relief. To be honest, I've been having stomachaches and feeling exhausted for weeks, so I feared something serious.",
+        "cn": "那我就松了一大口气。说实话，我这几周一直胃痛、疲惫不堪，还担心得了什么重病。",
+        "signals": [
+          "exhausted"
+        ]
+      },
+      {
+        "speaker": "Doctor (W)",
+        "accent": "en-GB",
+        "en": "Actually, there is nothing wrong with your digestive system, and your blood circulation looks completely normal as well.",
+        "cn": "实际上，您的消化系统没有任何问题，血液循环看起来也完全正常。",
+        "signals": [
+          "Actually"
+        ]
+      },
+      {
+        "speaker": "Mr. Evans (M)",
+        "accent": "en-US",
+        "en": "Really? Then why have I been waking up at three in the morning with a racing heart and zero energy during the day?",
+        "cn": "真的吗？那为什么我总是凌晨三点心跳过速醒来，白天又一点精力都没有呢？",
+        "signals": []
+      },
+      {
+        "speaker": "Doctor (W)",
+        "accent": "en-GB",
+        "en": "In fact, what you're describing is a textbook sign of prolonged workplace stress. Many busy professionals don't even realize how much pressure they're carrying until physical symptoms appear.",
+        "cn": "事实上，您描述的正是长期职场压力的典型表现。许多忙碌的职场人直到身体出现症状，才意识到自己承受了多大压力。",
+        "signals": [
+          "In fact"
+        ]
+      },
+      {
+        "speaker": "Mr. Evans (M)",
+        "accent": "en-US",
+        "en": "I suppose launching our new startup has kept me glued to my laptop fourteen hours a day. Could you prescribe some sleeping pills so I can get through this quarter?",
+        "cn": "我想创办新公司确实让我每天盯着电脑十四个小时。您能开点安眠药帮我撑过这个季度吗？",
+        "signals": []
+      },
+      {
+        "speaker": "Doctor (W)",
+        "accent": "en-GB",
+        "en": "However tempting a quick fix may sound, I'd rather refrain from prescribing medication right away. Instead, let me walk you through how chronic stress disrupts sleep and how practical scheduling habits can restore your energy.",
+        "cn": "不管速效办法听起来多诱人，我还是倾向于暂不开药。相反，让我先给您讲讲慢性压力是如何扰乱睡眠的，以及切实可行的作息规划如何帮您恢复精力。",
+        "signals": [
+          "However",
+          "Instead"
+        ]
+      },
+      {
+        "speaker": "Mr. Evans (M)",
+        "accent": "en-US",
+        "en": "You're right. Our company is growing fast and looks remarkably promising, so I shouldn't burn myself out before we even celebrate.",
+        "cn": "您说得对。我们公司发展迅速，前景非常光明，我确实不该在还没庆祝之前就把自己耗垮。",
+        "signals": [
+          "promising"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 1,
+        "question": "What does the doctor say about Mr. Evans's physical check-up results?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It is clear that he is expected to suffer chronic fatigue."
+          },
+          {
+            "label": "B",
+            "text": "There is nothing wrong with his digestive system."
+          },
+          {
+            "label": "C",
+            "text": "There is some indication of an issue with his blood circulation."
+          },
+          {
+            "label": "D",
+            "text": "He has long been suffering from a hidden physical illness."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 2,
+        "explanation": "定位第 3 句信号词 Actually 之后：医生明确说明 'there is nothing wrong with your digestive system'，对应 B 项。",
+        "paraphrase_note": "转折/事实揭示信号词 Actually（20/31 套真题高频）后直接给出核心事实。"
+      },
+      {
+        "number": 2,
+        "question": "What is common among many busy professionals according to the doctor?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Mistaking symptoms of illness for stress."
+          },
+          {
+            "label": "B",
+            "text": "Complaining constantly about being overworked."
+          },
+          {
+            "label": "C",
+            "text": "Being unaware of the stress they are under."
+          },
+          {
+            "label": "D",
+            "text": "Taking sleeping pills without medical advice."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 4,
+        "explanation": "定位第 5 句信号词 In fact 之后：'Many busy professionals don't even realize how much pressure they're carrying'，同义改写为 C 项 Being unaware of the stress they are under。",
+        "paraphrase_note": "口语原声 don't realize how much pressure → 选项书面改写 being unaware of the stress。"
+      },
+      {
+        "number": 3,
+        "question": "What does the doctor decide to do for Mr. Evans?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Prescribe some sleeping medication immediately."
+          },
+          {
+            "label": "B",
+            "text": "Give him another comprehensive physical check-up."
+          },
+          {
+            "label": "C",
+            "text": "Explain to him the common consequences of chronic stress."
+          },
+          {
+            "label": "D",
+            "text": "Advise him to quit his startup right away."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 6,
+        "explanation": "定位第 7 句强转折信号词 However ... Instead 之后：医生拒绝立刻开药（refrain from prescribing），而是决定先向他解释慢性压力的后果与作息调整办法，对应 C 项。",
+        "paraphrase_note": "听力最高危信号组合 However + Instead，前面是干扰信息，后面才是真正决定。"
+      },
+      {
+        "number": 4,
+        "question": "What do we learn about Mr. Evans's startup company?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It faces fierce market competition."
+          },
+          {
+            "label": "B",
+            "text": "It is struggling to attract clients."
+          },
+          {
+            "label": "C",
+            "text": "It is remarkably promising."
+          },
+          {
+            "label": "D",
+            "text": "It suffers from poor management."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 7,
+        "explanation": "定位结尾句：男士明确提到 'Our company is growing fast and looks remarkably promising'，对应 C 项。",
+        "paraphrase_note": "对话结尾常考评价与态度，捕捉核心形容词 promising。"
+      }
+    ]
+  },
+  {
+    "id": "cet6-listen-b1",
+    "title": "Emotional Intelligence in Modern Team Workplaces",
+    "section": "Section B 听力短文",
+    "source": "2023.12 职场协作与情商短文精听",
+    "topic": "职场管理与团队协作",
+    "audio_url": "",
+    "duration_hint": "约 2 分 20 秒",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "accent": "en-US",
+        "en": "For decades, technical diplomas and test scores were treated as the primary measures of workplace potential.",
+        "cn": "几十年来，技术文凭和考试成绩一直被视为衡量职场潜力的主要标准。",
+        "signals": []
+      },
+      {
+        "speaker": "Narrator",
+        "accent": "en-US",
+        "en": "However, according to recent hiring surveys, emotional intelligence is rapidly becoming what employers are increasingly seeking after.",
+        "cn": "然而，根据近期招聘调查，情商正迅速成为雇主们越来越看重的能力。",
+        "signals": [
+          "However",
+          "according to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "accent": "en-US",
+        "en": "Why does emotional awareness carry such weight? Research shows that employees who understand both their own reactions and their colleagues' perspectives tend to make better choices under pressure.",
+        "cn": "为什么情绪觉察如此重要？研究表明，既了解自身反应又能体会同事视角的员工，在压力之下往往能做出更明智的选择。",
+        "signals": [
+          "Research shows",
+          "tend to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "accent": "en-US",
+        "en": "This shift is particularly noticeable in modern knowledge industries, where people often work in teams rather than in isolated cubicles.",
+        "cn": "这种转变在现代知识行业中尤为明显，人们通常以团队形式协作，而不是在孤立的隔间里单打独斗。",
+        "signals": [
+          "particularly",
+          "rather than"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "accent": "en-US",
+        "en": "When deadlines tighten or unexpected setbacks hit, emotionally intelligent team members refrain from blaming others.",
+        "cn": "当截止日期临近或遭遇突发挫折时，高情商的团队成员会克制自己不去指责他人。",
+        "signals": [
+          "refrain from"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "accent": "en-US",
+        "en": "Instead, they remain calm, listen actively, and help the group decide on new priorities speedily so momentum is never lost.",
+        "cn": "相反，他们保持冷静、积极倾听，并帮助团队迅速确定新的优先事项，从而不致丧失推进势头。",
+        "signals": [
+          "Instead"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "accent": "en-US",
+        "en": "As a result, cultivating emotional intelligence is conducive not only to smoother collaboration, but also to lasting career resilience.",
+        "cn": "因此，培养情商不仅有助于更顺畅的团队协作，也有助于建立持久的职业韧性。",
+        "signals": [
+          "As a result",
+          "conducive"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 12,
+        "question": "What do recent hiring surveys indicate about emotional intelligence?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It is only useful for resolving conflicts among senior managers."
+          },
+          {
+            "label": "B",
+            "text": "It is what employers are increasingly seeking after."
+          },
+          {
+            "label": "C",
+            "text": "It has completely replaced technical expertise in recruitment."
+          },
+          {
+            "label": "D",
+            "text": "It is difficult to cultivate through workplace experience."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 1,
+        "explanation": "定位第 2 句双信号词 However + according to recent hiring surveys：直接点出情商是雇主日益看重的能力（what employers are increasingly seeking after），对应 B 项。",
+        "paraphrase_note": "转折词 However 与权威研究引用 according to 叠加出现，必出主旨/首题！"
+      },
+      {
+        "number": 13,
+        "question": "What are emotionally aware employees more likely to do under pressure?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Make better choices."
+          },
+          {
+            "label": "B",
+            "text": "Work longer overtime hours."
+          },
+          {
+            "label": "C",
+            "text": "Avoid challenging assignments."
+          },
+          {
+            "label": "D",
+            "text": "Rely exclusively on personal intuition."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 2,
+        "explanation": "定位第 3 句 Research shows + tend to：具备情绪觉察的员工在压力下往往做出更好选择（tend to make better choices），对应 A 项。",
+        "paraphrase_note": "高频短语 tend to（21/31 套真题出现）常用来引出行为规律答案。"
+      },
+      {
+        "number": 14,
+        "question": "Why is emotional intelligence especially noticeable in modern knowledge industries?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Employees usually work remote flexible hours."
+          },
+          {
+            "label": "B",
+            "text": "Companies rarely evaluate academic degrees."
+          },
+          {
+            "label": "C",
+            "text": "People often work in teams."
+          },
+          {
+            "label": "D",
+            "text": "Workplace tension has completely disappeared."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 3,
+        "explanation": "定位第 4 句信号词 particularly + rather than：强调现代知识行业人们通常团队协作（work in teams rather than in isolated cubicles），对应 C 项。",
+        "paraphrase_note": "rather than（16/31 套）对比取舍，重点听前面的肯定部分。"
+      },
+      {
+        "number": 15,
+        "question": "How do emotionally intelligent members respond to unexpected setbacks?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Leave the project group as soon as possible."
+          },
+          {
+            "label": "B",
+            "text": "Stick rigidly to outdated schedules."
+          },
+          {
+            "label": "C",
+            "text": "Decide on new priorities speedily."
+          },
+          {
+            "label": "D",
+            "text": "Wait silently for managers to intervene."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 5,
+        "explanation": "定位第 6 句转折词 Instead 之后：高情商成员不会责备他人，而是帮助团队迅速确定新优先级（decide on new priorities speedily），对应 C 项。",
+        "paraphrase_note": "Instead 后给出正向对策，正是考场高频设题点。"
+      }
+    ]
+  },
+  {
+    "id": "cet6-listen-c1",
+    "title": "Lecture: Human Creativity as a Cognitive Capacity",
+    "section": "Section C 讲座报告",
+    "source": "2023.12 认知与创造力学术讲座精听",
+    "topic": "科研实验与脑科学",
+    "audio_url": "",
+    "duration_hint": "约 2 分 30 秒",
+    "segments": [
+      {
+        "speaker": "Lecturer",
+        "accent": "en-GB",
+        "en": "Welcome to today's cognitive science lecture. For centuries, philosophers and scientists have debated a fundamental question: what truly differentiates people from animals?",
+        "cn": "欢迎来到今天的认知科学讲座。几个世纪以来，哲学家和科学家一直在争论一个根本问题：究竟是什么将人类与动物区分开来？",
+        "signals": []
+      },
+      {
+        "speaker": "Lecturer",
+        "accent": "en-GB",
+        "en": "While language and tool use play major roles, many neuroscientists now assert that our restless drive for creativity is a defining biological mandate.",
+        "cn": "尽管语言和工具使用起着重要作用，但如今许多神经科学家断言，我们对创造力的不懈追求是一种标志性的生物本能使命。",
+        "signals": [
+          "While",
+          "assert"
+        ]
+      },
+      {
+        "speaker": "Lecturer",
+        "accent": "en-GB",
+        "en": "Unfortunately, popular culture often treats creativity as a rare gift reserved solely for artistic geniuses or celebrated inventors.",
+        "cn": "遗憾的是，流行文化常常把创造力视为只属于艺术天才或著名发明家的罕见天赋。",
+        "signals": [
+          "Unfortunately"
+        ]
+      },
+      {
+        "speaker": "Lecturer",
+        "accent": "en-GB",
+        "en": "In fact, brain-imaging studies reveal that creativity is something every human being can do in everyday life—from improvising a recipe to reframing a workplace conflict.",
+        "cn": "事实上，脑成像研究揭示，创造力是每个人在日常生活中都能做到的事——从即兴改良菜谱到重新化解职场矛盾。",
+        "signals": [
+          "In fact",
+          "reveal"
+        ]
+      },
+      {
+        "speaker": "Lecturer",
+        "accent": "en-GB",
+        "en": "So how does the creative brain actually operate? Contrary to the myth of sudden inspiration out of thin air, our brain constantly absorbs existing ideas and recombines them to create new ones.",
+        "cn": "那么富有创造力的大脑究竟是如何运作的？与凭空突然获得灵感的迷思相反，我们的大脑不断吸收既有想法并重新组合，从而创造出新点子。",
+        "signals": [
+          "Contrary to"
+        ]
+      },
+      {
+        "speaker": "Lecturer",
+        "accent": "en-GB",
+        "en": "Therefore, exposing yourself to diverse academic disciplines and novel experiences is far more conducive to innovation than waiting passively for a flash of brilliance.",
+        "cn": "因此，让自己接触多元的学术学科和新奇体验，比被动等待灵光乍现要更有益于创新。",
+        "signals": [
+          "Therefore",
+          "conducive"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 16,
+        "question": "What fundamental question have philosophers and scientists debated for centuries?",
+        "options": [
+          {
+            "label": "A",
+            "text": "What differentiates people from animals."
+          },
+          {
+            "label": "B",
+            "text": "Why geniuses outnumber ordinary inventors."
+          },
+          {
+            "label": "C",
+            "text": "How language evolved in ancient societies."
+          },
+          {
+            "label": "D",
+            "text": "Whether artificial intelligence can replace human art."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 0,
+        "explanation": "定位讲座开篇首句设问：'what truly differentiates people from animals?'，讲座题首题高度聚焦开篇引入问题，对应 A 项。",
+        "paraphrase_note": "Section C 首题常考讲座主题引入，留意开场白中的设问句。"
+      },
+      {
+        "number": 17,
+        "question": "What do brain-imaging studies reveal about creativity?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It is a rare talent limited to artistic geniuses."
+          },
+          {
+            "label": "B",
+            "text": "It tends to decline sharply after adolescence."
+          },
+          {
+            "label": "C",
+            "text": "It is something every human being can do."
+          },
+          {
+            "label": "D",
+            "text": "It depends primarily on genetic inheritance."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 3,
+        "explanation": "定位第 3–4 句先抑后扬：Unfortunately 引出常见误区（A 项干扰），紧接 In fact + brain-imaging studies reveal 给出真相：'creativity is something every human being can do'，对应 C 项。",
+        "paraphrase_note": "经典干扰陷阱：Unfortunately 后面的大众误区常被做成错项，In fact 之后才是正解！"
+      },
+      {
+        "number": 18,
+        "question": "How does the creative brain operate according to the lecturer?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It waits passively for inspiration out of thin air."
+          },
+          {
+            "label": "B",
+            "text": "It repeats past routines without any alteration."
+          },
+          {
+            "label": "C",
+            "text": "It uses existing ideas to create new ones."
+          },
+          {
+            "label": "D",
+            "text": "It focuses exclusively on a single narrow discipline."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 4,
+        "explanation": "定位第 5 句 Contrary to 反转之后：大脑不断吸收并重组既有想法来产生新想法（recombines existing ideas to create new ones），对应 C 项。",
+        "paraphrase_note": "Contrary to（与……相反）提示重要反转考点，后半句为答案。"
+      }
+    ]
+  },
+  {
+    "id": "cet6-listen-c2",
+    "title": "Lecture: Autonomous Vehicles & Driver Fatigue",
+    "section": "Section C 讲座报告",
+    "source": "2026.06 科技热点场景精听训练",
+    "topic": "科技、AI 与交通安全",
+    "audio_url": "",
+    "duration_hint": "约 2 分 15 秒",
+    "segments": [
+      {
+        "speaker": "Lecturer",
+        "accent": "en-US",
+        "en": "Today let's examine a surprising challenge in autonomous driving: how human drivers interact with partially automated cars.",
+        "cn": "今天我们来探讨自动驾驶领域一个令人意外的挑战：人类驾驶员如何与半自动驾驶汽车进行交互。",
+        "signals": [
+          "surprising"
+        ]
+      },
+      {
+        "speaker": "Lecturer",
+        "accent": "en-US",
+        "en": "For years, engineers assumed that delegating steering and speed control to sensors would eliminate driver fatigue and make highways far safer.",
+        "cn": "多年来，工程师们一直以为把转向和速度控制交给传感器会消除驾驶疲劳，让高速公路安全得多。",
+        "signals": []
+      },
+      {
+        "speaker": "Lecturer",
+        "accent": "en-US",
+        "en": "However, according to a recent university simulator study, passive monitoring actually accelerates mental exhaustion and causes attention to deteriorate within twenty minutes.",
+        "cn": "然而，根据近期一项高校模拟器研究，被动监控反而会加速精神疲惫，并导致注意力在二十分钟内迅速衰退。",
+        "signals": [
+          "However",
+          "according to",
+          "actually"
+        ]
+      },
+      {
+        "speaker": "Lecturer",
+        "accent": "en-US",
+        "en": "When a sudden road obstacle forces the vehicle to hand control back to the human, drowsy drivers take several critical seconds to regain situational awareness.",
+        "cn": "当突发的道路障碍迫使车辆将控制权交还给人类时，昏昏欲睡的驾驶员需要宝贵的几秒钟才能恢复情境感知。",
+        "signals": []
+      },
+      {
+        "speaker": "Lecturer",
+        "accent": "en-US",
+        "en": "Consequently, safety researchers recommend designing timely audio-visual alerts and interactive takeover systems rather than relying solely on passive supervision.",
+        "cn": "因此，安全研究人员建议设计及时的视听警报和交互式接管系统，而不要仅仅依赖被动监控。",
+        "signals": [
+          "Consequently",
+          "recommend",
+          "rather than"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 19,
+        "question": "What did engineers originally assume about partially automated cars?",
+        "options": [
+          {
+            "label": "A",
+            "text": "They would require constant manual steering on highways."
+          },
+          {
+            "label": "B",
+            "text": "They would eliminate driver fatigue and improve road safety."
+          },
+          {
+            "label": "C",
+            "text": "They would completely replace public transport within a decade."
+          },
+          {
+            "label": "D",
+            "text": "They would cause immediate distraction for young drivers."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 1,
+        "explanation": "定位第 2 句：'engineers assumed that delegating steering and speed control to sensors would eliminate driver fatigue and make highways far safer'，对应 B 项。",
+        "paraphrase_note": "注意题干问的是工程师“最初的假设（originally assume）”，精准区分假设与后文实证结论。"
+      },
+      {
+        "number": 20,
+        "question": "What did the recent university simulator study reveal about passive monitoring?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It keeps drivers alert for several continuous hours."
+          },
+          {
+            "label": "B",
+            "text": "It speeds up mental fatigue and impairs attention."
+          },
+          {
+            "label": "C",
+            "text": "It shortens the time needed to handle sudden obstacles."
+          },
+          {
+            "label": "D",
+            "text": "It reduces the cost of maintaining vehicle sensors."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 2,
+        "explanation": "定位第 3 句三重信号词 However + according to + actually：被动监控反而加速精神疲劳并使注意力衰退（accelerates mental exhaustion and causes attention to deteriorate），对应 B 项。",
+        "paraphrase_note": "原文 deteriorates（衰退）↔ 选项 impairs（削弱），经典同义改写。"
+      },
+      {
+        "number": 21,
+        "question": "What do safety researchers recommend to improve takeover safety?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Banning automated steering systems on all highways."
+          },
+          {
+            "label": "B",
+            "text": "Relying purely on passive driver supervision."
+          },
+          {
+            "label": "C",
+            "text": "Developing timely alert and interactive takeover systems."
+          },
+          {
+            "label": "D",
+            "text": "Limiting highway trips to under twenty minutes."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 4,
+        "explanation": "定位结尾句信号词 Consequently + recommend：研究人员建议设计及时的视听警报与交互接管系统（timely audio-visual alerts and interactive takeover systems），对应 C 项。",
+        "paraphrase_note": "结尾出现 recommend（11/31 套高频）几乎必考对策建议题！"
+      }
+    ]
+  }
+]

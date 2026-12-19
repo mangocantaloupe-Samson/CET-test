@@ -1,0 +1,198 @@
+# CET-6 沉浸式学习站 · 数据结构规范（DATA_SCHEMA）
+
+本网站采用**纯静态前端 + 数据分离**架构，所有学习内容均通过相对路径 `fetch('./data/<file>.json')` 动态加载（完全兼容 GitHub Pages 子路径 `/CET-test/` 部署）。
+
+后续使用 Python / Google Colab 批量清洗 Google Drive 中的更多真题与词表时，只需按以下字段规范覆盖 `data/` 目录下的对应 JSON 文件并推送到 `main` 分支，**无需修改任何前端代码**。用户保存在浏览器 `localStorage` 中的学习进度、艾宾浩斯复习状态、生词本与错题本均按唯一键（如小写英文单词、文章 ID、题目 ID）索引，更新数据时不会丢失已有记录。
+
+---
+
+## 目录结构总览
+
+```text
+data/
+├── words.json                 # 六级核心词汇与艾宾浩斯记忆库
+├── readings.json              # 真题阅读理解、逐段译文与长难句解析
+├── writing_translation.json   # 写作真题、翻译真题、高分模板与纠错库
+└── listening.json             # 听力精听原文（支持真实音频或 TTS 降级）与题目
+```
+
+---
+
+## 1. `./data/words.json` — 六级核心词汇
+
+顶层结构：**JSON 数组（`Array<WordItem>`）**。
+
+完全兼容初代 4 字段（`word, phonetic, meaning, tag`），所有扩展字段均为**可选**，缺失时前端自动优雅降级，不会报错。
+
+| 字段名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :---: | :--- |
+| `word` | `string` | 是 | 英文单词（同时作为 `localStorage` 进度的去重主键，匹配时自动转小写去空格） |
+| `phonetic` | `string` | 是 | IPA 国际音标，例如 `"/ˈkɑːɡnətɪv/"`（可留空字符串） |
+| `meaning` | `string` | 是 | 词性与中文核心释义，例如 `"adj. 认知的，认识的"` |
+| `tag` | `string` | 是 | 分类标签（如 `"选词填空高频"` / `"阅读核心词"` / `"听力高频词"` / `"熟词僻义"` / `"翻译写作高频"`），前端会自动聚合全部标签生成筛选胶囊 |
+| `frequency` | `string` | 否 | 真题考频标注，例如 `"选词词库 ×4 · 阅读 16 篇"` |
+| `example_en` | `string` | 否 | 英文例句（支持点击一键英音/美音朗读） |
+| `example_cn` | `string` | 否 | 例句中文翻译 |
+| `collocations` | `string[]` | 否 | 高频固定搭配数组 |
+| `synonyms` | `string[]` | 否 | 同义替换词数组 |
+| `exam_tip` | `string` | 否 | 考场提示、同义替换规则或易错辨析 |
+
+### 示例
+
+```json
+[
+  {
+    "word": "cognitive",
+    "phonetic": "/ˈkɑːɡnətɪv/",
+    "meaning": "adj. 认知的，认识的",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×4 · 阅读 16 篇",
+    "example_en": "Recent findings challenge claims that complex cognitive tasks require a human brain.",
+    "example_cn": "近期研究结果对“复杂认知任务需要人类大脑”的说法提出了质疑。",
+    "collocations": ["cognitive biases", "cognitive domains"],
+    "synonyms": ["mental", "intellectual"],
+    "exam_tip": "常修饰 biases / tasks / domains。"
+  }
+]
+```
+
+---
+
+## 2. `./data/readings.json` — 真题阅读与双栏精读
+
+顶层结构：**JSON 数组（`Array<ReadingPassage>`）**。
+
+| 字段名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :---: | :--- |
+| `id` | `string` | 是 | 唯一文章 ID（如 `"2023-12-s1-p1"`），用于记录完成率与错题 |
+| `title` | `string` | 是 | 英文标题 |
+| `subtitle` | `string` | 否 | 考期与卷号说明（如 `"2023年12月六级真题（第1套）· Section C Passage One"`） |
+| `year` | `string` | 否 | 考期标签（如 `"2023.12"`） |
+| `topic` | `string` | 否 | 题材分类（如 `"经济政策与薪资增长"`） |
+| `recommended_minutes` | `number` | 否 | 建议作答时长（分钟，默认 `10`） |
+| `paragraphs` | `Array<{ id, en, cn }>` | 是 | 正文段落列表：`id`（段号 1 起）、`en`（英文段落）、`cn`（中文译文，可选） |
+| `key_words` | `Array<{ word, phonetic, meaning }>` | 否 | 文内高亮生词列表，点击可弹出释义并一键加入生词本 |
+| `sentences` | `Array<{ paragraph, en, cn, structure, key_points }>` | 否 | 长难句语法拆解列表 |
+| `questions` | `Array<ReadingQuestion>` | 是 | 题目列表，详见下表 |
+
+### `ReadingQuestion` 字段说明
+
+| 字段名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :---: | :--- |
+| `number` | `number` | 是 | 题号（如 `46`） |
+| `stem` | `string` | 是 | 英文题干 |
+| `options` | `Array<{ label, text }>` | 是 | 选项数组，`label` 为 `"A"` / `"B"` / `"C"` / `"D"` |
+| `answer` | `string` | 是 | 正确答案字母（如 `"B"`） |
+| `evidence_paragraph` | `number` | 否 | 对应定位段号（提交后点击可高亮定位左侧原文段落） |
+| `explanation` | `string` | 否 | 详细解析与干扰项排除说明 |
+
+---
+
+## 3. `./data/writing_translation.json` — 翻译与写作工作台
+
+顶层结构：**JSON 对象（`Object`）**，包含以下 5 个键（除 `writing_tasks` 和 `translation_tasks` 外其余均为可选）：
+
+| 顶层键名 | 类型 | 说明 |
+| :--- | :--- | :--- |
+| `writing_tasks` | `Array<WritingTask>` | 六级写作真题列表（含给定首句、关键词提示、大纲、范文与译文） |
+| `translation_tasks` | `Array<TranslationTask>` | 六级段落翻译真题列表（含中文原文、关键词提示、高分译文、保底译文、语法陷阱提醒） |
+| `templates` | `Array<{ id, name, scope, body }>` | 写作高分模板抽屉内容（支持一键插入到写作框或复制） |
+| `golden_sentences` | `Array<{ label, en, cn }>` | 通用高分论证金句 |
+| `upgrades` | `Array<{ basic, upgraded, note }>` | 表达升档对照与避坑纠错清单 |
+
+### `WritingTask` 核心字段
+
+- `id` (`string`, 必填)：唯一任务 ID（用于关联本地写作历史）
+- `title` (`string`, 必填)：中文题目概览
+- `source` (`string`, 可选)：真题考期来源
+- `category` (`string`, 可选)：主题类型
+- `time_minutes` (`number`, 可选)：倒计时分钟数，默认 `30`
+- `word_range` (`string`, 可选)：建议字数范围，如 `"150-200"`
+- `directions` (`string`, 可选)：英文写作指令
+- `given_opening` (`string`, 可选)：给定首句（若提供，支持一键填充到写作区开头）
+- `keywords` (`Array<{ en, cn }>`, 可选)：高分主题词块
+- `outline` (`string[]`, 可选)：三段式提纲
+- `model_essay` (`string`, 必填)：参考范文（段落以 `\n\n` 分隔）
+- `model_cn` (`string`, 可选)：范文参考译文
+- `highlights` (`string[]`, 可选)：亮点句式摘录
+
+### `TranslationTask` 核心字段
+
+- `id` (`string`, 必填)：唯一任务 ID
+- `title` (`string`, 必填)：翻译话题名称
+- `source` (`string`, 可选)：真题考期来源
+- `category` (`string`, 可选)：题材分类
+- `time_minutes` (`number`, 可选)：倒计时分钟数，默认 `30`
+- `source_cn` (`string`, 必填)：待翻译中文段落
+- `keywords` (`Array<{ cn, en, tip }>`, 可选)：关键词提示与易错提醒
+- `reference_en` (`string`, 必填)：高分参考译文
+- `basic_en` (`string`, 可选)：保底及格参考译文
+- `grammar_notes` (`string[]`, 可选)：语法陷阱与句式拆并提示
+
+---
+
+## 4. `./data/listening.json` — 听力精听与盲听训练
+
+顶层结构：**JSON 数组（`Array<ListeningSet>`）**。
+
+| 字段名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :---: | :--- |
+| `id` | `string` | 是 | 唯一听力单元 ID |
+| `title` | `string` | 是 | 标题 |
+| `section` | `string` | 否 | 题型分区（如 `"Section A 长对话"` / `"Section B 听力短文"` / `"Section C 讲座报告"`） |
+| `source` | `string` | 否 | 来源说明 |
+| `topic` | `string` | 否 | 场景主题 |
+| `audio_url` | `string` | 否 | 真实音频 URL（支持相对路径 `./audio/xxx.mp3` 或外链）。**留空时自动降级为浏览器 `Web Speech API` 逐句合成朗读** |
+| `duration_hint` | `string` | 否 | 时长提示（如 `"约 2 分 10 秒"`） |
+| `segments` | `Array<TranscriptSegment>` | 是 | 分句原文，用于字幕切换、当前句高亮与单句复读 |
+| `questions` | `Array<ListeningQuestion>` | 是 | 配套听力选择题 |
+
+### `TranscriptSegment` 字段说明
+
+- `speaker` (`string`, 可选)：说话人标签（如 `"Doctor (W)"` / `"Narrator"`）
+- `accent` (`string`, 可选)：TTS 合成口音，`"en-GB"` 或 `"en-US"`（未填时跟随界面口音设置）
+- `en` (`string`, 必填)：英文原句
+- `cn` (`string`, 可选)：中文译文
+- `signals` (`string[]`, 可选)：该句中的听力信号词（如 `["However", "according to"]`），字幕模式下自动微高亮
+
+### `ListeningQuestion` 字段说明
+
+- `number` (`number`, 必填)：题号
+- `question` (`string`, 必填)：题干
+- `options` (`Array<{ label, text }>`, 必填)：A/B/C/D 选项
+- `answer` (`string`, 必填)：正确答案字母
+- `segment_index` (`number`, 可选)：答案对应的 `segments` 数组下标（从 `0` 开始），交卷后可一键跳转到对应原句复听
+- `explanation` (`string`, 可选)：题目解析
+- `paraphrase_note` (`string`, 可选)：口语原声 ↔ 选项书面改写规律提示
+
+---
+
+## 5. Colab 批量写入示例（Python）
+
+```python
+import json
+from pathlib import Path
+
+def save_json(filepath: str, data):
+    path = Path(filepath)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+# 示例：覆盖词汇库（保持 UTF-8 无 BOM）
+words = [
+    {
+        "word": "conducive",
+        "phonetic": "/kənˈduːsɪv/",
+        "meaning": "adj. 有益于……的",
+        "tag": "听力高频词",
+        "example_en": "Good habits are conducive to long-term success.",
+        "example_cn": "好习惯有助于长期成功。",
+        "collocations": ["be conducive to"],
+        "synonyms": ["beneficial", "helpful"]
+    }
+]
+save_json("data/words.json", words)
+```
+
+推送至 GitHub 仓库 `main` 分支后，GitHub Pages 会在 1–2 分钟内自动刷新生效。

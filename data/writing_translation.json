@@ -1,0 +1,459 @@
+{
+  "writing_tasks": [
+    {
+      "id": "cet6-2026-06-w1",
+      "title": "传统文化与文化自信（首句给定续写）",
+      "source": "2026年06月六级真题（第1套）",
+      "category": "文化与个人成长",
+      "time_minutes": 30,
+      "word_range": "150-200",
+      "directions": "For this part, you are allowed 30 minutes to write an essay that begins with the sentence below. You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words (not including the sentence given).",
+      "given_opening": "Faced with growing globalization, students realize that a deep understanding of traditional Chinese culture helps cultivate cultural confidence.",
+      "keywords": [
+        {
+          "en": "cultural confidence",
+          "cn": "文化自信"
+        },
+        {
+          "en": "intangible cultural heritage",
+          "cn": "非物质文化遗产"
+        },
+        {
+          "en": "forge a stronger sense of identity",
+          "cn": "铸就更强的认同感"
+        },
+        {
+          "en": "creative transformation",
+          "cn": "创造性转化"
+        },
+        {
+          "en": "broaden one's cultural horizons",
+          "cn": "拓宽文化视野"
+        }
+      ],
+      "outline": [
+        "首段（约 40 词）：原封不动抄写给定首句 + 1–2 句点题过渡，指出理解传统文化既是个人精神锚点，也是国家软实力之源。",
+        "中段（约 90 词）：分个人与社会/国际双层论证（个人层：涵养审美与底气；社会层：增进民族认同、讲好中国故事）+ 简短反面假设。",
+        "尾段（约 45 词）：总结升华，用 Only when 倒装句号召青年将文化认同转化为日常传承行动。"
+      ],
+      "model_essay": "Faced with growing globalization, students realize that a deep understanding of traditional Chinese culture helps cultivate cultural confidence. It is my firm belief that engaging deeply with our cultural heritage serves not only as a spiritual compass for personal growth, but also as an indispensable driving force for national vitality.\n\nOn the personal level, appreciating traditional Chinese culture enables college students to broaden their cultural horizons and forge a stronger sense of identity and belonging. Take reading classical literature or exploring intangible cultural heritage as a case in point: not only does it refine our aesthetic taste, but it also equips us with inner poise amidst rapid global change. On the broader social level, cultural literacy acts as a vital bond that unites generations. When young people genuinely grasp the wisdom embedded in Chinese traditions, they are far more capable of achieving creative transformation and telling China's stories convincingly to the world. Conversely, without strong cultural roots, individuals could easily lose their sense of direction in an era flooded with diverse values.\n\nIn conclusion, cultural confidence is far more than an abstract notion; rather, it is a practical necessity in our era. Only when we translate this awareness into consistent daily exploration can we pass down our heritage and contribute meaningfully to global cultural diversity.",
+      "model_cn": "面对日益深入的全球化，学生们意识到深入了解中国传统文化有助于培养文化自信。我坚信，深入接触文化遗产不仅是个人成长的精神指南针，也是国家活力不可或缺的推动力。\n\n在个人层面，鉴赏中国传统文化使大学生能够拓宽文化视野，并铸就更强的身份认同感与归属感。以阅读古典文学或探索非物质文化遗产为例：它不仅能陶冶我们的审美情趣，还能使我们在瞬息万变的全球浪潮中保持内心定力。在更广泛的社会层面，文化素养是联结代际的重要纽带。当年轻人真正领悟中国传统中蕴含的智慧时，他们就更有能力实现创造性转化，并向世界讲好中国故事。反之，如果缺乏深厚的文化根基，个体很容易在多元价值观涌动的时代迷失方向。\n\n总之，文化自信绝非抽象概念，而是我们时代的现实必需。唯有将这种意识转化为持之以恒的日常探索，我们才能传承文化遗产，为世界文化多样性作出有意义的贡献。",
+      "highlights": [
+        "serves not only as a spiritual compass..., but also as an indispensable driving force...",
+        "forge a stronger sense of identity and belonging",
+        "Conversely, without strong cultural roots, individuals could easily lose their sense of direction..."
+      ]
+    },
+    {
+      "id": "cet6-2025-06-w3",
+      "title": "人工智能应用与人类创造力（首句给定续写）",
+      "source": "2025年06月六级真题（第3套）",
+      "category": "科技隐忧与理性应对",
+      "time_minutes": 30,
+      "word_range": "150-200",
+      "directions": "For this part, you are allowed 30 minutes to write an essay that begins with the sentence below. You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.",
+      "given_opening": "With the increasing application of AI technology, there is a growing concern that it may negatively impact human creativity.",
+      "keywords": [
+        {
+          "en": "generative AI",
+          "cn": "生成式人工智能"
+        },
+        {
+          "en": "erode original thinking",
+          "cn": "侵蚀原创思维"
+        },
+        {
+          "en": "human-machine collaboration",
+          "cn": "人机协同"
+        },
+        {
+          "en": "critical judgment",
+          "cn": "批判性判断力"
+        },
+        {
+          "en": "mitigate potential risks",
+          "cn": "降低潜在风险"
+        }
+      ],
+      "outline": [
+        "首段：原句直入 + 过渡表明此现象值得理性反思而非盲目恐慌，点出既要看风险也要看对策。",
+        "中段：先剖析过度依赖 AI 削弱原创力与深度思考的风险；再用 Nevertheless 转折，从教育规范（外因）与个人批判性思维（内因）双维提出人机协同对策。",
+        "尾段：总结在拥抱创新与守护人类原创价值之间保持动态平衡。"
+      ],
+      "model_essay": "With the increasing application of AI technology, there is a growing concern that it may negatively impact human creativity. Whether it stems from rapid algorithmic breakthroughs or the pursuit of instant convenience, this concern warrants rational reflection rather than blind optimism or panic.\n\nTo begin with, uncritical reliance on generative AI poses undeniable challenges to independent thinking. When students turn immediately to automated tools for essays, designs, or solutions, they run the risk of bypassing the painstaking process of trial and error, thereby gradually eroding their original creativity. Nevertheless, this issue is far from unsolvable, provided that targeted measures are adopted. On one hand, universities and tech platforms ought to establish clear ethical guidelines and encourage assignments that reward genuine inquiry rather than mechanical output. On the other hand, as individuals, we must cultivate critical judgment and treat AI as an inspiring assistant for brainstorming—achieving human-machine collaboration so that we remain the masters of tools rather than their slaves.\n\nAll things considered, the key lies in striking a dynamic balance between embracing innovation and safeguarding human imagination. Only by combining institutional safeguards with individual self-discipline can we mitigate potential risks and turn AI into a catalyst for higher creativity.",
+      "model_cn": "随着人工智能技术的日益普及，越来越多的人担忧它可能会对人类创造力产生负面影响。无论这种担忧源于算法的飞速突破，还是源于人们对即时便利的追求，这一趋势都值得理性反思，而非盲目乐观或恐慌。\n\n首先，不加批判地依赖生成式人工智能对独立思考构成了不容否认的挑战。当学生在写论文、做设计或求解问题时立刻求助于自动化工具，他们就有可能跳过反复试错的刻苦过程，从而逐渐削弱自身原创力。然而，只要采取有针对性的措施，这一问题远非无解。一方面，高校和科技平台应当制定明确的伦理规范，鼓励以真实探究而非机械产出为导向的考核方式；另一方面，作为个体，我们必须培养批判性判断力，将人工智能视作激发灵感的助手，实现人机协同，使自己始终做工具的主人而非奴隶。\n\n综上所述，关键在于在拥抱创新与守护人类想象力之间取得动态平衡。唯有将制度保障与个人自律相结合，我们才能化解潜在风险，使人工智能成为激发更高创造力的催化剂。",
+      "highlights": [
+        "warrants rational reflection rather than blind optimism or panic",
+        "bypassing the painstaking process of trial and error, thereby gradually eroding...",
+        "remain the masters of tools rather than their slaves"
+      ]
+    },
+    {
+      "id": "cet6-2023-12-w1",
+      "title": "夯实学科基础知识的重要性（首句给定续写）",
+      "source": "2023年12月六级真题（第1套）",
+      "category": "学术成长与治学方法",
+      "time_minutes": 30,
+      "word_range": "150-200",
+      "directions": "For this part, you are allowed 30 minutes to write an essay that begins with the sentence below. You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words (not including the sentence given).",
+      "given_opening": "As is known to all, gaining a sound knowledge of the basics is of vital importance for students to master an academic subject.",
+      "keywords": [
+        {
+          "en": "cornerstone of mastery",
+          "cn": "精通学科的基石"
+        },
+        {
+          "en": "painstaking accumulation",
+          "cn": "刻苦积累"
+        },
+        {
+          "en": "analytical competence",
+          "cn": "分析能力"
+        },
+        {
+          "en": "deferred gratification",
+          "cn": "延迟满足"
+        },
+        {
+          "en": "tackle complex challenges",
+          "cn": "攻克复杂难题"
+        }
+      ],
+      "outline": [
+        "首段：抄写给定首句 + 指出基础知识如同大厦地基，决定学生在学科探索中能走多远。",
+        "中段：论证两大理由（1. 只有吃透基础概念才能拆解高阶复杂问题，举编程或英语词汇阅读微例；2. 夯实基础培养严谨治学心态与跨学科迁移能力）+ 指出急功近利的弊端。",
+        "尾段：重申稳扎稳打的重要性，呼吁摒弃捷径心态，踏实筑牢根基。"
+      ],
+      "model_essay": "As is known to all, gaining a sound knowledge of the basics is of vital importance for students to master an academic subject. Much like a sturdy foundation supports a towering skyscraper, solid foundational principles determine how far a learner can advance in any intellectual pursuit.\n\nFirst and foremost, mastering fundamental concepts equips students with the analytical competence needed to tackle complex problems. Take learning English or computer programming as an illustration: without a firm grasp of core vocabulary, grammar, or basic algorithms, ambitious learners will inevitably stumble when confronting authentic academic readings or intricate real-world projects. Furthermore, building strong basics fosters disciplined study habits and transferable thinking. Those who invest patience in daily accumulation are far better prepared to adapt when a discipline evolves rapidly. Conversely, chasing overnight shortcuts while neglecting core fundamentals often results in fragile understanding that collapses under exam or workplace pressure.\n\nIn conclusion, foundational learning is never wasted time; rather, it is the surest pathway to genuine expertise. Only when students resist impatience and dedicate consistent effort to the basics can they unlock lasting academic excellence.",
+      "model_cn": "众所周知，扎实掌握基础知识对学生精通一门学科至关重要。正如坚固的地基支撑起巍峨的摩天大楼，扎实的基础原理决定了学习者在任何求知探索中能够走多远。\n\n首先，掌握基础概念能赋予学生攻克复杂难题所需的分析能力。以学习英语或计算机编程为例：如果不能牢固掌握核心词汇、语法或基础算法，雄心勃勃的学习者在面对原版学术文献或复杂的真实项目时必然会举步维艰。此外，筑牢基础能够培养严谨的学习习惯与可迁移思维。那些愿意耐心进行日常积累的人，在学科迅速演进时往往更能游刃有余地适应。相反，忽视核心基础而一味追逐捷径，往往只能换来脆弱的认知，在考试或职场压力下一触即溃。\n\n总之，夯实基础绝非浪费时间，而是通往真正专业造诣最可靠的路径。唯有克服浮躁、持之以恒地打牢基础，学生才能成就持久的学术卓越。",
+      "highlights": [
+        "Much like a sturdy foundation supports a towering skyscraper",
+        "fragile understanding that collapses under exam or workplace pressure",
+        "resist impatience and dedicate consistent effort to the basics"
+      ]
+    },
+    {
+      "id": "cet6-2026-06-w2",
+      "title": "城市化进程与培养热爱自然之情（首句给定续写）",
+      "source": "2026年06月六级真题（第2套）",
+      "category": "自然生态与身心健康",
+      "time_minutes": 30,
+      "word_range": "150-200",
+      "directions": "For this part, you are allowed 30 minutes to write an essay that begins with the sentence below. You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.",
+      "given_opening": "With the trend of urbanization, it is vitally important for city residents to develop a stronger love for nature.",
+      "keywords": [
+        {
+          "en": "alleviate mental fatigue",
+          "cn": "缓解精神疲劳"
+        },
+        {
+          "en": "reclaim inner tranquility",
+          "cn": "重拾内心宁静"
+        },
+        {
+          "en": "green and low-carbon lifestyle",
+          "cn": "绿色低碳生活"
+        },
+        {
+          "en": "biodiversity conservation",
+          "cn": "生物多样性保护"
+        },
+        {
+          "en": "harmonious coexistence",
+          "cn": "和谐共生"
+        }
+      ],
+      "outline": [
+        "首段：原句直入 + 点出亲近自然既抚慰都市身心压力，也推动城市可持续发展。",
+        "中段：个人层面（远离屏幕与喧嚣，缓解焦虑与倦怠，恢复专注）；社会生态层面（情感联结催生环保行动，促进绿色低碳生活与城市生态保护）。",
+        "尾段：呼吁将热爱自然融入日常出行与生活方式，实现人与自然和谐共生。"
+      ],
+      "model_essay": "With the trend of urbanization, it is vitally important for city residents to develop a stronger love for nature. Surrounded by concrete towers and constant digital notifications, urban dwellers need a deeper connection with the natural world both for personal wellbeing and for ecological sustainability.\n\nOn the personal level, embracing nature offers an irreplaceable remedy for modern stress. Spending weekends walking in urban parks or hiking in nearby hills helps residents alleviate mental fatigue, step away from screen addiction, and reclaim inner tranquility amidst a fast-paced routine. On the broader social level, genuine affection for nature translates directly into environmental responsibility. When citizens cherish local waterways, trees, and urban wildlife, they are far more willing to champion a green and low-carbon lifestyle, reduce waste, and support biodiversity conservation. Conversely, growing detached from nature often breeds indifference toward ecological degradation, which ultimately compromises the quality of urban life itself.\n\nIn conclusion, nurturing a love for nature is essential for building livable cities. Only when urban residents reconnect with the natural environment in daily life can we achieve harmonious coexistence between humanity and nature.",
+      "model_cn": "随着城市化的发展，城市居民培养对自然更深的热爱至关重要。身处钢筋水泥的高楼和源源不断的数字通知之中，都市人既为了自身身心健康，也为了生态可持续发展，都需要与自然世界建立更深的联结。\n\n在个人层面，拥抱自然为现代压力提供了无可替代的良药。周末在城市公园漫步或到近郊山林徒步，有助于居民缓解精神疲劳、暂别屏幕依赖，并在快节奏日常中重拾内心宁静。在更广泛的社会层面，对自然的真挚热爱会直接转化为环保责任感。当市民珍视身边的河流、树木与城市野生动植物时，他们就会更愿意践行绿色低碳生活、减少浪费并支持生物多样性保护。相反，与自然日渐疏离往往滋生对生态退化的漠视，最终损害城市生活本身的质量。\n\n总之，涵养对自然的热爱是建设宜居城市的关键。唯有让城市居民在日常生活中重新与自然相连，我们才能实现人与自然的和谐共生。",
+      "highlights": [
+        "offers an irreplaceable remedy for modern stress",
+        "breeds indifference toward ecological degradation",
+        "harmonious coexistence between humanity and nature"
+      ]
+    }
+  ],
+  "translation_tasks": [
+    {
+      "id": "cet6-2023-12-t1",
+      "title": "多元化养老模式",
+      "source": "2023年12月六级真题（第1套）",
+      "category": "社会民生与政策发展",
+      "time_minutes": 30,
+      "source_cn": "在中国，随着老龄化社会的到来，养老受到普遍关注。人们谈论最多的是应当采取什么样的养老模式。多数人认为，养老模式需要多元化。可以通过政府引导和社会参与，建立更多更好的养老服务机构，改进社区服务中心，鼓励居家自助养老，还可以推行家庭养老与社会养老相结合的模式。随着政府和社会对养老服务事业投入的持续增加，养老设施将不断升级，服务质量逐步改进，老年人的生活将会更加方便舒适、健康快乐。",
+      "keywords": [
+        {
+          "cn": "老龄化社会",
+          "en": "an aging society",
+          "tip": "常用 with the arrival of an aging society"
+        },
+        {
+          "cn": "养老（模式）",
+          "en": "elderly care (models)",
+          "tip": "勿直译为 old people care"
+        },
+        {
+          "cn": "多元化",
+          "en": "diversified / diversification",
+          "tip": "need to be diversified"
+        },
+        {
+          "cn": "社区服务中心",
+          "en": "community service centers",
+          "tip": "泛指设施与中心用复数"
+        },
+        {
+          "cn": "居家自助养老",
+          "en": "home-based self-reliant elderly care",
+          "tip": "连字符合成定语加分"
+        },
+        {
+          "cn": "养老设施",
+          "en": "elderly care facilities",
+          "tip": "facilities 用复数；若用 infrastructure 则绝对不可数"
+        }
+      ],
+      "reference_en": "In China, with the arrival of an aging society, elderly care has received widespread attention. What people discuss most is what kind of elderly care model should be adopted. Most people believe that elderly care models need to be diversified. Through government guidance and social participation, more and better elderly care institutions can be established, community service centers can be improved, and home-based self-reliant elderly care can be encouraged. In addition, a model combining family-based and social elderly care can be promoted. As investment from the government and society in elderly care services continues to increase, elderly care facilities will be continuously upgraded, service quality will steadily improve, and older adults will enjoy a more convenient, comfortable, healthy, and happy life.",
+      "basic_en": "In China, as the society is aging, caring for the elderly has attracted wide attention. People talk most about what model of elderly care should be used. Most people think the models should be diverse. With the guidance of the government and the participation of society, we can build more and better elderly care centers, improve community service centers, encourage home-based care, and promote a model that combines family care with social care. With increasing investment from the government and society, elderly care facilities will keep upgrading and service quality will gradually improve, making the lives of the elderly more convenient, comfortable, healthy, and happy.",
+      "grammar_notes": [
+        "无主句转被动：“可以通过政府引导……建立/改进/鼓励”没有显性主语，高分译法优先把宾语提前作主语使用被动语态（can be established / improved / encouraged），避免全篇堆砌 we can。",
+        "时态精准切换：“受到普遍关注”用现在完成时 has received；客观观点与建议用一般现在时或情态动词 can；结尾“将不断升级/将会更加……”切换一般将来时 will be upgraded / will enjoy。",
+        "避免流水句：末句中文四个逗号连续并列，英文可用 As 引导时间状语从句，后接并列主句并用 and 连接最后一项，切勿用逗号硬连两个独立主谓句。"
+      ]
+    },
+    {
+      "id": "cet6-2023-12-t2",
+      "title": "人口老龄化与社会保障制度",
+      "source": "2023年12月六级真题（第2套）",
+      "category": "社会民生与政策发展",
+      "time_minutes": 30,
+      "source_cn": "随着经济与社会的发展，中国人口结构发生了显著变化，逐渐步入老龄化社会。中国老年人口将持续增加，人口老龄化趋势将更加明显。为了应对人口老龄化带来的种种挑战，国家正积极采取措施，加大对养老的支持。通过改革社会保障（social security）制度，政府不断增加社会保障经费，逐步扩大社会保障覆盖范围，使更多老年人受益。政府还鼓励各种社会团体为老年人提供服务。在政府和社会团体的共同努力下，老年人将生活得更加幸福。",
+      "keywords": [
+        {
+          "cn": "人口结构",
+          "en": "demographic structure / population structure",
+          "tip": "demographic structure 更显专业"
+        },
+        {
+          "cn": "应对种种挑战",
+          "en": "address / tackle various challenges",
+          "tip": "tackle/address 优于 solve"
+        },
+        {
+          "cn": "社会保障经费",
+          "en": "social security funding / expenditure",
+          "tip": "funding 为不可数名词"
+        },
+        {
+          "cn": "扩大覆盖范围",
+          "en": "expand the coverage of",
+          "tip": "高频政策搭配"
+        },
+        {
+          "cn": "使更多老年人受益",
+          "en": "benefiting more older adults",
+          "tip": "用现在分词作结果状语避免流水句"
+        },
+        {
+          "cn": "在……共同努力下",
+          "en": "with the joint efforts of",
+          "tip": "efforts 必须用复数"
+        }
+      ],
+      "reference_en": "With economic and social development, China's demographic structure has undergone significant changes, gradually entering an aging society. China's elderly population will continue to grow, and the trend of population aging will become even more pronounced. To address the various challenges posed by an aging population, the country is actively taking measures to step up support for elderly care. By reforming the social security system, the government has continuously increased social security funding and gradually expanded its coverage, thereby benefiting more senior citizens. Furthermore, the government encourages various social organizations to provide services for older adults. With the joint efforts of the government and social organizations, the elderly will lead an even happier life.",
+      "basic_en": "With the development of the economy and society, China's population structure has changed greatly, and China is gradually becoming an aging society. The elderly population in China will keep increasing, and the aging trend will become more obvious. To deal with the challenges brought by population aging, the country is actively taking measures to increase support for elderly care. By reforming the social security system, the government keeps increasing social security funds and expanding its coverage so that more elderly people can benefit. The government also encourages various social groups to offer services to the elderly. With the joint efforts of the government and social groups, the elderly will live a happier life.",
+      "grammar_notes": [
+        "四种时态同段切换：“发生了显著变化”用现在完成时 has undergone；“将持续增加”用一般将来时 will continue；“正积极采取措施”用现在进行时 is actively taking；“鼓励”用一般现在时 encourages。",
+        "现在分词结果状语：“使更多老年人受益”译为 , thereby benefiting more senior citizens，比硬写一个独立句子紧凑地道。",
+        "固定搭配提醒：provide sth. for sb. 或 provide sb. with sth.；joint efforts 务必使用复数。"
+      ]
+    },
+    {
+      "id": "cet6-2026-06-t1",
+      "title": "科技赋能智慧医疗与远程医疗",
+      "source": "2026年06月六级真题热点（第1套方向）",
+      "category": "科技数字与国家战略",
+      "time_minutes": 30,
+      "source_cn": "近年来，在科技进步的推动下，中国医疗健康事业实现了快速发展。远程医疗的普及让优质医疗资源惠及更多偏远地区的患者。人工智能辅助诊断系统能够帮助医生更早识别疾病的早期症状，从而显著提高诊断准确率。与此同时，电子健康档案的推广减少了不必要的重复检查，线上医疗咨询平台则极大地方便了患者就诊。随着医疗基础设施不断完善，人民群众的获得感和幸福感将持续提升。",
+      "keywords": [
+        {
+          "cn": "在科技进步的推动下",
+          "en": "driven by scientific and technological advances",
+          "tip": "过去分词作状语放句首，极亮眼"
+        },
+        {
+          "cn": "远程医疗",
+          "en": "telemedicine",
+          "tip": "专有高分词，勿直译 far medical care"
+        },
+        {
+          "cn": "人工智能辅助诊断系统",
+          "en": "AI-assisted diagnostic systems",
+          "tip": "注意形容词 diagnostic"
+        },
+        {
+          "cn": "诊断准确率",
+          "en": "diagnostic accuracy",
+          "tip": "避坑：勿写 diagnosis accuracy"
+        },
+        {
+          "cn": "极大地方便了就诊",
+          "en": "greatly facilitated patients' access to medical care",
+          "tip": "勿把 convenient 作动词"
+        },
+        {
+          "cn": "医疗基础设施",
+          "en": "medical infrastructure",
+          "tip": "infrastructure 绝对不可数"
+        }
+      ],
+      "reference_en": "In recent years, driven by scientific and technological advances, China's healthcare sector has achieved accelerated development. The widespread adoption of telemedicine has made high-quality medical resources accessible to a wider range of patients in remote areas. AI-assisted diagnostic systems enable doctors to identify early symptoms of diseases sooner, thereby significantly improving diagnostic accuracy. Meanwhile, the rollout of electronic health records has reduced unnecessary repeated examinations, while online medical consultation platforms have greatly facilitated patients' access to medical care. As medical infrastructure continues to be upgraded, people's sense of fulfillment and happiness will steadily rise.",
+      "basic_en": "In recent years, advances in science and technology have helped China's medical care develop rapidly. The wide use of telemedicine has brought quality medical resources to more patients in remote areas. AI diagnostic systems can help doctors find early signs of diseases and improve medical accuracy. At the same time, electronic health records have reduced repeated tests, and online consultation platforms have made it much easier for patients to see doctors. As medical facilities continue to improve, people will feel happier and more satisfied.",
+      "grammar_notes": [
+        "高配升档技巧：“科技进步使医疗快速发展”升级为过去分词状语 Driven by scientific and technological advances, ... has achieved accelerated development。",
+        "易错词性雷区：“诊断准确率”必须用形容词 diagnostic accuracy（不能写 diagnosis accuracy）；“方便就诊”用及物动词 facilitate（切勿写 convenient patients）。",
+        "不可数名词防线：infrastructure 不可加 -s，配合单数谓语 continues to be upgraded。"
+      ]
+    },
+    {
+      "id": "cet6-2026-06-t2",
+      "title": "农村电子商务与直播带货",
+      "source": "2026年06月六级真题热点（第2套方向）",
+      "category": "社会民生与数字经济",
+      "time_minutes": 30,
+      "source_cn": "近年来，电子商务的蓬勃发展正在深刻改变中国农村的面貌。随着物流网络不断向乡村延伸，农产品得以直接销往全国各地。直播带货等新兴模式不仅消除了城乡之间的信息壁垒，还大幅拓宽了农民的销售渠道，增加了农村居民的收入。与此同时，越来越多受过良好教育的年轻人选择返乡创业，利用数字技术推广地方特色产品，为乡村振兴注入了前所未有的活力与动能。",
+      "keywords": [
+        {
+          "cn": "蓬勃发展",
+          "en": "booming expansion / vigorous development",
+          "tip": "比 rapid development 更有画面感"
+        },
+        {
+          "cn": "物流网络",
+          "en": "logistics networks",
+          "tip": "logistics 本身带 s"
+        },
+        {
+          "cn": "直播带货",
+          "en": "live-streaming commerce / live-streaming e-commerce",
+          "tip": "连字符合成定语"
+        },
+        {
+          "cn": "消除信息壁垒",
+          "en": "remove information barriers",
+          "tip": "避坑：勿直译 break information wall"
+        },
+        {
+          "cn": "拓宽销售渠道",
+          "en": "broaden sales channels",
+          "tip": "搭配精准"
+        },
+        {
+          "cn": "注入前所未有的动能",
+          "en": "infusing unprecedented momentum into",
+          "tip": "现在分词结果状语收尾"
+        }
+      ],
+      "reference_en": "In recent years, the booming expansion of e-commerce has been profoundly reshaping rural China. As logistics networks continue to extend into rural areas, agricultural products can be sold directly across the country. Emerging models such as live-streaming commerce not only remove information barriers between urban and rural regions, but also significantly broaden sales channels for farmers and boost rural residents' incomes. Meanwhile, an increasing number of well-educated young people are choosing to return to their hometowns to start businesses, leveraging digital technologies to promote distinctive local products and infusing unprecedented momentum into rural revitalization.",
+      "basic_en": "In recent years, the rapid development of e-commerce is greatly changing rural China. As logistics networks reach more villages, farm products can be sold directly all over the country. New models like live-streaming sales not only help share information between cities and villages, but also expand sales channels and raise farmers' income. At the same time, more well-educated young people choose to go back to their hometowns to start businesses, using digital tools to promote local goods and bringing strong energy to rural revitalization.",
+      "grammar_notes": [
+        "精准搭配辨析：“消除信息壁垒”地道表达为 remove information barriers（勿写成中式 break information wall）。",
+        "句式层次整合：末句信息点较多，主句用 are choosing to return ... to start businesses，后接并列现在分词短语 leveraging ... and infusing ... 作伴随/结果状语，行文流畅不松散。",
+        "动词升级：“改变”用 profoundly reshape，“利用”用 leverage，“注入动能”用 infuse unprecedented momentum into。"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl-a",
+      "name": "模板 A【主力】：正向价值 / 个人成长 / 文化与社会美德",
+      "scope": "适用：传统文化自信、热爱自然、青年责任感、夯实基础、自律、心理健康（2022–2026 占比最高）",
+      "body": "[原封不动抄写题目给出的首句]. It is my firm belief that [主题核心词] serves not only as a compass for personal growth, but also as an indispensable driving force for social progress. From my perspective, the profound significance behind this manifests itself across multiple dimensions.\n\nOn the personal level, [主题词/动名词] enables individuals, especially college students, to [个人核心获益]. Take [具体微例] as a case in point: not only can it broaden one's horizons, but it also empowers young people to stay focused rather than drifting aimlessly. On the broader social level, [主题词] acts as a vital bond that brings people together. When more individuals embrace [核心理念], communities are much more likely to foster mutual trust, social harmony, and sustainable vitality. Conversely, without such awareness, both personal fulfillment and collective progress would inevitably be undermined.\n\nIn conclusion, [主题核心词] is far more than an abstract notion; rather, it is a practical necessity in our era. Only when we translate this awareness into consistent daily actions can we fully unlock our potential and contribute meaningfully to a better future."
+    },
+    {
+      "id": "tpl-b",
+      "name": "模板 B【高频】：科技隐忧 / 社会问题与理性应对",
+      "scope": "适用：AI 冲击创造力、社交媒体焦虑、数字鸿沟、信息过载与批判性思维",
+      "body": "[原封不动抄写题目给出的首句]. Whether it stems from [诱因一] or [诱因二], this trend warrants rational reflection rather than blind optimism or panic. To navigate it effectively, we must look closely at both its underlying drivers and practical solutions.\n\nTo begin with, [现象/问题核心词] often poses undeniable challenges to [受影响群体]. When people rely excessively on [诱因工具], they run the risk of [负面后果]. Nevertheless, this issue is far from unsolvable, provided that targeted measures are adopted. On one hand, educational institutions and relevant platforms ought to [外因对策], thereby creating a healthier environment. On the other hand, as individuals, we must cultivate critical judgment so that we remain the masters of tools rather than their slaves.\n\nAll things considered, the key lies in striking a dynamic balance between embracing innovation and safeguarding human values. Only by combining institutional safeguards with individual self-discipline can we mitigate potential risks and turn challenges into opportunities for sustainable progress."
+    },
+    {
+      "id": "tpl-c",
+      "name": "模板 C【备选】：观点对比 / 名言哲理评述",
+      "scope": "适用：题目首句含不同态度之争、理性看待分歧或名言警句评述",
+      "body": "[先抄给定首句 / 或用 As the timeless saying goes, \"...\"]. Simple as the statement may appear, its implications for both academic pursuits and everyday life are far-reaching.\n\nWhen it comes to [核心议题], perspectives may vary depending on individual priorities. Some people lean toward [观点一], arguing that it brings immediate efficiency and tangible gains. By contrast, a growing number of insightful observers contend that [核心正论] carries greater weight in the long run. Indeed, history and daily experience repeatedly demonstrate that [展开说理]. Taking [校园/职场常见举例] as an illustration, those who adhere to this principle are far more capable of overcoming unexpected setbacks and earning lasting respect.\n\nTaking all these factors into account, I am firmly convinced that we should uphold [核心观点]. Not only does it enrich our inner world, but it also equips us with the wisdom needed to thrive in an ever-changing era."
+    }
+  ],
+  "golden_sentences": [
+    {
+      "label": "双重价值点题",
+      "en": "Undoubtedly, [Topic] is a key determinant of personal accomplishment as well as a cornerstone of social vitality.",
+      "cn": "毫无疑问，……既是个人成就的关键决定因素，也是社会活力的基石。"
+    },
+    {
+      "label": "原因分析过渡",
+      "en": "A multitude of factors account for this phenomenon, among which two stand out prominently.",
+      "cn": "诸多因素促成了这一现象，其中有两点尤为突出。"
+    },
+    {
+      "label": "正反虚拟对比",
+      "en": "Conversely, if [Quality] were neglected, individuals might easily lose their sense of direction in an era flooded with temptations.",
+      "cn": "反之，如果忽视了……，人们在充满诱惑的时代便很容易迷失方向。"
+    },
+    {
+      "label": "科技双面平衡",
+      "en": "While [Technology] dramatically boosts efficiency, its unintended consequences—such as information overload and weakened focus—deserve equal vigilance.",
+      "cn": "尽管……极大提升了效率，但它带来的意外后果——如信息过载与专注力减弱——同样值得警惕。"
+    },
+    {
+      "label": "结尾倒装升华",
+      "en": "Only when individual initiative goes hand in hand with institutional support can we transform this vision into a lasting reality.",
+      "cn": "唯有当个人主动性与制度支持携手并进时，我们才能将这一愿景转化为持久现实。"
+    }
+  ],
+  "upgrades": [
+    {
+      "basic": "in my opinion of view ❌",
+      "upgraded": "from my perspective / in my view ✅",
+      "note": "严防网盘旧模板中式杂糅病句"
+    },
+    {
+      "basic": "there is a heat discussion ❌",
+      "upgraded": "there is a heated discussion ✅",
+      "note": "且 2022–2026 六级已 100% 改为首句续写，勿硬套"
+    },
+    {
+      "basic": "convenient patients ❌",
+      "upgraded": "facilitate patients' access to medical care ✅",
+      "note": "convenient 不可作动词"
+    },
+    {
+      "basic": "diagnosis accuracy ❌",
+      "upgraded": "diagnostic accuracy ✅",
+      "note": "修饰名词须用形容词 diagnostic"
+    },
+    {
+      "basic": "cheap price ❌",
+      "upgraded": "affordable / at a low price ✅",
+      "note": "price 只能高低不能贵贱"
+    },
+    {
+      "basic": "break information wall ❌",
+      "upgraded": "remove information barriers ✅",
+      "note": "2026.06 电商翻译标准搭配"
+    },
+    {
+      "basic": "address water shortage problem ❌",
+      "upgraded": "address water shortage ✅",
+      "note": "shortage 已含问题义，勿语义重复"
+    },
+    {
+      "basic": "all-win / paid vocation ❌",
+      "upgraded": "win-win / paid vacation ✅",
+      "note": "纠错网盘旧词汇书高频错印"
+    }
+  ]
+}

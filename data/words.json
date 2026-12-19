@@ -1,14 +1,3481 @@
 [
   {
-    "word": "abandon",
-    "phonetic": "/əˈbændən/",
-    "meaning": "v. 放弃，遗弃",
-    "tag": "四级高频"
+    "word": "cognitive",
+    "phonetic": "/ˈkɑːɡnətɪv/",
+    "meaning": "adj. 认知的，认识的",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×4 · 阅读 16 篇 · 听力 10 套",
+    "example_en": "Recent findings challenge claims that complex cognitive tasks require a human brain.",
+    "example_cn": "近期研究结果对“复杂认知任务需要人类大脑”的说法提出了挑战。",
+    "collocations": [
+      "cognitive biases",
+      "cognitive domains",
+      "cognitive capacity"
+    ],
+    "synonyms": [
+      "mental",
+      "intellectual",
+      "perceptual"
+    ],
+    "exam_tip": "六级选词填空与脑科学/AI 题材阅读头号高频词，常与 biases、tasks、domains 搭配。"
+  },
+  {
+    "word": "impetus",
+    "phonetic": "/ˈɪmpɪtəs/",
+    "meaning": "n. 动力，推动力，促进",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×3 · 翻译高频",
+    "example_en": "Technological breakthroughs have given a powerful impetus to industrial upgrading.",
+    "example_cn": "技术突破为产业升级注入了强劲动力。",
+    "collocations": [
+      "give an impetus to",
+      "inject fresh impetus into",
+      "economic impetus"
+    ],
+    "synonyms": [
+      "momentum",
+      "stimulus",
+      "catalyst"
+    ],
+    "exam_tip": "极具六级特色的高阶名词，翻译中“注入新动能/推动力”常用 inject fresh impetus into。"
+  },
+  {
+    "word": "correlation",
+    "phonetic": "/ˌkɔːrəˈleɪʃn/",
+    "meaning": "n. 相关性，相互关系，关联",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×3 · correlated ×2",
+    "example_en": "Researchers sought to explore the correlation between sleep quality and workplace productivity.",
+    "example_cn": "研究人员试图探究睡眠质量与职场效率之间的相关性。",
+    "collocations": [
+      "correlation between A and B",
+      "be closely correlated with",
+      "positive correlation"
+    ],
+    "synonyms": [
+      "connection",
+      "association",
+      "link"
+    ],
+    "exam_tip": "科研实验类阅读必考词，注意区分 correlation（相关性）与 causation（因果关系）。"
+  },
+  {
+    "word": "mortality",
+    "phonetic": "/mɔːrˈtæləti/",
+    "meaning": "n. 死亡率；必死性",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×3 (2023–2025)",
+    "example_en": "Improved healthcare infrastructure has significantly lowered the infant mortality rate.",
+    "example_cn": "完善的医疗基础设施显著降低了婴儿死亡率。",
+    "collocations": [
+      "mortality rate",
+      "infant mortality",
+      "premature mortality"
+    ],
+    "synonyms": [
+      "death rate",
+      "fatality"
+    ],
+    "exam_tip": "医疗、老龄化与人口题材高频名词，常与 rate 组成固定搭配 mortality rate。"
+  },
+  {
+    "word": "foster",
+    "phonetic": "/ˈfɑːstər/",
+    "meaning": "v. 促进，培养，助长；领养",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 · 阅读 11 篇 · 听力 7 套",
+    "example_en": "An open campus culture helps foster creative thinking and independent inquiry.",
+    "example_cn": "开放的校园文化有助于培养创造性思维和独立探究精神。",
+    "collocations": [
+      "foster innovation",
+      "foster mutual trust",
+      "foster a social atmosphere"
+    ],
+    "synonyms": [
+      "cultivate",
+      "nurture",
+      "promote"
+    ],
+    "exam_tip": "写作与翻译百搭升级动词，可替代单调的 build/develop（如营造社会氛围 foster a social atmosphere）。"
+  },
+  {
+    "word": "vulnerable",
+    "phonetic": "/ˈvʌlnərəbl/",
+    "meaning": "adj. 脆弱的，易受……伤害/攻击的",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 · 阅读 7 篇 · 选项高频",
+    "example_en": "Coastal cities are particularly vulnerable to extreme weather triggered by climate change.",
+    "example_cn": "沿海城市尤其容易受到气候变化引发的极端天气冲击。",
+    "collocations": [
+      "be vulnerable to",
+      "vulnerable groups",
+      "vulnerable ecosystems"
+    ],
+    "synonyms": [
+      "susceptible",
+      "fragile",
+      "exposed"
+    ],
+    "exam_tip": "固定搭配 be vulnerable to + 名词/动名词，常与 susceptible 互为阅读同义替换。"
+  },
+  {
+    "word": "concede",
+    "phonetic": "/kənˈsiːd/",
+    "meaning": "v. （不情愿地）承认，让步",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 · 听力 6 套",
+    "example_en": "Even supporters of the policy concede that its short-term costs are considerable.",
+    "example_cn": "就连该政策的支持者也勉强承认其短期成本相当可观。",
+    "collocations": [
+      "concede that",
+      "concede defeat",
+      "concede a point"
+    ],
+    "synonyms": [
+      "acknowledge",
+      "admit",
+      "grant"
+    ],
+    "exam_tip": "听力与阅读的典型让步信号词：说话人 concede 后往往紧接 but/however 引出真正态度。"
+  },
+  {
+    "word": "prone",
+    "phonetic": "/proʊn/",
+    "meaning": "adj. 易于……的，有……倾向的",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2022/2026)",
+    "example_en": "Exhausted drivers are far more prone to delayed reactions and fatal errors.",
+    "example_cn": "疲劳的驾驶员更容易出现反应迟缓和致命失误。",
+    "collocations": [
+      "be prone to errors",
+      "accident-prone",
+      "prone to anxiety"
+    ],
+    "synonyms": [
+      "liable",
+      "susceptible",
+      "inclined"
+    ],
+    "exam_tip": "固定搭配 be prone to（to 为介词，后接名词或动名词），多接负面现象或失误。"
+  },
+  {
+    "word": "presume",
+    "phonetic": "/prɪˈzuːm/",
+    "meaning": "v. 假定，推定，认为",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 · presumably ×1",
+    "example_en": "We should not presume that digital convenience automatically enhances deep learning.",
+    "example_cn": "我们不应想当然地认为数字便利会自动提升深度学习效果。",
+    "collocations": [
+      "presume that",
+      "be presumed innocent",
+      "presumably"
+    ],
+    "synonyms": [
+      "assume",
+      "suppose",
+      "infer"
+    ],
+    "exam_tip": "2026.06 同季双套选词填空入选词，注意其副词形式 presumably（大概、据推测）。"
+  },
+  {
+    "word": "ascertain",
+    "phonetic": "/ˌæsərˈteɪn/",
+    "meaning": "v. 查明，确定，弄清",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2023/2026)",
+    "example_en": "Further trials are needed to ascertain whether the intervention yields lasting benefits.",
+    "example_cn": "还需要进一步试验来查明这种干预措施是否能带来持久益处。",
+    "collocations": [
+      "ascertain whether",
+      "ascertain the cause",
+      "ascertain the facts"
+    ],
+    "synonyms": [
+      "determine",
+      "verify",
+      "establish"
+    ],
+    "exam_tip": "科研与调查报道常用正式动词，常接 whether/how/why 引导的宾语从句。"
+  },
+  {
+    "word": "impose",
+    "phonetic": "/ɪmˈpoʊz/",
+    "meaning": "v. 强加；征（税）；实施限制",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2023/2026)",
+    "example_en": "Several cities have proposed measures to impose caps on annual rent increases.",
+    "example_cn": "多个城市已提出措施，对年度房租涨幅设定上限。",
+    "collocations": [
+      "impose caps on",
+      "impose restrictions on",
+      "impose a burden on"
+    ],
+    "synonyms": [
+      "enforce",
+      "levy",
+      "inflict"
+    ],
+    "exam_tip": "固定搭配 impose sth. on sb./sth.，政策与监管类文章必考核心动词。"
+  },
+  {
+    "word": "differentiate",
+    "phonetic": "/ˌdɪfəˈrenʃieɪt/",
+    "meaning": "v. 区分，辨别；使不同",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 · 听力选项高频",
+    "example_en": "Critical readers know how to differentiate between verified facts and misleading claims.",
+    "example_cn": "有批判性思维的读者知道如何区分经核实的事实与误导性言论。",
+    "collocations": [
+      "differentiate between A and B",
+      "differentiate A from B"
+    ],
+    "synonyms": [
+      "distinguish",
+      "discern",
+      "tell apart"
+    ],
+    "exam_tip": "常见于阅读与听力选项（如 What differentiates people from animals? 2023.12）。"
+  },
+  {
+    "word": "surpass",
+    "phonetic": "/sərˈpæs/",
+    "meaning": "v. 超越，胜过，优于",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2023/2025)",
+    "example_en": "Many analysts predict that AI will soon surpass human performance in routine data analysis.",
+    "example_cn": "许多分析师预测，人工智能很快将在常规数据分析方面超越人类表现。",
+    "collocations": [
+      "surpass expectations",
+      "surpass human abilities"
+    ],
+    "synonyms": [
+      "exceed",
+      "outperform",
+      "outstrip"
+    ],
+    "exam_tip": "科技与经济增长类文章常用，可替换为 exceed / outperform。"
+  },
+  {
+    "word": "perceive",
+    "phonetic": "/pərˈsiːv/",
+    "meaning": "v. 感知，察觉；将……视为",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 · perception 7 篇",
+    "example_en": "Consumers often perceive higher prices as an indicator of superior quality.",
+    "example_cn": "消费者往往将更高的价格视为更优品质的标志。",
+    "collocations": [
+      "perceive A as B",
+      "public perception",
+      "shift in perception"
+    ],
+    "synonyms": [
+      "regard",
+      "view",
+      "discern"
+    ],
+    "exam_tip": "搭配 perceive ... as ...，派生名词 perception（认知、看法）在阅读中同样高频。"
+  },
+  {
+    "word": "formidable",
+    "phonetic": "/ˈfɔːrmɪdəbl/",
+    "meaning": "adj. 强大的，令人敬畏的；艰巨的",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2023/2025)",
+    "example_en": "Transitioning to clean energy remains a formidable challenge for developing economies.",
+    "example_cn": "向清洁能源转型对发展中经济体而言仍是一项艰巨的挑战。",
+    "collocations": [
+      "formidable challenge",
+      "formidable obstacle",
+      "formidable competitor"
+    ],
+    "synonyms": [
+      "daunting",
+      "intimidating",
+      "mighty"
+    ],
+    "exam_tip": "常修饰挑战、障碍或强劲对手，注意并非单纯贬义，表示“规模/难度令人敬畏”。"
+  },
+  {
+    "word": "unanimous",
+    "phonetic": "/juˈnænɪməs/",
+    "meaning": "adj. 全体一致的，无异议的",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2023/2025)",
+    "example_en": "The committee reached a unanimous decision to expand funding for rural clinics.",
+    "example_cn": "委员会一致决定扩大对农村诊所的资金支持。",
+    "collocations": [
+      "unanimous decision",
+      "unanimous agreement",
+      "unanimous support"
+    ],
+    "synonyms": [
+      "united",
+      "undivided",
+      "agreed"
+    ],
+    "exam_tip": "词根 uni-（单一）+ anim-（心智），表“齐心一致”，学术与管理语境高频。"
+  },
+  {
+    "word": "aesthetic",
+    "phonetic": "/esˈθetɪk/",
+    "meaning": "adj. 审美的，美学的；n. 美学观",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2022/2025)",
+    "example_en": "Traditional Chinese gardens blend practical architecture with enduring aesthetic value.",
+    "example_cn": "中国传统园林将实用建筑与持久的审美价值融为一体。",
+    "collocations": [
+      "aesthetic value",
+      "aesthetic appeal",
+      "aesthetic taste"
+    ],
+    "synonyms": [
+      "artistic",
+      "visual"
+    ],
+    "exam_tip": "文化、建筑与设计类阅读常见，注意英式拼写也可作 esthetic。"
+  },
+  {
+    "word": "equity",
+    "phonetic": "/ˈekwəti/",
+    "meaning": "n. 公平，公正；净资产，股权",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2023/2025)",
+    "example_en": "Expanding broadband access is essential to advancing educational equity.",
+    "example_cn": "扩大宽带接入对推进教育公平至关重要。",
+    "collocations": [
+      "educational equity",
+      "social equity",
+      "home equity"
+    ],
+    "synonyms": [
+      "fairness",
+      "impartiality",
+      "justice"
+    ],
+    "exam_tip": "社会政策语境意为“公平”，金融住房语境意为“净值/股权”。"
+  },
+  {
+    "word": "shrewd",
+    "phonetic": "/ʃruːd/",
+    "meaning": "adj. 精明的，敏锐的，有洞察力的",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2024.06/2024.12)",
+    "example_en": "A shrewd investor evaluates long-term fundamentals rather than short-term hype.",
+    "example_cn": "精明的投资者评估长期基本面，而非短期炒作。",
+    "collocations": [
+      "shrewd judgment",
+      "shrewd investor",
+      "shrewd move"
+    ],
+    "synonyms": [
+      "astute",
+      "sharp",
+      "canny"
+    ],
+    "exam_tip": "商业与财经语境偏褒义，形容商业判断力或理财眼光敏锐。"
+  },
+  {
+    "word": "spectrum",
+    "phonetic": "/ˈspektrəm/",
+    "meaning": "n. 范围，系列；光谱",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 · 阅读 5 篇",
+    "example_en": "The survey captured opinions across a broad spectrum of age groups.",
+    "example_cn": "这项调查收集了广泛年龄段人群的意见。",
+    "collocations": [
+      "a broad spectrum of",
+      "across the political spectrum"
+    ],
+    "synonyms": [
+      "range",
+      "scope",
+      "gamut"
+    ],
+    "exam_tip": "固定表达 a broad/wide spectrum of（广泛的……）在阅读与写作中皆很地道。"
+  },
+  {
+    "word": "chronic",
+    "phonetic": "/ˈkrɑːnɪk/",
+    "meaning": "adj. 慢性的；长期棘手的",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 · 阅读 7 篇",
+    "example_en": "Sedentary lifestyles significantly increase the risk of chronic diseases.",
+    "example_cn": "久坐不动的生活方式会显著增加患慢性病的风险。",
+    "collocations": [
+      "chronic diseases",
+      "chronic shortage",
+      "chronic stress"
+    ],
+    "synonyms": [
+      "persistent",
+      "long-standing",
+      "habitual"
+    ],
+    "exam_tip": "既可修饰疾病（chronic disease），也常修饰社会顽疾（chronic housing crisis）。"
+  },
+  {
+    "word": "intrinsic",
+    "phonetic": "/ɪnˈtrɪnzɪk/",
+    "meaning": "adj. 内在的，固有的，本质的",
+    "tag": "选词填空高频",
+    "frequency": "intrinsically ×2 · inherently ×2",
+    "example_en": "Intrinsic motivation often sustains learners far longer than external rewards.",
+    "example_cn": "内在动机对学习者的激励往往比外部奖励持久得多。",
+    "collocations": [
+      "intrinsic motivation",
+      "intrinsic value",
+      "intrinsically linked"
+    ],
+    "synonyms": [
+      "inherent",
+      "innate",
+      "built-in"
+    ],
+    "exam_tip": "六级极偏爱考其副词形式 intrinsically 与近义词 inherently。"
+  },
+  {
+    "word": "credentials",
+    "phonetic": "/krəˈdenʃlz/",
+    "meaning": "n. 资质，资历，证书（常用复数）",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2020/2025)",
+    "example_en": "Employers are increasingly weighing practical skills alongside formal academic credentials.",
+    "example_cn": "雇主们越来越重视将实践技能与正式学历证书并重考量。",
+    "collocations": [
+      "academic credentials",
+      "professional credentials",
+      "verify credentials"
+    ],
+    "synonyms": [
+      "qualifications",
+      "certificates"
+    ],
+    "exam_tip": "职场与高等教育类高频复数名词，与 qualifications 常互换。"
+  },
+  {
+    "word": "tentatively",
+    "phonetic": "/ˈtentətɪvli/",
+    "meaning": "adv. 试探性地，暂时地，谨慎地",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2024/2025)",
+    "example_en": "Scientists tentatively concluded that early dietary habits shape adult metabolism.",
+    "example_cn": "科学家们初步谨慎地得出结论：早期饮食习惯会影响成年后的新陈代谢。",
+    "collocations": [
+      "tentatively conclude",
+      "tentative plan",
+      "tentative estimate"
+    ],
+    "synonyms": [
+      "cautiously",
+      "provisionally",
+      "hesitantly"
+    ],
+    "exam_tip": "科研论文中表示“尚未完全定论的初步发现”时的典型限定词。"
+  },
+  {
+    "word": "domain",
+    "phonetic": "/doʊˈmeɪn/",
+    "meaning": "n. 领域，范畴；域名",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 · 阅读 4 篇",
+    "example_en": "Generative models are rapidly reshaping tasks across diverse cognitive domains.",
+    "example_cn": "生成式模型正在迅速重塑不同认知领域的各类任务。",
+    "collocations": [
+      "cognitive domain",
+      "public domain",
+      "domain expertise"
+    ],
+    "synonyms": [
+      "field",
+      "realm",
+      "sphere"
+    ],
+    "exam_tip": "2025.12 同季双套选词出现，指专业领域时比 area/field 更书面。"
+  },
+  {
+    "word": "alleviate",
+    "phonetic": "/əˈliːvieɪt/",
+    "meaning": "v. 减轻，缓和（痛苦、压力、问题）",
+    "tag": "选词填空高频",
+    "frequency": "阅读 6 篇 · 听力 5 套 · 翻译高频",
+    "example_en": "Regular outdoor walks can effectively alleviate mental fatigue and anxiety.",
+    "example_cn": "定期户外散步能有效缓解精神疲劳与焦虑。",
+    "collocations": [
+      "alleviate stress",
+      "alleviate poverty",
+      "alleviate traffic congestion"
+    ],
+    "synonyms": [
+      "ease",
+      "mitigate",
+      "relieve"
+    ],
+    "exam_tip": "阅读、听力、写作、翻译全题型通吃的高分动词，常见于 2023.12 听力选项（alleviate tension / obesity）。"
+  },
+  {
+    "word": "bolster",
+    "phonetic": "/ˈboʊlstər/",
+    "meaning": "v. 支持，增强，巩固，鼓舞",
+    "tag": "选词填空高频",
+    "frequency": "2024–2026 新增 · 听力 7 套",
+    "example_en": "Community mentorship programs help bolster students' confidence and resilience.",
+    "example_cn": "社区导师项目有助于增强学生的自信心与心理韧性。",
+    "collocations": [
+      "bolster confidence",
+      "bolster the economy",
+      "bolster support"
+    ],
+    "synonyms": [
+      "strengthen",
+      "reinforce",
+      "boost"
+    ],
+    "exam_tip": "讲座与评论文章中常替换 support / strengthen。"
+  },
+  {
+    "word": "redundant",
+    "phonetic": "/rɪˈdʌndənt/",
+    "meaning": "adj. 多余的，冗长的；被裁减的",
+    "tag": "选词填空高频",
+    "frequency": "2024–2026 AI 职场高频",
+    "example_en": "Automation has made several repetitive clerical roles redundant.",
+    "example_cn": "自动化使一些重复性的文职岗位变得多余。",
+    "collocations": [
+      "make sb. redundant",
+      "redundant information"
+    ],
+    "synonyms": [
+      "superfluous",
+      "unnecessary",
+      "surplus"
+    ],
+    "exam_tip": "AI 取代岗位与职场裁员类文章常见词，be made redundant 表示“被裁员”。"
   },
   {
     "word": "ambiguous",
     "phonetic": "/æmˈbɪɡjuəs/",
-    "meaning": "adj. 模棱两可的",
-    "tag": "六级高频"
+    "meaning": "adj. 模棱两可的，含糊不清的",
+    "tag": "阅读核心词",
+    "frequency": "态度题高频干扰词",
+    "example_en": "The guidelines remained deliberately ambiguous, leaving managers uncertain how to proceed.",
+    "example_cn": "该指南刻意保持含糊其辞，让管理者不知如何推进。",
+    "collocations": [
+      "ambiguous attitude",
+      "deliberately ambiguous",
+      "ambiguous wording"
+    ],
+    "synonyms": [
+      "vague",
+      "unclear",
+      "equivocal"
+    ],
+    "exam_tip": "仔细阅读态度题经典干扰项（作者极少完全模棱两可），务必精准识别。"
+  },
+  {
+    "word": "abandon",
+    "phonetic": "/əˈbændən/",
+    "meaning": "v. 放弃，遗弃；沉溺于",
+    "tag": "阅读核心词",
+    "frequency": "四六级基础核心 · 近义辨析组",
+    "example_en": "Faced with rising costs, the firm was forced to abandon its expansion plan.",
+    "example_cn": "面对不断攀升的成本，该公司被迫放弃了扩张计划。",
+    "collocations": [
+      "abandon a plan",
+      "abandon hope",
+      "with reckless abandon"
+    ],
+    "synonyms": [
+      "desert",
+      "forsake",
+      "give up"
+    ],
+    "exam_tip": "辨析：abandon 强调因困难被迫彻底放弃；desert 强调违背道义/职责抛弃。"
+  },
+  {
+    "word": "skeptical",
+    "phonetic": "/ˈskeptɪkl/",
+    "meaning": "adj. 怀疑的，持保留态度的",
+    "tag": "阅读核心词",
+    "frequency": "阅读 5 篇 · 态度题王牌正解",
+    "example_en": "Economists remain skeptical about whether tax cuts alone can spur lasting wage growth.",
+    "example_cn": "经济学家对仅靠减税能否刺激持久工资增长仍持怀疑态度。",
+    "collocations": [
+      "remain skeptical about",
+      "cast a skeptical eye on",
+      "skeptical attitude"
+    ],
+    "synonyms": [
+      "doubtful",
+      "dubious",
+      "cautious"
+    ],
+    "exam_tip": "仔细阅读作者态度题最高频正确选项之一，注意区分 skeptical（理性怀疑）与 hostile（敌对）。"
+  },
+  {
+    "word": "susceptible",
+    "phonetic": "/səˈseptəbl/",
+    "meaning": "adj. 易受……影响的，敏感的",
+    "tag": "阅读核心词",
+    "frequency": "阅读 4 篇 · 题干 3 次",
+    "example_en": "Even trained experts are highly susceptible to subtle cognitive biases.",
+    "example_cn": "即便是受过训练的专家也极易受到细微认知偏差的影响。",
+    "collocations": [
+      "be susceptible to",
+      "susceptible to loss",
+      "susceptible to infection"
+    ],
+    "synonyms": [
+      "vulnerable",
+      "prone",
+      "sensitive"
+    ],
+    "exam_tip": "2023.12 真题匹配题直接考查：Africa is especially susceptible to the effects of global warming。"
+  },
+  {
+    "word": "prevalent",
+    "phonetic": "/ˈprevələnt/",
+    "meaning": "adj. 普遍存在的，盛行的，流行的",
+    "tag": "阅读核心词",
+    "frequency": "阅读 4 篇 · 选项 3 次",
+    "example_en": "Appearance anxiety has become increasingly prevalent among young social media users.",
+    "example_cn": "外貌焦虑在年轻社交媒体用户中变得愈发普遍。",
+    "collocations": [
+      "increasingly prevalent",
+      "prevalent view",
+      "prevalence of"
+    ],
+    "synonyms": [
+      "widespread",
+      "pervasive",
+      "common"
+    ],
+    "exam_tip": "2023.12 Set 2 选项高频词（Competition is relatively more prevalent），名词形式 prevalence。"
+  },
+  {
+    "word": "adverse",
+    "phonetic": "/ədˈvɜːrs/",
+    "meaning": "adj. 不利的，负面的，有害的",
+    "tag": "阅读核心词",
+    "frequency": "阅读选项 ×4 · 听力 5 套",
+    "example_en": "Prolonged sleep deprivation can have an adverse effect on immune function.",
+    "example_cn": "长期睡眠不足会对免疫功能产生不利影响。",
+    "collocations": [
+      "adverse effect",
+      "adverse impact",
+      "adverse conditions"
+    ],
+    "synonyms": [
+      "detrimental",
+      "harmful",
+      "unfavorable"
+    ],
+    "exam_tip": "听力与阅读选项最爱用来同义替换原文中的 bad / harmful。"
+  },
+  {
+    "word": "detrimental",
+    "phonetic": "/ˌdetrɪˈmentl/",
+    "meaning": "adj. 有害的，不利的",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 真题原词 · 写作高分词",
+    "example_en": "People who feel social media is having a detrimental effect on their mental health should be able to switch off.",
+    "example_cn": "觉得社交媒体对心理健康有不利影响的人应当能够选择断开连接。",
+    "collocations": [
+      "have a detrimental effect on",
+      "be detrimental to"
+    ],
+    "synonyms": [
+      "harmful",
+      "adverse",
+      "damaging"
+    ],
+    "exam_tip": "2023.12 Set 2 阅读原句词，写作中替代 harmful 极具学术质感。"
+  },
+  {
+    "word": "imperative",
+    "phonetic": "/ɪmˈperətɪv/",
+    "meaning": "adj. 势在必行的，紧急必要的；n. 必要之事",
+    "tag": "阅读核心词",
+    "frequency": "阅读/选项高频 · 写作加分词",
+    "example_en": "It is imperative to bridge the digital divide so that poorer students are not left behind.",
+    "example_cn": "弥合数字鸿沟势在必行，这样贫困家庭的学生才不会掉队。",
+    "collocations": [
+      "It is imperative to do",
+      "moral imperative",
+      "urgent imperative"
+    ],
+    "synonyms": [
+      "essential",
+      "vital",
+      "crucial"
+    ],
+    "exam_tip": "写作开头或结尾点题神器：It is imperative that we (should)..."
+  },
+  {
+    "word": "underlying",
+    "phonetic": "/ˌʌndərˈlaɪɪŋ/",
+    "meaning": "adj. 潜在的，根本的，隐含的",
+    "tag": "阅读核心词",
+    "frequency": "阅读 6 篇 · 题干 4 次",
+    "example_en": "Policy reforms must address the underlying structural causes of inequality.",
+    "example_cn": "政策改革必须解决造成不平等的深层结构性根源。",
+    "collocations": [
+      "underlying cause",
+      "underlying logic",
+      "underlying principle"
+    ],
+    "synonyms": [
+      "fundamental",
+      "root",
+      "implicit"
+    ],
+    "exam_tip": "2023.12 Set 1 题干直接出现：What is the logic underlying the author's viewpoint?"
+  },
+  {
+    "word": "disproportionate",
+    "phonetic": "/ˌdɪsprəˈpɔːrʃənət/",
+    "meaning": "adj. 不成比例的，过度的",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 真题高频考点词",
+    "example_en": "The number of female editors was disproportionate to the share of women researchers in psychology.",
+    "example_cn": "女性编辑人数与心理学领域女性研究者的比例极不相称。",
+    "collocations": [
+      "be disproportionate to",
+      "disproportionate share",
+      "disproportionately held by"
+    ],
+    "synonyms": [
+      "uneven",
+      "unbalanced",
+      "excessive"
+    ],
+    "exam_tip": "2023.12 Set 1 Passage 2 原文与正确选项核心词，注意固定搭配 be disproportionate to。"
+  },
+  {
+    "word": "undermine",
+    "phonetic": "/ˌʌndərˈmaɪn/",
+    "meaning": "v. 逐步削弱，暗中破坏，动摇",
+    "tag": "阅读核心词",
+    "frequency": "选项高频改写词 · 写作加分词",
+    "example_en": "Overreliance on generative tools may gradually undermine students' independent thinking.",
+    "example_cn": "过度依赖生成式工具可能会逐渐削弱学生的独立思考能力。",
+    "collocations": [
+      "undermine confidence",
+      "undermine trust",
+      "undermine creativity"
+    ],
+    "synonyms": [
+      "erode",
+      "weaken",
+      "impair"
+    ],
+    "exam_tip": "写作与阅读反面论证核心动词，比 destroy/hurt 更精准克制。"
+  },
+  {
+    "word": "exaggerate",
+    "phonetic": "/ɪɡˈzædʒəreɪt/",
+    "meaning": "v. 夸大，夸张",
+    "tag": "阅读核心词",
+    "frequency": "阅读题干/选项 ×6",
+    "example_en": "Some commentators argue that public fears about automation have been greatly exaggerated.",
+    "example_cn": "一些评论人士认为，公众对自动化的担忧被大大夸大了。",
+    "collocations": [
+      "greatly exaggerated",
+      "exaggerate the risks",
+      "exaggerated claims"
+    ],
+    "synonyms": [
+      "overstate",
+      "magnify",
+      "inflate"
+    ],
+    "exam_tip": "仔细阅读判断强弱语气的关键试金石词汇。"
+  },
+  {
+    "word": "advocate",
+    "phonetic": "/ˈædvəkeɪt/",
+    "meaning": "v. 提倡，拥护；n. 倡导者，支持者",
+    "tag": "阅读核心词",
+    "frequency": "阅读 16 篇 · 题干 6 次",
+    "example_en": "Urban planners increasingly advocate integrating green spaces into residential communities.",
+    "example_cn": "城市规划者越来越提倡将绿地融入居民社区。",
+    "collocations": [
+      "advocate doing sth.",
+      "strong advocate of",
+      "champion and advocate"
+    ],
+    "synonyms": [
+      "champion",
+      "promote",
+      "endorse"
+    ],
+    "exam_tip": "注意读音差异：作动词尾音 /-keɪt/，作名词尾音 /-kət/；作动词直接接名词或 V-ing。"
+  },
+  {
+    "word": "implement",
+    "phonetic": "/ˈɪmplɪmənt/",
+    "meaning": "v. 实施，执行，落实；n. 工具",
+    "tag": "阅读核心词",
+    "frequency": "阅读 9 篇 · 翻译 10 篇",
+    "example_en": "Rather than blaming tradition, institutions should implement overall structural reforms.",
+    "example_cn": "机构不应一味归咎于传统，而应实施全面的结构性改革。",
+    "collocations": [
+      "implement reforms",
+      "implement policies",
+      "implement a strategy"
+    ],
+    "synonyms": [
+      "execute",
+      "carry out",
+      "enforce"
+    ],
+    "exam_tip": "2023.12 Set 1 Q55 正确选项关键词（Implement overall structural reforms），翻译同样极高频。"
+  },
+  {
+    "word": "facilitate",
+    "phonetic": "/fəˈsɪlɪteɪt/",
+    "meaning": "v. 促进，使便利，推动",
+    "tag": "阅读核心词",
+    "frequency": "阅读 5 篇 · 翻译 8 篇",
+    "example_en": "Online medical platforms have greatly facilitated patients' access to specialist consultations.",
+    "example_cn": "线上医疗平台极大地方便了患者获取专家问诊服务。",
+    "collocations": [
+      "facilitate access to",
+      "facilitate communication",
+      "facilitate learning"
+    ],
+    "synonyms": [
+      "ease",
+      "assist",
+      "promote"
+    ],
+    "exam_tip": "翻译避坑神词：中文“方便了某事”千万别把 convenient 当动词用，直接用 facilitate + 名词！"
+  },
+  {
+    "word": "hinder",
+    "phonetic": "/ˈhɪndər/",
+    "meaning": "v. 阻碍，妨碍，阻挠",
+    "tag": "阅读核心词",
+    "frequency": "阅读 4 篇 · 选项 3 次",
+    "example_en": "Uneven broadband coverage continues to hinder the expansion of telemedicine in remote counties.",
+    "example_cn": "宽带覆盖不均继续阻碍远程医疗在偏远县域的推广。",
+    "collocations": [
+      "hinder the development of",
+      "hinder progress"
+    ],
+    "synonyms": [
+      "impede",
+      "obstruct",
+      "hamper"
+    ],
+    "exam_tip": "常与 promote / facilitate 构成正反逻辑对比。"
+  },
+  {
+    "word": "aggravate",
+    "phonetic": "/ˈæɡrəveɪt/",
+    "meaning": "v. 加重，使恶化；激怒",
+    "tag": "阅读核心词",
+    "frequency": "阅读 4 篇 · 选项 2 次",
+    "example_en": "Unchecked carbon emissions continue to aggravate seasonal droughts across Africa.",
+    "example_cn": "不受控制的碳排放继续加剧非洲各地的季节性干旱。",
+    "collocations": [
+      "aggravate the crisis",
+      "aggravate inequality",
+      "aggravate symptoms"
+    ],
+    "synonyms": [
+      "exacerbate",
+      "worsen",
+      "intensify"
+    ],
+    "exam_tip": "与 alleviate（缓解）互为精准反义词，写作问题分析段高频。"
+  },
+  {
+    "word": "rigorous",
+    "phonetic": "/ˈrɪɡərəs/",
+    "meaning": "adj. 严密的，严谨的，严格的",
+    "tag": "阅读核心词",
+    "frequency": "阅读 5 篇",
+    "example_en": "The conclusions were backed by a rigorous longitudinal study involving ten thousand participants.",
+    "example_cn": "这些结论得到了涉及一万名受试者的严谨纵向研究支持。",
+    "collocations": [
+      "rigorous study",
+      "rigorous standards",
+      "rigorous training"
+    ],
+    "synonyms": [
+      "strict",
+      "thorough",
+      "stringent"
+    ],
+    "exam_tip": "科研实验报道中常用来形容研究设计严谨或测试标准严格。"
+  },
+  {
+    "word": "reluctant",
+    "phonetic": "/rɪˈlʌktənt/",
+    "meaning": "adj. 不情愿的，勉强的",
+    "tag": "阅读核心词",
+    "frequency": "阅读/听力选项高频",
+    "example_en": "Many small farms are initially reluctant to adopt counter-intuitive pruning techniques.",
+    "example_cn": "许多小农户起初并不情愿采用看似反直觉的修剪技术。",
+    "collocations": [
+      "be reluctant to do",
+      "reluctant acceptance"
+    ],
+    "synonyms": [
+      "unwilling",
+      "hesitant",
+      "disinclined"
+    ],
+    "exam_tip": "选项中常用来同义替换原文的 hesitate / unwilling / resistant。"
+  },
+  {
+    "word": "subtle",
+    "phonetic": "/ˈsʌtl/",
+    "meaning": "adj. 微妙的，细微的；不易察觉的",
+    "tag": "阅读核心词",
+    "frequency": "阅读 6 篇 · 选词 ×1",
+    "example_en": "Ditching the web at large is a far more subtle and complicated prospect.",
+    "example_cn": "全面放弃互联网是一个要微妙和复杂得多的前景。",
+    "collocations": [
+      "subtle difference",
+      "subtle clues",
+      "subtle shift"
+    ],
+    "synonyms": [
+      "delicate",
+      "nuanced",
+      "understated"
+    ],
+    "exam_tip": "注意发音：字母 b 不发音，读作 /ˈsʌtl/。"
+  },
+  {
+    "word": "discrepancy",
+    "phonetic": "/dɪˈskrepənsi/",
+    "meaning": "n. 差异，不符，不一致",
+    "tag": "阅读核心词",
+    "frequency": "阅读 4 篇 · 选项 2 次",
+    "example_en": "Data analysis revealed a striking discrepancy between productivity growth and workers' paychecks.",
+    "example_cn": "数据分析揭示了生产力增长与工人薪资之间惊人的落差。",
+    "collocations": [
+      "discrepancy between A and B",
+      "striking discrepancy"
+    ],
+    "synonyms": [
+      "gap",
+      "disparity",
+      "inconsistency"
+    ],
+    "exam_tip": "学术与统计数据对比类文章高分名词，与 disparity（悬殊差距）近义。"
+  },
+  {
+    "word": "consensus",
+    "phonetic": "/kənˈsensəs/",
+    "meaning": "n. 共识，一致意见",
+    "tag": "阅读核心词",
+    "frequency": "阅读题干 ×5 · 听力 3 套",
+    "example_en": "There is still no clear consensus among psychologists on the genetic roots of competitiveness.",
+    "example_cn": "心理学家对于竞争心的基因根源仍未达成明确共识。",
+    "collocations": [
+      "reach a consensus",
+      "general consensus",
+      "scientific consensus"
+    ],
+    "synonyms": [
+      "agreement",
+      "unanimity",
+      "accord"
+    ],
+    "exam_tip": "注意拼写：中间是 s 不是 c（con-sen-sus），常考“达成/缺乏共识”。"
+  },
+  {
+    "word": "incentive",
+    "phonetic": "/ɪnˈsentɪv/",
+    "meaning": "n. 激励，动机，刺激因素",
+    "tag": "阅读核心词",
+    "frequency": "阅读 7 篇",
+    "example_en": "Without financial incentives, private developers rarely invest in affordable housing.",
+    "example_cn": "没有财政激励，私营开发商很少投资保障性住房。",
+    "collocations": [
+      "economic incentives",
+      "have an incentive to do",
+      "tax incentives"
+    ],
+    "synonyms": [
+      "motivation",
+      "stimulus",
+      "inducement"
+    ],
+    "exam_tip": "经济与政策管理类高频词，区分 incentive（外部激励）与 intrinsic motivation（内在动机）。"
+  },
+  {
+    "word": "intervention",
+    "phonetic": "/ˌɪntərˈvenʃn/",
+    "meaning": "n. 干预，介入，调停",
+    "tag": "阅读核心词",
+    "frequency": "2023–2026 阅读 ×6",
+    "example_en": "Timely psychological intervention can prevent temporary academic stress from turning into burnout.",
+    "example_cn": "及时的心理干预可以防止暂时的学业压力演变为倦怠。",
+    "collocations": [
+      "timely intervention",
+      "government intervention",
+      "early intervention"
+    ],
+    "synonyms": [
+      "interference",
+      "mediation",
+      "involvement"
+    ],
+    "exam_tip": "2023.12 Set 2 选项原词（free from the rational intervention of humans），医疗/教育/政策高频。"
+  },
+  {
+    "word": "integrity",
+    "phonetic": "/ɪnˈteɡrəti/",
+    "meaning": "n. 诚实正直；完整性",
+    "tag": "阅读核心词",
+    "frequency": "阅读 4 篇 · 题干 2 次",
+    "example_en": "Academic integrity is the cornerstone of credible scientific research.",
+    "example_cn": "学术诚信是可信科学研究的基石。",
+    "collocations": [
+      "academic integrity",
+      "moral integrity",
+      "territorial integrity"
+    ],
+    "synonyms": [
+      "honesty",
+      "uprightness",
+      "wholeness"
+    ],
+    "exam_tip": "注意双重含义：形容人指“诚实正直”，形容系统/领土/数据指“完整性”。"
+  },
+  {
+    "word": "hypothesis",
+    "phonetic": "/haɪˈpɑːθəsɪs/",
+    "meaning": "n. 假设，假说（复数 hypotheses）",
+    "tag": "阅读核心词",
+    "frequency": "科研实验类标配词",
+    "example_en": "To test their hypothesis, researchers divided the participants into two matched groups.",
+    "example_cn": "为了验证他们的假设，研究人员将受试者分为两个匹配小组。",
+    "collocations": [
+      "test a hypothesis",
+      "working hypothesis",
+      "confirm a hypothesis"
+    ],
+    "synonyms": [
+      "assumption",
+      "theory",
+      "proposition"
+    ],
+    "exam_tip": "复数形式为 hypotheses /haɪˈpɑːθəsiːz/，科研实验题开篇高频定位词。"
+  },
+  {
+    "word": "counterproductive",
+    "phonetic": "/ˌkaʊntərprəˈdʌktɪv/",
+    "meaning": "adj. 适得其反的，事与愿违的",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 真题原词",
+    "example_en": "Through that conventional lens, efforts to negotiate higher wages were seen as counterproductive.",
+    "example_cn": "从这种传统视角来看，争取更高工资的努力被视为适得其反。",
+    "collocations": [
+      "prove counterproductive",
+      "counterproductive measure"
+    ],
+    "synonyms": [
+      "backfiring",
+      "self-defeating"
+    ],
+    "exam_tip": "2023.12 Set 1 Passage 1 原文核心评价词，写作中反驳错误做法非常好用。"
+  },
+  {
+    "word": "conducive",
+    "phonetic": "/kənˈduːsɪv/",
+    "meaning": "adj. 有益于……的，有助于的",
+    "tag": "听力高频词",
+    "frequency": "听力原文 8 套 · 选项 7 套 · 阅读短语 10 篇",
+    "example_en": "A supportive team atmosphere is highly conducive to creative problem-solving.",
+    "example_cn": "互助的团队氛围非常有助于创造性地解决问题。",
+    "collocations": [
+      "be conducive to",
+      "conducive environment"
+    ],
+    "synonyms": [
+      "beneficial",
+      "helpful",
+      "favorable"
+    ],
+    "exam_tip": "六级听力王牌特色词！原文说 good for / help improve，选项常直接改写为 be conducive to。"
+  },
+  {
+    "word": "deteriorate",
+    "phonetic": "/dɪˈtɪriəreɪt/",
+    "meaning": "v. 恶化，变坏，退化",
+    "tag": "听力高频词",
+    "frequency": "听力选项 5 套 · 原文 4 套",
+    "example_en": "Without regular maintenance, urban water pipes can rapidly deteriorate.",
+    "example_cn": "如果没有定期维护，城市供水管道可能会迅速老化恶化。",
+    "collocations": [
+      "deteriorate rapidly",
+      "deteriorating relations",
+      "deteriorate into"
+    ],
+    "synonyms": [
+      "worsen",
+      "decline",
+      "degrade"
+    ],
+    "exam_tip": "听力口语改写王牌：音频里说 getting worse / going downhill，选项往往写 deteriorate！"
+  },
+  {
+    "word": "refrain",
+    "phonetic": "/rɪˈfreɪn/",
+    "meaning": "v. 克制，忍住，避免（做某事）",
+    "tag": "听力高频词",
+    "frequency": "听力选项 5 套 · 2023.12 阅读正解",
+    "example_en": "She chose to refrain from using social media for over four years to protect her mental wellbeing.",
+    "example_cn": "为了保护心理健康，她选择四年多克制自己不使用社交媒体。",
+    "collocations": [
+      "refrain from doing",
+      "refrain from commenting"
+    ],
+    "synonyms": [
+      "abstain",
+      "avoid",
+      "desist"
+    ],
+    "exam_tip": "典型选项高阶改写词：原文说 stop doing / stay off / avoid，选项常写 refrain from！"
+  },
+  {
+    "word": "prioritize",
+    "phonetic": "/praɪˈɔːrətaɪz/",
+    "meaning": "v. 优先考虑，把……放首位",
+    "tag": "听力高频词",
+    "frequency": "听力选项 4 套 · 阅读题干 3 次",
+    "example_en": "Effective managers get organized, prioritize punctuality, and communicate clear goals.",
+    "example_cn": "高效的管理者做事有条理、重视守时，并传达清晰目标。",
+    "collocations": [
+      "prioritize quality",
+      "prioritize mental health",
+      "top priority"
+    ],
+    "synonyms": [
+      "put first",
+      "emphasize",
+      "rank"
+    ],
+    "exam_tip": "音频说 put first / focus mainly on / care most about，选项高频改写为 prioritize。"
+  },
+  {
+    "word": "boost",
+    "phonetic": "/buːst/",
+    "meaning": "v. 促进，提升，增强；n. 推动，增长",
+    "tag": "听力高频词",
+    "frequency": "听力原文 9 套 · 选项 9 套 · 阅读近年翻倍",
+    "example_en": "Higher wages boost consumer spending and strengthen local businesses.",
+    "example_cn": "更高的工资能拉动消费支出并壮大本地企业。",
+    "collocations": [
+      "boost productivity",
+      "boost confidence",
+      "boost economic growth"
+    ],
+    "synonyms": [
+      "enhance",
+      "elevate",
+      "spur"
+    ],
+    "exam_tip": "听力选项极高频替换原文 increase / raise，写作与翻译亦高频。"
+  },
+  {
+    "word": "cultivate",
+    "phonetic": "/ˈkʌltɪveɪt/",
+    "meaning": "v. 培养，养成（兴趣/品格）；耕作",
+    "tag": "听力高频词",
+    "frequency": "听力原文 8 套 · 选项 8 套",
+    "example_en": "A deep understanding of traditional Chinese culture helps students cultivate cultural confidence.",
+    "example_cn": "深入理解中国传统文化有助于学生培养文化自信。",
+    "collocations": [
+      "cultivate cultural confidence",
+      "cultivate critical thinking",
+      "cultivate habits"
+    ],
+    "synonyms": [
+      "foster",
+      "develop",
+      "nurture"
+    ],
+    "exam_tip": "2026.06 六级写作首句原词，听力与写作双高词。"
+  },
+  {
+    "word": "consult",
+    "phonetic": "/kənˈsʌlt/",
+    "meaning": "v. 咨询，请教；查阅",
+    "tag": "听力高频词",
+    "frequency": "听力原文 7 套 · 选项 8 套",
+    "example_en": "Whenever persistent fatigue disrupts your sleep, you should consult a doctor promptly.",
+    "example_cn": "每当持续疲劳影响睡眠时，你都应及时咨询医生。",
+    "collocations": [
+      "consult a specialist",
+      "consult with colleagues",
+      "online consultation"
+    ],
+    "synonyms": [
+      "seek advice from",
+      "confer with"
+    ],
+    "exam_tip": "Section A 职场与医疗对话超高频选项动词。"
+  },
+  {
+    "word": "assert",
+    "phonetic": "/əˈsɜːrt/",
+    "meaning": "v. 断言，声称，坚定主张",
+    "tag": "听力高频词",
+    "frequency": "听力原文 15 套 · 阅读 9 篇",
+    "example_en": "Darwin asserted in The Origin of Species that survival struggles could include cooperation.",
+    "example_cn": "达尔文在《物种起源》中断言，生存斗争完全可以包含合作。",
+    "collocations": [
+      "assert that",
+      "assert one's rights",
+      "bold assertion"
+    ],
+    "synonyms": [
+      "claim",
+      "contend",
+      "maintain"
+    ],
+    "exam_tip": "Section B/C 讲座引入专家观点的高频触发词，听到它后面紧跟核心观点！"
+  },
+  {
+    "word": "frustrate",
+    "phonetic": "/ˈfrʌstreɪt/",
+    "meaning": "v. 使沮丧，使挫败；阻挠",
+    "tag": "听力高频词",
+    "frequency": "听力题干/选项共 7 套",
+    "example_en": "Unclear expectations and shifting deadlines often leave project teams frustrated.",
+    "example_cn": "模糊的预期和不断变动的截止日期常常令项目团队感到挫败。",
+    "collocations": [
+      "feel frustrated by",
+      "frustrate efforts",
+      "growing frustration"
+    ],
+    "synonyms": [
+      "discourage",
+      "thwart",
+      "dishearten"
+    ],
+    "exam_tip": "音频中说 feel upset / annoyed / disappointed，选项常改写为 frustrated。"
+  },
+  {
+    "word": "fatigue",
+    "phonetic": "/fəˈtiːɡ/",
+    "meaning": "n. 疲劳，劳累；金属疲劳",
+    "tag": "听力高频词",
+    "frequency": "听力健康/自动驾驶高频 (2026.06)",
+    "example_en": "Driver fatigue is thought to be responsible for a substantial share of highway collisions.",
+    "example_cn": "疲劳驾驶被认为是相当大比例高速公路碰撞事故的诱因。",
+    "collocations": [
+      "driver fatigue",
+      "mental fatigue",
+      "combat fatigue"
+    ],
+    "synonyms": [
+      "exhaustion",
+      "weariness",
+      "burnout"
+    ],
+    "exam_tip": "健康睡眠与自动驾驶接管安全场景常考名词。"
+  },
+  {
+    "word": "expertise",
+    "phonetic": "/ˌekspɜːrˈtiːz/",
+    "meaning": "n. 专业知识，专长，专门技能（不可数）",
+    "tag": "听力高频词",
+    "frequency": "听力原文 5 套 · 选项 4 套",
+    "example_en": "Cross-functional teams succeed when members combine diverse areas of expertise.",
+    "example_cn": "当成员融合不同领域的专业技能时，跨职能团队就会取得成功。",
+    "collocations": [
+      "technical expertise",
+      "domain expertise",
+      "draw on expertise"
+    ],
+    "synonyms": [
+      "proficiency",
+      "mastery",
+      "know-how"
+    ],
+    "exam_tip": "不可数名词，招聘面试与专家讲座场景常客。"
+  },
+  {
+    "word": "trait",
+    "phonetic": "/treɪt/",
+    "meaning": "n. 特征，特质，性格特点",
+    "tag": "听力高频词",
+    "frequency": "听力原文 9 套 · 选项 5 套 · 选词高频",
+    "example_en": "Anthropologists question whether competitiveness is an inherent human trait.",
+    "example_cn": "人类学家质疑竞争心是否是人类与生俱来的特质。",
+    "collocations": [
+      "personality trait",
+      "inherent trait",
+      "genetic trait"
+    ],
+    "synonyms": [
+      "characteristic",
+      "attribute",
+      "quality"
+    ],
+    "exam_tip": "心理与人类学讲座超高频词，注意与 treat（对待）区分听音。"
+  },
+  {
+    "word": "timely",
+    "phonetic": "/ˈtaɪmli/",
+    "meaning": "adj. 及时的，适时的（注意是形容词！）",
+    "tag": "听力高频词",
+    "frequency": "听力 3 套 · 阅读选项 4 次",
+    "example_en": "Timely feedback enables students to correct misunderstandings before exams.",
+    "example_cn": "及时的反馈使学生能在考试前纠正误解。",
+    "collocations": [
+      "timely action",
+      "timely intervention",
+      "in a timely manner"
+    ],
+    "synonyms": [
+      "prompt",
+      "punctual",
+      "opportune"
+    ],
+    "exam_tip": "以 -ly 结尾却是纯形容词！常修饰 action / response / intervention。"
+  },
+  {
+    "word": "irritate",
+    "phonetic": "/ˈɪrɪteɪt/",
+    "meaning": "v. 激怒，使烦躁；刺激（皮肤等）",
+    "tag": "听力高频词",
+    "frequency": "听力选项 4 套 · 2023.12 阅读原词",
+    "example_en": "Witnessing tech giants hype the metaverse while poor pupils lack broadband feels particularly irritating.",
+    "example_cn": "目睹科技巨头热炒元宇宙而贫困学童却缺乏宽带，令人格外恼火。",
+    "collocations": [
+      "feel irritated",
+      "particularly irritating",
+      "irritate the eyes"
+    ],
+    "synonyms": [
+      "annoy",
+      "exasperate",
+      "aggravate"
+    ],
+    "exam_tip": "2023.12 Set 2 题干原词，听力态度与情绪题高频。"
+  },
+  {
+    "word": "productivity",
+    "phonetic": "/ˌproʊdʌkˈtɪvəti/",
+    "meaning": "n. 生产力，工作效率",
+    "tag": "听力高频词",
+    "frequency": "听力 9 套 · 阅读 10 篇",
+    "example_en": "Productivity has more than doubled since 1970, yet workers' wages have lagged far behind.",
+    "example_cn": "自 1970 年以来生产力增长了一倍多，但工人的工资却远远落后。",
+    "collocations": [
+      "raise productivity",
+      "agricultural productivity",
+      "workplace productivity"
+    ],
+    "synonyms": [
+      "efficiency",
+      "output"
+    ],
+    "exam_tip": "贯穿职场管理、农业经济与 AI 效率题材的核心大词。"
+  },
+  {
+    "word": "colleague",
+    "phonetic": "/ˈkɑːliːɡ/",
+    "meaning": "n. 同事，同僚",
+    "tag": "听力高频词",
+    "frequency": "听力原文 12 套 · 选项 8 套 · 阅读 17 篇",
+    "example_en": "Open communication with colleagues helps prevent minor misunderstandings from escalating.",
+    "example_cn": "与同事坦诚沟通有助于防止小误会升级。",
+    "collocations": [
+      "senior colleague",
+      "work alongside colleagues"
+    ],
+    "synonyms": [
+      "coworker",
+      "associate",
+      "peer"
+    ],
+    "exam_tip": "Section A 职场长对话最核心人物身份词，注意与 college（学院）区分拼写和重音。"
+  },
+  {
+    "word": "participant",
+    "phonetic": "/pɑːrˈtɪsɪpənt/",
+    "meaning": "n. 参与者，受试者",
+    "tag": "听力高频词",
+    "frequency": "听力 10 套 · 阅读 15 篇",
+    "example_en": "Participants were divided into two groups to compare memory retention after short naps.",
+    "example_cn": "受试者被分为两组，以比较短暂午睡后的记忆保持情况。",
+    "collocations": [
+      "study participants",
+      "active participant"
+    ],
+    "synonyms": [
+      "subject",
+      "attendee",
+      "contributor"
+    ],
+    "exam_tip": "实验类听力和阅读几乎每篇必现，听到分组对比立刻定位细节题！"
+  },
+  {
+    "word": "perspective",
+    "phonetic": "/pərˈspektɪv/",
+    "meaning": "n. 视角，观点，看法；透视法",
+    "tag": "听力高频词",
+    "frequency": "听力 8 套 · 写作万能词",
+    "example_en": "From my perspective, lifelong learning is indispensable in a rapidly shifting job market.",
+    "example_cn": "在我看来，终身学习在瞬息万变的就业市场中不可或缺。",
+    "collocations": [
+      "from my perspective",
+      "gain a broader perspective",
+      "put sth. in perspective"
+    ],
+    "synonyms": [
+      "viewpoint",
+      "standpoint",
+      "angle"
+    ],
+    "exam_tip": "写作表达观点最地道的替代词（绝不要写中式病句 in my opinion of view！）。"
+  },
+  {
+    "word": "toxic",
+    "phonetic": "/ˈtɑːksɪk/",
+    "meaning": "adj. 有毒的；（隐喻）极其有害的，恶性的",
+    "tag": "听力高频词",
+    "frequency": "听力 10 套 · 选项 5 套",
+    "example_en": "Constant online comparison can create a toxic environment for teenagers' self-worth.",
+    "example_cn": "持续的网络攀比会给青少年的自我价值感制造恶性环境。",
+    "collocations": [
+      "toxic chemicals",
+      "toxic workplace",
+      "toxic relationship"
+    ],
+    "synonyms": [
+      "poisonous",
+      "harmful",
+      "destructive"
+    ],
+    "exam_tip": "近年六级常考其隐喻义：有毒的职场文化（toxic workplace）或恶性网络氛围。"
+  },
+  {
+    "word": "resilience",
+    "phonetic": "/rɪˈzɪliəns/",
+    "meaning": "n. 心理韧性，恢复力，适应力",
+    "tag": "听力高频词",
+    "frequency": "心理健康与写作热点词 (2024–2026)",
+    "example_en": "Facing setbacks early in life often helps young people build lasting mental resilience.",
+    "example_cn": "早年面对挫折往往能帮助年轻人建立持久的心理韧性。",
+    "collocations": [
+      "mental resilience",
+      "build resilience",
+      "economic resilience"
+    ],
+    "synonyms": [
+      "toughness",
+      "adaptability",
+      "flexibility"
+    ],
+    "exam_tip": "心理健康阅读与个人成长类六级作文最高频亮眼词汇之一。"
+  },
+  {
+    "word": "address",
+    "phonetic": "/əˈdres/",
+    "meaning": "v. 处理，解决，探讨；向……发表演说；n. 地址",
+    "tag": "熟词僻义",
+    "frequency": "阅读/翻译高频考点僻义",
+    "example_en": "Targeted policies are needed to address regional water shortages and protect ecosystems.",
+    "example_cn": "需要有针对性的政策来解决区域缺水问题并保护生态系统。",
+    "collocations": [
+      "address challenges",
+      "address concerns",
+      "address water shortage"
+    ],
+    "synonyms": [
+      "tackle",
+      "resolve",
+      "handle"
+    ],
+    "exam_tip": "翻译避坑：address water shortage 不可多加 problem（shortage 本身已含问题义）。"
+  },
+  {
+    "word": "compromise",
+    "phonetic": "/ˈkɒmprəmaɪz/",
+    "meaning": "v. 损害，危及，使陷入风险；妥协；n. 折中",
+    "tag": "熟词僻义",
+    "frequency": "阅读选项高频僻义",
+    "example_en": "Cutting corners on data encryption could seriously compromise user privacy.",
+    "example_cn": "在数据加密上偷工减料可能会严重危及用户隐私。",
+    "collocations": [
+      "compromise privacy",
+      "compromise safety",
+      "reach a compromise"
+    ],
+    "synonyms": [
+      "jeopardize",
+      "endanger",
+      "undermine"
+    ],
+    "exam_tip": "六级常考及物动词僻义“危及/损害（隐私、安全、诚信）”，切勿一律翻译成“妥协”。"
+  },
+  {
+    "word": "yield",
+    "phonetic": "/jiːld/",
+    "meaning": "v. 产生，产出（收益/结果）；屈服；n. 产量，收益",
+    "tag": "熟词僻义",
+    "frequency": "农业/科研阅读高频",
+    "example_en": "Improved seed varieties and smart sensors can dramatically increase maize yields.",
+    "example_cn": "改良种子和智能传感器能大幅提高玉米产量。",
+    "collocations": [
+      "crop yields",
+      "yield results",
+      "yield to pressure"
+    ],
+    "synonyms": [
+      "produce",
+      "generate",
+      "output"
+    ],
+    "exam_tip": "2023.12 Set 1 长篇阅读核心高频词（maize yields would fall by 18-22%）。"
+  },
+  {
+    "word": "fuel",
+    "phonetic": "/ˈfjuːəl/",
+    "meaning": "v. 助长，刺激，推动，加剧；n. 燃料",
+    "tag": "熟词僻义",
+    "frequency": "2023.12 真题原词",
+    "example_en": "The argument here is that higher wages can fuel the engine of economic growth.",
+    "example_cn": "这里的论点是，更高的工资可以驱动经济增长的引擎。",
+    "collocations": [
+      "fuel economic growth",
+      "fuel anxiety",
+      "fuel speculation"
+    ],
+    "synonyms": [
+      "spur",
+      "stimulate",
+      "drive"
+    ],
+    "exam_tip": "2023.12 Set 1 Passage 1 原句高频动词，中性偏动态，既可推动增长也可加剧焦虑。"
+  },
+  {
+    "word": "novel",
+    "phonetic": "/ˈnɑːvl/",
+    "meaning": "adj. 新颖的，新奇的；n. 长篇小说",
+    "tag": "熟词僻义",
+    "frequency": "科技与设计阅读高频",
+    "example_en": "The research team developed a novel approach to detecting early signs of chronic illness.",
+    "example_cn": "研究团队开发了一种检测慢性病早期征兆的新颖方法。",
+    "collocations": [
+      "novel approach",
+      "novel architecture",
+      "novel invention"
+    ],
+    "synonyms": [
+      "innovative",
+      "original",
+      "fresh"
+    ],
+    "exam_tip": "在名词前作定语时一律表示“新颖的、首创的”，与 2023.12 听力选项 novel inventions 呼应。"
+  },
+  {
+    "word": "harbor",
+    "phonetic": "/ˈhɑːrbər/",
+    "meaning": "v. 心怀（疑虑/想法）；庇护；n. 港口",
+    "tag": "熟词僻义",
+    "frequency": "阅读心理/观点类僻义",
+    "example_en": "Many traditional educators still harbor doubts about relying heavily on automated grading.",
+    "example_cn": "许多传统教育者仍对高度依赖自动评分心存疑虑。",
+    "collocations": [
+      "harbor doubts",
+      "harbor fears",
+      "harbor resentment"
+    ],
+    "synonyms": [
+      "hold",
+      "entertain",
+      "cherish"
+    ],
+    "exam_tip": "作动词后接 doubts / fears / hopes，表示“内心暗藏某种情绪或想法”。"
+  },
+  {
+    "word": "credit",
+    "phonetic": "/ˈkredɪt/",
+    "meaning": "v. 把……归功于；相信；n. 信用，赞誉，学分",
+    "tag": "熟词僻义",
+    "frequency": "人物传记与科普高频",
+    "example_en": "The young engineer is credited with designing an affordable greenhouse for local farmers.",
+    "example_cn": "这位年轻工程师因给当地农民设计出实惠的温室大棚而广受赞誉。",
+    "collocations": [
+      "be credited with",
+      "credit A to B",
+      "give credit to"
+    ],
+    "synonyms": [
+      "attribute",
+      "ascribe",
+      "recognize"
+    ],
+    "exam_tip": "必背结构 be credited with doing sth.（被归功于做了某事）。"
+  },
+  {
+    "word": "discipline",
+    "phonetic": "/ˈdɪsəplɪn/",
+    "meaning": "n. 学术学科；纪律，自律；v. 训练，管教",
+    "tag": "熟词僻义",
+    "frequency": "阅读与听力极高频",
+    "example_en": "Interdisciplinary research bridges insights from neuroscience, sociology, and computer science.",
+    "example_cn": "跨学科研究连接了神经科学、社会学和计算机科学的洞见。",
+    "collocations": [
+      "academic discipline",
+      "self-discipline",
+      "across disciplines"
+    ],
+    "synonyms": [
+      "subject",
+      "branch of knowledge"
+    ],
+    "exam_tip": "校园与学术讲座中九成意为“学科”，务必不要一律理解成“纪律”。"
+  },
+  {
+    "word": "exploit",
+    "phonetic": "/ɪkˈsplɔɪt/",
+    "meaning": "v. 开发利用（资源/机会）；剥削；n. 壮举",
+    "tag": "熟词僻义",
+    "frequency": "阅读与翻译高频",
+    "example_en": "Sustainable development requires countries to exploit renewable energy responsibly.",
+    "example_cn": "可持续发展要求各国负责任地开发利用可再生能源。",
+    "collocations": [
+      "exploit resources",
+      "exploit an opportunity",
+      "exploit workers"
+    ],
+    "synonyms": [
+      "utilize",
+      "harness",
+      "tap"
+    ],
+    "exam_tip": "接自然资源/机会时为中性义“开发利用”，接人时为贬义“剥削”。"
+  },
+  {
+    "word": "decline",
+    "phonetic": "/dɪˈklaɪn/",
+    "meaning": "v./n. 下降，衰退；v. 婉言谢绝",
+    "tag": "熟词僻义",
+    "frequency": "阅读 15 篇",
+    "example_en": "Brick-and-mortar bookstores experienced a sudden decline in foot traffic as online retail surged.",
+    "example_cn": "随着网络零售激增，实体书店的客流量突然下滑。",
+    "collocations": [
+      "decline in",
+      "sharp decline",
+      "decline to comment"
+    ],
+    "synonyms": [
+      "decrease",
+      "drop",
+      "turn down"
+    ],
+    "exam_tip": "注意 decline to do sth. 表示“婉拒做某事”，decline in sth. 表示“某事物下滑”。"
+  },
+  {
+    "word": "project",
+    "phonetic": "/prəˈdʒekt/",
+    "meaning": "v. 预测，推算；投射；n. 项目，工程",
+    "tag": "熟词僻义",
+    "frequency": "经济与人口报告高频",
+    "example_en": "China's elderly population is projected to continue rising steadily over the coming decade.",
+    "example_cn": "预计未来十年中国老年人口将继续稳步增长。",
+    "collocations": [
+      "be projected to rise",
+      "project an image"
+    ],
+    "synonyms": [
+      "forecast",
+      "estimate",
+      "predict"
+    ],
+    "exam_tip": "作动词重音在第二音节 /prəˈdʒekt/，在统计数据文中常表“预计/推算”。"
+  },
+  {
+    "word": "ground",
+    "phonetic": "/ɡraʊnd/",
+    "meaning": "n. 理由，根据；v. 基于，以……为基础；n. 地面",
+    "tag": "熟词僻义",
+    "frequency": "议论文高频",
+    "example_en": "Her advice is grounded in decades of real-world classroom practice.",
+    "example_cn": "她的建议根植于数十年的一线课堂实践。",
+    "collocations": [
+      "on the grounds that",
+      "be grounded in",
+      "common ground"
+    ],
+    "synonyms": [
+      "basis",
+      "reason",
+      "foundation"
+    ],
+    "exam_tip": "必记固定搭配 on the grounds that（基于……理由）与 be grounded in（建立在……之上）。"
+  },
+  {
+    "word": "infrastructure",
+    "phonetic": "/ˈɪnfrəstrʌktʃər/",
+    "meaning": "n. 基础设施（绝对不可数！）",
+    "tag": "翻译写作高频",
+    "frequency": "翻译 13/52 篇 (25%)",
+    "example_en": "Well-developed transportation infrastructure has shortened travel times between major cities.",
+    "example_cn": "完善的交通基础设施缩短了大城市之间的通行时间。",
+    "collocations": [
+      "transportation infrastructure",
+      "digital infrastructure",
+      "public infrastructure"
+    ],
+    "synonyms": [
+      "basic facilities",
+      "public works"
+    ],
+    "exam_tip": "翻译头号雷区：infrastructure 绝对不可数，严禁加 -s！表达多种设施可用 public facilities。"
+  },
+  {
+    "word": "boast",
+    "phonetic": "/boʊst/",
+    "meaning": "v. 拥有（值得自豪的事物）；自夸",
+    "tag": "翻译写作高频",
+    "frequency": "翻译 7/52 篇 (13.5%)",
+    "example_en": "China boasts a long history of traditional medicine and rich cultural heritage.",
+    "example_cn": "中国拥有悠久的中医药历史和丰富的文化遗产。",
+    "collocations": [
+      "boast a long history",
+      "boast an area of",
+      "boast world-class facilities"
+    ],
+    "synonyms": [
+      "feature",
+      "possess",
+      "enjoy"
+    ],
+    "exam_tip": "翻译高分神词！用于替代平庸的 China has a long history，阅卷老师一眼加分。"
+  },
+  {
+    "word": "witness",
+    "phonetic": "/ˈwɪtnəs/",
+    "meaning": "v. 见证，目睹；n. 目击者，证人",
+    "tag": "翻译写作高频",
+    "frequency": "翻译高频无灵主语句型",
+    "example_en": "In recent years, China's drone industry has witnessed vigorous prosperity.",
+    "example_cn": "近年来，中国的无人机产业见证了蓬勃的发展。",
+    "collocations": [
+      "witness rapid growth",
+      "witness a remarkable shift",
+      "has witnessed"
+    ],
+    "synonyms": [
+      "experience",
+      "see",
+      "observe"
+    ],
+    "exam_tip": "打造高级无灵主语句的利器（时间/行业 + has witnessed + 变化），轻松避开流水句。"
+  },
+  {
+    "word": "span",
+    "phonetic": "/spæn/",
+    "meaning": "v. 横跨，跨越，贯穿；n. 跨度，时段",
+    "tag": "翻译写作高频",
+    "frequency": "翻译 6/52 篇",
+    "example_en": "The sea-crossing bridge spans 55 kilometers, linking three dynamic coastal hubs.",
+    "example_cn": "这座跨海大桥全长 55 公里，连接起三个充满活力的沿海枢纽。",
+    "collocations": [
+      "span 55 kilometers",
+      "life span",
+      "attention span"
+    ],
+    "synonyms": [
+      "stretch across",
+      "cover",
+      "bridge"
+    ],
+    "exam_tip": "桥梁、地理与历史跨度题材翻译首选动词。"
+  },
+  {
+    "word": "cater",
+    "phonetic": "/ˈkeɪtər/",
+    "meaning": "v. 满足（需要），迎合（cater to）；提供餐饮",
+    "tag": "翻译写作高频",
+    "frequency": "2026.06 翻译高配词",
+    "example_en": "Modern elderly care services are increasingly capable of catering to diverse individual needs.",
+    "example_cn": "现代养老服务正越来越有能力满足多样化的个人需求。",
+    "collocations": [
+      "cater to diverse needs",
+      "cater to requirements"
+    ],
+    "synonyms": [
+      "meet",
+      "satisfy",
+      "serve"
+    ],
+    "exam_tip": "“满足多样化需求”的高分升级表达：cater to diverse needs/requirements。"
+  },
+  {
+    "word": "uphold",
+    "phonetic": "/ʌpˈhoʊld/",
+    "meaning": "v. 秉持，维护，支持，坚持",
+    "tag": "翻译写作高频",
+    "frequency": "2025.12 翻译/写作高频",
+    "example_en": "We should uphold the traditional virtue of frugality and build a conservation-oriented society.",
+    "example_cn": "我们应当秉持节俭的传统美德，建设节约型社会。",
+    "collocations": [
+      "uphold a virtue",
+      "uphold a principle",
+      "uphold justice"
+    ],
+    "synonyms": [
+      "maintain",
+      "champion",
+      "adhere to"
+    ],
+    "exam_tip": "过去式与过去分词为 upheld，翻译“秉持理念/弘扬美德”极地道。"
+  },
+  {
+    "word": "adhere",
+    "phonetic": "/ədˈhɪr/",
+    "meaning": "v. 坚持，遵守，遵循（adhere to）",
+    "tag": "翻译写作高频",
+    "frequency": "听力 5 套 · 翻译/写作高频",
+    "example_en": "Those who adhere to consistent daily study habits are far more likely to excel.",
+    "example_cn": "坚持每日规律学习习惯的人要容易取得优异成绩得多。",
+    "collocations": [
+      "adhere to a principle",
+      "adhere to a frugal lifestyle",
+      "adhere strictly to"
+    ],
+    "synonyms": [
+      "stick to",
+      "abide by",
+      "comply with"
+    ],
+    "exam_tip": "注意固定搭配 adhere to，其中 to 是介词，后接名词或动名词。"
+  },
+  {
+    "word": "conserve",
+    "phonetic": "/kənˈsɜːrv/",
+    "meaning": "v. 保护，节约，保存（自然资源/生态）",
+    "tag": "翻译写作高频",
+    "frequency": "阅读 4 篇 · 翻译辨析词",
+    "example_en": "Practical steps must be taken to conserve biodiversity and promote low-carbon living.",
+    "example_cn": "必须采取切实措施保护生物多样性并倡导低碳生活。",
+    "collocations": [
+      "conserve biodiversity",
+      "conserve water",
+      "conservation-oriented society"
+    ],
+    "synonyms": [
+      "preserve",
+      "protect",
+      "save"
+    ],
+    "exam_tip": "辨析：保护自然资源/生态优先用 conserve；保护文物古迹/传统文化优先用 preserve。"
+  },
+  {
+    "word": "preserve",
+    "phonetic": "/prɪˈzɜːrv/",
+    "meaning": "v. 保护，保存，维护（文化/文物）；n. 保护区",
+    "tag": "翻译写作高频",
+    "frequency": "2023.12 真题高频 · 文化翻译必备",
+    "example_en": "Archaeologists work meticulously to preserve submerged artifacts for public museums.",
+    "example_cn": "考古学家一丝不苟地工作，为公共博物馆保存水下文物。",
+    "collocations": [
+      "preserve cultural heritage",
+      "nature preserve",
+      "well-preserved"
+    ],
+    "synonyms": [
+      "safeguard",
+      "conserve",
+      "maintain"
+    ],
+    "exam_tip": "2023.12 真题既考动词“保护文物”，也考名词“国家保护区”（Mojave National Preserve）。"
+  },
+  {
+    "word": "safeguard",
+    "phonetic": "/ˈseɪfɡɑːrd/",
+    "meaning": "v. 保障，保护，捍卫；n. 保障措施",
+    "tag": "翻译写作高频",
+    "frequency": "翻译 6/52 篇 · 写作高分词",
+    "example_en": "We must strike a balance between embracing innovation and safeguarding human values.",
+    "example_cn": "我们必须在拥抱创新与守护人类价值之间取得平衡。",
+    "collocations": [
+      "safeguard rights and interests",
+      "institutional safeguards",
+      "safeguard privacy"
+    ],
+    "synonyms": [
+      "protect",
+      "defend",
+      "preserve"
+    ],
+    "exam_tip": "替代基础词 protect 的绝佳高分动词，兼作可数名词（institutional safeguards 制度保障）。"
+  },
+  {
+    "word": "unprecedented",
+    "phonetic": "/ʌnˈpresɪdentɪd/",
+    "meaning": "adj. 史无前例的，前所未有的",
+    "tag": "翻译写作高频",
+    "frequency": "2026.06 翻译高配词 · 写作高频",
+    "example_en": "Live-streaming e-commerce has infused unprecedented momentum into rural revitalization.",
+    "example_cn": "直播电商为乡村振兴注入了前所未有的动能。",
+    "collocations": [
+      "unprecedented momentum",
+      "unprecedented scale",
+      "unprecedented opportunities"
+    ],
+    "synonyms": [
+      "unparalleled",
+      "unmatched",
+      "extraordinary"
+    ],
+    "exam_tip": "注意拼写：un-pre-ce-den-ted，切勿误写成 unpresidented。"
+  },
+  {
+    "word": "indispensable",
+    "phonetic": "/ˌɪndɪˈspensəbl/",
+    "meaning": "adj. 不可或缺的，必不可少的",
+    "tag": "翻译写作高频",
+    "frequency": "写作首段点题王牌词",
+    "example_en": "A solid grasp of foundational principles is an indispensable stepping stone to academic mastery.",
+    "example_cn": "扎实掌握基础原理是精通一门学科不可或缺的基石。",
+    "collocations": [
+      "an indispensable part of",
+      "indispensable driving force"
+    ],
+    "synonyms": [
+      "essential",
+      "vital",
+      "irreplaceable"
+    ],
+    "exam_tip": "写作替代 important 的高分形容词，注意后缀是 -able 而非 -ible。"
+  },
+  {
+    "word": "mitigate",
+    "phonetic": "/ˈmɪtɪɡeɪt/",
+    "meaning": "v. 减轻，缓和，降低（风险/危害）",
+    "tag": "翻译写作高频",
+    "frequency": "写作对策段王牌词",
+    "example_en": "Combining clear guidelines with individual self-discipline can mitigate the risks of AI misuse.",
+    "example_cn": "将明确规范与个人自律相结合，能够降低人工智能滥用的风险。",
+    "collocations": [
+      "mitigate risks",
+      "mitigate climate impact",
+      "mitigate negative effects"
+    ],
+    "synonyms": [
+      "alleviate",
+      "ease",
+      "reduce"
+    ],
+    "exam_tip": "写作结尾提出解决方案时常与 risks / challenges / negative impacts 搭配。"
+  },
+  {
+    "word": "revitalization",
+    "phonetic": "/ˌriːˌvaɪtələˈzeɪʃn/",
+    "meaning": "n. 振兴，复兴，重焕生机",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2026 翻译时政必考词",
+    "example_en": "Rural e-commerce and modern logistics have accelerated rural revitalization across China.",
+    "example_cn": "农村电商和现代物流加速了中国各地的乡村振兴。",
+    "collocations": [
+      "rural revitalization",
+      "cultural revitalization",
+      "economic revitalization"
+    ],
+    "synonyms": [
+      "rejuvenation",
+      "renewal",
+      "revival"
+    ],
+    "exam_tip": "“乡村振兴”标准官方译法：rural revitalization。"
+  },
+  {
+    "word": "telemedicine",
+    "phonetic": "/ˌtelɪˈmedɪsn/",
+    "meaning": "n. 远程医疗",
+    "tag": "翻译写作高频",
+    "frequency": "2026.06 翻译 & 阅读热点词",
+    "example_en": "Telemedicine has made high-quality medical resources accessible to patients in remote villages.",
+    "example_cn": "远程医疗让偏远村庄的患者也能享受到优质医疗资源。",
+    "collocations": [
+      "expand telemedicine",
+      "AI-assisted telemedicine"
+    ],
+    "synonyms": [
+      "remote healthcare",
+      "digital health"
+    ],
+    "exam_tip": "2026.06 六级翻译 s1 核心高频词，切勿生硬直译成 far-distance treatment。"
+  },
+  {
+    "word": "affordable",
+    "phonetic": "/əˈfɔːrdəbl/",
+    "meaning": "adj. 负担得起的，价格实惠的",
+    "tag": "翻译写作高频",
+    "frequency": "2023.12 翻译正误辨析核心词",
+    "example_en": "Community canteens provide nutritious and affordable meals for older residents.",
+    "example_cn": "社区食堂为老年居民提供营养且价格实惠的餐食。",
+    "collocations": [
+      "affordable housing",
+      "affordable meals",
+      "affordable healthcare"
+    ],
+    "synonyms": [
+      "reasonably priced",
+      "budget-friendly",
+      "inexpensive"
+    ],
+    "exam_tip": "翻译避坑：“价格实惠”千万别写 cheap price ❌，直接用 affordable 或 at a low price ✅。"
+  },
+  {
+    "word": "sustainable",
+    "phonetic": "/səˈsteɪnəbl/",
+    "meaning": "adj. 可持续的；能长期维持的",
+    "tag": "翻译写作高频",
+    "frequency": "全题型高频核心词",
+    "example_en": "Mainstream economists debate how to achieve a sustainable increase in workers' wages.",
+    "example_cn": "主流经济学家争论如何实现工人工资的可持续增长。",
+    "collocations": [
+      "sustainable development",
+      "sustainable growth",
+      "sustainable vitality"
+    ],
+    "synonyms": [
+      "viable",
+      "enduring",
+      "long-lasting"
+    ],
+    "exam_tip": "贯穿生态、经济、社会发展与写作结尾升华的黄金高频词。"
+  },
+  {
+    "word": "inevitable",
+    "phonetic": "/ɪnˈevɪtəbl/",
+    "meaning": "adj. 不可避免的，必然发生的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2026 阅读 ×6",
+    "example_en": "Psychologically speaking, competition has long been viewed as an inevitable consequence of human drives.",
+    "example_cn": "从心理学角度看，竞争长期以来被视为人类内驱力的必然结果。",
+    "collocations": [
+      "inevitable consequence",
+      "inevitable trend",
+      "inevitably undermined"
+    ],
+    "synonyms": [
+      "unavoidable",
+      "inescapable",
+      "certain"
+    ],
+    "exam_tip": "2023.12 Set 2 Passage 2 原句词，副词 inevitably 在写作反面假设句中高频。"
+  },
+  {
+    "word": "substantially",
+    "phonetic": "/səbˈstænʃəli/",
+    "meaning": "adv. 大大地，显著地，实质性地",
+    "tag": "阅读核心词",
+    "frequency": "阅读与翻译高阶程度副词",
+    "example_en": "Smart irrigation projects have substantially increased crop harvests in arid regions.",
+    "example_cn": "智能灌溉项目大幅提高了干旱地区的农作物收成。",
+    "collocations": [
+      "substantially increase",
+      "substantial contribution",
+      "substantial share"
+    ],
+    "synonyms": [
+      "significantly",
+      "considerably",
+      "markedly"
+    ],
+    "exam_tip": "形容词 substantial 常在阅读选项中同义替换 significant / large amount of。"
+  },
+  {
+    "word": "overwhelming",
+    "phonetic": "/ˌoʊvərˈwelmɪŋ/",
+    "meaning": "adj. 压倒性的，势不可挡的；令人不知所措的",
+    "tag": "阅读核心词",
+    "frequency": "阅读 6 篇 · 听力对比高频",
+    "example_en": "An overwhelming majority of respondents favored stronger protections for personal data.",
+    "example_cn": "绝大多数受访者支持加强对个人数据的保护。",
+    "collocations": [
+      "overwhelming majority",
+      "overwhelming evidence",
+      "feel overwhelmed by"
+    ],
+    "synonyms": [
+      "vast",
+      "immense",
+      "compelling"
+    ],
+    "exam_tip": "听力数量对比高频：听到 overwhelming majority 与 a small minority 务必辨别正反。"
+  },
+  {
+    "word": "embrace",
+    "phonetic": "/ɪmˈbreɪs/",
+    "meaning": "v. 欣然接受，拥抱；包含",
+    "tag": "阅读核心词",
+    "frequency": "阅读选项 ×4 · 写作高频",
+    "example_en": "Cities must embrace technological innovation while safeguarding residents' everyday privacy.",
+    "example_cn": "城市必须在守护居民日常隐私的同时欣然拥抱技术创新。",
+    "collocations": [
+      "embrace innovation",
+      "embrace change",
+      "embrace diversity"
+    ],
+    "synonyms": [
+      "welcome",
+      "adopt",
+      "accept"
+    ],
+    "exam_tip": "表达积极接纳新事物/新理念的黄金动词，写作中极具现代感。"
+  },
+  {
+    "word": "deprive",
+    "phonetic": "/dɪˈpraɪv/",
+    "meaning": "v. 剥夺，使丧失（deprive sb. of sth.）",
+    "tag": "阅读核心词",
+    "frequency": "阅读题干/选项 ×6",
+    "example_en": "Excessive screen time late at night can deprive teenagers of restorative deep sleep.",
+    "example_cn": "深夜过度使用电子屏幕会剥夺青少年恢复体力的深度睡眠。",
+    "collocations": [
+      "deprive sb. of sth.",
+      "sleep deprivation"
+    ],
+    "synonyms": [
+      "strip",
+      "rob",
+      "deny"
+    ],
+    "exam_tip": "必记固定搭配 deprive sb. of sth.，名词形式 deprivation（匮乏、剥夺）。"
+  },
+  {
+    "word": "justify",
+    "phonetic": "/ˈdʒʌstɪfaɪ/",
+    "meaning": "v. 证明……正当/有理，为……辩护",
+    "tag": "阅读核心词",
+    "frequency": "阅读题干/选项 ×5",
+    "example_en": "Critics questioned whether short-term profits could justify the long-term ecological cost.",
+    "example_cn": "批评人士质疑短期利润能否使长期生态代价显得合理。",
+    "collocations": [
+      "justify the cost",
+      "hard to justify",
+      "well-justified"
+    ],
+    "synonyms": [
+      "defend",
+      "warrant",
+      "validate"
+    ],
+    "exam_tip": "议论文选项高频词，辨析 justify（证明有理）与 judge（评判）。"
+  },
+  {
+    "word": "regulate",
+    "phonetic": "/ˈreɡjuleɪt/",
+    "meaning": "v. 监管，规范，调节",
+    "tag": "阅读核心词",
+    "frequency": "阅读选项 ×5 · AI/政策高频",
+    "example_en": "Policymakers are exploring balanced frameworks to regulate generative algorithms.",
+    "example_cn": "政策制定者正在探索平衡的框架来监管生成式算法。",
+    "collocations": [
+      "strictly regulate",
+      "government regulation",
+      "regulate emotions"
+    ],
+    "synonyms": [
+      "govern",
+      "oversee",
+      "control"
+    ],
+    "exam_tip": "既用于政府监管行业，也常用于心理健康中的“调节情绪”（regulate emotions）。"
+  },
+  {
+    "word": "warrant",
+    "phonetic": "/ˈwɔːrənt/",
+    "meaning": "v. 值得，需要，证明……正当；n. 授权令，根据",
+    "tag": "阅读核心词",
+    "frequency": "写作模板高分词 · 学术阅读常见",
+    "example_en": "This rapidly growing trend warrants rational reflection rather than blind panic.",
+    "example_cn": "这一迅速增长的趋势值得理性反思，而非盲目恐慌。",
+    "collocations": [
+      "warrant reflection",
+      "warrant attention",
+      "warrant further study"
+    ],
+    "synonyms": [
+      "deserve",
+      "justify",
+      "call for"
+    ],
+    "exam_tip": "六级议论文首段过渡神词：this trend warrants rational reflection（值得理性反思）。"
+  },
+  {
+    "word": "encompass",
+    "phonetic": "/ɪnˈkʌmpəs/",
+    "meaning": "v. 包含，涵盖，涉及",
+    "tag": "翻译写作高频",
+    "frequency": "写作/翻译高阶替换词",
+    "example_en": "Modern elderly care encompasses medical support, community dining, and social companionship.",
+    "example_cn": "现代养老涵盖医疗支持、社区助餐和社交陪伴。",
+    "collocations": [
+      "encompass a wide range of",
+      "encompass both A and B"
+    ],
+    "synonyms": [
+      "include",
+      "cover",
+      "comprise"
+    ],
+    "exam_tip": "用于替换基础动词 include，让翻译和写作句式更显高级。"
+  },
+  {
+    "word": "diagnostic",
+    "phonetic": "/ˌdaɪəɡˈnɑːstɪk/",
+    "meaning": "adj. 诊断的，判断的",
+    "tag": "翻译写作高频",
+    "frequency": "2026.06 翻译正误辨析词",
+    "example_en": "AI-assisted diagnostic systems help doctors identify early symptoms and improve diagnostic accuracy.",
+    "example_cn": "人工智能辅助诊断系统帮助医生识别早期症状并提高诊断准确率。",
+    "collocations": [
+      "diagnostic accuracy",
+      "AI-assisted diagnostic systems"
+    ],
+    "synonyms": [
+      "analytical",
+      "clinical"
+    ],
+    "exam_tip": "翻译避坑：表示“诊断准确率”须用形容词 diagnostic accuracy ✅，勿用名词 diagnosis accuracy ❌。"
+  },
+  {
+    "word": "frugal",
+    "phonetic": "/ˈfruːɡl/",
+    "meaning": "adj. 节俭的，朴素的，省钱的",
+    "tag": "翻译写作高频",
+    "frequency": "2025.12 翻译正误辨析词",
+    "example_en": "Young people are encouraged to adhere to a frugal lifestyle and reduce food waste.",
+    "example_cn": "年轻人被鼓励秉持节俭的生活方式并减少食物浪费。",
+    "collocations": [
+      "frugal lifestyle",
+      "frugal habits"
+    ],
+    "synonyms": [
+      "economical",
+      "thrifty",
+      "sparing"
+    ],
+    "exam_tip": "辨析：economic=经济的，economical/frugal=节俭省钱的，2025.12 节俭题材切忌混用！"
+  },
+  {
+    "word": "profound",
+    "phonetic": "/prəˈfaʊnd/",
+    "meaning": "adj. 深远的，深刻的，渊博的",
+    "tag": "翻译写作高频",
+    "frequency": "写作与翻译高频形容词",
+    "example_en": "The booming expansion of e-commerce is having a profound impact on rural China.",
+    "example_cn": "电子商务的蓬勃发展正对中国农村产生深远影响。",
+    "collocations": [
+      "profound impact",
+      "profound significance",
+      "profoundly reshape"
+    ],
+    "synonyms": [
+      "deep",
+      "far-reaching",
+      "intense"
+    ],
+    "exam_tip": "写作中替代 big/deep 的首选形容词，副词 profoundly 常修饰 reshape / influence。"
+  },
+  {
+    "word": "privilege",
+    "phonetic": "/ˈprɪvəlɪdʒ/",
+    "meaning": "n. 特权，优待；荣幸",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 2 核心考点词",
+    "example_en": "In a highly digitized society, actively opting out of the internet has become a matter of privilege.",
+    "example_cn": "在高度数字化的社会中，主动选择脱离互联网已成为一种特权。",
+    "collocations": [
+      "a matter of privilege",
+      "underprivileged groups",
+      "enjoy the privilege of"
+    ],
+    "synonyms": [
+      "advantage",
+      "prerogative",
+      "honor"
+    ],
+    "exam_tip": "2023.12 Set 2 Passage 1 题眼词，同时牢记反义衍生词 underprivileged（弱势的、贫困的）。"
+  },
+  {
+    "word": "disparity",
+    "phonetic": "/dɪˈspærəti/",
+    "meaning": "n. 明显差距，悬殊，不平等",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 1 真题原词",
+    "example_en": "The finding reveals enduring gender disparities across senior academic positions.",
+    "example_cn": "这一发现揭示了高级学术职位中持续存在的性别差距。",
+    "collocations": [
+      "gender disparity",
+      "income disparity",
+      "regional disparity"
+    ],
+    "synonyms": [
+      "gap",
+      "inequality",
+      "imbalance"
+    ],
+    "exam_tip": "2023.12 Set 1 Passage 2 原文高阶名词，社科类阅读与写作极常用。"
+  },
+  {
+    "word": "overrepresented",
+    "phonetic": "/ˌoʊvərˌreprɪˈzentɪd/",
+    "meaning": "adj. 比例过高的，代表过度的",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 1 核心推论词",
+    "example_en": "The study concludes that men's decision-making biases are overrepresented on top editorial boards.",
+    "example_cn": "该研究得出结论：男性的决策偏见在顶级期刊编委会中占比过高。",
+    "collocations": [
+      "be overrepresented in",
+      "be underrepresented in"
+    ],
+    "synonyms": [
+      "disproportionately represented"
+    ],
+    "exam_tip": "2023.12 Set 1 Q54 经典反推考点：原文说男性 overrepresented → 推出女性观点 underrepresented！"
+  },
+  {
+    "word": "propagation",
+    "phonetic": "/ˌprɑːpəˈɡeɪʃn/",
+    "meaning": "n. 宣传，传播，推广；繁殖",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 1 真题首句词",
+    "example_en": "One striking political trend has been the relentless propagation of a simple formula for growth.",
+    "example_cn": "一个引人注目的政治趋势是对某种简单增长公式的不懈宣传。",
+    "collocations": [
+      "relentless propagation",
+      "propagate an idea"
+    ],
+    "synonyms": [
+      "spread",
+      "dissemination",
+      "promotion"
+    ],
+    "exam_tip": "2023.12 Set 1 Passage 1 首句词，动词 propagate，形容词 relentless（不懈的、持续不断的）。"
+  },
+  {
+    "word": "perseverance",
+    "phonetic": "/ˌpɜːrsəˈvɪrəns/",
+    "meaning": "n. 毅力，坚持不懈，不屈不挠",
+    "tag": "翻译写作高频",
+    "frequency": "写作个人成长高频词 · 听力 persevere",
+    "example_en": "Genuine academic mastery stems from daily perseverance rather than overnight shortcuts.",
+    "example_cn": "真正的学术精通源于日复一日的坚持，而非一蹴而就的捷径。",
+    "collocations": [
+      "relentless perseverance",
+      "persevere in doing"
+    ],
+    "synonyms": [
+      "persistence",
+      "tenacity",
+      "determination"
+    ],
+    "exam_tip": "动词形式 persevere（坚持不懈）出现在 2023.12 长篇阅读与多套听力心理话题中。"
+  },
+  {
+    "word": "bias",
+    "phonetic": "/ˈbaɪəs/",
+    "meaning": "n. 偏见，倾向性，偏差；v. 使有偏见",
+    "tag": "阅读核心词",
+    "frequency": "2023–2026 阅读 ×6 · 题干 ×5",
+    "example_en": "Blind peer review is designed to reduce unconscious gender and institutional bias.",
+    "example_cn": "匿名同行评审旨在减少无意识的性别和机构偏见。",
+    "collocations": [
+      "cognitive bias",
+      "gender bias",
+      "be biased against"
+    ],
+    "synonyms": [
+      "prejudice",
+      "partiality",
+      "distortion"
+    ],
+    "exam_tip": "注意形容词形式 biased（有偏见的），在态度题中多作为干扰项。"
+  },
+  {
+    "word": "compensation",
+    "phonetic": "/ˌkɑːmpenˈseɪʃn/",
+    "meaning": "n. 报酬，薪酬；补偿，赔偿金",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 1 正确选项词",
+    "example_en": "Increasing the compensation for labor can directly stimulate household consumption.",
+    "example_cn": "提高劳动报酬能够直接刺激家庭消费。",
+    "collocations": [
+      "compensation for labor",
+      "financial compensation",
+      "compensation package"
+    ],
+    "synonyms": [
+      "remuneration",
+      "pay",
+      "wages"
+    ],
+    "exam_tip": "2023.12 Set 1 Q47 正确选项同义替换：原文 higher wages → 选项 compensation for labor！"
+  },
+  {
+    "word": "priority",
+    "phonetic": "/praɪˈɔːrəti/",
+    "meaning": "n. 优先事项，首要任务，优先权",
+    "tag": "阅读核心词",
+    "frequency": "阅读 11 篇 · 选项 5 次 · 听力高频",
+    "example_en": "Raising workers' wages ought to be the top priority of economic policymakers.",
+    "example_cn": "提高工人工资应当成为经济政策制定者的首要任务。",
+    "collocations": [
+      "top priority",
+      "give priority to",
+      "decide on new priorities"
+    ],
+    "synonyms": [
+      "precedence",
+      "primary concern"
+    ],
+    "exam_tip": "2023.12 Set 1 听力与阅读双双考查（decide on new priorities / priority of policymakers）。"
+  },
+  {
+    "word": "emission",
+    "phonetic": "/ɪˈmɪʃn/",
+    "meaning": "n. 排放，排放物，散发",
+    "tag": "阅读核心词",
+    "frequency": "阅读 15 篇 · 听力环境高频",
+    "example_en": "Africa represents only two percent of global greenhouse-gas emissions yet suffers disproportionately.",
+    "example_cn": "非洲仅占全球温室气体排放量的 2%，却承受着不成比例的气候冲击。",
+    "collocations": [
+      "carbon emissions",
+      "greenhouse-gas emissions",
+      "cut emissions"
+    ],
+    "synonyms": [
+      "discharge",
+      "release"
+    ],
+    "exam_tip": "环境与气候类文章必背词，表“气体排放”通常用复数 emissions。"
+  },
+  {
+    "word": "entrepreneur",
+    "phonetic": "/ˌɑːntrəprəˈnɜːr/",
+    "meaning": "n. 企业家，创业者",
+    "tag": "阅读核心词",
+    "frequency": "阅读 7 篇 · 听力职场高频",
+    "example_en": "Young rural entrepreneurs are using live-streaming platforms to sell local produce nationwide.",
+    "example_cn": "年轻的农村创业者正利用直播平台将本地农产品销往全国。",
+    "collocations": [
+      "entrepreneurial spirit",
+      "tech entrepreneur"
+    ],
+    "synonyms": [
+      "founder",
+      "businessperson",
+      "innovator"
+    ],
+    "exam_tip": "商业创新与电商创业高频词，形容词 entrepreneurial（富有创业精神的）。"
+  },
+  {
+    "word": "mechanism",
+    "phonetic": "/ˈmekənɪzəm/",
+    "meaning": "n. 机制，机理；机械装置",
+    "tag": "阅读核心词",
+    "frequency": "科研与管理类高频",
+    "example_en": "Sleep plays a vital role in the brain's natural recovery mechanism.",
+    "example_cn": "睡眠在大脑的自然恢复机制中发挥着至关重要的作用。",
+    "collocations": [
+      "coping mechanism",
+      "defense mechanism",
+      "market mechanism"
+    ],
+    "synonyms": [
+      "system",
+      "process",
+      "structure"
+    ],
+    "exam_tip": "心理学、脑科学和制度治理文章高频词。"
+  },
+  {
+    "word": "scenario",
+    "phonetic": "/səˈnerioʊ/",
+    "meaning": "n. 设想，情景，可能发生的情况",
+    "tag": "选词填空高频",
+    "frequency": "选词词库 ×2 (2023/2024)",
+    "example_en": "Engineers test autonomous vehicles across thousands of worst-case driving scenarios.",
+    "example_cn": "工程师在数千种最坏驾驶情景下测试自动驾驶汽车。",
+    "collocations": [
+      "worst-case scenario",
+      "realistic scenario",
+      "application scenarios"
+    ],
+    "synonyms": [
+      "situation",
+      "setting",
+      "case"
+    ],
+    "exam_tip": "科技应用场景与假设推理语境高频。"
+  },
+  {
+    "word": "authentic",
+    "phonetic": "/ɔːˈθentɪk/",
+    "meaning": "adj. 真实的，正宗的，可信的",
+    "tag": "阅读核心词",
+    "frequency": "阅读 3 篇 · 选词 ×1",
+    "example_en": "Travelers increasingly seek authentic cultural experiences rather than staged tourist attractions.",
+    "example_cn": "游客越来越寻求原汁原味的文化体验，而非刻意摆拍的景点。",
+    "collocations": [
+      "authentic experience",
+      "authentic voice",
+      "authenticity"
+    ],
+    "synonyms": [
+      "genuine",
+      "real",
+      "credible"
+    ],
+    "exam_tip": "文旅、心理与艺术类阅读高频词，名词形式 authenticity。"
+  },
+  {
+    "word": "deliberate",
+    "phonetic": "/dɪˈlɪbərət/",
+    "meaning": "adj. 故意的，蓄意的；深思熟虑的；v. 仔细考虑",
+    "tag": "阅读核心词",
+    "frequency": "阅读 4 篇 · 选词 ×1 (2026.06)",
+    "example_en": "Complex contracts sometimes rely on deliberate ambiguity to avoid legal liability.",
+    "example_cn": "复杂的合同有时会刻意借助模糊措辞来规避法律责任。",
+    "collocations": [
+      "deliberate effort",
+      "deliberately misleading",
+      "deliberate practice"
+    ],
+    "synonyms": [
+      "intentional",
+      "calculated",
+      "thoughtful"
+    ],
+    "exam_tip": "副词 deliberately（故意地）常在细节题中提示主观意图。"
+  },
+  {
+    "word": "radical",
+    "phonetic": "/ˈrædɪkl/",
+    "meaning": "adj. 根本的，彻底的；激进的",
+    "tag": "听力高频词",
+    "frequency": "听力选项 5 套 · 阅读 4 篇",
+    "example_en": "Shifting away from fossil fuels requires a radical transformation of power grids.",
+    "example_cn": "摆脱化石燃料需要对电网进行彻底变革。",
+    "collocations": [
+      "radical shift",
+      "radical reform",
+      "radical measures"
+    ],
+    "synonyms": [
+      "fundamental",
+      "drastic",
+      "sweeping"
+    ],
+    "exam_tip": "听力与阅读选项高频词，既可指“彻底变革”，也常作“过于极端”的错误干扰项！"
+  },
+  {
+    "word": "immune",
+    "phonetic": "/ɪˈmjuːn/",
+    "meaning": "adj. 免疫的；不受……影响的（immune to）",
+    "tag": "阅读核心词",
+    "frequency": "阅读 6 篇 · 听力 5 套",
+    "example_en": "No industry can consider itself completely immune to the disruption of generative AI.",
+    "example_cn": "没有任何行业可以认为自己完全不受生成式人工智能颠覆的影响。",
+    "collocations": [
+      "be immune to",
+      "immune system",
+      "immune response"
+    ],
+    "synonyms": [
+      "resistant",
+      "exempt",
+      "unaffected"
+    ],
+    "exam_tip": "必背搭配 be immune to（免受……影响），常用于隐喻经济或科技冲击。"
+  },
+  {
+    "word": "underestimate",
+    "phonetic": "/ˌʌndərˈestɪmeɪt/",
+    "meaning": "v. 低估，看轻",
+    "tag": "阅读核心词",
+    "frequency": "阅读 8 篇 · 听力 3 套",
+    "example_en": "Many students underestimate how much consistent vocabulary review boosts reading speed.",
+    "example_cn": "许多学生低估了持续复习词汇对提升阅读速度的巨大作用。",
+    "collocations": [
+      "gravely underestimate",
+      "underestimate the importance of"
+    ],
+    "synonyms": [
+      "undervalue",
+      "minimize",
+      "downplay"
+    ],
+    "exam_tip": "阅读与听力跨板块高频动词，反义词 overestimate（高估）。"
+  },
+  {
+    "word": "overwhelm",
+    "phonetic": "/ˌoʊvərˈwelm/",
+    "meaning": "v. 压垮，使不知所措；压倒",
+    "tag": "阅读核心词",
+    "frequency": "阅读 6 篇",
+    "example_en": "Constant smartphone notifications can easily overwhelm our limited working memory.",
+    "example_cn": "源源不断的手机推送很容易压垮我们有限的工作记忆。",
+    "collocations": [
+      "be overwhelmed by",
+      "overwhelming workload"
+    ],
+    "synonyms": [
+      "swamp",
+      "overpower",
+      "inundate"
+    ],
+    "exam_tip": "常考被动 be overwhelmed by/with（被……压得喘不过气）。"
+  },
+  {
+    "word": "trigger",
+    "phonetic": "/ˈtrɪɡər/",
+    "meaning": "v. 触发，引发，引起；n. 诱因，扳机",
+    "tag": "阅读核心词",
+    "frequency": "阅读 6 篇 · 选项 2 次",
+    "example_en": "Prolonged financial strain can trigger chronic insomnia and emotional burnout.",
+    "example_cn": "长期财务压力可能引发慢性失眠与情绪倦怠。",
+    "collocations": [
+      "trigger a crisis",
+      "trigger anxiety",
+      "emotional trigger"
+    ],
+    "synonyms": [
+      "spark",
+      "provoke",
+      "set off"
+    ],
+    "exam_tip": "因果逻辑题高频动词，写作中替代 cause 更加精准有力。"
+  },
+  {
+    "word": "integrate",
+    "phonetic": "/ˈɪntɪɡreɪt/",
+    "meaning": "v. 整合，使融入，合并（integrate A with/into B）",
+    "tag": "翻译写作高频",
+    "frequency": "阅读 10 篇 · 翻译 7 篇",
+    "example_en": "Traditional retailers are working to integrate digital tools with offline customer service.",
+    "example_cn": "传统零售商正努力将数字工具与线下客户服务深度融合。",
+    "collocations": [
+      "integrate A with B",
+      "deep integration",
+      "integrate into"
+    ],
+    "synonyms": [
+      "combine",
+      "merge",
+      "incorporate"
+    ],
+    "exam_tip": "翻译“深度融合”标准表达：deep integration of A and B。"
+  },
+  {
+    "word": "enhance",
+    "phonetic": "/ɪnˈhæns/",
+    "meaning": "v. 提高，增强，提升（品质/能力/价值）",
+    "tag": "翻译写作高频",
+    "frequency": "阅读 10 篇 · 翻译 9 篇",
+    "example_en": "In an era of rapid change, it is vital to enhance young people's sense of responsibility.",
+    "example_cn": "在社会快速发展的时代，增强年轻人的责任感至关重要。",
+    "collocations": [
+      "enhance efficiency",
+      "enhance competitiveness",
+      "enhance sense of responsibility"
+    ],
+    "synonyms": [
+      "improve",
+      "boost",
+      "elevate"
+    ],
+    "exam_tip": "2026.06 六级写作 s3 首句原词，修饰能力/品质/竞争力时优于 improve。"
+  },
+  {
+    "word": "tackle",
+    "phonetic": "/ˈtækl/",
+    "meaning": "v. 处理，应对，全力解决（难题）",
+    "tag": "阅读核心词",
+    "frequency": "阅读选项 ×5",
+    "example_en": "International cooperation is essential to tackle cross-border environmental challenges.",
+    "example_cn": "国际合作对于应对跨境环境挑战至关重要。",
+    "collocations": [
+      "tackle climate change",
+      "tackle a challenge",
+      "tackle root causes"
+    ],
+    "synonyms": [
+      "address",
+      "confront",
+      "handle"
+    ],
+    "exam_tip": "比 solve 更强调“直面并着力应对棘手问题”。"
+  },
+  {
+    "word": "notwithstanding",
+    "phonetic": "/ˌnɑːtwɪθˈstændɪŋ/",
+    "meaning": "prep./adv. 尽管，虽然，尽管如此",
+    "tag": "选词填空高频",
+    "frequency": "2026.06 s1 新增高阶词",
+    "example_en": "Notwithstanding initial skepticism, the pilot program achieved remarkable gains in attendance.",
+    "example_cn": "尽管最初受到质疑，该试点项目仍在出勤率上取得了显著提升。",
+    "collocations": [
+      "notwithstanding these challenges",
+      "criticism notwithstanding"
+    ],
+    "synonyms": [
+      "despite",
+      "in spite of",
+      "nevertheless"
+    ],
+    "exam_tip": "2026.06 s1 选词填空高区分度词，可置名词前或名词后表示让步。"
+  },
+  {
+    "word": "entail",
+    "phonetic": "/ɪnˈteɪl/",
+    "meaning": "v. 蕴含，牵涉，必然需要",
+    "tag": "选词填空高频",
+    "frequency": "2024–2026 新增核心动词",
+    "example_en": "Launching a sustainable urban renewal plan entails sustained public investment.",
+    "example_cn": "启动可持续的城市更新计划必然需要持续的公共投入。",
+    "collocations": [
+      "entail risks",
+      "entail significant effort",
+      "what the job entails"
+    ],
+    "synonyms": [
+      "involve",
+      "require",
+      "necessitate"
+    ],
+    "exam_tip": "学术与商业文章高频动词，表示某行动“客观上必然伴随的代价或步骤”。"
+  },
+  {
+    "word": "inhibit",
+    "phonetic": "/ɪnˈhɪbɪt/",
+    "meaning": "v. 抑制，阻止，约束",
+    "tag": "选词填空高频",
+    "frequency": "2024–2026 科研高频",
+    "example_en": "Fear of harsh criticism can inhibit students from voicing original ideas in class.",
+    "example_cn": "害怕严厉批评可能会抑制学生在课堂上表达独创想法。",
+    "collocations": [
+      "inhibit growth",
+      "inhibit sb. from doing",
+      "inhibit creativity"
+    ],
+    "synonyms": [
+      "restrain",
+      "suppress",
+      "hinder"
+    ],
+    "exam_tip": "医学/心理与创新话题皆高频，搭配 inhibit ... from doing。"
+  },
+  {
+    "word": "enact",
+    "phonetic": "/ɪˈnækt/",
+    "meaning": "v. 制定，颁布（法律/法规）；上演",
+    "tag": "选词填空高频",
+    "frequency": "2024–2026 政策阅读高频",
+    "example_en": "Lawmakers voted to enact stricter safeguards for consumers' biometric data.",
+    "example_cn": "立法者投票通过了更严格的消费者生物识别数据保护法规。",
+    "collocations": [
+      "enact legislation",
+      "enact a law",
+      "enact reforms"
+    ],
+    "synonyms": [
+      "pass",
+      "legislate",
+      "establish"
+    ],
+    "exam_tip": "政策法规类阅读必背词，宾语通常是 law / legislation / policy。"
+  },
+  {
+    "word": "disruption",
+    "phonetic": "/dɪsˈrʌpʃn/",
+    "meaning": "n. 中断，扰乱，颠覆性变革",
+    "tag": "选词填空高频",
+    "frequency": "科技与供应链高频",
+    "example_en": "Generative AI is causing widespread disruption across creative and knowledge industries.",
+    "example_cn": "生成式人工智能正在创意和知识行业引发广泛颠覆。",
+    "collocations": [
+      "technological disruption",
+      "supply chain disruption",
+      "cause disruption"
+    ],
+    "synonyms": [
+      "interruption",
+      "upheaval",
+      "turmoil"
+    ],
+    "exam_tip": "注意动词 disrupt，形容词 disruptive（颠覆性的，如 disruptive innovation）。"
+  },
+  {
+    "word": "devastating",
+    "phonetic": "/ˈdevəsteɪtɪŋ/",
+    "meaning": "adj. 毁灭性的，极具破坏力的，令人震惊的",
+    "tag": "选词填空高频",
+    "frequency": "环境/气候/经济高频",
+    "example_en": "Prolonged heatwaves have had a devastating impact on smallholder maize harvests.",
+    "example_cn": "持续热浪对小农户的玉米收成造成了毁灭性打击。",
+    "collocations": [
+      "devastating impact",
+      "devastating consequences",
+      "devastating flood"
+    ],
+    "synonyms": [
+      "catastrophic",
+      "destructive",
+      "disastrous"
+    ],
+    "exam_tip": "气候灾害与重大危机报道高频强程度形容词。"
+  },
+  {
+    "word": "burnout",
+    "phonetic": "/ˈbɜːrnaʊt/",
+    "meaning": "n. 精疲力竭，职业倦怠，学业倦怠",
+    "tag": "听力高频词",
+    "frequency": "2023–2026 心理/职场热词",
+    "example_en": "Setting clear boundaries between work and rest helps prevent chronic burnout.",
+    "example_cn": "在工作与休息之间划清界限有助于预防长期职业倦怠。",
+    "collocations": [
+      "academic burnout",
+      "job burnout",
+      "experience burnout"
+    ],
+    "synonyms": [
+      "exhaustion",
+      "fatigue"
+    ],
+    "exam_tip": "职场与大学生心理健康类阅读、听力、写作三栖热点词。"
+  },
+  {
+    "word": "meticulously",
+    "phonetic": "/məˈtɪkjələsli/",
+    "meaning": "adv. 一丝不苟地，极其细致地",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 2 真题原词",
+    "example_en": "Archaeologists spend years meticulously preserving and verifying finds from submerged shipwrecks.",
+    "example_cn": "考古学家花费数年时间一丝不苟地保存并鉴定沉船发掘文物。",
+    "collocations": [
+      "meticulously preserved",
+      "meticulous planning",
+      "meticulous attention to detail"
+    ],
+    "synonyms": [
+      "thoroughly",
+      "painstakingly",
+      "carefully"
+    ],
+    "exam_tip": "2023.12 Set 2 长篇阅读原词，形容科研或工匠精神极佳。"
+  },
+  {
+    "word": "counter-intuitive",
+    "phonetic": "/ˌkaʊntər ɪnˈtuːɪtɪv/",
+    "meaning": "adj. 反直觉的，与常识相反的",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 1 真题原词",
+    "example_en": "Trimming extra coffee stems seemed counter-intuitive to farmers, yet it boosted incomes by forty percent.",
+    "example_cn": "修剪多余的咖啡树枝在农民看来似乎违背直觉，但却使收入提高了 40%。",
+    "collocations": [
+      "seem counter-intuitive",
+      "counter-intuitive finding"
+    ],
+    "synonyms": [
+      "paradoxical",
+      "unexpected"
+    ],
+    "exam_tip": "2023.12 Set 1 长篇阅读原词，科普文章引出意外研究结论时常见。"
+  },
+  {
+    "word": "subsidize",
+    "phonetic": "/ˈsʌbsɪdaɪz/",
+    "meaning": "v. 补贴，资助（英式 subsidise）",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 1 经济阅读原词",
+    "example_en": "Some governments kept crop prices low to subsidize food costs for urban workers.",
+    "example_cn": "一些政府压低农作物收购价，以此补贴城市工人的食品开支。",
+    "collocations": [
+      "subsidize farmers",
+      "government subsidy",
+      "heavily subsidized"
+    ],
+    "synonyms": [
+      "fund",
+      "finance",
+      "underwrite"
+    ],
+    "exam_tip": "经济政策类阅读常见，名词形式 subsidy（补贴，复数 subsidies）。"
+  },
+  {
+    "word": "aptitude",
+    "phonetic": "/ˈæptɪtuːd/",
+    "meaning": "n. 天资，天赋，自然倾向",
+    "tag": "听力高频词",
+    "frequency": "2023.12 Set 1 听力选项原词",
+    "example_en": "Dogs show a remarkable aptitude for developing skills to interact closely with humans.",
+    "example_cn": "狗在发展与人类密切互动的技能方面表现出惊人的天赋。",
+    "collocations": [
+      "aptitude for doing",
+      "natural aptitude",
+      "aptitude test"
+    ],
+    "synonyms": [
+      "talent",
+      "flair",
+      "knack"
+    ],
+    "exam_tip": "2023.12 Set 1 Q19 听力选项原词，注意与 attitude（态度）和 altitude（海拔）形近辨析！"
+  },
+  {
+    "word": "duly",
+    "phonetic": "/ˈduːli/",
+    "meaning": "adv. 适当地，按时地，恰如其分地",
+    "tag": "听力高频词",
+    "frequency": "2023.12 Set 1 听力选项原词",
+    "example_en": "Team members stay motivated when their daily efforts achieve recognition duly.",
+    "example_cn": "当日常努力得到恰如其分的认可时，团队成员会保持积极性。",
+    "collocations": [
+      "achieve recognition duly",
+      "duly noted",
+      "duly authorized"
+    ],
+    "synonyms": [
+      "properly",
+      "appropriately",
+      "punctually"
+    ],
+    "exam_tip": "2023.12 Set 1 Q13 听力选项原词，由 due（适当的/应得的）变形而来。"
+  },
+  {
+    "word": "implication",
+    "phonetic": "/ˌɪmplɪˈkeɪʃn/",
+    "meaning": "n. 可能的影响，后果；隐含意义",
+    "tag": "选词填空高频",
+    "frequency": "2026.06 s2 新增 · 写作高频",
+    "example_en": "Simple as the statement appears, its implications for everyday life are far-reaching.",
+    "example_cn": "这句话看似简单，但对日常生活的深远影响却不容小觑。",
+    "collocations": [
+      "far-reaching implications",
+      "practical implications",
+      "by implication"
+    ],
+    "synonyms": [
+      "consequence",
+      "ramification",
+      "significance"
+    ],
+    "exam_tip": "常以复数 implications 出现，表示“潜在的深远影响或启示”。"
+  },
+  {
+    "word": "resilient",
+    "phonetic": "/rɪˈzɪliənt/",
+    "meaning": "adj. 有韧性的，能迅速恢复的，适应力强的",
+    "tag": "翻译写作高频",
+    "frequency": "社会经济与心理高频",
+    "example_en": "Diversified supply chains make local economies far more resilient to external shocks.",
+    "example_cn": "多元化供应链使地方经济在面对外部冲击时更具韧性。",
+    "collocations": [
+      "resilient economy",
+      "mentally resilient",
+      "resilient community"
+    ],
+    "synonyms": [
+      "adaptable",
+      "robust",
+      "tough"
+    ],
+    "exam_tip": "形容心理、供应链或生态系统抗压恢复能力极佳。"
+  },
+  {
+    "word": "indifference",
+    "phonetic": "/ɪnˈdɪfrəns/",
+    "meaning": "n. 漠不关心，冷淡（形容词 indifferent）",
+    "tag": "阅读核心词",
+    "frequency": "态度题经典干扰词",
+    "example_en": "Rather than showing indifference, citizens actively participated in community renewal.",
+    "example_cn": "居民们没有表现出漠不关心，而是积极参与了社区更新。",
+    "collocations": [
+      "show indifference to",
+      "be indifferent to"
+    ],
+    "synonyms": [
+      "apathy",
+      "unconcern",
+      "detachment"
+    ],
+    "exam_tip": "搭配 be indifferent to，在阅读作者态度题中 95% 以上为错误干扰项（作者写文章一般不会漠不关心）。"
+  },
+  {
+    "word": "scrutiny",
+    "phonetic": "/ˈskruːtəni/",
+    "meaning": "n. 仔细审查，严密审视",
+    "tag": "阅读核心词",
+    "frequency": "学术与公共政策高频",
+    "example_en": "Algorithmic hiring tools have come under intense public scrutiny for hidden bias.",
+    "example_cn": "算法招聘工具因潜藏偏见而受到公众的严密审视。",
+    "collocations": [
+      "come under scrutiny",
+      "close scrutiny",
+      "stand up to scrutiny"
+    ],
+    "synonyms": [
+      "inspection",
+      "examination",
+      "review"
+    ],
+    "exam_tip": "动词 scrutinize（仔细审查），新闻评论与科技伦理文章常见。"
+  },
+  {
+    "word": "viable",
+    "phonetic": "/ˈvaɪəbl/",
+    "meaning": "adj. 可行的，切实可行的；能存活的",
+    "tag": "阅读核心词",
+    "frequency": "方案评估类高频",
+    "example_en": "Community-based care offers a financially viable alternative to institutional nursing homes.",
+    "example_cn": "社区养老为机构养老院提供了一种经济上切实可行的替代方案。",
+    "collocations": [
+      "viable alternative",
+      "economically viable",
+      "viable solution"
+    ],
+    "synonyms": [
+      "feasible",
+      "workable",
+      "practical"
+    ],
+    "exam_tip": "阅读与写作讨论“替代方案是否可行”时的精准高分词。"
+  },
+  {
+    "word": "catalyst",
+    "phonetic": "/ˈkætəlɪst/",
+    "meaning": "n. 催化剂；促进变革的关键因素",
+    "tag": "翻译写作高频",
+    "frequency": "写作升华高频词",
+    "example_en": "High-speed rail has acted as a powerful catalyst for regional economic integration.",
+    "example_cn": "高速铁路已成为推动区域经济一体化的强大催化剂。",
+    "collocations": [
+      "act as a catalyst for",
+      "catalyst for change"
+    ],
+    "synonyms": [
+      "impetus",
+      "stimulus",
+      "spark"
+    ],
+    "exam_tip": "写作表达“重要推动力”的高阶隐喻词：act as a catalyst for..."
+  },
+  {
+    "word": "longevity",
+    "phonetic": "/lɔːnˈdʒevəti/",
+    "meaning": "n. 长寿，长命；持久性",
+    "tag": "阅读核心词",
+    "frequency": "医疗/老龄化阅读高频",
+    "example_en": "Balanced nutrition and regular social interaction are strongly linked to human longevity.",
+    "example_cn": "均衡营养与规律社交互动与人类长寿密切相关。",
+    "collocations": [
+      "increase longevity",
+      "career longevity"
+    ],
+    "synonyms": [
+      "long life",
+      "durability"
+    ],
+    "exam_tip": "医疗健康与老龄化社会题材常见名词。"
+  },
+  {
+    "word": "stagnation",
+    "phonetic": "/stæɡˈneɪʃn/",
+    "meaning": "n. 停滞，不景气，僵化",
+    "tag": "阅读核心词",
+    "frequency": "经济与薪资题材高频",
+    "example_en": "Decades of wage stagnation have intensified public debate over economic policy.",
+    "example_cn": "数十年的工资停滞加剧了公众关于经济政策的争论。",
+    "collocations": [
+      "wage stagnation",
+      "economic stagnation"
+    ],
+    "synonyms": [
+      "standstill",
+      "sluggishness"
+    ],
+    "exam_tip": "动词 stagnate，形容词 stagnant（停滞的），经济类阅读常见。"
+  },
+  {
+    "word": "pervasive",
+    "phonetic": "/pərˈveɪsɪv/",
+    "meaning": "adj. 普遍存在的，无处不在的，渗透的",
+    "tag": "阅读核心词",
+    "frequency": "数字生活与社会现象高频",
+    "example_en": "Short-form video algorithms exert a pervasive influence on how teenagers spend their leisure time.",
+    "example_cn": "短视频算法对青少年如何度过闲暇时间产生了无处不在的影响。",
+    "collocations": [
+      "pervasive influence",
+      "pervasive sense of",
+      "pervasive problem"
+    ],
+    "synonyms": [
+      "widespread",
+      "prevalent",
+      "ubiquitous"
+    ],
+    "exam_tip": "比 common / popular 更具书面冲击力，可与 prevalent / ubiquitous 组成同义词群记忆。"
+  },
+  {
+    "word": "ubiquitous",
+    "phonetic": "/juːˈbɪkwɪtəs/",
+    "meaning": "adj. 无处不在的，随处可见的",
+    "tag": "阅读核心词",
+    "frequency": "科技与数字化题材高频",
+    "example_en": "Mobile payments have become ubiquitous across both megacities and small rural towns.",
+    "example_cn": "移动支付在大城市和偏远乡镇都已变得随处可见。",
+    "collocations": [
+      "become ubiquitous",
+      "ubiquitous technology"
+    ],
+    "synonyms": [
+      "omnipresent",
+      "pervasive",
+      "everywhere"
+    ],
+    "exam_tip": "形容智能手机、AI、二维码等现代科技普及度时的满分词汇。"
+  },
+  {
+    "word": "plausible",
+    "phonetic": "/ˈplɔːzəbl/",
+    "meaning": "adj. 貌似有理的，看似可信的",
+    "tag": "阅读核心词",
+    "frequency": "科研与推理阅读高频",
+    "example_en": "While the theory sounds plausible at first glance, empirical data fail to support it.",
+    "example_cn": "尽管这一理论乍听之下貌似有理，但实证数据并未支持它。",
+    "collocations": [
+      "plausible explanation",
+      "sound plausible",
+      "implausible"
+    ],
+    "synonyms": [
+      "credible",
+      "believable",
+      "reasonable"
+    ],
+    "exam_tip": "注意常带有“表面听起来合理，但尚待证实或可能未必为真”的微妙语气。"
+  },
+  {
+    "word": "fluctuate",
+    "phonetic": "/ˈflʌktʃueɪt/",
+    "meaning": "v. 波动，起伏，变动不定",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 真题原词 (fluctuations)",
+    "example_en": "Desert temperature fluctuations vary dramatically from freezing nights to burning afternoons.",
+    "example_cn": "沙漠温差波动剧烈，从冰冷的夜晚变化到酷热的午后。",
+    "collocations": [
+      "temperature fluctuations",
+      "fluctuate wildly",
+      "price fluctuations"
+    ],
+    "synonyms": [
+      "vary",
+      "oscillate",
+      "shift"
+    ],
+    "exam_tip": "2023.12 Set 1 选词填空原句词，图表作文描述数据波动也必备。"
+  },
+  {
+    "word": "coherent",
+    "phonetic": "/koʊˈhɪrənt/",
+    "meaning": "adj. 连贯的，条理清晰的；一致的",
+    "tag": "阅读核心词",
+    "frequency": "学术与政策评价高频",
+    "example_en": "Building a coherent long-term strategy requires coordination across multiple departments.",
+    "example_cn": "制定连贯一致的长期战略需要多部门协同配合。",
+    "collocations": [
+      "coherent argument",
+      "coherent policy",
+      "logical coherence"
+    ],
+    "synonyms": [
+      "logical",
+      "consistent",
+      "unified"
+    ],
+    "exam_tip": "作文评分标准中的“行文连贯”即 coherence。"
+  },
+  {
+    "word": "allocate",
+    "phonetic": "/ˈæləkeɪt/",
+    "meaning": "v. 分配，分派，拨出（资金/资源）",
+    "tag": "阅读核心词",
+    "frequency": "经济与公共管理高频",
+    "example_en": "Governments should allocate more public funding to rural schools and primary clinics.",
+    "example_cn": "政府应当向农村学校和基层诊所拨付更多公共资金。",
+    "collocations": [
+      "allocate resources",
+      "allocate funds to",
+      "resource allocation"
+    ],
+    "synonyms": [
+      "distribute",
+      "assign",
+      "allot"
+    ],
+    "exam_tip": "固定搭配 allocate sth. to sth./sb.，名词形式 allocation。"
+  },
+  {
+    "word": "arbitrary",
+    "phonetic": "/ˈɑːrbɪtreri/",
+    "meaning": "adj. 任意的，武断的，专横的",
+    "tag": "阅读核心词",
+    "frequency": "社科与评论类高频",
+    "example_en": "Criteria for academic promotion should be transparent rather than arbitrary.",
+    "example_cn": "学术晋升标准应当透明，而不应武断随意。",
+    "collocations": [
+      "arbitrary decision",
+      "arbitrary standard"
+    ],
+    "synonyms": [
+      "random",
+      "capricious",
+      "unreasonable"
+    ],
+    "exam_tip": "明确贬义词，常与 transparent / objective / systematic 形成反义对比。"
+  },
+  {
+    "word": "compatible",
+    "phonetic": "/kəmˈpætəbl/",
+    "meaning": "adj. 兼容的，协调的，能共存的（with）",
+    "tag": "阅读核心词",
+    "frequency": "科技与社会议题高频",
+    "example_en": "Economic vitality and ecological conservation are entirely compatible goals.",
+    "example_cn": "经济活力与生态保护是完全能够兼容并存的目标。",
+    "collocations": [
+      "be compatible with",
+      "mutually compatible",
+      "incompatible"
+    ],
+    "synonyms": [
+      "consistent",
+      "harmonious",
+      "reconcilable"
+    ],
+    "exam_tip": "搭配 be compatible with，写作论证“二者并不矛盾而是相辅相成”时极佳。"
+  },
+  {
+    "word": "strenuous",
+    "phonetic": "/ˈstrenjuəs/",
+    "meaning": "adj. 费力的，艰苦的，剧烈的",
+    "tag": "阅读核心词",
+    "frequency": "健康与奋斗语境高频",
+    "example_en": "Moderate daily walking can deliver major health gains without requiring strenuous workouts.",
+    "example_cn": "每天适度步行无需剧烈锻炼也能带来显著的健康益处。",
+    "collocations": [
+      "strenuous exercise",
+      "strenuous efforts"
+    ],
+    "synonyms": [
+      "arduous",
+      "vigorous",
+      "demanding"
+    ],
+    "exam_tip": "健康运动类阅读常与 moderate（适度的）对比出现。"
+  },
+  {
+    "word": "vigorous",
+    "phonetic": "/ˈvɪɡərəs/",
+    "meaning": "adj. 蓬勃的，充满活力的，强有力的",
+    "tag": "翻译写作高频",
+    "frequency": "2026.06 翻译高配词",
+    "example_en": "China's low-altitude economy has entered a stage of vigorous prosperity.",
+    "example_cn": "中国的低空经济已步入蓬勃繁荣的发展阶段。",
+    "collocations": [
+      "vigorous prosperity",
+      "vigorous debate",
+      "vigorous growth"
+    ],
+    "synonyms": [
+      "dynamic",
+      "robust",
+      "energetic"
+    ],
+    "exam_tip": "2026.06 s3 官方高分译文亮点词：witnessed vigorous prosperity（见证了蓬勃发展）。"
+  },
+  {
+    "word": "relentless",
+    "phonetic": "/rɪˈlentləs/",
+    "meaning": "adj. 不懈的，持续不断的；毫不留情的",
+    "tag": "翻译写作高频",
+    "frequency": "2023.12 阅读 · 2025.12 翻译高频",
+    "example_en": "Through relentless efforts, Chinese researchers achieved historic breakthroughs in space exploration.",
+    "example_cn": "通过不懈努力，中国科研人员在太空探索领域取得了历史性突破。",
+    "collocations": [
+      "through relentless efforts",
+      "strive relentlessly",
+      "relentless pressure"
+    ],
+    "synonyms": [
+      "unremitting",
+      "persistent",
+      "unrelenting"
+    ],
+    "exam_tip": "翻译“通过不懈努力”高分表达：through relentless efforts。"
+  },
+  {
+    "word": "prohibit",
+    "phonetic": "/prəˈhɪbɪt/",
+    "meaning": "v. 禁止，阻止（prohibit sb. from doing）",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 2 真题原词",
+    "example_en": "Social and cultural norms prohibit pure self-indulgence in order to maintain collective harmony.",
+    "example_cn": "社会与文化规范禁止纯粹的自我放纵，以维护集体和谐。",
+    "collocations": [
+      "prohibit sb. from doing",
+      "strictly prohibited"
+    ],
+    "synonyms": [
+      "ban",
+      "forbid",
+      "bar"
+    ],
+    "exam_tip": "2023.12 Set 2 Passage 2 原文动词，注意搭配 prohibit ... from doing。"
+  },
+  {
+    "word": "leverage",
+    "phonetic": "/ˈlevərɪdʒ/",
+    "meaning": "v. 充分利用，借助（优势/资源）；n. 杠杆作用，影响力",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 2 真题原词",
+    "example_en": "She can continue to leverage her enormous fame to promote projects through a dedicated team.",
+    "example_cn": "她可以继续通过专业团队利用自己巨大的知名度来推广项目。",
+    "collocations": [
+      "leverage technology",
+      "leverage advantages",
+      "gain leverage"
+    ],
+    "synonyms": [
+      "utilize",
+      "capitalize on",
+      "harness"
+    ],
+    "exam_tip": "2023.12 Set 2 Passage 1 原文现代高频动词，商业与科技写作极地道。"
+  },
+  {
+    "word": "breed",
+    "phonetic": "/briːd/",
+    "meaning": "v. 孕育，滋生，培养；繁殖；n. 品种",
+    "tag": "熟词僻义",
+    "frequency": "2023.12 Set 2 真题原词",
+    "example_en": "Many users benefit from the strong sense of community that sharing platforms can breed.",
+    "example_cn": "许多用户受益于分享平台所能孕育出的强烈社区归属感。",
+    "collocations": [
+      "breed a sense of community",
+      "breed resentment",
+      "space breeding"
+    ],
+    "synonyms": [
+      "foster",
+      "generate",
+      "cultivate"
+    ],
+    "exam_tip": "2023.12 Set 2 Q49 原句僻义“孕育/催生”；同时注意 2025 航天翻译词 space breeding（太空育种）。"
+  },
+  {
+    "word": "disheartening",
+    "phonetic": "/dɪsˈhɑːrtnɪŋ/",
+    "meaning": "adj. 令人沮丧的，令人泄气的",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 1 真题原词",
+    "example_en": "Unfortunately, a new study in Nature Neuroscience makes for disheartening reading.",
+    "example_cn": "遗憾的是，《自然·神经科学》上的一项新研究读来令人沮丧。",
+    "collocations": [
+      "disheartening reading",
+      "be disheartened by"
+    ],
+    "synonyms": [
+      "discouraging",
+      "depressing",
+      "dismaying"
+    ],
+    "exam_tip": "2023.12 Set 1 Passage 1 & 2 均出现（disheartening / disheartened），情感态度定位词。"
+  },
+  {
+    "word": "apt",
+    "phonetic": "/æpt/",
+    "meaning": "adj. 易于……的（be apt to）；恰当的，贴切的",
+    "tag": "选词填空高频",
+    "frequency": "2023.12 Set 1 选词填空正解",
+    "example_en": "To casual travelers, the desert seems more apt to be a setting for a movie on Mars.",
+    "example_cn": "在匆匆路过的游客眼中，这片沙漠似乎更适合作为火星电影的取景地。",
+    "collocations": [
+      "be apt to do",
+      "an apt description"
+    ],
+    "synonyms": [
+      "likely",
+      "inclined",
+      "fitting"
+    ],
+    "exam_tip": "2023.12 Set 1 Q27 选词填空原题正解，搭配 be apt to do（倾向于/适合于）。"
+  },
+  {
+    "word": "synonymous",
+    "phonetic": "/sɪˈnɑːnɪməs/",
+    "meaning": "adj. 同义的；与……紧密相连的（be synonymous with）",
+    "tag": "选词填空高频",
+    "frequency": "2023.12 Set 1 选词填空正解",
+    "example_en": "Wide-brimmed ranger hats have become synonymous with America's national parks.",
+    "example_cn": "宽边护林员帽已成为美国国家公园的代名词。",
+    "collocations": [
+      "be synonymous with"
+    ],
+    "synonyms": [
+      "equivalent",
+      "tantamount"
+    ],
+    "exam_tip": "2023.12 Set 1 Q31 选词填空原题正解，看到 with 立刻反应 synonymous with！"
+  },
+  {
+    "word": "sturdy",
+    "phonetic": "/ˈstɜːrdi/",
+    "meaning": "adj. 结实的，坚固的，强健的",
+    "tag": "选词填空高频",
+    "frequency": "2023.12 Set 1 选词填空正解",
+    "example_en": "Photographing in the desert requires a sturdy pair of shoes and thorough preparation.",
+    "example_cn": "在沙漠中摄影需要一双结实的鞋和充分的准备。",
+    "collocations": [
+      "sturdy shoes",
+      "sturdy construction",
+      "sturdy support"
+    ],
+    "synonyms": [
+      "robust",
+      "durable",
+      "solid"
+    ],
+    "exam_tip": "2023.12 Set 1 Q34 选词填空原题正解。"
+  },
+  {
+    "word": "maneuver",
+    "phonetic": "/məˈnuːvər/",
+    "meaning": "v. 巧妙移动，驾驶穿行，操纵；n. 策略，演习",
+    "tag": "阅读核心词",
+    "frequency": "2023.12 Set 1 选词原文词",
+    "example_en": "It requires patience and spare tires to maneuver the desert's network of unpaved roads.",
+    "example_cn": "在沙漠错综复杂的非铺装土路上穿行需要耐心和备用轮胎。",
+    "collocations": [
+      "maneuver through",
+      "room for maneuver"
+    ],
+    "synonyms": [
+      "navigate",
+      "steer",
+      "manipulate"
+    ],
+    "exam_tip": "英式拼写为 manoeuvre，既可指驾驶车辆穿行，也可喻指灵活周旋。"
   }
 ]
