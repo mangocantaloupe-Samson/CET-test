@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四六级复习站</title>
+</head>
+<body>
+  <h1>四六级复习站（初版）</h1>
+  <div id="word-list">加载中...</div>
+
+  <script>
+    fetch('./data/words.json')
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('word-list');
+        container.innerHTML = data.map(item =>
+          `<p><strong>${item.word}</strong> ${item.phonetic} — ${item.meaning} [${item.tag}]</p>`
+        ).join('');
+      });
+  </script>
+</body>
+</html>
