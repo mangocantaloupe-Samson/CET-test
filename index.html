@@ -3,21 +3,317 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>四六级复习站</title>
+  <meta name="description" content="极简高效的大学英语四六级（CET-4 / CET-6）词汇复习站，支持标签筛选、实时搜索、闪卡背诵与本地进度持久化。">
+  <title>四六级复习站 · CET Vocabulary</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='13' font-weight='700' fill='%23ffffff'%3ECET%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cet_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
 </head>
 <body>
-  <h1>四六级复习站（初版）</h1>
-  <div id="word-list">加载中...</div>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand">
+          <h1 class="brand-title">四六级复习站</h1>
+          <span class="brand-subtitle">CET-4 &amp; CET-6</span>
+        </div>
 
-  <script>
-    fetch('./data/words.json')
-      .then(res => res.json())
-      .then(data => {
-        const container = document.getElementById('word-list');
-        container.innerHTML = data.map(item =>
-          `<p><strong>${item.word}</strong> ${item.phonetic} — ${item.meaning} [${item.tag}]</p>`
-        ).join('');
-      });
-  </script>
+        <div class="header-actions">
+          <button
+            type="button"
+            id="btn-sample-toggle"
+            class="btn-ghost"
+            aria-pressed="false"
+            title="加载内置示例词库以预览界面效果"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span id="sample-toggle-label">示例预览</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-theme-toggle"
+            class="btn-ghost btn-icon"
+            aria-label="切换浅色或深色模式"
+            title="切换浅色 / 深色模式"
+          >
+            <svg id="icon-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/><path d="M12 20v2"/>
+              <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+              <path d="M2 12h2"/><path d="M20 12h2"/>
+              <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <svg id="icon-moon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-strip" aria-label="学习掌握进度">
+        <div class="progress-row">
+          <div class="progress-metrics">
+            <span class="metric-item">
+              <span class="metric-dot metric-dot--mastered" aria-hidden="true"></span>
+              已掌握 <span id="stat-mastered" class="metric-value">0</span> / <span id="stat-total">0</span>
+            </span>
+            <span class="metric-item">
+              <span class="metric-dot metric-dot--notebook" aria-hidden="true"></span>
+              生词本 <span id="stat-notebook" class="metric-value">0</span>
+            </span>
+          </div>
+          <span id="stat-percent" class="progress-percent">0%</span>
+        </div>
+        <div
+          id="progress-bar-track"
+          class="progress-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-label="单词掌握百分比"
+        >
+          <div id="progress-bar-fill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Data Source Notice Banner -->
+      <div id="notice-banner" class="notice-banner" hidden>
+        <div class="notice-banner-text">
+          <span id="notice-text"></span>
+        </div>
+        <button type="button" id="btn-notice-action" class="notice-action"></button>
+      </div>
+
+      <!-- Toolbar: Search, View Mode, Tag & Status Filters -->
+      <section class="toolbar" aria-label="筛选与视图控制">
+        <div class="toolbar-top">
+          <div class="search-box">
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <label for="search-input" class="sr-only">搜索单词或中文释义</label>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="搜索英文单词、音标或中文释义…"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <span id="search-kbd" class="search-kbd" aria-hidden="true">/</span>
+            <button
+              type="button"
+              id="btn-search-clear"
+              class="search-clear"
+              aria-label="清空搜索"
+              hidden
+            >
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="视图模式">
+            <button
+              type="button"
+              id="btn-mode-list"
+              class="segmented-btn"
+              data-mode="list"
+              aria-pressed="true"
+            >
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="7" x="3" y="3" rx="1.5"/>
+                <rect width="7" height="7" x="14" y="3" rx="1.5"/>
+                <rect width="7" height="7" x="3" y="14" rx="1.5"/>
+                <rect width="7" height="7" x="14" y="14" rx="1.5"/>
+              </svg>
+              列表模式
+            </button>
+            <button
+              type="button"
+              id="btn-mode-flashcard"
+              class="segmented-btn"
+              data-mode="flashcard"
+              aria-pressed="false"
+            >
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="14" x="3" y="5" rx="2.5"/>
+                <path d="M7 10h6"/><path d="M7 14h10"/>
+              </svg>
+              闪卡模式
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-filters">
+          <div id="tag-filters" class="filter-group" role="group" aria-label="按词库标签筛选"></div>
+        </div>
+
+        <div class="toolbar-subrow">
+          <div id="status-filters" class="status-tabs" role="group" aria-label="按学习状态筛选">
+            <button type="button" class="status-tab" data-status="all" aria-pressed="true">全部状态</button>
+            <button type="button" class="status-tab" data-status="unmastered" aria-pressed="false">未掌握</button>
+            <button type="button" class="status-tab" data-status="mastered" aria-pressed="false">已掌握</button>
+            <button type="button" class="status-tab" data-status="notebook" aria-pressed="false">生词本</button>
+          </div>
+
+          <div class="list-meta-actions">
+            <span id="filtered-count">共 0 词</span>
+            <button type="button" id="btn-toggle-all-meanings" class="text-action">全部展开释义</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- State Panel: Loading / Empty / Error -->
+      <section id="state-panel" class="state-panel" aria-live="polite">
+        <h2 id="state-title" class="state-title">正在加载词库…</h2>
+        <p id="state-desc" class="state-desc">正在从 ./data/words.json 读取单词数据</p>
+        <div id="state-actions" class="state-actions" hidden></div>
+      </section>
+
+      <!-- List / Card Grid Mode -->
+      <section id="word-list" class="word-grid" aria-label="单词卡片列表" hidden></section>
+
+      <!-- Flashcard Mode -->
+      <section id="flashcard-stage" class="flashcard-stage" aria-label="闪卡背诵模式" hidden>
+        <div class="flashcard-meta">
+          <span id="flashcard-counter" class="flashcard-counter">1 / 1</span>
+          <button type="button" id="btn-flashcard-shuffle" class="text-action">随机打乱顺序</button>
+        </div>
+
+        <article
+          id="flashcard-card"
+          class="flashcard-card"
+          tabindex="0"
+          role="button"
+          aria-label="点击展开或隐藏中文释义"
+        >
+          <div class="flashcard-card-top">
+            <span id="flashcard-tag" class="word-tag"></span>
+            <div id="flashcard-badges" class="flashcard-badges"></div>
+          </div>
+
+          <div class="flashcard-center">
+            <h2 id="flashcard-word" class="flashcard-word"></h2>
+            <div class="flashcard-phonetic-wrap">
+              <span id="flashcard-phonetic" class="flashcard-phonetic"></span>
+              <button
+                type="button"
+                id="btn-flashcard-speak"
+                class="btn-speak"
+                aria-label="朗读单词发音"
+                title="朗读发音"
+              >
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+              </button>
+            </div>
+
+            <div id="flashcard-meaning-wrap" hidden>
+              <div class="flashcard-divider" aria-hidden="true"></div>
+              <div id="flashcard-meaning" class="flashcard-meaning"></div>
+            </div>
+
+            <div id="flashcard-hint" class="flashcard-hint">点击卡片查看中文释义</div>
+          </div>
+
+          <div class="flashcard-card-bottom">
+            <span id="flashcard-footer-hint">再次点击可收起释义</span>
+          </div>
+        </article>
+
+        <div class="flashcard-controls">
+          <button type="button" id="btn-flashcard-prev" class="flashcard-nav-btn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+            上一张
+          </button>
+
+          <div class="flashcard-mark-group">
+            <button
+              type="button"
+              id="btn-flashcard-notebook"
+              class="btn-status btn-status--notebook flashcard-mark-btn"
+              aria-pressed="false"
+            >
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+              </svg>
+              <span id="flashcard-notebook-text">加入生词本</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-flashcard-mastered"
+              class="btn-status btn-status--mastered flashcard-mark-btn"
+              aria-pressed="false"
+            >
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              <span id="flashcard-mastered-text">已掌握</span>
+            </button>
+          </div>
+
+          <button type="button" id="btn-flashcard-next" class="flashcard-nav-btn">
+            下一张
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="keyboard-hints" aria-hidden="true">
+          <span><kbd class="kbd">Space</kbd>查看释义</span>
+          <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd>切换词卡</span>
+          <span><kbd class="kbd">M</kbd>标记已掌握</span>
+          <span><kbd class="kbd">B</kbd>加入生词本</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span id="footer-source-info">数据源：./data/words.json · 进度保存在本地浏览器</span>
+        <div class="footer-actions">
+          <button type="button" id="btn-reset-progress" class="text-action">重置学习进度</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/sample-data.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
