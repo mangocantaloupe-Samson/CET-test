@@ -64,7 +64,7 @@ export function renderDashboard(container, ctx) {
     <div class="section-header">
       <div>
         <h2 class="section-title">CET-6 学习总览</h2>
-        <p class="section-desc">收录 ${words.length} 个实证高频词 · ${readings.length} 篇历年真题精读 · ${phrases.length} 个当代中国翻译热词 · 4 套听力精听。</p>
+        <p class="section-desc">收录 ${words.length} 个实证高频词 · ${readings.length} 篇历年真题精读 · ${phrases.length} 个当代中国翻译热词 · ${listenings.length} 篇原版听力精听。</p>
       </div>
     </div>
 
@@ -197,8 +197,8 @@ export function renderDashboard(container, ctx) {
 
       <article class="card module-prog-item" data-jump="listening" style="grid-column: 1 / -1;">
         <div class="module-prog-head">
-          <span class="module-prog-title">听力精听与盲听训练</span>
-          <span class="module-prog-meta">${completedListenings} / ${listenings.length} 套 · ${listeningPct}%</span>
+          <span class="module-prog-title">原版人声听力精听（整套连刷 + A/B/C 专项）</span>
+          <span class="module-prog-meta">${completedListenings} / ${listenings.length} 篇 · ${listeningPct}%</span>
         </div>
         <div class="progress-track"><div class="progress-fill progress-fill--accent" style="width:${listeningPct}%"></div></div>
       </article>

@@ -9,12 +9,13 @@
 ## 目录结构总览
 
 ```text
+audio/                         # 按篇切分的原版真题听力 MP3（单声道 40kbps）
 data/
 ├── words.json                 # 六级核心词汇与艾宾浩斯记忆库
 ├── readings.json              # 20 篇真题阅读理解、逐段译文与长难句解析
 ├── writing_translation.json   # 写作真题、翻译真题、高分模板与纠错库
 ├── translation_phrases.json   # 当代中国发展与六级高频翻译词组（眼熟训练）
-└── listening.json             # 听力精听原文（支持真实音频或 TTS 降级）与题目
+└── listening.json             # 21 篇（3 整套）原版真题听力精听与时间戳原文
 ```
 
 ---
@@ -152,38 +153,46 @@ data/
 
 ---
 
-## 5. `./data/listening.json` — 听力精听与盲听训练
+## 5. `./data/listening.json` — 原版真题听力（整套连刷 + A/B/C 专项）
 
-顶层结构：**JSON 数组（`Array<ListeningSet>`）**。
+顶层结构：**JSON 数组（`Array<ListeningUnit>`）**。每篇对应真题的一段完整录音（如 Conversation 1 / Passage 1 / Recording 1），同一套真题的 7 篇（A×2 + B×2 + C×3）共享同一个 `exam_id`，前端自动编排为「整套连刷（A→B→C）」与「专项刷题（单刷全部 A / B / C）」双模式。
 
 | 字段名 | 类型 | 必填 | 说明 |
 | :--- | :--- | :---: | :--- |
-| `id` | `string` | 是 | 唯一听力单元 ID |
-| `title` | `string` | 是 | 标题 |
-| `section` | `string` | 否 | 题型分区（如 `"Section A 长对话"` / `"Section B 听力短文"` / `"Section C 讲座报告"`） |
-| `source` | `string` | 否 | 来源说明 |
-| `topic` | `string` | 否 | 场景主题 |
-| `audio_url` | `string` | 否 | 真实音频 URL（支持相对路径 `./audio/xxx.mp3` 或外链）。**留空时自动降级为浏览器 `Web Speech API` 逐句合成朗读** |
-| `duration_hint` | `string` | 否 | 时长提示（如 `"约 2 分 10 秒"`） |
-| `segments` | `Array<TranscriptSegment>` | 是 | 分句原文，用于字幕切换、当前句高亮与单句复读 |
-| `questions` | `Array<ListeningQuestion>` | 是 | 配套听力选择题 |
+| `id` | `string` | 是 | 唯一听力单元 ID（如 `"2023-12-s1-a1"`） |
+| `exam_id` | `string` | 是 | 所属整套真题 ID（如 `"2023-12-s1"`），用于整套连刷分组与总分统计 |
+| `exam_label` | `string` | 是 | 真题套卷名称（如 `"2023年12月 第1套"`） |
+| `section` | `"A" \| "B" \| "C"` | 是 | 所属题型大类（`A` 长对话 / `B` 听力短文 / `C` 讲座报告） |
+| `section_name` | `string` | 否 | 题型中文名称（如 `"Section A 长对话"`） |
+| `unit_order` | `number` | 是 | 在整套卷中的顺序 `1..7`（1-2 为 A，3-4 为 B，5-7 为 C） |
+| `unit_code` | `string` | 是 | 卷内编号（如 `"Conversation 1"` / `"Passage 2"` / `"Recording 3"`） |
+| `q_range` | `string` | 否 | 题号范围（如 `"Q1–Q4"`） |
+| `title` | `string` | 是 | 英文内容标题 |
+| `topic` | `string` | 否 | 中文主题标签 |
+| `audio_url` | `string` | 否 | 原版音频相对路径（如 `"./audio/2023-12-s1-a1.mp3"`）或外链。**留空时自动降级为浏览器 `Web Speech API` 逐句合成朗读** |
+| `duration_sec` | `number` | 否 | 音频实际时长（秒） |
+| `duration_hint` | `string` | 否 | 时长文本展示（如 `"03:18"`） |
+| `segments` | `Array<TranscriptSegment>` | 是 | 带秒级时间戳的分句原文，驱动同步高亮、点句跳转与真原声单句复读 |
+| `questions` | `Array<ListeningQuestion>` | 是 | 配套真题选择题 |
 
 ### `TranscriptSegment` 字段说明
 
-- `speaker` (`string`, 可选)：说话人标签（如 `"Doctor (W)"` / `"Narrator"`）
-- `accent` (`string`, 可选)：TTS 合成口音，`"en-GB"` 或 `"en-US"`（未填时跟随界面口音设置）
+- `speaker` (`string`, 可选)：说话人标签（如 `"Man"` / `"Woman"` / `"Narrator"` / `"Lecturer"`）
+- `start` (`number`, 推荐)：该句在当前 MP3 音频中的起始秒数（如 `12.4`），用于点击跳播、实时跟随高亮与原声单句复读
+- `end` (`number`, 推荐)：该句在当前 MP3 音频中的结束秒数（如 `19.8`）
+- `accent` (`string`, 可选)：无音频降级 TTS 时的口音，`"en-GB"` 或 `"en-US"`
 - `en` (`string`, 必填)：英文原句
 - `cn` (`string`, 可选)：中文译文
-- `signals` (`string[]`, 可选)：该句中的听力信号词（如 `["However", "according to"]`），字幕模式下自动微高亮
+- `signals` (`string[]`, 可选)：该句中的听力信号词（如 `["However", "Actually"]`），字幕模式下自动微高亮
 
 ### `ListeningQuestion` 字段说明
 
-- `number` (`number`, 必填)：题号
-- `question` (`string`, 必填)：题干
-- `options` (`Array<{ label, text }>`, 必填)：A/B/C/D 选项
+- `number` (`number`, 必填)：原卷题号（`1..25`）
+- `question` (`string`, 必填)：音频中播报的英文题干（支持开启「隐藏题干」模拟真实考场）
+- `options` (`Array<{ label, text }>`, 必填)：原卷 A/B/C/D 选项
 - `answer` (`string`, 必填)：正确答案字母
-- `segment_index` (`number`, 可选)：答案对应的 `segments` 数组下标（从 `0` 开始），交卷后可一键跳转到对应原句复听
-- `explanation` (`string`, 可选)：题目解析
+- `segment_index` (`number`, 可选)：答案对应的 `segments` 数组下标（从 `0` 开始），交卷后可一键原声复听该证据句
+- `explanation` (`string`, 可选)：题目精析与干扰项排除
 - `paraphrase_note` (`string`, 可选)：口语原声 ↔ 选项书面改写规律提示
 
 ---

@@ -2430,8 +2430,113 @@ select:focus-visible,
 }
 
 /* ==========================================================================
-   Module 5: Listening Studio
+   Module 5: Listening Studio (Original Human Voice + Full-Exam / Section Modes)
    ========================================================================== */
+
+.listening-nav-card {
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.listening-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.exam-stepper {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.stepper-unit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  text-align: left;
+  transition: all var(--duration-fast) var(--ease-spring);
+}
+
+.stepper-unit:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+  transform: translateY(-1px);
+}
+
+.stepper-unit.is-active {
+  border-color: var(--control-active-bg);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.stepper-unit-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--text-tertiary);
+}
+
+.stepper-unit.is-active .stepper-unit-top {
+  color: var(--text-primary);
+}
+
+.stepper-unit-title {
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.section-unit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.audio-scrub-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+}
+
+.audio-scrub-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.audio-range {
+  flex: 1;
+  height: 5px;
+  accent-color: var(--control-active-bg);
+  cursor: pointer;
+}
+
+.audio-time-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
 .listening-split {
   display: grid;
@@ -2626,6 +2731,12 @@ select:focus-visible,
    Responsive Breakpoints (Tablet & Mobile)
    ========================================================================== */
 
+@media (max-width: 1180px) {
+  .exam-stepper {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1120px) {
   .passage-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2633,6 +2744,17 @@ select:focus-visible,
 }
 
 @media (max-width: 960px) {
+  .listening-nav-top .segmented {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .listening-nav-top .segmented .segmented-btn {
+    width: 100%;
+    text-align: left;
+  }
+
   .sidebar {
     display: none;
   }
@@ -2663,8 +2785,13 @@ select:focus-visible,
   .module-progress-grid,
   .word-list-grid,
   .phrase-sheet-grid,
-  .sight-quiz-grid {
+  .sight-quiz-grid,
+  .section-unit-grid {
     grid-template-columns: 1fr;
+  }
+
+  .exam-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .stat-grid {
