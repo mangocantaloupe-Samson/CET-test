@@ -1,9 +1,11 @@
 /**
- * Module 3: CET-6 Reading Comprehension & Dual-Column Intensive Study
- * Features: passage switcher, editorial serif typography with font-size & line-height controls,
- * bilingual paragraph mode, long-sentence grammar breakdown, highlighted key words popover,
- * arbitrary text selection word collector -> Personal Notebook, quiz timer, auto-grading,
- * mistake logging, and evidence paragraph locator.
+ * Module 3: CET-6 Reading Comprehension & Dual-Column Intensive Study (20 Real Passages)
+ * Features:
+ * - Sleek 20-Passage Explorer Bar + Collapsible Filterable Library Directory (Year / Status / Search)
+ * - Editorial Serif Typography with Font-Size & Line-Height controls
+ * - Bilingual Paragraph Mode, Long-Sentence Grammar Breakdown, and Exam Strategy Takeaway Card
+ * - Highlighted Key Words Popover + Arbitrary Text-Selection Word Collector -> Personal Notebook
+ * - Quiz Timer, Auto-Grading, Mistake Logging, and Evidence Paragraph Locator
  */
 
 import { store } from '../store.js';
@@ -11,8 +13,13 @@ import { escapeHtml, formatClock, showToast, speakText, wordKey } from '../utils
 
 const viewState = {
   passageId: null,
+  libraryOpen: false,
+  filterYear: '全部',
+  filterStatus: 'all', // 'all' | 'todo' | 'done' | 'mistake'
+  filterQuery: '',
   showBilingual: false,
   showSentences: false,
+  showStrategy: false,
   answers: {}, // { [passageId]: { [qNum]: 'A' } }
   submitted: {}, // { [passageId]: { correctCount, total } }
   evidencePara: null,
@@ -24,7 +31,6 @@ function highlightKeywordsInParagraph(text, keyWords) {
   let html = escapeHtml(text);
   if (!Array.isArray(keyWords) || !keyWords.length) return html;
 
-  // Sort longer words first to avoid partial overlaps
   const sorted = [...keyWords].sort((a, b) => b.word.length - a.word.length);
   for (const kw of sorted) {
     const escaped = kw.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -91,6 +97,35 @@ function showWordPopover(x, y, wordInfo, sourceTitle, onSaved) {
   });
 }
 
+function getReadingYears(readings) {
+  const years = ['全部'];
+  for (const r of readings) {
+    if (r.year && !years.includes(r.year)) years.push(r.year);
+  }
+  return years;
+}
+
+function filterReadings(readings) {
+  const q = viewState.filterQuery.trim().toLowerCase();
+  const mistakePassageIds = new Set((store.state.readingMistakes || []).map((m) => m.passageId));
+
+  return readings.filter((r) => {
+    if (viewState.filterYear !== '全部' && r.year !== viewState.filterYear) return false;
+    const prog = store.state.readingProgress[r.id];
+    if (viewState.filterStatus === 'todo' && prog?.completed) return false;
+    if (viewState.filterStatus === 'done' && !prog?.completed) return false;
+    if (viewState.filterStatus === 'mistake' && !mistakePassageIds.has(r.id)) return false;
+
+    if (!q) return true;
+    return (
+      (r.title || '').toLowerCase().includes(q) ||
+      (r.topic || '').toLowerCase().includes(q) ||
+      (r.subtitle || '').toLowerCase().includes(q) ||
+      (r.year || '').toLowerCase().includes(q)
+    );
+  });
+}
+
 export function renderReading(container, ctx, params = {}) {
   const readings = ctx.datasets.readings || [];
   if (!readings.length) {
@@ -100,20 +135,25 @@ export function renderReading(container, ctx, params = {}) {
 
   if (params.passageId && readings.some((r) => r.id === params.passageId)) {
     viewState.passageId = params.passageId;
+    viewState.libraryOpen = false;
   }
   if (!viewState.passageId || !readings.some((r) => r.id === viewState.passageId)) {
     viewState.passageId = readings[0].id;
   }
 
-  const passage = readings.find((r) => r.id === viewState.passageId) || readings[0];
+  const activeIdx = readings.findIndex((r) => r.id === viewState.passageId);
+  const passage = readings[activeIdx] || readings[0];
   const ansMap = viewState.answers[passage.id] || {};
   const subResult = viewState.submitted[passage.id] || null;
   const { fontSize, lineHeight } = store.state.readingPrefs;
 
-  // Build combined lookup map (key_words + words.json) for instant text-selection enrichment
   const wordsLookup = new Map((ctx.datasets.words || []).map((w) => [wordKey(w.word), w]));
   const kwLookup = new Map((passage.key_words || []).map((w) => [wordKey(w.word), w]));
+  const mistakePassageIds = new Set((store.state.readingMistakes || []).map((m) => m.passageId));
 
+  const completedCount = readings.filter((r) => store.state.readingProgress[r.id]?.completed).length;
+  const years = getReadingYears(readings);
+  const filteredLibrary = filterReadings(readings);
   const lineHeightMode = lineHeight <= 1.65 ? 'compact' : lineHeight >= 2.0 ? 'relaxed' : 'comfortable';
 
   let intervalId = null;
@@ -150,28 +190,95 @@ export function renderReading(container, ctx, params = {}) {
     document.removeEventListener('mousedown', onDocMouseDown);
   });
 
+  const showStrategyNow = Boolean(passage.strategy_tip && (viewState.showStrategy || subResult));
+
   container.innerHTML = `
     <div class="section-header">
       <div>
         <h2 class="section-title">真题阅读与双栏精读</h2>
-        <p class="section-desc">收录 2023.12 六级实考 Section C 原篇 · 划词选中任意英文单词即可一键收藏至生词本</p>
+        <p class="section-desc">精选 <strong>${readings.length} 篇</strong> 历年六级 Section C 实考真题（共 ${readings.reduce((a, r) => a + (r.questions?.length || 0), 0)} 题）· 已完成 ${completedCount} / ${readings.length} 篇</p>
       </div>
     </div>
 
-    <div class="selector-strip" role="group" aria-label="选择阅读篇章">
-      ${readings
-        .map((r, idx) => {
-          const prog = store.state.readingProgress[r.id];
-          const active = r.id === passage.id;
-          return `
-            <button type="button" class="pill" data-select-passage="${escapeHtml(r.id)}" aria-pressed="${active}">
-              <span>Passage ${idx + 1} · ${escapeHtml(r.topic || r.title)}</span>
-              ${prog?.completed ? `<span class="pill-count">${prog.bestScore}/${prog.total}</span>` : ''}
-            </button>
-          `;
-        })
-        .join('')}
+    <!-- Sleek 20-Passage Explorer Bar -->
+    <div class="reading-explorer-bar">
+      <div class="reading-explorer-current">
+        <span class="reading-index-pill">${activeIdx + 1} / ${readings.length}</span>
+        <div class="reading-explorer-meta">
+          <div class="reading-explorer-title">${escapeHtml(passage.topic || passage.title)} · ${escapeHtml(passage.title)}</div>
+          <div class="reading-explorer-sub">${escapeHtml(passage.subtitle || '')}</div>
+        </div>
+      </div>
+
+      <div class="reading-explorer-controls">
+        <button type="button" class="btn btn-sm" id="btn-passage-prev" ${activeIdx <= 0 ? 'disabled' : ''}>← 上一篇</button>
+        <button type="button" class="btn btn-sm ${viewState.libraryOpen ? 'btn-primary' : ''}" id="btn-toggle-library" aria-expanded="${viewState.libraryOpen}">
+          ${viewState.libraryOpen ? '收起真题目录 ▲' : `全部 ${readings.length} 篇目录 ▾`}
+        </button>
+        <button type="button" class="btn btn-sm" id="btn-passage-next" ${activeIdx >= readings.length - 1 ? 'disabled' : ''}>下一篇 →</button>
+      </div>
     </div>
+
+    <!-- Collapsible 20-Passage Library Panel -->
+    <section class="card passage-library-panel" id="passage-library-panel" ${viewState.libraryOpen ? '' : 'hidden'}>
+      <div class="passage-library-filters">
+        <div class="filter-row">
+          ${years
+            .map((y) => {
+              const cnt = y === '全部' ? readings.length : readings.filter((r) => r.year === y).length;
+              return `<button type="button" class="pill" data-lib-year="${escapeHtml(y)}" aria-pressed="${viewState.filterYear === y}">${escapeHtml(y)} <span class="pill-count">${cnt}</span></button>`;
+            })
+            .join('')}
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="filter-row">
+            ${[
+              ['all', '全部'],
+              ['todo', '未做'],
+              ['done', '已完成'],
+              ['mistake', '有错题']
+            ]
+              .map(
+                ([k, lbl]) =>
+                  `<button type="button" class="btn btn-sm ${viewState.filterStatus === k ? 'btn-primary' : 'btn-subtle'}" data-lib-status="${k}">${lbl}</button>`
+              )
+              .join('')}
+          </div>
+          <input id="reading-lib-search" class="input" style="width:190px;height:30px;padding:4px 10px;font-size:12.5px;" type="search" placeholder="搜索话题或标题…" value="${escapeHtml(viewState.filterQuery)}">
+        </div>
+      </div>
+
+      ${
+        filteredLibrary.length
+          ? `<div class="passage-grid">
+              ${filteredLibrary
+                .map((r) => {
+                  const globalNum = readings.findIndex((x) => x.id === r.id) + 1;
+                  const prog = store.state.readingProgress[r.id];
+                  const hasMistake = mistakePassageIds.has(r.id);
+                  const active = r.id === passage.id;
+                  const badgeHtml = hasMistake
+                    ? `<span class="badge badge--warning">有错题</span>`
+                    : prog?.completed
+                      ? `<span class="badge badge--success">${prog.bestScore}/${prog.total}</span>`
+                      : `<span class="badge">未做</span>`;
+                  return `
+                    <button type="button" class="passage-tile ${active ? 'is-active' : ''}" data-select-passage="${escapeHtml(r.id)}">
+                      <div class="passage-tile-top">
+                        <span class="tabular">#${String(globalNum).padStart(2, '0')} · ${escapeHtml(r.year || '')}</span>
+                        ${badgeHtml}
+                      </div>
+                      <div class="passage-tile-topic">${escapeHtml(r.topic || '六级阅读')}</div>
+                      <div class="passage-tile-title">${escapeHtml(r.title)}</div>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>`
+          : `<div style="text-align:center;padding:24px;font-size:13px;color:var(--text-tertiary);">当前筛选条件下没有匹配的真题篇章</div>`
+      }
+    </section>
 
     <div class="reading-toolbar">
       <div class="reading-toolbar-group">
@@ -188,8 +295,13 @@ export function renderReading(container, ctx, params = {}) {
       </div>
 
       <div class="reading-toolbar-group">
+        ${
+          passage.strategy_tip
+            ? `<button type="button" class="btn btn-sm ${showStrategyNow ? 'btn-primary' : ''}" id="btn-toggle-strategy">精读破题导引</button>`
+            : ''
+        }
         <button type="button" class="btn btn-sm ${viewState.showBilingual ? 'btn-primary' : ''}" id="btn-toggle-bilingual">逐段双语对照</button>
-        <button type="button" class="btn btn-sm ${viewState.showSentences ? 'btn-primary' : ''}" id="btn-toggle-sentences">长难句语法拆解 (${(passage.sentences || []).length})</button>
+        <button type="button" class="btn btn-sm ${viewState.showSentences ? 'btn-primary' : ''}" id="btn-toggle-sentences">长难句拆解 (${(passage.sentences || []).length})</button>
       </div>
     </div>
 
@@ -200,6 +312,12 @@ export function renderReading(container, ctx, params = {}) {
         <div class="reading-article-meta">
           ${escapeHtml(passage.subtitle || '')} · 建议用时 ${passage.recommended_minutes || 10} 分钟 · 点击虚线高亮词或划词选中任意单词可收藏
         </div>
+
+        ${
+          showStrategyNow
+            ? `<div class="strategy-card"><strong>精读主旨与破题导引：</strong>${escapeHtml(passage.strategy_tip)}</div>`
+            : ''
+        }
 
         <div id="reading-paragraphs">
           ${passage.paragraphs
@@ -322,7 +440,7 @@ export function renderReading(container, ctx, params = {}) {
                           <div><strong>解析：</strong>${escapeHtml(q.explanation || '暂无解析')}</div>
                           ${
                             q.evidence_paragraph
-                              ? `<div style="margin-top:6px;">
+                              ? `<div style="margin-top:7px;">
                                   <button type="button" class="btn btn-sm btn-subtle" data-locate-para="${q.evidence_paragraph}">
                                     定位原文第 ${q.evidence_paragraph} 段
                                   </button>
@@ -351,18 +469,57 @@ export function renderReading(container, ctx, params = {}) {
 
   if (viewState.timerRunning) startTimer();
 
-  // Switch passage
+  function switchPassageById(id) {
+    stopTimer();
+    viewState.passageId = id;
+    viewState.libraryOpen = false;
+    viewState.evidencePara = null;
+    viewState.showStrategy = false;
+    viewState.timerSeconds = 0;
+    renderReading(container, ctx);
+  }
+
+  container.querySelector('#btn-toggle-library')?.addEventListener('click', () => {
+    viewState.libraryOpen = !viewState.libraryOpen;
+    renderReading(container, ctx);
+  });
+
+  container.querySelector('#btn-passage-prev')?.addEventListener('click', () => {
+    if (activeIdx > 0) switchPassageById(readings[activeIdx - 1].id);
+  });
+
+  container.querySelector('#btn-passage-next')?.addEventListener('click', () => {
+    if (activeIdx < readings.length - 1) switchPassageById(readings[activeIdx + 1].id);
+  });
+
   container.querySelectorAll('[data-select-passage]').forEach((btn) => {
+    btn.addEventListener('click', () => switchPassageById(btn.getAttribute('data-select-passage')));
+  });
+
+  container.querySelectorAll('[data-lib-year]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      stopTimer();
-      viewState.passageId = btn.getAttribute('data-select-passage');
-      viewState.evidencePara = null;
-      viewState.timerSeconds = 0;
+      viewState.filterYear = btn.getAttribute('data-lib-year');
       renderReading(container, ctx);
     });
   });
 
-  // Font size & line height controls
+  container.querySelectorAll('[data-lib-status]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      viewState.filterStatus = btn.getAttribute('data-lib-status');
+      renderReading(container, ctx);
+    });
+  });
+
+  container.querySelector('#reading-lib-search')?.addEventListener('input', (e) => {
+    viewState.filterQuery = e.target.value;
+    renderReading(container, ctx);
+    const restored = container.querySelector('#reading-lib-search');
+    if (restored) {
+      restored.focus();
+      restored.setSelectionRange(restored.value.length, restored.value.length);
+    }
+  });
+
   container.querySelector('#btn-font-dec')?.addEventListener('click', () => {
     store.setReadingPrefs({ fontSize: Math.max(14, fontSize - 1) });
     renderReading(container, ctx);
@@ -378,6 +535,11 @@ export function renderReading(container, ctx, params = {}) {
       store.setReadingPrefs({ lineHeight: Number(btn.getAttribute('data-lh')) });
       renderReading(container, ctx);
     });
+  });
+
+  container.querySelector('#btn-toggle-strategy')?.addEventListener('click', () => {
+    viewState.showStrategy = !showStrategyNow;
+    renderReading(container, ctx);
   });
 
   container.querySelector('#btn-toggle-bilingual')?.addEventListener('click', () => {
@@ -434,7 +596,6 @@ export function renderReading(container, ctx, params = {}) {
     if (btn) btn.textContent = '计时';
   });
 
-  // Select quiz option
   container.querySelectorAll('[data-q-num]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const qNum = Number(btn.getAttribute('data-q-num'));
@@ -445,7 +606,6 @@ export function renderReading(container, ctx, params = {}) {
     });
   });
 
-  // Submit answers
   container.querySelector('#btn-reading-submit')?.addEventListener('click', () => {
     stopTimer();
     const res = store.recordReadingAttempt(passage, viewState.answers[passage.id] || {});
@@ -455,7 +615,6 @@ export function renderReading(container, ctx, params = {}) {
     renderReading(container, ctx);
   });
 
-  // Retake
   container.querySelector('#btn-reading-retake')?.addEventListener('click', () => {
     delete viewState.submitted[passage.id];
     viewState.answers[passage.id] = {};
@@ -464,7 +623,6 @@ export function renderReading(container, ctx, params = {}) {
     renderReading(container, ctx);
   });
 
-  // Locate evidence paragraph
   container.querySelectorAll('[data-locate-para]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const paraNum = Number(btn.getAttribute('data-locate-para'));

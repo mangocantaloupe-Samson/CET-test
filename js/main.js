@@ -29,6 +29,7 @@ const appState = {
     words: [],
     readings: [],
     writingTranslation: { writing_tasks: [], translation_tasks: [], templates: [], golden_sentences: [], upgrades: [] },
+    translationPhrases: [],
     listening: []
   },
   cleanupFns: [],
@@ -245,6 +246,10 @@ function navigate(routeName, params = {}, updateHash = true) {
     applyPomodoroPreset
   };
 
+  root.classList.remove('is-entering');
+  void root.offsetWidth;
+  root.classList.add('is-entering');
+
   ROUTES[target].render(root, ctx, params);
   syncSidebarBadges();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -266,7 +271,7 @@ async function safeFetchJson(url, fallback) {
 }
 
 async function loadAllDatasets() {
-  const [words, readings, writingTranslation, listening] = await Promise.all([
+  const [words, readings, writingTranslation, translationPhrases, listening] = await Promise.all([
     safeFetchJson('./data/words.json', []),
     safeFetchJson('./data/readings.json', []),
     safeFetchJson('./data/writing_translation.json', {
@@ -276,6 +281,7 @@ async function loadAllDatasets() {
       golden_sentences: [],
       upgrades: []
     }),
+    safeFetchJson('./data/translation_phrases.json', []),
     safeFetchJson('./data/listening.json', [])
   ]);
 
@@ -283,6 +289,7 @@ async function loadAllDatasets() {
     words: Array.isArray(words) ? words : [],
     readings: Array.isArray(readings) ? readings : [],
     writingTranslation: writingTranslation && typeof writingTranslation === 'object' ? writingTranslation : {},
+    translationPhrases: Array.isArray(translationPhrases) ? translationPhrases : [],
     listening: Array.isArray(listening) ? listening : []
   };
 }

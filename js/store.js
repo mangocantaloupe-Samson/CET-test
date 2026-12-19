@@ -36,7 +36,9 @@ function createDefaultState() {
     readingProgress: {},
     readingMistakes: [],
     writingHistory: [],
-    listeningProgress: {}
+    listeningProgress: {},
+    translationDrill: {},
+    translationQuizBestCombo: 0
   };
 }
 
@@ -64,7 +66,9 @@ class StudyStore {
             readingProgress: parsed.readingProgress && typeof parsed.readingProgress === 'object' ? parsed.readingProgress : {},
             readingMistakes: Array.isArray(parsed.readingMistakes) ? parsed.readingMistakes : [],
             writingHistory: Array.isArray(parsed.writingHistory) ? parsed.writingHistory : [],
-            listeningProgress: parsed.listeningProgress && typeof parsed.listeningProgress === 'object' ? parsed.listeningProgress : {}
+            listeningProgress: parsed.listeningProgress && typeof parsed.listeningProgress === 'object' ? parsed.listeningProgress : {},
+            translationDrill: parsed.translationDrill && typeof parsed.translationDrill === 'object' ? parsed.translationDrill : {},
+            translationQuizBestCombo: Number(parsed.translationQuizBestCombo) || 0
           };
         }
       }
@@ -171,7 +175,7 @@ class StudyStore {
     const map = this.state.dailyActivity || {};
     const hasActivity = (key) => {
       const a = map[key];
-      return Boolean(a && (a.words || a.readings || a.writings || a.listenings));
+      return Boolean(a && (a.words || a.readings || a.writings || a.listenings || a.phrases));
     };
 
     let streak = 0;
@@ -413,6 +417,33 @@ class StudyStore {
     this._save();
   }
 
+  // ---- Translation Sight-Recognition Drill ----
+
+  getTranslationPhraseStatus(phraseId) {
+    return this.state.translationDrill?.[phraseId]?.level || null;
+  }
+
+  rateTranslationPhrase(phraseId, level) {
+    if (!phraseId || !['unfamiliar', 'familiar', 'fluent'].includes(level)) return;
+    if (!this.state.translationDrill) this.state.translationDrill = {};
+    this.state.translationDrill[phraseId] = {
+      level,
+      updatedAt: Date.now()
+    };
+    const today = getTodayKey();
+    const cur = this.state.dailyActivity[today] || { words: 0, readings: 0, writings: 0, listenings: 0, phrases: 0 };
+    cur.phrases = (cur.phrases || 0) + 1;
+    this.state.dailyActivity[today] = cur;
+    this._save();
+  }
+
+  recordTranslationQuizCombo(combo) {
+    if (combo > (this.state.translationQuizBestCombo || 0)) {
+      this.state.translationQuizBestCombo = combo;
+      this._save();
+    }
+  }
+
   // ---- Backup Export / Import & Markdown Export ----
 
   exportBackupJson() {
@@ -445,7 +476,9 @@ class StudyStore {
       readingProgress: payload.readingProgress && typeof payload.readingProgress === 'object' ? payload.readingProgress : {},
       readingMistakes: Array.isArray(payload.readingMistakes) ? payload.readingMistakes : [],
       writingHistory: Array.isArray(payload.writingHistory) ? payload.writingHistory : [],
-      listeningProgress: payload.listeningProgress && typeof payload.listeningProgress === 'object' ? payload.listeningProgress : {}
+      listeningProgress: payload.listeningProgress && typeof payload.listeningProgress === 'object' ? payload.listeningProgress : {},
+      translationDrill: payload.translationDrill && typeof payload.translationDrill === 'object' ? payload.translationDrill : {},
+      translationQuizBestCombo: Number(payload.translationQuizBestCombo) || 0
     };
     document.documentElement.setAttribute('data-theme', this.state.theme);
     this._save();

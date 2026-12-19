@@ -11,8 +11,9 @@
 ```text
 data/
 ├── words.json                 # 六级核心词汇与艾宾浩斯记忆库
-├── readings.json              # 真题阅读理解、逐段译文与长难句解析
+├── readings.json              # 20 篇真题阅读理解、逐段译文与长难句解析
 ├── writing_translation.json   # 写作真题、翻译真题、高分模板与纠错库
+├── translation_phrases.json   # 当代中国发展与六级高频翻译词组（眼熟训练）
 └── listening.json             # 听力精听原文（支持真实音频或 TTS 降级）与题目
 ```
 
@@ -70,6 +71,7 @@ data/
 | `year` | `string` | 否 | 考期标签（如 `"2023.12"`） |
 | `topic` | `string` | 否 | 题材分类（如 `"经济政策与薪资增长"`） |
 | `recommended_minutes` | `number` | 否 | 建议作答时长（分钟，默认 `10`） |
+| `strategy_tip` | `string` | 否 | 文章主旨脉络与六级考场破题导引（提交后自动显示或点击「精读破题导引」展开） |
 | `paragraphs` | `Array<{ id, en, cn }>` | 是 | 正文段落列表：`id`（段号 1 起）、`en`（英文段落）、`cn`（中文译文，可选） |
 | `key_words` | `Array<{ word, phonetic, meaning }>` | 否 | 文内高亮生词列表，点击可弹出释义并一键加入生词本 |
 | `sentences` | `Array<{ paragraph, en, cn, structure, key_points }>` | 否 | 长难句语法拆解列表 |
@@ -131,7 +133,26 @@ data/
 
 ---
 
-## 4. `./data/listening.json` — 听力精听与盲听训练
+## 4. `./data/translation_phrases.json` — 当代中国与六级翻译热词「眼熟训练」
+
+顶层结构：**JSON 数组（`Array<TranslationPhrase>`）**。驱动「写作与翻译 → 翻译眼熟训练」中的极速闪刷、看中选英速测与分类词表速览。
+
+| 字段名 | 类型 | 必填 | 说明 |
+| :--- | :--- | :---: | :--- |
+| `id` | `string` | 是 | 唯一词条 ID（如 `"tp-001"`），用于记录「陌生 / 眼熟 / 脱口而出」状态 |
+| `cn` | `string` | 是 | 中文高频热词或短语（如 `"低空经济"`、`"银发经济"`、`"消除贫困 / 脱贫攻坚"`） |
+| `en` | `string` | 是 | 官方/高分标准英文表达（如 `"low-altitude economy"`） |
+| `category` | `string` | 是 | 专题分类（前端自动聚合生成筛选胶囊） |
+| `alt` | `string[]` | 否 | 其他地道替代表达数组 |
+| `hot_level` | `number` | 否 | 热度等级 `1–3`（`3` 展示为 `★★★ 必考热词`） |
+| `example_en` | `string` | 否 | 六级翻译/时政英文例句 |
+| `example_cn` | `string` | 否 | 例句中文译文 |
+| `pitfall` | `string` | 否 | 中式英语避坑提醒（如 `勿直译为 low-sky economy ❌`） |
+| `distractors` | `string[]` | 否 | 看中选英速测专用干扰项（可填典型中式错译；不足 3 项时前端自动从同库补充） |
+
+---
+
+## 5. `./data/listening.json` — 听力精听与盲听训练
 
 顶层结构：**JSON 数组（`Array<ListeningSet>`）**。
 
@@ -167,7 +188,7 @@ data/
 
 ---
 
-## 5. Colab 批量写入示例（Python）
+## 6. Colab 批量写入示例（Python）
 
 ```python
 import json

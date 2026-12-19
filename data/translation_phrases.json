@@ -1,0 +1,2541 @@
+[
+  {
+    "id": "tp-001",
+    "cn": "低空经济",
+    "en": "low-altitude economy",
+    "alt": [
+      "low-altitude airspace economy"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Driven by drone logistics and urban air mobility, China's low-altitude economy is entering a stage of vigorous growth.",
+    "example_cn": "在无人机物流和城市空中交通的推动下，中国的低空经济正步入蓬勃发展阶段。",
+    "pitfall": "作前置定语须加连字符 low-altitude，切勿直译成 low-sky economy ❌。",
+    "distractors": [
+      "low-sky economy",
+      "short-height economy",
+      "under-cloud industry"
+    ]
+  },
+  {
+    "id": "tp-002",
+    "cn": "新质生产力",
+    "en": "new quality productive forces",
+    "alt": [
+      "new-quality productive forces"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "China is accelerating scientific innovation to cultivate new quality productive forces tailored to local conditions.",
+    "example_cn": "中国正加快科技创新，因地制宜培育新质生产力。",
+    "pitfall": "官方标准译法用复数 forces（new quality productive forces），勿误译为 new good productivity ❌。",
+    "distractors": [
+      "new good productivity",
+      "fresh quality production power",
+      "modernized labor force"
+    ]
+  },
+  {
+    "id": "tp-003",
+    "cn": "“人工智能+”行动",
+    "en": "AI Plus initiative",
+    "alt": [
+      "\"AI+\" action plan"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "The AI Plus initiative is empowering manufacturing, healthcare, and education across the country.",
+    "example_cn": "“人工智能+”行动正在赋能全国各地的制造业、医疗与教育领域。",
+    "pitfall": "“行动/倡议”官方常用 initiative 或 action plan。",
+    "distractors": [
+      "AI Adding movement",
+      "Artificial Intelligence More project",
+      "AI Extra activity"
+    ]
+  },
+  {
+    "id": "tp-004",
+    "cn": "具身智能",
+    "en": "embodied AI",
+    "alt": [
+      "embodied intelligence"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Embodied AI is transitioning rapidly from laboratory prototypes to real-world industrial and service applications.",
+    "example_cn": "具身智能正迅速从实验室原型走向工业与服务领域的落地应用。",
+    "pitfall": "embodied 表示“有物理载体的/具身的”，勿直译为 body intelligence ❌。",
+    "distractors": [
+      "body intelligence",
+      "physical brain AI",
+      "materialized smartness"
+    ]
+  },
+  {
+    "id": "tp-005",
+    "cn": "生成式人工智能",
+    "en": "generative AI",
+    "alt": [
+      "generative artificial intelligence"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Generative AI has dramatically lowered the barrier to content creation while raising new copyright discussions.",
+    "example_cn": "生成式人工智能大幅降低了内容创作门槛，同时也引发了新的版权讨论。",
+    "pitfall": "注意用形容词 generative，勿写成 generating AI ❌。",
+    "distractors": [
+      "generating AI",
+      "productive AI",
+      "creating artificial intelligence"
+    ]
+  },
+  {
+    "id": "tp-006",
+    "cn": "大语言模型",
+    "en": "large language models (LLMs)",
+    "alt": [
+      "foundation models"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Open-source large language models developed by Chinese teams have gained wide recognition globally.",
+    "example_cn": "中国团队研发的开源大语言模型在全球获得了广泛认可。",
+    "pitfall": "泛指多个模型时用复数 models。",
+    "distractors": [
+      "big speech models",
+      "huge word patterns",
+      "giant talking systems"
+    ]
+  },
+  {
+    "id": "tp-007",
+    "cn": "高水平科技自立自强",
+    "en": "greater self-reliance and strength in science and technology",
+    "alt": [
+      "high-level scientific and technological self-reliance"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "China has made major strides toward achieving greater self-reliance and strength in science and technology.",
+    "example_cn": "中国在实现高水平科技自立自强方面迈出了重大步伐。",
+    "pitfall": "self-reliance（自立）不可误拼为 self-rely ❌。",
+    "distractors": [
+      "high-level tech self-depend",
+      "independent science power",
+      "solo technology growth"
+    ]
+  },
+  {
+    "id": "tp-008",
+    "cn": "“东数西算”工程",
+    "en": "East Data, West Computing project",
+    "alt": [
+      "channeling computing resources from the east to the west"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 2,
+    "example_en": "The East Data, West Computing project optimizes the national layout of green data centers.",
+    "example_cn": "“东数西算”工程优化了全国绿色数据中心的布局。",
+    "pitfall": "“算”指算力计算 computing，勿译成 calculating ❌。",
+    "distractors": [
+      "East Number West Calculate",
+      "Eastern Data Western Math",
+      "East Digital West Count"
+    ]
+  },
+  {
+    "id": "tp-009",
+    "cn": "算力基础设施",
+    "en": "computing infrastructure",
+    "alt": [
+      "computing power infrastructure"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 2,
+    "example_en": "A nationally integrated network of computing infrastructure is being built at an accelerated pace.",
+    "example_cn": "全国一体化算力基础设施网正在加速构建。",
+    "pitfall": "infrastructure 绝对不可数，严禁加 -s ❌。",
+    "distractors": [
+      "calculating infrastructures",
+      "math facility bases",
+      "computer power foundations"
+    ]
+  },
+  {
+    "id": "tp-010",
+    "cn": "自主研发",
+    "en": "independently developed",
+    "alt": [
+      "homegrown",
+      "indigenous R&D"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "The BeiDou system is a global navigation satellite network independently developed and operated by China.",
+    "example_cn": "北斗系统是中国自主研发、独立运行的全球卫星导航网络。",
+    "pitfall": "作后置定语用过去分词 independently developed。",
+    "distractors": [
+      "self-made researched",
+      "alone-created",
+      "personal invented"
+    ]
+  },
+  {
+    "id": "tp-011",
+    "cn": "战略性新兴产业",
+    "en": "national strategic emerging industries",
+    "alt": [
+      "strategic emerging industry"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Classified as a national strategic emerging industry, the drone sector caters to diverse practical needs.",
+    "example_cn": "无人机产业已被纳入国家战略性新兴产业，能够满足多种实践场景需求。",
+    "pitfall": "2026.06 六级翻译 s3 真题原词！“新兴的”用 emerging 而非 new-rising ❌。",
+    "distractors": [
+      "strategy new-rising industry",
+      "important fresh business",
+      "tactical newborn sector"
+    ]
+  },
+  {
+    "id": "tp-012",
+    "cn": "远程医疗",
+    "en": "telemedicine",
+    "alt": [
+      "remote healthcare"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Telemedicine has made high-quality medical resources accessible to patients in remote mountainous areas.",
+    "example_cn": "远程医疗让偏远山区的患者也能享受到优质医疗资源。",
+    "pitfall": "2026.06 六级翻译 s1 核心词！勿直译成 far-distance medical treatment ❌。",
+    "distractors": [
+      "far-distance treatment",
+      "long-way hospital care",
+      "distant doctor service"
+    ]
+  },
+  {
+    "id": "tp-013",
+    "cn": "人工智能辅助诊断系统",
+    "en": "AI-assisted diagnostic systems",
+    "alt": [
+      "AI-powered diagnostic tools"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "AI-assisted diagnostic systems help doctors spot early symptoms and improve diagnostic accuracy.",
+    "example_cn": "人工智能辅助诊断系统帮助医生发现早期症状并提高诊断准确率。",
+    "pitfall": "修饰名词必须用形容词 diagnostic，勿写成 diagnosis systems ❌。",
+    "distractors": [
+      "AI-help diagnosis systems",
+      "AI-aided medical judging tools",
+      "robot-check hospital machines"
+    ]
+  },
+  {
+    "id": "tp-014",
+    "cn": "北斗卫星导航系统",
+    "en": "the BeiDou Navigation Satellite System (BDS)",
+    "alt": [
+      "BeiDou satellite navigation system"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "The BeiDou Navigation Satellite System provides global coverage and high-precision positioning services.",
+    "example_cn": "北斗卫星导航系统提供全球覆盖和高精度定位服务。",
+    "pitfall": "2024.12 六级翻译 s1 真题专有名词，首字母大写且前加定冠词 the。",
+    "distractors": [
+      "North Dipper Star Guiding Net",
+      "Beidou Direction Planet System",
+      "Big Dipper GPS System"
+    ]
+  },
+  {
+    "id": "tp-015",
+    "cn": "天宫空间站",
+    "en": "the Tiangong Space Station",
+    "alt": [
+      "China's Tiangong space station"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "The Tiangong Space Station serves as an advanced national space laboratory for scientific experiments.",
+    "example_cn": "天宫空间站作为先进的国家太空实验室开展各类科学实验。",
+    "pitfall": "2025.06 六级翻译 s1 真题专有名词，前加 the。",
+    "distractors": [
+      "Heaven Palace Sky Base",
+      "Sky Temple Space House",
+      "Tiangong Universe Stop"
+    ]
+  },
+  {
+    "id": "tp-016",
+    "cn": "载人航天",
+    "en": "manned spaceflight",
+    "alt": [
+      "crewed spaceflight",
+      "human spaceflight"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "China has achieved historic breakthroughs in manned spaceflight and lunar exploration.",
+    "example_cn": "中国在载人航天和探月工程领域取得了历史性突破。",
+    "pitfall": "现代国际媒体亦常用 crewed / human spaceflight，六级真题常用 manned spaceflight。",
+    "distractors": [
+      "people-carrying sky fly",
+      "human-loaded air trip",
+      "person-inside space travel"
+    ]
+  },
+  {
+    "id": "tp-017",
+    "cn": "商业航天",
+    "en": "commercial spaceflight",
+    "alt": [
+      "commercial aerospace sector"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 2,
+    "example_en": "Alongside low-altitude aviation, commercial spaceflight has emerged as a new growth engine.",
+    "example_cn": "与低空航空一道，商业航天已成为新的增长引擎。",
+    "pitfall": "勿译成 business sky flying ❌。",
+    "distractors": [
+      "business sky flying",
+      "selling space travel",
+      "trade universe flight"
+    ]
+  },
+  {
+    "id": "tp-018",
+    "cn": "量子计算",
+    "en": "quantum computing",
+    "alt": [
+      "quantum technology"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 2,
+    "example_en": "China is expanding frontier research in quantum computing and next-generation communications.",
+    "example_cn": "中国正在拓展量子计算和下一代通信领域的前沿研究。",
+    "pitfall": "注意 quantum 拼写（q-u-a-n-t-u-m）。",
+    "distractors": [
+      "micro-particle counting",
+      "atom calculating",
+      "tiny-unit computing"
+    ]
+  },
+  {
+    "id": "tp-019",
+    "cn": "工业互联网",
+    "en": "industrial internet",
+    "alt": [
+      "5G-enabled industrial internet"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 2,
+    "example_en": "Over 20,000 \"5G + industrial internet\" projects have accelerated the digital upgrading of factories.",
+    "example_cn": "超过两万个“5G+工业互联网”项目加速了工厂的数字化升级。",
+    "pitfall": "用形容词 industrial 而非名词 industry ❌。",
+    "distractors": [
+      "factory web net",
+      "industry online system",
+      "manufacture internet"
+    ]
+  },
+  {
+    "id": "tp-020",
+    "cn": "核心技术攻关",
+    "en": "breakthroughs in core technologies",
+    "alt": [
+      "tackling key and core technologies"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 2,
+    "example_en": "Universities and enterprises are teaming up to achieve breakthroughs in core technologies.",
+    "example_cn": "高校与企业正携手开展核心技术攻关。",
+    "pitfall": "“攻关”切勿字面直译 attack pass ❌，译为 achieve breakthroughs in 或 tackle key technologies。",
+    "distractors": [
+      "attacking center tech passes",
+      "fighting main skills",
+      "beating core techniques"
+    ]
+  },
+  {
+    "id": "tp-021",
+    "cn": "数字化转型",
+    "en": "digital transformation",
+    "alt": [
+      "digital upgrading"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Small and medium-sized enterprises are accelerating their digital transformation to cut operating costs.",
+    "example_cn": "中小企业正加快数字化转型以降低运营成本。",
+    "pitfall": "transformation 指深层次转型，比 change 更精准。",
+    "distractors": [
+      "number-style changing",
+      "electronic shape turning",
+      "computerized switching"
+    ]
+  },
+  {
+    "id": "tp-022",
+    "cn": "智慧医疗",
+    "en": "smart healthcare",
+    "alt": [
+      "intelligent medical services"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Smart healthcare platforms streamline registration, consultation, and follow-up care for patients.",
+    "example_cn": "智慧医疗平台简化了患者的挂号、问诊和随访流程。",
+    "pitfall": "healthcare 常连写为一词且不可数。",
+    "distractors": [
+      "clever hospital cure",
+      "wise doctor care",
+      "bright medicine service"
+    ]
+  },
+  {
+    "id": "tp-023",
+    "cn": "开源生态",
+    "en": "open-source ecosystem",
+    "alt": [
+      "open-source community"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 2,
+    "example_en": "A vibrant open-source ecosystem fosters global collaboration among AI developers.",
+    "example_cn": "充满活力的开源生态促进了全球人工智能开发者之间的协作。",
+    "pitfall": "open-source 作定语加连字符。",
+    "distractors": [
+      "free-origin nature system",
+      "open-code environment",
+      "public-root ecology"
+    ]
+  },
+  {
+    "id": "tp-024",
+    "cn": "无人机产业",
+    "en": "the drone industry",
+    "alt": [
+      "unmanned aerial vehicle (UAV) industry"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "China's drone industry has witnessed vigorous prosperity, with applications ranging from farming to emergency rescue.",
+    "example_cn": "中国的无人机产业见证了蓬勃繁荣，应用涵盖农业植保与应急救援。",
+    "pitfall": "2026.06 六级翻译 s3 真题话题，drone 简洁地道，勿生造 no-man plane ❌。",
+    "distractors": [
+      "no-man plane business",
+      "driverless sky craft sector",
+      "empty-cockpit industry"
+    ]
+  },
+  {
+    "id": "tp-025",
+    "cn": "银发经济",
+    "en": "the silver economy",
+    "alt": [
+      "silver-hair economy"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "As China's population ages, the silver economy is unlocking vast demand for smart elderly care and wellness services.",
+    "example_cn": "随着中国人口老龄化，银发经济正在释放对智慧养老和康养服务的巨大需求。",
+    "pitfall": "国际与国内官方通用 the silver economy，勿直译成 gray-hair money market ❌。",
+    "distractors": [
+      "gray-hair money market",
+      "white-head economy",
+      "old-age cash system"
+    ]
+  },
+  {
+    "id": "tp-026",
+    "cn": "消除贫困 / 脱贫攻坚",
+    "en": "poverty alleviation",
+    "alt": [
+      "eradicate extreme poverty",
+      "poverty eradication"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "China's historic success in poverty alleviation has lifted hundreds of millions of rural residents out of extreme poverty.",
+    "example_cn": "中国在消除贫困方面取得的历史性成就使数亿农村居民摆脱了绝对贫困。",
+    "pitfall": "动词“消除贫困”用 eradicate / eliminate / alleviate poverty；名词用 poverty alleviation / eradication，勿写 delete poverty ❌。",
+    "distractors": [
+      "delete poverty",
+      "cancel poorness",
+      "clear away no-money life"
+    ]
+  },
+  {
+    "id": "tp-027",
+    "cn": "乡村振兴",
+    "en": "rural revitalization",
+    "alt": [
+      "revitalization of rural areas"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Rural e-commerce and modern logistics have infused unprecedented momentum into rural revitalization.",
+    "example_cn": "农村电商与现代物流为乡村振兴注入了前所未有的动能。",
+    "pitfall": "六级高频核心词，注意 revitalization 拼写，勿译成 village revival ❌。",
+    "distractors": [
+      "village waking up",
+      "countryside comeback",
+      "farm-area rebirth"
+    ]
+  },
+  {
+    "id": "tp-028",
+    "cn": "共同富裕",
+    "en": "common prosperity",
+    "alt": [
+      "shared prosperity for all"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Promoting balanced regional growth is a key step toward achieving common prosperity.",
+    "example_cn": "推动区域协调发展是迈向共同富裕的关键一步。",
+    "pitfall": "官方固定译法 common prosperity，勿译为 together rich ❌。",
+    "distractors": [
+      "together rich",
+      "same wealthiness",
+      "equal money sharing"
+    ]
+  },
+  {
+    "id": "tp-029",
+    "cn": "高质量发展",
+    "en": "high-quality development",
+    "alt": [
+      "quality-driven growth"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Chinese cities are actively exploring pathways to high-quality development that balance growth and livability.",
+    "example_cn": "中国城市正积极探索兼顾增长与宜居的高质量发展之路。",
+    "pitfall": "high-quality 加连字符，development 不可数不加 -s。",
+    "distractors": [
+      "high-level good growing",
+      "top-grade developments",
+      "tall-quality expansion"
+    ]
+  },
+  {
+    "id": "tp-030",
+    "cn": "数字经济",
+    "en": "the digital economy",
+    "alt": [
+      "digital-driven economy"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "The digital economy has become a major pillar driving industrial upgrading and job creation.",
+    "example_cn": "数字经济已成为推动产业升级与创造就业的重要支柱。",
+    "pitfall": "通常加定冠词 the digital economy。",
+    "distractors": [
+      "number economy",
+      "electronic cash trade",
+      "digit market"
+    ]
+  },
+  {
+    "id": "tp-031",
+    "cn": "直播带货",
+    "en": "live-streaming e-commerce",
+    "alt": [
+      "live-streaming commerce",
+      "livestream shopping"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Live-streaming e-commerce connects rural farmers directly with urban consumers across the country.",
+    "example_cn": "直播带货将农村农户与全国各地的城市消费者直接相连。",
+    "pitfall": "2026.06 六级翻译 s2 高频热点！勿直译成 live broadcast bring goods ❌。",
+    "distractors": [
+      "live broadcast bring goods",
+      "direct-show carrying products",
+      "real-time video selling stuff"
+    ]
+  },
+  {
+    "id": "tp-032",
+    "cn": "首发经济",
+    "en": "the debut economy",
+    "alt": [
+      "first-store and debut economy"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Major commercial hubs are fostering the debut economy by attracting global flagship stores and product launches.",
+    "example_cn": "各大商圈正通过吸引全球首店与新品发布来培育首发经济。",
+    "pitfall": "2025–2026 政府工作报告顶流热词，标准译法为 debut economy（debut /deɪˈbjuː/ 首次亮相）。",
+    "distractors": [
+      "first-send economy",
+      "head-start market",
+      "opening-shoot business"
+    ]
+  },
+  {
+    "id": "tp-033",
+    "cn": "耐心资本",
+    "en": "patient capital",
+    "alt": [
+      "long-term capital"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Developing hard-tech startups requires patient capital willing to support long research cycles.",
+    "example_cn": "培育硬科技初创企业需要愿意陪伴漫长研发周期的耐心资本。",
+    "pitfall": "金融热词标准对应 patient capital。",
+    "distractors": [
+      "waiting money",
+      "slow-hurry funds",
+      "calm finance"
+    ]
+  },
+  {
+    "id": "tp-034",
+    "cn": "扩大内需",
+    "en": "expand domestic demand",
+    "alt": [
+      "boost domestic consumption",
+      "unlock the potential of domestic demand"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Targeted policies have been rolled out to expand domestic demand and stimulate household consumption.",
+    "example_cn": "一系列有针对性的政策已陆续出台，以扩大内需、激发居民消费活力。",
+    "pitfall": "“内需”用 domestic demand（不可数），勿写 inside need ❌。",
+    "distractors": [
+      "enlarge inside need",
+      "widen internal wants",
+      "stretch home buying"
+    ]
+  },
+  {
+    "id": "tp-035",
+    "cn": "现代化产业体系",
+    "en": "a modernized industrial system",
+    "alt": [
+      "modern industrial system"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "China is steadily advancing the development of a modernized industrial system led by innovation.",
+    "example_cn": "中国正稳步推进以创新为引领的现代化产业体系建设。",
+    "pitfall": "用 modernized industrial system。",
+    "distractors": [
+      "modernized factory group",
+      "new-era business net",
+      "updated making system"
+    ]
+  },
+  {
+    "id": "tp-036",
+    "cn": "养老服务体系",
+    "en": "elderly care service system",
+    "alt": [
+      "senior care service system"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "China is building a multi-tiered elderly care service system spanning urban communities and rural villages.",
+    "example_cn": "中国正在构建覆盖城市社区与农村乡村的多层次养老服务体系。",
+    "pitfall": "2023.12 三套全考主题！勿直译成 old people care ❌。",
+    "distractors": [
+      "old people care net",
+      "aged person serving plan",
+      "elderly feeding system"
+    ]
+  },
+  {
+    "id": "tp-037",
+    "cn": "居家与社区养老",
+    "en": "home- and community-based elderly care",
+    "alt": [
+      "home-based and community-supported eldercare"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Home- and community-based elderly care enables older adults to age comfortably in familiar neighborhoods.",
+    "example_cn": "居家与社区养老让老年人能够在熟悉的社区中安享晚年。",
+    "pitfall": "悬浮连字符 home- and community-based 是六级翻译极受阅卷青睐的高分定语结构！",
+    "distractors": [
+      "house and block old-care",
+      "at-home neighborhood nursing",
+      "living-room senior care"
+    ]
+  },
+  {
+    "id": "tp-038",
+    "cn": "社会保障体系",
+    "en": "the social security system",
+    "alt": [
+      "social safety net"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "By reforming the social security system, the government has continuously expanded coverage to benefit more seniors.",
+    "example_cn": "通过改革社会保障制度，政府逐步扩大覆盖范围，使更多老年人受益。",
+    "pitfall": "2023.12 s2 真题考点，“社保经费”用 social security funding。",
+    "distractors": [
+      "society protecting net",
+      "public guarantee plan",
+      "social insurance box"
+    ]
+  },
+  {
+    "id": "tp-039",
+    "cn": "城市更新与老旧小区改造",
+    "en": "urban renewal and renovation of old urban communities",
+    "alt": [
+      "urban regeneration and upgrading of older residential compounds"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Urban renewal and the renovation of old residential communities have markedly improved residents' living environment.",
+    "example_cn": "城市更新与老旧小区改造显著改善了居民的人居环境。",
+    "pitfall": "“改造”建筑/小区用 renovation 或 upgrading，勿用 reform ❌。",
+    "distractors": [
+      "city new-making and old-flat reform",
+      "town refreshing and aged housing change",
+      "urban rebuilding of old districts"
+    ]
+  },
+  {
+    "id": "tp-040",
+    "cn": "普惠金融",
+    "en": "inclusive finance",
+    "alt": [
+      "inclusive financial services"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Digital inclusive finance makes it far easier for small rural businesses to access micro-loans.",
+    "example_cn": "数字普惠金融使农村小微企业获得小额贷款变得容易得多。",
+    "pitfall": "inclusive 表示“人人可享、包容普惠的”。",
+    "distractors": [
+      "cheap-benefit banking",
+      "common-good money",
+      "all-favored finance"
+    ]
+  },
+  {
+    "id": "tp-041",
+    "cn": "营商环境",
+    "en": "business environment",
+    "alt": [
+      "market-oriented, law-based, and internationalized business environment"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Streamlining administrative approvals has fostered a more transparent and predictable business environment.",
+    "example_cn": "简化行政审批营造了更加透明、可预期的营商环境。",
+    "pitfall": "固定表达 business environment，前常配 optimize / foster。",
+    "distractors": [
+      "doing-trade surrounding",
+      "company-running weather",
+      "commercial atmosphere"
+    ]
+  },
+  {
+    "id": "tp-042",
+    "cn": "消费升级",
+    "en": "consumption upgrading",
+    "alt": [
+      "upgrading of consumer demand"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Consumption upgrading is shifting household spending from basic goods toward cultural tourism and wellness.",
+    "example_cn": "消费升级正推动居民支出从基本商品转向文旅与健康服务。",
+    "pitfall": "用 consumption upgrading，勿写 spending level-up ❌。",
+    "distractors": [
+      "spending level-up",
+      "buying class rising",
+      "costume upgrading"
+    ]
+  },
+  {
+    "id": "tp-043",
+    "cn": "跨境电商",
+    "en": "cross-border e-commerce",
+    "alt": [
+      "cross-border online retail"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Cross-border e-commerce has opened efficient global channels for Chinese manufacturing brands.",
+    "example_cn": "跨境电商为中国制造品牌开辟了高效的全球通道。",
+    "pitfall": "cross-border 加连字符。",
+    "distractors": [
+      "over-line online trade",
+      "across-country web shop",
+      "foreign-border e-shop"
+    ]
+  },
+  {
+    "id": "tp-044",
+    "cn": "灵活就业",
+    "en": "flexible employment",
+    "alt": [
+      "gig economy jobs"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Enhanced labor protections are being extended to delivery riders and other workers in flexible employment.",
+    "example_cn": "更完善的劳动保障正逐步覆盖外卖骑手等灵活就业群体。",
+    "pitfall": "employment 不可数。",
+    "distractors": [
+      "soft-time working",
+      "free-move jobs",
+      "changeable employments"
+    ]
+  },
+  {
+    "id": "tp-045",
+    "cn": "民营经济",
+    "en": "the private economy",
+    "alt": [
+      "the private sector"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "The private economy plays a vital role in driving technological innovation and urban employment.",
+    "example_cn": "民营经济在推动技术创新和吸纳城镇就业方面发挥着重要作用。",
+    "pitfall": "“民营企业”译为 private enterprises / private businesses，勿直译 people-run economy ❌。",
+    "distractors": [
+      "people-run economy",
+      "citizen-owned market",
+      "folk-operated business"
+    ]
+  },
+  {
+    "id": "tp-046",
+    "cn": "区域协调发展",
+    "en": "coordinated regional development",
+    "alt": [
+      "balanced regional growth"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "High-speed rail links and industrial transfer have accelerated coordinated regional development.",
+    "example_cn": "高铁联通与产业转移加速了区域协调发展。",
+    "pitfall": "coordinated 表示“协调联动的”。",
+    "distractors": [
+      "area-together growing",
+      "district harmonious rise",
+      "local united expansion"
+    ]
+  },
+  {
+    "id": "tp-047",
+    "cn": "县域经济",
+    "en": "county-level economy",
+    "alt": [
+      "county economies"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Strengthening the county-level economy helps narrow the urban-rural income gap.",
+    "example_cn": "壮大县域经济有助于缩小城乡收入差距。",
+    "pitfall": "注意 county（县）与 country（国家）拼写区别！",
+    "distractors": [
+      "country-area economy",
+      "township cash zone",
+      "village-city market"
+    ]
+  },
+  {
+    "id": "tp-048",
+    "cn": "人居环境",
+    "en": "living environment",
+    "alt": [
+      "human settlement environment",
+      "urban living environment"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Green parks and clean waterways have substantially improved the urban living environment.",
+    "example_cn": "绿色公园和洁净水系显著改善了城市人居环境。",
+    "pitfall": "2023.06 六级翻译 s3 真题核心词，简洁地道译为 living environment。",
+    "distractors": [
+      "human-stay surroundings",
+      "people-house nature",
+      "resident air place"
+    ]
+  },
+  {
+    "id": "tp-049",
+    "cn": "碳达峰与碳中和",
+    "en": "carbon peaking and carbon neutrality",
+    "alt": [
+      "dual carbon goals"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "China is steadily advancing toward its dual goals of carbon peaking and carbon neutrality.",
+    "example_cn": "中国正稳步迈向碳达峰与碳中和的双碳目标。",
+    "pitfall": "注意用 peaking（达峰）和 neutrality（中和），简称 dual carbon goals。",
+    "distractors": [
+      "carbon top and carbon zero",
+      "carbon peak-out and middle",
+      "CO2 highest and balance"
+    ]
+  },
+  {
+    "id": "tp-050",
+    "cn": "绿水青山就是金山银山",
+    "en": "lucid waters and lush mountains are invaluable assets",
+    "alt": [
+      "clear waters and green mountains are as valuable as mountains of gold and silver"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "Guided by the vision that lucid waters and lush mountains are invaluable assets, local villages have developed eco-tourism.",
+    "example_cn": "在“绿水青山就是金山银山”理念指引下，当地村庄发展起了生态旅游。",
+    "pitfall": "官方最经典优美译法：lucid waters and lush mountains are invaluable assets。",
+    "distractors": [
+      "green water blue hill are gold mountains",
+      "clean rivers and trees equal rich banks",
+      "fresh water green peaks are silver hills"
+    ]
+  },
+  {
+    "id": "tp-051",
+    "cn": "绿色低碳转型",
+    "en": "green and low-carbon transition",
+    "alt": [
+      "green, low-carbon transformation"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "Renewable energy investments are accelerating the green and low-carbon transition of heavy industry.",
+    "example_cn": "可再生能源投资正加速重工业的绿色低碳转型。",
+    "pitfall": "low-carbon 加连字符。",
+    "distractors": [
+      "green little-carbon turning",
+      "eco low-coal shift",
+      "clean few-carbon change"
+    ]
+  },
+  {
+    "id": "tp-052",
+    "cn": "新能源汽车",
+    "en": "new energy vehicles (NEVs)",
+    "alt": [
+      "electric vehicles (EVs)"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "China leads the world in both the production and sales of new energy vehicles.",
+    "example_cn": "中国在新能源汽车的产销量方面均位居世界前列。",
+    "pitfall": "官方标准缩写为 NEVs（涵盖纯电、插混等）。",
+    "distractors": [
+      "fresh power cars",
+      "clean oil autos",
+      "new force motors"
+    ]
+  },
+  {
+    "id": "tp-053",
+    "cn": "生态文明建设",
+    "en": "ecological civilization construction",
+    "alt": [
+      "promoting ecological conservation",
+      "advancing ecological progress"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "Ecological civilization construction has been integrated into every dimension of urban planning.",
+    "example_cn": "生态文明建设已融入城市规划的方方面面。",
+    "pitfall": "亦可用更为自然流畅的 advancing ecological progress / conservation。",
+    "distractors": [
+      "nature culture building",
+      "eco polite society making",
+      "biology civilization work"
+    ]
+  },
+  {
+    "id": "tp-054",
+    "cn": "生物多样性保护",
+    "en": "biodiversity conservation",
+    "alt": [
+      "protection of biodiversity"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "Establishing national parks has delivered remarkable results in biodiversity conservation.",
+    "example_cn": "建设国家公园在生物多样性保护方面取得了显著成效。",
+    "pitfall": "保护生态/自然资源优先用 conservation/conserve，高于普通 protect。",
+    "distractors": [
+      "living-things variety saving",
+      "life-kinds guarding",
+      "bio-many protection"
+    ]
+  },
+  {
+    "id": "tp-055",
+    "cn": "节约型社会",
+    "en": "a conservation-oriented society",
+    "alt": [
+      "a resource-conserving society"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "Everyone can help build a conservation-oriented society by reducing single-use plastics and food waste.",
+    "example_cn": "每个人都可以通过减少一次性塑料和食物浪费来助力建设节约型社会。",
+    "pitfall": "2025.12 六级翻译 s3 核心考点！连字符定语 conservation-oriented 极其加分。",
+    "distractors": [
+      "a saving-type society",
+      "an economic-style community",
+      "a frugal-form world"
+    ]
+  },
+  {
+    "id": "tp-056",
+    "cn": "“光盘行动”",
+    "en": "the Clean Plate Campaign",
+    "alt": [
+      "Clear Your Plate campaign"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "The Clean Plate Campaign has raised public awareness of cherishing food and curbing dining waste.",
+    "example_cn": "“光盘行动”提高了公众珍惜粮食、遏制餐饮浪费的意识。",
+    "pitfall": "2025.12 六级翻译 s3 真题热词！切勿把“光盘”错译成 CD / optical disc ❌。",
+    "distractors": [
+      "the Empty CD Action",
+      "Light Dish Movement",
+      "Zero Bowl Activity"
+    ]
+  },
+  {
+    "id": "tp-057",
+    "cn": "人与自然和谐共生",
+    "en": "harmonious coexistence between humanity and nature",
+    "alt": [
+      "harmony between humanity and nature"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "Chinese modernization emphasizes harmonious coexistence between humanity and nature.",
+    "example_cn": "中国式现代化强调人与自然和谐共生。",
+    "pitfall": "coexistence 表示“共存共生”，不可数。",
+    "distractors": [
+      "peaceful living together of man and sky",
+      "friendly co-life of people and trees",
+      "smooth matching of humans and earth"
+    ]
+  },
+  {
+    "id": "tp-058",
+    "cn": "可再生能源",
+    "en": "renewable energy",
+    "alt": [
+      "clean energy"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "Wind and solar power account for an expanding share of China's renewable energy capacity.",
+    "example_cn": "风电和光伏在中国可再生能源装机容量中所占份额不断扩大。",
+    "pitfall": "energy 表“能源”通常不可数，表“多种能源来源”可用 renewable energy sources。",
+    "distractors": [
+      "reborn power",
+      "re-growing energies",
+      "again-new fuel"
+    ]
+  },
+  {
+    "id": "tp-059",
+    "cn": "南水北调工程",
+    "en": "the South-to-North Water Diversion Project",
+    "alt": [
+      "South-North Water Transfer Project"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 3,
+    "example_en": "The South-to-North Water Diversion Project has greatly alleviated chronic water shortages in northern cities.",
+    "example_cn": "南水北调工程极大缓解了北方城市的长期缺水问题。",
+    "pitfall": "2025.06 六级翻译 s3 真题专有名词，首字母大写前加 the。",
+    "distractors": [
+      "South-to-North Water Moving Work",
+      "Southern Water Northern Sending Plan",
+      "Water Running North Project"
+    ]
+  },
+  {
+    "id": "tp-060",
+    "cn": "防沙治沙 / 荒漠化治理",
+    "en": "desertification control",
+    "alt": [
+      "sand prevention and control",
+      "combating desertification"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 2,
+    "example_en": "Decades of reforestation and desertification control have turned vast barren dunes into green belts.",
+    "example_cn": "数十年的植树造林与防沙治沙将广袤荒漠变成了绿洲。",
+    "pitfall": "注意 desert（沙漠）与 dessert（甜点）拼写区别！",
+    "distractors": [
+      "dessert-making control",
+      "sand-stopping cure",
+      "dry-land fixing"
+    ]
+  },
+  {
+    "id": "tp-061",
+    "cn": "水土流失",
+    "en": "soil erosion",
+    "alt": [
+      "water and soil loss"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 2,
+    "example_en": "Terraced farming and vegetation restoration have effectively curbed soil erosion on the Loess Plateau.",
+    "example_cn": "梯田耕作和植被恢复有效遏制了黄土高原的水土流失。",
+    "pitfall": "2022.12 翻译考点，切勿错译为 water and dirt lose ❌。",
+    "distractors": [
+      "water and dirt lose",
+      "mud running away",
+      "earth and river missing"
+    ]
+  },
+  {
+    "id": "tp-062",
+    "cn": "循环经济",
+    "en": "the circular economy",
+    "alt": [
+      "recycling-based economy"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 2,
+    "example_en": "Battery recycling networks are an essential link in developing a circular economy for electric vehicles.",
+    "example_cn": "动力电池回收网络是发展新能源汽车循环经济的关键环节。",
+    "pitfall": "标准术语为 circular economy，勿写 round economy ❌。",
+    "distractors": [
+      "round economy",
+      "loop-turn market",
+      "circle business"
+    ]
+  },
+  {
+    "id": "tp-063",
+    "cn": "垃圾分类",
+    "en": "waste sorting",
+    "alt": [
+      "garbage classification",
+      "waste separation"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 2,
+    "example_en": "Smart recycling bins and community guidance have made waste sorting part of daily urban routines.",
+    "example_cn": "智能回收箱和社区引导让垃圾分类成为城市日常习惯。",
+    "pitfall": "英美地道常用 waste sorting / recycling。",
+    "distractors": [
+      "rubbish grouping",
+      "trash dividing class",
+      "litter cutting"
+    ]
+  },
+  {
+    "id": "tp-064",
+    "cn": "节能减排",
+    "en": "energy conservation and emissions reduction",
+    "alt": [
+      "saving energy and cutting carbon emissions"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 2,
+    "example_en": "Public transport electrification contributes significantly to energy conservation and emissions reduction.",
+    "example_cn": "公共交通电动化为节能减排作出了重要贡献。",
+    "pitfall": "气体排放常用复数 emissions。",
+    "distractors": [
+      "power keeping and gas dropping",
+      "fuel saving and smoke cutting",
+      "energy holding and air lowering"
+    ]
+  },
+  {
+    "id": "tp-065",
+    "cn": "中华民族伟大复兴",
+    "en": "the great rejuvenation of the Chinese nation",
+    "alt": [
+      "national rejuvenation"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Young generations are seizing historic opportunities to contribute to the great rejuvenation of the Chinese nation.",
+    "example_cn": "年轻一代正抓住历史机遇，为中华民族伟大复兴贡献力量。",
+    "pitfall": "官方权威固定表达：the great rejuvenation of the Chinese nation（必须加 the！）。",
+    "distractors": [
+      "big comeback of China people",
+      "great rebirth of Chinese race",
+      "grand rise-again of China"
+    ]
+  },
+  {
+    "id": "tp-066",
+    "cn": "中国式现代化",
+    "en": "Chinese modernization",
+    "alt": [
+      "China's path to modernization"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Chinese modernization pursues material abundance alongside cultural enrichment and ecological harmony.",
+    "example_cn": "中国式现代化追求物质富足与精神富有、生态和谐相统一。",
+    "pitfall": "二十大以来官方标准精炼译法即为 Chinese modernization，无需冗长写成 Chinese-style modernizing ❌。",
+    "distractors": [
+      "Chinese-style modernizing",
+      "China-type new-age way",
+      "Sino-pattern updating"
+    ]
+  },
+  {
+    "id": "tp-067",
+    "cn": "文化自信",
+    "en": "cultural confidence",
+    "alt": [
+      "confidence in Chinese culture"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "A deep understanding of traditional Chinese culture helps students cultivate lasting cultural confidence.",
+    "example_cn": "深入理解中国传统文化有助于学生培养持久的文化自信。",
+    "pitfall": "2026.06 六级写作 s1 首句原词！",
+    "distractors": [
+      "culture self-believe",
+      "tradition proudness",
+      "cultural self-trust"
+    ]
+  },
+  {
+    "id": "tp-068",
+    "cn": "人类命运共同体",
+    "en": "a community with a shared future for mankind",
+    "alt": [
+      "a community with a shared future for humanity"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "China remains committed to building a community with a shared future for mankind through open cooperation.",
+    "example_cn": "中国始终致力于通过开放合作推动构建人类命运共同体。",
+    "pitfall": "官方固定表达：a community with a shared future for mankind/humanity，勿译为 human fate group ❌。",
+    "distractors": [
+      "human fate group",
+      "mankind destiny union",
+      "world same-luck community"
+    ]
+  },
+  {
+    "id": "tp-069",
+    "cn": "“一带一路”倡议",
+    "en": "the Belt and Road Initiative (BRI)",
+    "alt": [
+      "Belt and Road cooperation"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Under the Belt and Road Initiative, infrastructure connectivity has spurred trade across participating countries.",
+    "example_cn": "在“一带一路”倡议下，基础设施互联互通促进了共建国家间的贸易往来。",
+    "pitfall": "官方规定译为 Initiative（倡议），切勿译成 Strategy（战略）❌。",
+    "distractors": [
+      "One Strip One Way Strategy",
+      "Belt and Street Plan",
+      "Band and Road Policy"
+    ]
+  },
+  {
+    "id": "tp-070",
+    "cn": "非物质文化遗产",
+    "en": "intangible cultural heritage",
+    "alt": [
+      "intangible heritage"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Short videos and creative crafts are bringing China's intangible cultural heritage closer to young audiences.",
+    "example_cn": "短视频与文创工艺正让中国的非物质文化遗产更贴近年轻受众。",
+    "pitfall": "intangible（无形的/非物质的）与 heritage（不可数）均为高频必背拼写。",
+    "distractors": [
+      "non-material culture legacy",
+      "no-object history asset",
+      "unseen tradition heritages"
+    ]
+  },
+  {
+    "id": "tp-071",
+    "cn": "国潮 / 中国风",
+    "en": "China-chic (Guochao)",
+    "alt": [
+      "Chinese-style trends",
+      "Guochao fashion"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Blending traditional aesthetics with modern design, China-chic products enjoy immense popularity among Gen Z consumers.",
+    "example_cn": "融合传统美学与现代设计的国潮产品深受 Z 世代消费者青睐。",
+    "pitfall": "2026.12 六级翻译最新热点！权威译法 China-chic 或音译加注 Guochao (China-chic)。",
+    "distractors": [
+      "country wave",
+      "national tide goods",
+      "state fashion flow"
+    ]
+  },
+  {
+    "id": "tp-072",
+    "cn": "创造性转化与创新性发展",
+    "en": "creative transformation and innovative development",
+    "alt": [
+      "creative adaptation and innovative growth"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 2,
+    "example_en": "Museums are embracing digital exhibitions to promote the creative transformation and innovative development of fine traditional culture.",
+    "example_cn": "博物馆正借助数字展览推动中华优秀传统文化的创造性转化与创新性发展。",
+    "pitfall": "注意对应：创造性转化 creative transformation，创新性发展 innovative development。",
+    "distractors": [
+      "creating change and new growing",
+      "making turn and fresh progress",
+      "inventive switch and update"
+    ]
+  },
+  {
+    "id": "tp-073",
+    "cn": "高水平对外开放",
+    "en": "high-level opening-up",
+    "alt": [
+      "high-standard opening up"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Expanding visa-free policies demonstrates China's firm commitment to high-level opening-up.",
+    "example_cn": "扩大免签政策彰显了中国推进高水平对外开放的坚定决心。",
+    "pitfall": "opening-up 为中国时政英文固定名词短语。",
+    "distractors": [
+      "tall-level outside opening",
+      "high-grade foreign open",
+      "top-standard door opening"
+    ]
+  },
+  {
+    "id": "tp-074",
+    "cn": "粤港澳大湾区",
+    "en": "the Guangdong-Hong Kong-Macao Greater Bay Area",
+    "alt": [
+      "the Greater Bay Area (GBA)"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "The Guangdong-Hong Kong-Macao Greater Bay Area has emerged as a world-class hub for finance and innovation.",
+    "example_cn": "粤港澳大湾区已崛起为世界级的金融与科技创新枢纽。",
+    "pitfall": "2025.06 六级翻译 s2 真题专有名词，注意连字符与定冠词 the。",
+    "distractors": [
+      "Yue-Gang-Ao Big Bay Zone",
+      "Guangdong-HK-Macao Large Gulf",
+      "South China Bay District"
+    ]
+  },
+  {
+    "id": "tp-075",
+    "cn": "文明交流互鉴",
+    "en": "exchanges and mutual learning among civilizations",
+    "alt": [
+      "inter-civilizational exchange and mutual learning"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Silk Road trade historically served as a vital bridge for exchanges and mutual learning among civilizations.",
+    "example_cn": "丝绸之路贸易在历史上发挥了文明交流互鉴重要桥梁的作用。",
+    "pitfall": "“互鉴”地道译为 mutual learning，勿直译成 mirror each other ❌。",
+    "distractors": [
+      "culture swapping and mirroring",
+      "civilizations talking and copying",
+      "mutual watching of cultures"
+    ]
+  },
+  {
+    "id": "tp-076",
+    "cn": "讲好中国故事",
+    "en": "tell China's stories well",
+    "alt": [
+      "share China's stories convincingly with the world"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Chinese games, films, and online literature are finding fresh ways to tell China's stories well to global audiences.",
+    "example_cn": "中国游戏、影视与网络文学正以崭新方式向全球受众讲好中国故事。",
+    "pitfall": "动词用 tell / share，勿写成 say China's stories ❌。",
+    "distractors": [
+      "say China's stories nicely",
+      "speak good China tales",
+      "talk Chinese stories well"
+    ]
+  },
+  {
+    "id": "tp-077",
+    "cn": "中国文化产品出海",
+    "en": "the global expansion of Chinese cultural products",
+    "alt": [
+      "Chinese cultural products going global"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "In recent years, the global expansion of Chinese cultural products has won millions of overseas fans.",
+    "example_cn": "近年来，中国文化产品出海赢得了数以百万计的海外粉丝。",
+    "pitfall": "2023.06 六级翻译 s1 真题！“出海”译为 go global / expand overseas，切勿直译 go to the sea ❌。",
+    "distractors": [
+      "Chinese culture goods going to sea",
+      "China art sailing ocean",
+      "cultural items swimming abroad"
+    ]
+  },
+  {
+    "id": "tp-078",
+    "cn": "改革开放",
+    "en": "reform and opening-up",
+    "alt": [
+      "the reform and opening-up policy"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Since the reform and opening-up, China has achieved remarkable economic growth and social transformation.",
+    "example_cn": "改革开放以来，中国实现了举世瞩目的经济增长与社会转型。",
+    "pitfall": "since the reform and opening-up 是现在完成时的最强触发标志！",
+    "distractors": [
+      "change and open-door",
+      "reforming and opening outside",
+      "innovation and open policy"
+    ]
+  },
+  {
+    "id": "tp-079",
+    "cn": "互利共赢",
+    "en": "mutually beneficial and win-win",
+    "alt": [
+      "win-win cooperation"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "China champions mutually beneficial and win-win cooperation in international trade and climate governance.",
+    "example_cn": "中国在国际贸易和气候治理中倡导互利共赢的合作。",
+    "pitfall": "避坑网盘旧词书错印：严禁写成 all-win ❌，必须写 win-win ✅。",
+    "distractors": [
+      "all-win cooperation",
+      "both-benefit together-win",
+      "each-good double-gain"
+    ]
+  },
+  {
+    "id": "tp-080",
+    "cn": "科教兴国战略",
+    "en": "the strategy of invigorating China through science and education",
+    "alt": [
+      "rejuvenating the country through science and education"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 2,
+    "example_en": "Implementing the strategy of invigorating China through science and education strengthens long-term innovation capacity.",
+    "example_cn": "深入实施科教兴国战略增强了国家长期创新能力。",
+    "pitfall": "“兴国”用 invigorate / rejuvenate the country。",
+    "distractors": [
+      "plan of rising China by tech books",
+      "policy of exciting nation with school",
+      "tech-study strong country plan"
+    ]
+  },
+  {
+    "id": "tp-081",
+    "cn": "尊老爱幼",
+    "en": "respecting the elderly and caring for the young",
+    "alt": [
+      "honoring the aged and cherishing the young"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Respecting the elderly and caring for the young has long been cherished as a traditional virtue of the Chinese nation.",
+    "example_cn": "尊老爱幼历来被珍视为中华民族的传统美德。",
+    "pitfall": "2025.12 六级翻译 s1 真题核心词！the elderly 表“老年人”一类人。",
+    "distractors": [
+      "honoring old men and loving kids",
+      "respecting aged people and liking babies",
+      "bowing to seniors and petting youth"
+    ]
+  },
+  {
+    "id": "tp-082",
+    "cn": "自强不息",
+    "en": "relentless self-improvement",
+    "alt": [
+      "striving unceasingly for self-improvement",
+      "self-reliance and perseverance"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "The spirit of relentless self-improvement inspires Chinese scientists to overcome major technical barriers.",
+    "example_cn": "自强不息的精神激励着中国科研人员攻克重大技术难关。",
+    "pitfall": "2025.12 六级翻译 s2 真题核心精神词。",
+    "distractors": [
+      "never-stop self-strong",
+      "no-rest own-power",
+      "always-strong self-making"
+    ]
+  },
+  {
+    "id": "tp-083",
+    "cn": "和而不同",
+    "en": "harmony without uniformity",
+    "alt": [
+      "harmony in diversity"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 2,
+    "example_en": "The traditional wisdom of harmony without uniformity offers valuable insights for global cultural dialogue.",
+    "example_cn": "“和而不同”的传统智慧为全球文化对话提供了宝贵启迪。",
+    "pitfall": "极简雅致四词表达：harmony without uniformity / harmony in diversity。",
+    "distractors": [
+      "peace but not same",
+      "harmony yet strange",
+      "together while unlike"
+    ]
+  },
+  {
+    "id": "tp-084",
+    "cn": "健康中国",
+    "en": "Healthy China",
+    "alt": [
+      "the Healthy China initiative"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 2,
+    "example_en": "Public fitness parks and preventive medical check-ups are key pillars of the Healthy China initiative.",
+    "example_cn": "全民健身公园和预防性体检是“健康中国”行动的重要支柱。",
+    "pitfall": "专有国家战略名称首字母大写 Healthy China。",
+    "distractors": [
+      "Health China Plan",
+      "Strong-Body China",
+      "Medical China Strategy"
+    ]
+  },
+  {
+    "id": "tp-085",
+    "cn": "基础设施建设",
+    "en": "infrastructure construction",
+    "alt": [
+      "infrastructure development"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 3,
+    "example_en": "Sustained investment in transportation infrastructure has shortened travel times across western China.",
+    "example_cn": "对交通基础设施的持续投入缩短了中国西部地区的出行时间。",
+    "pitfall": "六级翻译高频失分雷区：infrastructure 绝对不可数，严禁写成 infrastructures ❌！",
+    "distractors": [
+      "infrastructures building",
+      "base-facility making",
+      "ground-structure constructions"
+    ]
+  },
+  {
+    "id": "tp-086",
+    "cn": "港珠澳大桥",
+    "en": "the Hong Kong-Zhuhai-Macao Bridge",
+    "alt": [
+      "HKZM Bridge"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 3,
+    "example_en": "Spanning 55 kilometers, the Hong Kong-Zhuhai-Macao Bridge is the world's longest sea-crossing bridge-tunnel system.",
+    "example_cn": "全长 55 公里的港珠澳大桥是世界上最长的跨海桥隧工程。",
+    "pitfall": "2020.12 六级翻译 s2 真题，前必加 the，注意连字符。",
+    "distractors": [
+      "Gang-Zhu-Ao Sea Bridge",
+      "Hong Kong Zhuhai Macao Overpass",
+      "South Pearl Great Bridge"
+    ]
+  },
+  {
+    "id": "tp-087",
+    "cn": "青藏铁路",
+    "en": "the Qinghai-Tibet Railway",
+    "alt": [
+      "Qinghai-Xizang Railway"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 3,
+    "example_en": "The Qinghai-Tibet Railway is the highest-altitude plateau railway in the world.",
+    "example_cn": "青藏铁路是世界上海拔最高的高原铁路。",
+    "pitfall": "2020.12 s1 真题，“青藏高原”译为 the Qinghai-Tibet Plateau，勿漏 Qinghai ❌。",
+    "distractors": [
+      "Tibet Train Road",
+      "Qing-Zang Iron Track",
+      "Green-Tibet Rail Line"
+    ]
+  },
+  {
+    "id": "tp-088",
+    "cn": "洋山自动化深水港",
+    "en": "the automated Yangshan Deep-Water Port",
+    "alt": [
+      "Yangshan Automated Deep-Water Port"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 2,
+    "example_en": "The automated Yangshan Deep-Water Port operates continuously around the clock with high efficiency.",
+    "example_cn": "洋山自动化深水港 24 小时不间断高效运转。",
+    "pitfall": "2024.12 六级翻译 s2 真题！deep-water 加连字符。",
+    "distractors": [
+      "Yangshan Auto Deep-Sea Dock",
+      "Yangshan Self-Run Water Station",
+      "Yangshan Machine Harbor"
+    ]
+  },
+  {
+    "id": "tp-089",
+    "cn": "高速铁路网",
+    "en": "high-speed rail network",
+    "alt": [
+      "high-speed railway network"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 3,
+    "example_en": "China boasts the world's largest and most technologically advanced high-speed rail network.",
+    "example_cn": "中国拥有世界上规模最大、技术最先进的高速铁路网。",
+    "pitfall": "high-speed 加连字符，动词可用高分词 boast 替代 have。",
+    "distractors": [
+      "fast-train web",
+      "quick-iron road net",
+      "high-velocity rail webs"
+    ]
+  },
+  {
+    "id": "tp-090",
+    "cn": "现代物流网络",
+    "en": "modern logistics networks",
+    "alt": [
+      "modern logistics system"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 3,
+    "example_en": "As modern logistics networks extend into remote villages, fresh farm produce reaches urban tables within hours.",
+    "example_cn": "随着现代物流网络向偏远乡村延伸，新鲜农产品数小时内便能登上城市餐桌。",
+    "pitfall": "logistics（物流）本身带 s，不可漏掉写成 logistic network ❌。",
+    "distractors": [
+      "modern goods-moving net",
+      "new delivery webs",
+      "present logistic lines"
+    ]
+  },
+  {
+    "id": "tp-091",
+    "cn": "跨海大桥",
+    "en": "sea-crossing bridge",
+    "alt": [
+      "cross-sea bridge"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 2,
+    "example_en": "Engineers overcame complex marine conditions to construct the 55-kilometer-long sea-crossing bridge.",
+    "example_cn": "工程师克服复杂海洋条件，建成了这座全长 55 公里的跨海大桥。",
+    "pitfall": "前置连字符复合定语中单位用单数：a 55-kilometer-long bridge（勿加 -s ❌）。",
+    "distractors": [
+      "over-ocean big bridge",
+      "passing-sea bridge",
+      "55-kilometers-long bridge"
+    ]
+  },
+  {
+    "id": "tp-092",
+    "cn": "综合立体交通网",
+    "en": "integrated multi-dimensional transportation network",
+    "alt": [
+      "comprehensive transportation network"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 2,
+    "example_en": "China's integrated transportation network links railways, highways, waterways, and civil aviation seamlessly.",
+    "example_cn": "中国综合立体交通网将铁路、公路、水运与民航无缝衔接。",
+    "pitfall": "交通网优先用 transportation network 而非 traffic network ❌。",
+    "distractors": [
+      "mixed 3D traffic web",
+      "all-round car-train net",
+      "total stereo traffic lines"
+    ]
+  },
+  {
+    "id": "tp-093",
+    "cn": "电子健康档案",
+    "en": "electronic health records (EHRs)",
+    "alt": [
+      "digital health records"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 3,
+    "example_en": "Sharing electronic health records across hospitals significantly reduces unnecessary repeated examinations.",
+    "example_cn": "跨医院共享电子健康档案显著减少了不必要的重复检查。",
+    "pitfall": "2026.06 六级翻译 s1 真题热词！",
+    "distractors": [
+      "electric body files",
+      "computer medical diaries",
+      "online hospital papers"
+    ]
+  },
+  {
+    "id": "tp-094",
+    "cn": "公铁两用桥",
+    "en": "rail-road dual-use bridge",
+    "alt": [
+      "road-rail bridge"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 2,
+    "example_en": "The Nanjing Yangtze River Bridge was the first major rail-road dual-use bridge independently designed by China.",
+    "example_cn": "南京长江大桥是中国首座自主设计建造的大型公铁两用桥。",
+    "pitfall": "2022.06 六级翻译 s2 真题亮点词！",
+    "distractors": [
+      "bus-train double bridge",
+      "car-and-iron two-use bridge",
+      "public-rail shared bridge"
+    ]
+  },
+  {
+    "id": "tp-095",
+    "cn": "智慧港口",
+    "en": "smart ports",
+    "alt": [
+      "intelligent automated ports"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 2,
+    "example_en": "Unmanned cranes and 5G scheduling systems have turned coastal hubs into world-class smart ports.",
+    "example_cn": "无人桥吊与 5G 调度系统已将沿海枢纽打造成为世界级智慧港口。",
+    "pitfall": "port 指大型贸易港口，harbor 侧重天然避风港湾。",
+    "distractors": [
+      "clever ship docks",
+      "wise sea stations",
+      "bright boat stops"
+    ]
+  },
+  {
+    "id": "tp-096",
+    "cn": "城乡融合发展",
+    "en": "integrated urban-rural development",
+    "alt": [
+      "urban-rural integration"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 2,
+    "example_en": "Equal access to public education and healthcare is central to integrated urban-rural development.",
+    "example_cn": "教育与医疗等公共服务均等化是城乡融合发展的核心。",
+    "pitfall": "urban-rural 加连字符。",
+    "distractors": [
+      "city-village mixing growth",
+      "town-farm melting rise",
+      "urban and country combining"
+    ]
+  },
+  {
+    "id": "tp-097",
+    "cn": "注入新动能 / 新活力",
+    "en": "inject fresh impetus into",
+    "alt": [
+      "infuse unprecedented momentum into",
+      "inject vitality into"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Digital innovation has injected fresh impetus into the upgrading of traditional manufacturing.",
+    "example_cn": "数字创新为传统制造业转型升级注入了新动能。",
+    "pitfall": "2026.06 翻译压轴升华神器，搭配介词 into。",
+    "distractors": [
+      "pour new energy to",
+      "put fresh power inside",
+      "give new moving force for"
+    ]
+  },
+  {
+    "id": "tp-098",
+    "cn": "消除信息壁垒",
+    "en": "remove information barriers",
+    "alt": [
+      "eliminate information barriers",
+      "bridge the information gap"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "E-commerce platforms help remove information barriers between rural producers and city buyers.",
+    "example_cn": "电商平台有助于消除农村生产者与城市买家之间的信息壁垒。",
+    "pitfall": "2026.06 s2 实考避坑：切勿直译成 break information wall ❌。",
+    "distractors": [
+      "break information wall",
+      "cancel message fences",
+      "delete news blocks"
+    ]
+  },
+  {
+    "id": "tp-099",
+    "cn": "极大地方便了……",
+    "en": "greatly facilitate ...",
+    "alt": [
+      "make it much easier for sb. to do ..."
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Online medical consultation platforms have greatly facilitated patients' access to medical care.",
+    "example_cn": "线上医疗咨询平台极大地方便了患者就诊。",
+    "pitfall": "超级避坑：convenient 是形容词不可作动词！严禁写 convenient patients ❌，直接用及物动词 facilitate ✅。",
+    "distractors": [
+      "greatly convenient patients",
+      "largely easy people to see doctors",
+      "hugely comfortable patients"
+    ]
+  },
+  {
+    "id": "tp-100",
+    "cn": "满足多样化需求",
+    "en": "cater to diverse needs",
+    "alt": [
+      "meet / satisfy diverse requirements"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Modern elderly care services are increasingly capable of catering to diverse individual needs.",
+    "example_cn": "现代养老服务正越来越有能力满足多样化的个人需求。",
+    "pitfall": "cater to 是高分升级动词，注意 to 为介词。",
+    "distractors": [
+      "fill many-kind wants",
+      "full various demands",
+      "answer colorful needs"
+    ]
+  },
+  {
+    "id": "tp-101",
+    "cn": "提高诊断准确率",
+    "en": "improve diagnostic accuracy",
+    "alt": [
+      "enhance diagnostic accuracy"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "AI-assisted tools enable doctors to detect early signs and significantly improve diagnostic accuracy.",
+    "example_cn": "人工智能辅助工具使医生能够发现早期迹象并显著提高诊断准确率。",
+    "pitfall": "2026.06 s1 高频雷区：修饰 accuracy 必须用形容词 diagnostic，勿写 diagnosis accuracy ❌。",
+    "distractors": [
+      "raise diagnosis accuracy",
+      "lift judging right-rate",
+      "higher medical exactness"
+    ]
+  },
+  {
+    "id": "tp-102",
+    "cn": "价格实惠的",
+    "en": "affordable",
+    "alt": [
+      "reasonably priced",
+      "at a low price"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Community senior canteens offer nutritious and affordable meals to elderly residents.",
+    "example_cn": "社区长者食堂为老年居民提供营养且价格实惠的餐食。",
+    "pitfall": "2023.12 s3 避坑：price 只能 high/low，严禁写 cheap price ❌！",
+    "distractors": [
+      "cheap price",
+      "low-money cost",
+      "inexpensive priced"
+    ]
+  },
+  {
+    "id": "tp-103",
+    "cn": "行动不便的",
+    "en": "with limited mobility",
+    "alt": [
+      "physically challenged",
+      "having mobility difficulties"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Door-to-door nursing services provide timely support for older adults with limited mobility.",
+    "example_cn": "上门护理服务为行动不便的老年人提供及时支持。",
+    "pitfall": "2023.12 s3 实考避坑：切勿中式直译 action not convenient ❌！",
+    "distractors": [
+      "action not convenient",
+      "walking un-easy",
+      "movement uncomfortable"
+    ]
+  },
+  {
+    "id": "tp-104",
+    "cn": "24 小时不间断运行",
+    "en": "operate continuously around the clock",
+    "alt": [
+      "run non-stop 24 hours a day"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Automated terminals at Yangshan Port operate continuously around the clock regardless of weather.",
+    "example_cn": "洋山港自动化码头不受天气影响，24 小时不间断运转。",
+    "pitfall": "2024.12 s2 高分表达 around the clock（日夜不停），秒杀 24 hours non-stop working ❌。",
+    "distractors": [
+      "24 hours non-stop working",
+      "all-day no-break moving",
+      "round-watch running"
+    ]
+  },
+  {
+    "id": "tp-105",
+    "cn": "提高生活水平",
+    "en": "improve living standards",
+    "alt": [
+      "enhance the quality of life",
+      "raise living standards"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Sustained rural growth has steadily improved living standards for hundreds of millions of villagers.",
+    "example_cn": "乡村持续发展稳步提高了亿万村民的生活水平。",
+    "pitfall": "living standards 用复数，切勿中式直译 raise living level ❌。",
+    "distractors": [
+      "raise living level",
+      "lift life height",
+      "upgrade live grade"
+    ]
+  },
+  {
+    "id": "tp-106",
+    "cn": "拓宽销售渠道",
+    "en": "broaden sales channels",
+    "alt": [
+      "expand marketing channels"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Live-streaming commerce has greatly broadened sales channels for distinctive local specialties.",
+    "example_cn": "直播电商极大拓宽了地方特色产品的销售渠道。",
+    "pitfall": "sales channels 两者均习惯用复数。",
+    "distractors": [
+      "widen selling roads",
+      "stretch buy-sell paths",
+      "open sale pipes"
+    ]
+  },
+  {
+    "id": "tp-107",
+    "cn": "见证了蓬勃发展",
+    "en": "has witnessed vigorous prosperity",
+    "alt": [
+      "has experienced rapid and vibrant growth"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Over the past decade, China's new energy sector has witnessed vigorous prosperity.",
+    "example_cn": "过去十年间，中国新能源行业见证了蓬勃发展。",
+    "pitfall": "无灵主语 + has witnessed 是六级翻译冲高分王牌句式。",
+    "distractors": [
+      "has looked strong growing",
+      "saw lively developing",
+      "watched rich booming"
+    ]
+  },
+  {
+    "id": "tp-108",
+    "cn": "在科技进步的推动下",
+    "en": "driven by scientific and technological advances",
+    "alt": [
+      "propelled by sci-tech progress"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Driven by scientific and technological advances, China's healthcare system has achieved accelerated development.",
+    "example_cn": "在科技进步的推动下，中国医疗事业实现了加速发展。",
+    "pitfall": "过去分词短语放句首作状语，紧接逗号引出主句，切勿加 so ❌。",
+    "distractors": [
+      "driving by tech progress",
+      "under pushing of science",
+      "pushed by tech, so it grew"
+    ]
+  },
+  {
+    "id": "tp-109",
+    "cn": "解决缺水问题",
+    "en": "address water shortage",
+    "alt": [
+      "alleviate water scarcity"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Major water diversion projects have been built to address water shortage in northern regions.",
+    "example_cn": "多项重大调水工程的修建旨在解决北方地区的缺水问题。",
+    "pitfall": "2025.06 s3 特别避坑：shortage 已含“问题”义，不可叠加写成 address water shortage problem ❌！",
+    "distractors": [
+      "address water shortage problem",
+      "solve lack-water question",
+      "fix no-water issue problem"
+    ]
+  },
+  {
+    "id": "tp-110",
+    "cn": "为……做出巨大贡献",
+    "en": "make great contributions to (doing) sth.",
+    "alt": [
+      "contribute substantially to"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "China's green energy industry has made great contributions to tackling global climate change.",
+    "example_cn": "中国绿色能源产业为应对全球气候变化作出了巨大贡献。",
+    "pitfall": "必须用 make（勿写 do contributions ❌），且 to 为介词后接名词或 V-ing！",
+    "distractors": [
+      "do big contributions for",
+      "make huge contribution to do",
+      "give great devote for"
+    ]
+  },
+  {
+    "id": "tp-111",
+    "cn": "享有……美誉 / 深受喜爱",
+    "en": "enjoy the reputation of / enjoy immense popularity among",
+    "alt": [
+      "be hailed as / be deeply cherished by"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Traditional Chinese tea culture enjoys immense popularity both at home and abroad.",
+    "example_cn": "中国传统茶文化深受国内外民众喜爱。",
+    "pitfall": "“国内外”固定搭配 at home and abroad（不加 the）。",
+    "distractors": [
+      "have the good name of",
+      "deeply welcome by people",
+      "enjoy famousness in home and foreign"
+    ]
+  },
+  {
+    "id": "tp-112",
+    "cn": "秉持节俭的生活方式",
+    "en": "adhere to a frugal lifestyle",
+    "alt": [
+      "uphold the virtue of frugality"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Adhering to a frugal lifestyle does not mean lowering living standards, but avoiding needless waste.",
+    "example_cn": "秉持节俭的生活方式并不意味着降低生活水平，而是避免无谓浪费。",
+    "pitfall": "2025.12 s3 避坑：节俭用 frugal / economical，切勿错用 economic（经济的）❌！",
+    "distractors": [
+      "keep an economic lifestyle",
+      "stick to cheap living way",
+      "hold money-saving life"
+    ]
+  },
+  {
+    "id": "tp-113",
+    "cn": "位于 / 坐落于（非谓语高分句首）",
+    "en": "located in / situated at",
+    "alt": [
+      "nestled in"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Located in southwestern China, the Yunnan-Guizhou Plateau boasts stunning karst landscapes.",
+    "example_cn": "坐落于中国西南部，云贵高原拥有壮丽的喀斯特地貌。",
+    "pitfall": "句首分词必须用过去分词 Located in...，严禁写成 Locating in... ❌！",
+    "distractors": [
+      "Locating in southwest China",
+      "Sitting inside China",
+      "Placed at the southwest"
+    ]
+  },
+  {
+    "id": "tp-114",
+    "cn": "历史悠久 / 追溯至……",
+    "en": "boast a long history dating back to ...",
+    "alt": [
+      "have a time-honored history"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Chinese seal carving boasts a long history dating back more than two thousand years.",
+    "example_cn": "中国篆刻艺术历史悠久，可追溯至两千多年前。",
+    "pitfall": "history 加定语修饰时必加不定冠词 a（a long history）；dating back to 绝不用被动 dated ❌。",
+    "distractors": [
+      "have long history dated back to",
+      "own old history back from",
+      "boast the long histories"
+    ]
+  },
+  {
+    "id": "tp-115",
+    "cn": "在……共同努力下",
+    "en": "with the joint efforts of",
+    "alt": [
+      "through the concerted efforts of"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "With the joint efforts of the government and social organizations, older adults will enjoy a happier life.",
+    "example_cn": "在政府和社会团体的共同努力下，老年人将生活得更加幸福。",
+    "pitfall": "efforts 必须用复数，介词用 with 或 through。",
+    "distractors": [
+      "under the together effort of",
+      "in the common hard-work of",
+      "with joint harding of"
+    ]
+  },
+  {
+    "id": "tp-116",
+    "cn": "取得历史性突破",
+    "en": "make historic breakthroughs in",
+    "alt": [
+      "achieve landmark breakthroughs"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 3,
+    "example_en": "Chinese researchers have made historic breakthroughs in deep-sea exploration and space breeding.",
+    "example_cn": "中国科研人员在深海探测与太空育种领域取得了历史性突破。",
+    "pitfall": "辨析：historic（具有历史意义的）vs historical（历史上的/史料的），且勿写 do breakthroughs ❌。",
+    "distractors": [
+      "do historical breakings",
+      "get history-making breaks",
+      "make history broken"
+    ]
+  },
+  {
+    "id": "tp-117",
+    "cn": "人口众多",
+    "en": "have a large population",
+    "alt": [
+      "boast a sizable population"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 2,
+    "example_en": "With a large population and diverse dialects, China has made steady progress in promoting Mandarin.",
+    "example_cn": "中国人口众多、方言多样，在推广普通话方面取得了稳步进展。",
+    "pitfall": "形容人口多少只能用 large / small，严禁写 many population ❌。",
+    "distractors": [
+      "have many population",
+      "own much people number",
+      "hold crowded populations"
+    ]
+  },
+  {
+    "id": "tp-118",
+    "cn": "吸引众多国内外游客",
+    "en": "attracting large numbers of domestic and foreign tourists",
+    "alt": [
+      "drawing visitors from home and abroad"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 2,
+    "example_en": "The ancient town preserves Ming and Qing architecture, attracting large numbers of domestic and foreign tourists.",
+    "example_cn": "这座古镇保留着明清建筑，吸引了众多国内外游客前来游览。",
+    "pitfall": "用逗号 + 现在分词 attracting 作结果状语，避免中文流水句。",
+    "distractors": [
+      "it attracts many inside and outside visitors",
+      "attracted much home-foreign tourists",
+      "pulling lots of domestic foreign guests"
+    ]
+  },
+  {
+    "id": "tp-119",
+    "cn": "发挥至关重要的作用",
+    "en": "play a pivotal role in",
+    "alt": [
+      "serve as a vital pillar of",
+      "play an indispensable role in"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 2,
+    "example_en": "Vocational education plays a pivotal role in cultivating skilled technicians for advanced manufacturing.",
+    "example_cn": "职业教育在为先进制造业培养高技能人才方面发挥着至关重要的作用。",
+    "pitfall": "用 pivotal / vital / indispensable 替代泛滥的 very important。",
+    "distractors": [
+      "act a very important part to",
+      "make a key function on",
+      "do a major role at"
+    ]
+  },
+  {
+    "id": "tp-120",
+    "cn": "精准识别（病虫害等）",
+    "en": "precisely identify",
+    "alt": [
+      "accurately detect"
+    ],
+    "category": "高分动词与避坑句块",
+    "hot_level": 2,
+    "example_en": "Agricultural drones equipped with multispectral cameras can precisely identify crop diseases and pests.",
+    "example_cn": "搭载多光谱相机的农用无人机能够精准识别农作物病虫害。",
+    "pitfall": "2026.06 s3 高低版对照实证：勿写中式搭配 accurately know ❌，用 precisely identify / detect ✅。",
+    "distractors": [
+      "accurately know",
+      "exactly understand",
+      "rightly see out"
+    ]
+  },
+  {
+    "id": "tp-121",
+    "cn": "精准扶贫",
+    "en": "targeted poverty alleviation",
+    "alt": [
+      "precision poverty alleviation"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Through targeted poverty alleviation, local officials tailored support to each village's unique resources.",
+    "example_cn": "通过精准扶贫，基层干部因村制宜，根据各村资源禀赋提供定制帮扶。",
+    "pitfall": "targeted 表示“精准施策、有的放矢”，远胜 accurate help poor ❌。",
+    "distractors": [
+      "accurate poor helping",
+      "exact poverty canceling",
+      "sharp aid-poor work"
+    ]
+  },
+  {
+    "id": "tp-122",
+    "cn": "双循环新发展格局",
+    "en": "dual circulation development paradigm",
+    "alt": [
+      "a new development pattern featuring dual circulation"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "China is fostering a dual circulation development paradigm in which domestic and overseas markets reinforce each other.",
+    "example_cn": "中国正加快构建国内国际双循环相互促进的新发展格局。",
+    "pitfall": "官方标准词：dual circulation + development paradigm/pattern。",
+    "distractors": [
+      "double circle growth map",
+      "two-loop economy shape",
+      "twin round development"
+    ]
+  },
+  {
+    "id": "tp-123",
+    "cn": "冰雪经济",
+    "en": "the ice-and-snow economy",
+    "alt": [
+      "winter sports and tourism economy"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 3,
+    "example_en": "Following the Beijing Winter Olympics, the ice-and-snow economy has sparked a winter tourism boom across northern China.",
+    "example_cn": "北京冬奥会后，冰雪经济在中国北方掀起了冬季旅游热潮。",
+    "pitfall": "“冰天雪地也是金山银山”衍生高频热词，ice-and-snow 作定语加连字符。",
+    "distractors": [
+      "cold-ice money market",
+      "freezing snow trade",
+      "winter-frost industry"
+    ]
+  },
+  {
+    "id": "tp-124",
+    "cn": "夜间经济",
+    "en": "the nighttime economy",
+    "alt": [
+      "night-time consumption"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Extended museum hours and illuminated food streets have injected fresh vitality into the nighttime economy.",
+    "example_cn": "博物馆延时开放和灯光美食街为夜间经济注入了新活力。",
+    "pitfall": "用 nighttime economy，勿写 dark-time economy ❌。",
+    "distractors": [
+      "dark-time economy",
+      "evening-hour trade",
+      "midnight cash market"
+    ]
+  },
+  {
+    "id": "tp-125",
+    "cn": "文旅融合",
+    "en": "integration of culture and tourism",
+    "alt": [
+      "cultural-tourism integration"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "The deep integration of culture and tourism has transformed historic towns into immersive heritage destinations.",
+    "example_cn": "文旅深度融合已将历史古镇打造成沉浸式文化体验目的地。",
+    "pitfall": "“融合”首选 integration，勿直译 culture travel mixing ❌。",
+    "distractors": [
+      "culture travel mixing",
+      "art and tour melting",
+      "heritage trip combining"
+    ]
+  },
+  {
+    "id": "tp-126",
+    "cn": "中欧班列",
+    "en": "China-Europe Railway Express",
+    "alt": [
+      "China-Europe freight trains"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 3,
+    "example_en": "The China-Europe Railway Express serves as a reliable overland trade artery linking Asian and European markets.",
+    "example_cn": "中欧班列已成为连接亚欧市场的可靠陆路贸易大动脉。",
+    "pitfall": "官方专有译名 China-Europe Railway Express。",
+    "distractors": [
+      "China-Euro Train Line",
+      "Sino-Europe Shift Train",
+      "Middle-Europe Rail Bus"
+    ]
+  },
+  {
+    "id": "tp-127",
+    "cn": "国产大飞机（C919）",
+    "en": "China's domestically developed large passenger aircraft (C919)",
+    "alt": [
+      "homegrown large passenger jet"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "The commercial operation of the C919 large passenger aircraft marks a major milestone for China's aviation industry.",
+    "example_cn": "国产大飞机 C919 的商业运营标志着中国航空工业迈出重要里程碑。",
+    "pitfall": "避坑：aircraft 单复同形，绝对不可加 -s 写成 aircrafts ❌！",
+    "distractors": [
+      "Chinese-made big passenger aircrafts",
+      "home-built giant flying machines",
+      "domestic large airplanes"
+    ]
+  },
+  {
+    "id": "tp-128",
+    "cn": "太空育种",
+    "en": "space breeding",
+    "alt": [
+      "aerospace crop breeding"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 2,
+    "example_en": "Space breeding aboard the Tiangong Space Station helps scientists cultivate higher-yield, drought-resistant crop varieties.",
+    "example_cn": "依托天宫空间站开展的太空育种帮助科学家培育出更高产、抗旱的农作物新品种。",
+    "pitfall": "2025.06 航天热点词，breed 作“育种”非常地道。",
+    "distractors": [
+      "sky seed raising",
+      "universe farming",
+      "space plant growing"
+    ]
+  },
+  {
+    "id": "tp-129",
+    "cn": "专精特新中小企业",
+    "en": "specialized and sophisticated SMEs",
+    "alt": [
+      "\"little giant\" tech enterprises"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Specialized and sophisticated SMEs are filling critical niches in China's advanced manufacturing supply chains.",
+    "example_cn": "专精特新中小企业正填补中国先进制造供应链中的关键细分环节。",
+    "pitfall": "SMEs = small and medium-sized enterprises（中小企业），精炼高频缩写。",
+    "distractors": [
+      "special fine unique new tiny firms",
+      "expert-small fresh companies",
+      "focused special mini-enterprises"
+    ]
+  },
+  {
+    "id": "tp-130",
+    "cn": "数据要素",
+    "en": "data as a factor of production",
+    "alt": [
+      "data elements",
+      "data production factors"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 2,
+    "example_en": "Unlocking the value of data as a factor of production accelerates innovation across traditional sectors.",
+    "example_cn": "释放数据要素价值能够加速传统行业的创新升级。",
+    "pitfall": "经济学“生产要素”标准译法为 factor of production。",
+    "distractors": [
+      "number ingredients",
+      "digital parts",
+      "data pieces"
+    ]
+  },
+  {
+    "id": "tp-131",
+    "cn": "知识产权保护",
+    "en": "intellectual property (IP) protection",
+    "alt": [
+      "protection of intellectual property rights"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "Stronger intellectual property protection gives innovators greater confidence to invest in original research.",
+    "example_cn": "加强知识产权保护使创新者更有信心投入原创研发。",
+    "pitfall": "intellectual property 不可数，勿写成 knowledge wealth protection ❌。",
+    "distractors": [
+      "knowledge wealth protection",
+      "brain ownership guarding",
+      "wisdom asset saving"
+    ]
+  },
+  {
+    "id": "tp-132",
+    "cn": "数字鸿沟",
+    "en": "the digital divide",
+    "alt": [
+      "the digital gap"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Community digital literacy workshops help seniors bridge the digital divide and use smart services with ease.",
+    "example_cn": "社区数字素养课堂帮助老年人弥合数字鸿沟，轻松使用智能服务。",
+    "pitfall": "2023.03 写作与 2023.12 阅读双考高频词！动词常配 bridge / narrow。",
+    "distractors": [
+      "number ditch",
+      "electronic canyon",
+      "digital river gap"
+    ]
+  },
+  {
+    "id": "tp-133",
+    "cn": "信息茧房",
+    "en": "information cocoons",
+    "alt": [
+      "echo chambers"
+    ],
+    "category": "科技前沿与新质生产力",
+    "hot_level": 3,
+    "example_en": "Relying solely on algorithmic feeds can trap young readers inside narrow information cocoons.",
+    "example_cn": "单纯依赖算法推荐可能把年轻读者困在狭隘的信息茧房里。",
+    "pitfall": "cocoon（茧），高频写作与阅读社科热词。",
+    "distractors": [
+      "message silk rooms",
+      "news cage houses",
+      "info shell boxes"
+    ]
+  },
+  {
+    "id": "tp-134",
+    "cn": "终身学习",
+    "en": "lifelong learning",
+    "alt": [
+      "continuous learning throughout life"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 3,
+    "example_en": "In an age of rapid technological shifts, lifelong learning has become essential for every professional.",
+    "example_cn": "在技术飞速变革的时代，终身学习已成为每位职场人士的必备素养。",
+    "pitfall": "lifelong 连写为一词。",
+    "distractors": [
+      "all-life studying",
+      "whole-age learning",
+      "until-death education"
+    ]
+  },
+  {
+    "id": "tp-135",
+    "cn": "全民阅读",
+    "en": "nationwide reading",
+    "alt": [
+      "reading for all",
+      "public reading campaigns"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 2,
+    "example_en": "Community libraries and digital book-sharing hubs are nurturing a vibrant culture of nationwide reading.",
+    "example_cn": "社区图书馆与数字共享书屋正涵养充满活力的全民阅读氛围。",
+    "pitfall": "可用 nationwide reading 或 reading for all。",
+    "distractors": [
+      "all-people book looking",
+      "whole-person reading",
+      "every-citizen studying"
+    ]
+  },
+  {
+    "id": "tp-136",
+    "cn": "带薪休假",
+    "en": "paid vacation",
+    "alt": [
+      "paid annual leave"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Implementing paid annual leave policies helps boost domestic leisure tourism and workers' wellbeing.",
+    "example_cn": "落实带薪年休假制度有助于提振国内休闲旅游并增进劳动者福祉。",
+    "pitfall": "网盘旧词书高频拼写陷阱：vocation=职业，休假必须是 vacation ✅（绝不能写 paid vocation ❌）！",
+    "distractors": [
+      "paid vocation",
+      "salary-kept holiday",
+      "money-given rest"
+    ]
+  },
+  {
+    "id": "tp-137",
+    "cn": "减税降费",
+    "en": "tax and fee cuts",
+    "alt": [
+      "tax reductions and fee cuts"
+    ],
+    "category": "经济转型与民生热点",
+    "hot_level": 2,
+    "example_en": "Targeted tax and fee cuts have eased financial pressure on small tech startups and service providers.",
+    "example_cn": "精准的减税降费缓解了小微科技初创企业与服务业的资金压力。",
+    "pitfall": "简洁地道四词：tax and fee cuts。",
+    "distractors": [
+      "lower tax and drop money",
+      "minus tax and cut pay",
+      "tax down and fee off"
+    ]
+  },
+  {
+    "id": "tp-138",
+    "cn": "特高压输电",
+    "en": "ultra-high-voltage (UHV) power transmission",
+    "alt": [
+      "UHV electricity grid"
+    ],
+    "category": "重大工程与现代基建",
+    "hot_level": 2,
+    "example_en": "Ultra-high-voltage power transmission delivers clean solar and wind power from western deserts to eastern cities.",
+    "example_cn": "特高压输电将西部荒漠的清洁风光绿电输送至东部城市。",
+    "pitfall": "输电用 power transmission，勿直译 electric sending ❌。",
+    "distractors": [
+      "super-tall electric sending",
+      "special-high volt delivery",
+      "extra-power wire moving"
+    ]
+  },
+  {
+    "id": "tp-139",
+    "cn": "绿电直连 / 绿色电力",
+    "en": "green electricity",
+    "alt": [
+      "direct green power supply"
+    ],
+    "category": "绿色生态与双碳目标",
+    "hot_level": 2,
+    "example_en": "Industrial parks are adopting direct green power supply to shrink their carbon footprint.",
+    "example_cn": "工业园区正采用绿电直连模式以缩减碳足迹。",
+    "pitfall": "2026 国民经济计划报告最新热词：direct green power supply。",
+    "distractors": [
+      "green lightning line",
+      "eco-color electric wire",
+      "clean volt link"
+    ]
+  },
+  {
+    "id": "tp-140",
+    "cn": "全过程人民民主",
+    "en": "whole-process people's democracy",
+    "alt": [
+      "full-process people's democracy"
+    ],
+    "category": "国家战略与文化自信",
+    "hot_level": 2,
+    "example_en": "Neighborhood legislative outreach offices are a vivid grassroots practice of whole-process people's democracy.",
+    "example_cn": "基层立法联系点是全过程人民民主的生动基层实践。",
+    "pitfall": "官方固定标准译法：whole-process people's democracy。",
+    "distractors": [
+      "all-way citizen democracy",
+      "full-step public voting",
+      "total-course people rule"
+    ]
+  }
+]

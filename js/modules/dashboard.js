@@ -1,7 +1,8 @@
 /**
  * Module 1: Learning Overview Dashboard
- * Exam countdown, daily & cumulative statistics, streak tracking,
- * module completion bars, and quick review entries.
+ * Exam countdown with SVG readiness ring, daily & cumulative statistics, streak tracking,
+ * module completion bars (including 20 Readings & 140 Translation Sight-Drill phrases),
+ * and quick review entries.
  */
 
 import { store } from '../store.js';
@@ -12,17 +13,14 @@ export function renderDashboard(container, ctx) {
   const words = datasets.words || [];
   const readings = datasets.readings || [];
   const wt = datasets.writingTranslation || { writing_tasks: [], translation_tasks: [] };
+  const phrases = datasets.translationPhrases || [];
   const listenings = datasets.listening || [];
 
   const today = store.getTodayStats();
   const streak = store.getStreakDays();
   const remainingDays = daysUntil(store.state.examDate);
 
-  const masteredCount = words.filter((w) => {
-    const rec = store.getWordSrs(w.word);
-    return rec && rec.level === 'mastered';
-  }).length;
-
+  const masteredCount = words.filter((w) => store.getWordSrs(w.word)?.level === 'mastered').length;
   const { dueWords, newWords } = store.getDueReviewQueue(words);
   const dueCount = dueWords.length;
   const notebookCount = store.getNotebookList().length;
@@ -32,6 +30,12 @@ export function renderDashboard(container, ctx) {
 
   const completedReadings = readings.filter((r) => store.state.readingProgress[r.id]?.completed).length;
   const readingPct = readings.length ? Math.round((completedReadings / readings.length) * 100) : 0;
+
+  const familiarPhrases = phrases.filter((p) => {
+    const st = store.getTranslationPhraseStatus(p.id);
+    return st === 'familiar' || st === 'fluent';
+  }).length;
+  const phrasePct = phrases.length ? Math.round((familiarPhrases / phrases.length) * 100) : 0;
 
   const allWtIds = [
     ...(wt.writing_tasks || []).map((t) => t.id),
@@ -44,6 +48,11 @@ export function renderDashboard(container, ctx) {
   const completedListenings = listenings.filter((l) => store.state.listeningProgress[l.id]?.completed).length;
   const listeningPct = listenings.length ? Math.round((completedListenings / listenings.length) * 100) : 0;
 
+  const overallPct = Math.round((vocabPct + readingPct + phrasePct + wtPct + listeningPct) / 5);
+  const ringR = 34;
+  const ringCircumference = 2 * Math.PI * ringR;
+  const ringOffset = ringCircumference * (1 - overallPct / 100);
+
   const countdownHeadline =
     remainingDays > 0
       ? `<span class="countdown-days">${remainingDays}</span><span class="countdown-unit">天</span>`
@@ -55,18 +64,30 @@ export function renderDashboard(container, ctx) {
     <div class="section-header">
       <div>
         <h2 class="section-title">CET-6 学习总览</h2>
-        <p class="section-desc">聚焦六级真题高频词、双栏精读、首句续写与听力精听，持续打卡稳步提分。</p>
+        <p class="section-desc">收录 ${words.length} 个实证高频词 · ${readings.length} 篇历年真题精读 · ${phrases.length} 个当代中国翻译热词 · 4 套听力精听。</p>
       </div>
     </div>
 
     <div class="dash-hero">
-      <section class="card countdown-card" aria-label="六级考试倒计时">
+      <section class="card countdown-card" aria-label="六级考试倒计时与综合进度">
         <div class="countdown-top">
           <div>
             <div class="countdown-label">距目标六级考试</div>
             <div class="countdown-number-row">${countdownHeadline}</div>
           </div>
-          <span class="badge badge--accent">CET-6 备考期</span>
+
+          <div class="readiness-ring-wrap" title="五大模块综合完成度">
+            <svg class="readiness-ring-svg" viewBox="0 0 82 82" aria-hidden="true">
+              <circle class="readiness-ring-bg" cx="41" cy="41" r="${ringR}"></circle>
+              <circle class="readiness-ring-fg" cx="41" cy="41" r="${ringR}"
+                stroke-dasharray="${ringCircumference.toFixed(1)}"
+                stroke-dashoffset="${ringOffset.toFixed(1)}"></circle>
+            </svg>
+            <div class="readiness-ring-label">
+              <span class="readiness-ring-pct">${overallPct}%</span>
+              <span class="readiness-ring-sub">备考进度</span>
+            </div>
+          </div>
         </div>
 
         <div class="countdown-meta">
@@ -93,44 +114,44 @@ export function renderDashboard(container, ctx) {
           <span class="badge ${dueCount > 0 ? 'badge--warning' : 'badge--success'}">${dueCount > 0 ? `${dueCount} 待复习` : '开始新词'}</span>
         </button>
 
-        <button type="button" class="quick-entry" id="quick-go-notebook">
+        <button type="button" class="quick-entry" id="quick-go-sight-drill">
           <div>
-            <div class="quick-entry-title">生词本与阅读错题本</div>
-            <div class="quick-entry-sub">生词本 ${notebookCount} 词 · 阅读错题 ${mistakeCount} 题 · 支持导出 Markdown</div>
+            <div class="quick-entry-title">翻译热词「眼熟训练」</div>
+            <div class="quick-entry-sub">低空经济 / 银发经济 / 消除贫困 / 伟大复兴等 ${phrases.length} 词速刷</div>
           </div>
-          <span class="badge">${notebookCount + mistakeCount}</span>
+          <span class="badge badge--accent">${familiarPhrases}/${phrases.length}</span>
         </button>
 
         <button type="button" class="quick-entry" id="quick-go-reading">
           <div>
-            <div class="quick-entry-title">真题阅读双栏精读</div>
-            <div class="quick-entry-sub">内置 2023.12 实考原篇 · 支持划词收藏与长难句拆解</div>
+            <div class="quick-entry-title">20 篇历年真题双栏精读</div>
+            <div class="quick-entry-sub">覆盖 2022.12–2024.06 全套真题 · 含逐段译文与长难句拆解</div>
           </div>
-          <span class="badge badge--accent">${completedReadings} / ${readings.length}</span>
+          <span class="badge">${completedReadings}/${readings.length}</span>
         </button>
       </section>
     </div>
 
     <section class="stat-grid" aria-label="核心学习指标">
       <article class="card stat-card">
-        <div class="stat-card-label">今日已学词汇</div>
-        <div class="stat-card-value">${today.words || 0}</div>
-        <div class="stat-card-foot">今日阅读 ${today.readings || 0} · 写译 ${today.writings || 0} · 听力 ${today.listenings || 0}</div>
+        <div class="stat-card-label">今日刷词与眼熟</div>
+        <div class="stat-card-value">${(today.words || 0) + (today.phrases || 0)}</div>
+        <div class="stat-card-foot">核心词 ${today.words || 0} · 翻译眼熟 ${today.phrases || 0} · 阅读 ${today.readings || 0}</div>
       </article>
 
       <article class="card stat-card">
-        <div class="stat-card-label">累计掌握词汇</div>
+        <div class="stat-card-label">累计掌握核心词</div>
         <div class="stat-card-value">${masteredCount} <span style="font-size:15px;font-weight:500;color:var(--text-tertiary)">/ ${words.length}</span></div>
-        <div class="stat-card-foot">覆盖选词、阅读、听力与翻译高频词</div>
+        <div class="stat-card-foot">另有 ${familiarPhrases} 个翻译热词已眼熟</div>
       </article>
 
       <article class="card stat-card">
         <div class="stat-card-label">连续打卡天数</div>
         <div class="stat-card-value">${streak} <span style="font-size:15px;font-weight:500;color:var(--text-tertiary)">天</span></div>
-        <div class="stat-card-foot">${streak > 0 ? '保持节奏，每天 15 分钟即可维持记忆曲线' : '完成任意一项练习即开启今日打卡'}</div>
+        <div class="stat-card-foot">${streak > 0 ? '保持节奏，每天 15 分钟即可稳固记忆曲线' : '完成任意一项练习即开启今日打卡'}</div>
       </article>
 
-      <article class="card stat-card">
+      <article class="card stat-card" style="cursor:pointer;" id="stat-go-notebook">
         <div class="stat-card-label">生词与错题沉淀</div>
         <div class="stat-card-value">${notebookCount} <span style="font-size:15px;font-weight:500;color:var(--text-tertiary)">生词</span></div>
         <div class="stat-card-foot">阅读错题 ${mistakeCount} 题 · 写作记录 ${store.state.writingHistory.length} 篇</div>
@@ -152,10 +173,18 @@ export function renderDashboard(container, ctx) {
 
       <article class="card module-prog-item" data-jump="reading">
         <div class="module-prog-head">
-          <span class="module-prog-title">真题阅读精读</span>
+          <span class="module-prog-title">真题阅读精读（20 篇全真题）</span>
           <span class="module-prog-meta">${completedReadings} / ${readings.length} 篇 · ${readingPct}%</span>
         </div>
         <div class="progress-track"><div class="progress-fill progress-fill--accent" style="width:${readingPct}%"></div></div>
+      </article>
+
+      <article class="card module-prog-item" data-jump="writing-drill">
+        <div class="module-prog-head">
+          <span class="module-prog-title">翻译热词「眼熟训练」</span>
+          <span class="module-prog-meta">${familiarPhrases} / ${phrases.length} 词 · ${phrasePct}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill progress-fill--warning" style="width:${phrasePct}%"></div></div>
       </article>
 
       <article class="card module-prog-item" data-jump="writing">
@@ -166,7 +195,7 @@ export function renderDashboard(container, ctx) {
         <div class="progress-track"><div class="progress-fill" style="width:${wtPct}%"></div></div>
       </article>
 
-      <article class="card module-prog-item" data-jump="listening">
+      <article class="card module-prog-item" data-jump="listening" style="grid-column: 1 / -1;">
         <div class="module-prog-head">
           <span class="module-prog-title">听力精听与盲听训练</span>
           <span class="module-prog-meta">${completedListenings} / ${listenings.length} 套 · ${listeningPct}%</span>
@@ -176,8 +205,7 @@ export function renderDashboard(container, ctx) {
     </section>
   `;
 
-  const dateInput = container.querySelector('#dash-exam-date');
-  dateInput?.addEventListener('change', (e) => {
+  container.querySelector('#dash-exam-date')?.addEventListener('change', (e) => {
     const val = e.target.value;
     if (val) {
       store.setExamDate(val);
@@ -190,17 +218,23 @@ export function renderDashboard(container, ctx) {
     navigate('vocabulary', { queue: 'review', mode: 'flashcard' });
   });
 
-  container.querySelector('#quick-go-notebook')?.addEventListener('click', () => {
-    navigate('notebook', { tab: 'vocab' });
+  container.querySelector('#quick-go-sight-drill')?.addEventListener('click', () => {
+    navigate('writing', { mode: 'drill' });
   });
 
   container.querySelector('#quick-go-reading')?.addEventListener('click', () => {
     navigate('reading');
   });
 
+  container.querySelector('#stat-go-notebook')?.addEventListener('click', () => {
+    navigate('notebook', { tab: 'vocab' });
+  });
+
   container.querySelectorAll('[data-jump]').forEach((el) => {
     el.addEventListener('click', () => {
-      navigate(el.getAttribute('data-jump'));
+      const target = el.getAttribute('data-jump');
+      if (target === 'writing-drill') navigate('writing', { mode: 'drill' });
+      else navigate(target);
     });
   });
 }

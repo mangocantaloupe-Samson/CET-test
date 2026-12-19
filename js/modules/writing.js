@@ -1,27 +1,765 @@
 /**
- * Module 4: CET-6 Writing & Translation Practice Workbench
- * Features: Writing & Translation tabs, dual-column layout, 30-min mock exam countdown,
- * real-time English word & character counter, collapsible Template/Golden-Sentence/Upgrades drawer,
- * side-by-side comparison with model essay / official reference translation, and local history saving.
+ * Module 4: CET-6 Writing, Translation & Contemporary China Translation Sight-Drill ("眼熟训练")
+ * Features:
+ * 1. Six-level Writing Studio (given opening, template/golden-sentence/pitfall drawer, 30-min countdown, side-by-side comparison)
+ * 2. Paragraph Translation Studio (keywords, high-score vs fallback reference comparison, grammar traps)
+ * 3. Translation Vocabulary Sight-Recognition Trainer ("眼熟训练"):
+ *    - 140+ contemporary China development & CET-6 high-frequency phrases (低空经济, 银发经济, 消除贫困, 伟大复兴, 新质生产力...)
+ *    - 3 training modes: 极速眼熟闪刷 (Flash Drill) / 看中选英速测 (4-Choice Speed Quiz w/ Combo Streak) / 分类词表速览 (Cheat Sheet w/ EN Mask)
  */
 
 import { store } from '../store.js';
-import { copyToClipboard, countEnglishWords, escapeHtml, formatClock, showToast } from '../utils.js';
+import {
+  copyToClipboard,
+  countEnglishWords,
+  escapeHtml,
+  formatClock,
+  showToast,
+  speakText
+} from '../utils.js';
 
 const viewState = {
-  mode: 'writing', // 'writing' | 'translation'
+  mode: 'writing', // 'writing' | 'translation' | 'drill'
   writingId: null,
   translationId: null,
   drawerTab: 'outline', // 'outline' | 'templates' | 'golden' | 'upgrades'
-  drafts: {}, // { [taskId]: string }
+  drafts: {},
   showCompare: false,
   showBasicRef: false,
   timerRemaining: 30 * 60,
-  timerRunning: false
+  timerRunning: false,
+
+  // Sight-Recognition Trainer ("眼熟训练") state
+  drillSubMode: 'flash', // 'flash' | 'quiz' | 'sheet'
+  drillCategory: '全部',
+  drillOnlyUnmastered: false,
+  drillSearch: '',
+  drillIndex: 0,
+  drillFlipped: false,
+  drillShuffledIds: null,
+  drillRevealAll: false,
+  drillRevealedIds: new Set(),
+
+  // Speed Quiz state
+  quizCombo: 0,
+  quizAnswered: 0,
+  quizCorrect: 0,
+  quizCurrentId: null,
+  quizOptions: [],
+  quizPicked: null
 };
 
-export function renderWriting(container, ctx) {
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function drillLevelBadge(level) {
+  if (level === 'fluent') return { text: '脱口而出', cls: 'badge--success' };
+  if (level === 'familiar') return { text: '已眼熟', cls: 'badge--accent' };
+  if (level === 'unfamiliar') return { text: '待强化', cls: 'badge--danger' };
+  return { text: '未刷过', cls: '' };
+}
+
+function getDrillCategories(phrases) {
+  const cats = ['全部'];
+  for (const p of phrases) {
+    if (p.category && !cats.includes(p.category)) cats.push(p.category);
+  }
+  return cats;
+}
+
+function getFilteredPhrases(phrases) {
+  const q = viewState.drillSearch.trim().toLowerCase();
+  let list = phrases.filter((p) => {
+    if (viewState.drillCategory !== '全部' && p.category !== viewState.drillCategory) return false;
+    if (viewState.drillOnlyUnmastered && store.getTranslationPhraseStatus(p.id) === 'fluent') return false;
+    if (!q) return true;
+    return (
+      p.cn.toLowerCase().includes(q) ||
+      p.en.toLowerCase().includes(q) ||
+      (p.alt || []).some((a) => a.toLowerCase().includes(q)) ||
+      (p.category || '').toLowerCase().includes(q)
+    );
+  });
+
+  if (Array.isArray(viewState.drillShuffledIds) && viewState.drillShuffledIds.length) {
+    const rank = new Map(viewState.drillShuffledIds.map((id, i) => [id, i]));
+    list = [...list].sort((a, b) => (rank.get(a.id) ?? 9999) - (rank.get(b.id) ?? 9999));
+  }
+  return list;
+}
+
+function prepareNextQuizQuestion(pool, allPhrases) {
+  if (!pool.length) {
+    viewState.quizCurrentId = null;
+    viewState.quizOptions = [];
+    viewState.quizPicked = null;
+    return;
+  }
+  // Prefer phrases not equal to previous question
+  const candidates = pool.length > 1 ? pool.filter((p) => p.id !== viewState.quizCurrentId) : pool;
+  const target = candidates[Math.floor(Math.random() * candidates.length)];
+  const distractors = [];
+
+  // Pull up to 3 authentic Chinglish traps from distractors first, backfill from other phrases if needed
+  for (const d of shuffleArray(target.distractors || [])) {
+    if (d && d.toLowerCase() !== target.en.toLowerCase() && !distractors.includes(d)) {
+      distractors.push(d);
+    }
+    if (distractors.length >= 3) break;
+  }
+  if (distractors.length < 3) {
+    const others = shuffleArray(allPhrases.filter((p) => p.id !== target.id));
+    for (const o of others) {
+      if (!distractors.includes(o.en) && o.en !== target.en) distractors.push(o.en);
+      if (distractors.length >= 3) break;
+    }
+  }
+
+  viewState.quizCurrentId = target.id;
+  viewState.quizOptions = shuffleArray([target.en, ...distractors.slice(0, 3)]);
+  viewState.quizPicked = null;
+}
+
+export function renderWriting(container, ctx, params = {}) {
+  if (params.mode && ['writing', 'translation', 'drill'].includes(params.mode)) {
+    viewState.mode = params.mode;
+  }
+
   const wt = ctx.datasets.writingTranslation || {};
+  const writingTasks = wt.writing_tasks || [];
+  const translationTasks = wt.translation_tasks || [];
+  const phrases = ctx.datasets.translationPhrases || [];
+
+  const isWriting = viewState.mode === 'writing';
+  const isTranslation = viewState.mode === 'translation';
+  const isDrill = viewState.mode === 'drill';
+
+  const headerHtml = `
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">写作与翻译实战中心</h2>
+        <p class="section-desc">覆盖首句续写作文、六级段落翻译与 <strong>${phrases.length} 个</strong> 当代中国高频词组「眼熟训练」</p>
+      </div>
+
+      <div class="segmented" role="group" aria-label="写作、翻译或眼熟训练切换">
+        <button type="button" class="segmented-btn" data-wt-mode="writing" aria-pressed="${isWriting}">六级写作 (${writingTasks.length})</button>
+        <button type="button" class="segmented-btn" data-wt-mode="translation" aria-pressed="${isTranslation}">段落翻译 (${translationTasks.length})</button>
+        <button type="button" class="segmented-btn" data-wt-mode="drill" aria-pressed="${isDrill}">翻译眼熟训练 (${phrases.length})</button>
+      </div>
+    </div>
+  `;
+
+  if (isDrill) {
+    renderSightDrillView(container, ctx, headerHtml, phrases);
+  } else {
+    renderEditorView(container, ctx, headerHtml, wt);
+  }
+}
+
+// =========================================================================
+// Sub-Module A: Translation Vocabulary Sight-Recognition Trainer ("眼熟训练")
+// =========================================================================
+
+function renderSightDrillView(container, ctx, headerHtml, phrases) {
+  if (!phrases.length) {
+    container.innerHTML = `${headerHtml}<div class="empty-state"><h3>暂无翻译高频词组数据</h3><p>请在 ./data/translation_phrases.json 中配置词库。</p></div>`;
+    bindTopModeSwitch(container, ctx);
+    return;
+  }
+
+  const categories = getDrillCategories(phrases);
+  const filtered = getFilteredPhrases(phrases);
+  const phraseMap = new Map(phrases.map((p) => [p.id, p]));
+
+  const fluentCount = phrases.filter((p) => store.getTranslationPhraseStatus(p.id) === 'fluent').length;
+  const familiarCount = phrases.filter((p) => store.getTranslationPhraseStatus(p.id) === 'familiar').length;
+  const masteredTotal = fluentCount + familiarCount;
+  const pct = Math.round((masteredTotal / phrases.length) * 100);
+
+  if (filtered.length === 0) {
+    viewState.drillIndex = 0;
+    viewState.drillFlipped = false;
+  } else if (viewState.drillIndex >= filtered.length) {
+    viewState.drillIndex = filtered.length - 1;
+    viewState.drillFlipped = false;
+  }
+
+  container.innerHTML = `
+    ${headerHtml}
+
+    <section class="card sight-summary-bar" aria-label="翻译眼熟训练进度与模式">
+      <div class="sight-progress-block">
+        <div class="sight-progress-head">
+          <span>眼熟掌握进度：<strong>${masteredTotal} / ${phrases.length}</strong>（脱口而出 ${fluentCount} · 已眼熟 ${familiarCount}）</span>
+          <span class="tabular" style="font-weight:650;">${pct}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill progress-fill--success" style="width:${pct}%"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="badge">速测最高连对 ×${store.state.translationQuizBestCombo || 0}</span>
+        <div class="segmented" role="group" aria-label="眼熟训练子模式">
+          <button type="button" class="segmented-btn" data-drill-sub="flash" aria-pressed="${viewState.drillSubMode === 'flash'}">极速闪刷</button>
+          <button type="button" class="segmented-btn" data-drill-sub="quiz" aria-pressed="${viewState.drillSubMode === 'quiz'}">看中选英速测</button>
+          <button type="button" class="segmented-btn" data-drill-sub="sheet" aria-pressed="${viewState.drillSubMode === 'sheet'}">分类词表速览</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="vocab-toolbar">
+      <div class="filter-row">
+        ${categories
+          .map((cat) => {
+            const cnt = cat === '全部' ? phrases.length : phrases.filter((p) => p.category === cat).length;
+            return `<button type="button" class="pill" data-drill-cat="${escapeHtml(cat)}" aria-pressed="${viewState.drillCategory === cat}">${escapeHtml(cat)} <span class="pill-count">${cnt}</span></button>`;
+          })
+          .join('')}
+      </div>
+
+      <div class="vocab-toolbar-row">
+        <div class="search-wrap">
+          <svg class="icon icon-sm search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input id="drill-search" class="input" type="search" placeholder="搜索中文热词或英文译法（如 低空经济、银发经济、消除贫困）…" value="${escapeHtml(viewState.drillSearch)}" autocomplete="off">
+        </div>
+
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm ${viewState.drillOnlyUnmastered ? 'btn-primary' : ''}" id="btn-drill-unmastered">
+            ${viewState.drillOnlyUnmastered ? '仅看未脱口而出：开' : '仅看未脱口而出'}
+          </button>
+          ${
+            viewState.drillSubMode === 'flash'
+              ? `<button type="button" class="btn btn-sm btn-subtle" id="btn-drill-shuffle">随机打乱</button>`
+              : ''
+          }
+          ${
+            viewState.drillSubMode === 'sheet'
+              ? `<button type="button" class="btn btn-sm btn-subtle" id="btn-drill-reveal-all">${viewState.drillRevealAll ? '全部遮罩英文' : '全部显示英文'}</button>`
+              : ''
+          }
+        </div>
+      </div>
+    </div>
+
+    <div id="sight-drill-stage"></div>
+  `;
+
+  bindTopModeSwitch(container, ctx);
+
+  const stage = container.querySelector('#sight-drill-stage');
+
+  if (!filtered.length) {
+    stage.innerHTML = `
+      <div class="empty-state">
+        <h3>当前筛选下已全部「脱口而出」或无匹配词条</h3>
+        <p>你可以关闭筛选条件查看全部 ${phrases.length} 个当代中国与六级高频翻译词组。</p>
+        <button type="button" class="btn btn-primary" id="btn-drill-reset">显示全部词组</button>
+      </div>
+    `;
+    stage.querySelector('#btn-drill-reset')?.addEventListener('click', () => {
+      viewState.drillCategory = '全部';
+      viewState.drillOnlyUnmastered = false;
+      viewState.drillSearch = '';
+      renderWriting(container, ctx);
+    });
+  } else if (viewState.drillSubMode === 'flash') {
+    renderDrillFlash(stage, filtered, container, ctx);
+  } else if (viewState.drillSubMode === 'quiz') {
+    renderDrillQuiz(stage, filtered, phrases, phraseMap, container, ctx);
+  } else {
+    renderDrillSheet(stage, filtered, phraseMap, container, ctx);
+  }
+
+  // Bind filter & sub-mode controls
+  container.querySelectorAll('[data-drill-sub]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      viewState.drillSubMode = btn.getAttribute('data-drill-sub');
+      viewState.drillFlipped = false;
+      if (viewState.drillSubMode === 'quiz') {
+        prepareNextQuizQuestion(filtered, phrases);
+      }
+      renderWriting(container, ctx);
+    });
+  });
+
+  container.querySelectorAll('[data-drill-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      viewState.drillCategory = btn.getAttribute('data-drill-cat');
+      viewState.drillIndex = 0;
+      viewState.drillFlipped = false;
+      if (viewState.drillSubMode === 'quiz') {
+        prepareNextQuizQuestion(getFilteredPhrases(phrases), phrases);
+      }
+      renderWriting(container, ctx);
+    });
+  });
+
+  container.querySelector('#btn-drill-unmastered')?.addEventListener('click', () => {
+    viewState.drillOnlyUnmastered = !viewState.drillOnlyUnmastered;
+    viewState.drillIndex = 0;
+    viewState.drillFlipped = false;
+    renderWriting(container, ctx);
+  });
+
+  container.querySelector('#btn-drill-shuffle')?.addEventListener('click', () => {
+    viewState.drillShuffledIds = shuffleArray(phrases.map((p) => p.id));
+    viewState.drillIndex = 0;
+    viewState.drillFlipped = false;
+    showToast('已随机打乱翻译热词顺序');
+    renderWriting(container, ctx);
+  });
+
+  container.querySelector('#btn-drill-reveal-all')?.addEventListener('click', () => {
+    viewState.drillRevealAll = !viewState.drillRevealAll;
+    if (!viewState.drillRevealAll) viewState.drillRevealedIds.clear();
+    renderWriting(container, ctx);
+  });
+
+  container.querySelector('#drill-search')?.addEventListener('input', (e) => {
+    viewState.drillSearch = e.target.value;
+    viewState.drillIndex = 0;
+    viewState.drillFlipped = false;
+    renderWriting(container, ctx);
+    const restored = container.querySelector('#drill-search');
+    if (restored) {
+      restored.focus();
+      restored.setSelectionRange(restored.value.length, restored.value.length);
+    }
+  });
+}
+
+function renderDrillFlash(stage, filtered, container, ctx) {
+  const item = filtered[viewState.drillIndex];
+  const st = store.getTranslationPhraseStatus(item.id);
+  const badge = drillLevelBadge(st);
+  const inNb = store.isInNotebook(item.en);
+  const hotStars = '★'.repeat(item.hot_level || 2);
+
+  stage.innerHTML = `
+    <div class="sight-stage">
+      <div class="flashcard-topbar">
+        <span class="tabular" style="font-weight:620;color:var(--text-primary);">${viewState.drillIndex + 1} / ${filtered.length}</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="btn btn-sm ${inNb ? 'btn-warning-soft' : ''}" id="btn-sight-notebook">
+            ${inNb ? '已在生词本' : '+ 加入生词本'}
+          </button>
+        </div>
+      </div>
+
+      <article class="sight-card" id="sight-flash-card" tabindex="0" role="button" aria-expanded="${viewState.drillFlipped}">
+        <div class="fc-top">
+          <div class="fc-badges">
+            <span class="badge badge--accent">${escapeHtml(item.category)}</span>
+            <span class="badge badge--warning" title="六级命题热度">${hotStars} ${item.hot_level >= 3 ? '必考热词' : '高频词组'}</span>
+          </div>
+          <span class="badge ${badge.cls}">${escapeHtml(badge.text)}</span>
+        </div>
+
+        <div class="fc-center">
+          <div style="font-size:12px;color:var(--text-tertiary);margin-bottom:8px;">看到中文词组，能否 2 秒内反应出地道英文？</div>
+          <h3 class="sight-cn-main">${escapeHtml(item.cn)}</h3>
+
+          ${
+            viewState.drillFlipped
+              ? `<div class="fc-back">
+                  <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;">
+                    <div class="sight-en-main">${escapeHtml(item.en)}</div>
+                    <button type="button" class="btn btn-sm btn-icon btn-subtle" id="btn-sight-speak" title="朗读译法 (快捷键 R)" aria-label="朗读英文词组">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    </button>
+                  </div>
+
+                  ${
+                    item.alt?.length
+                      ? `<div class="fc-chip-row" style="justify-content:center;margin-bottom:14px;">
+                          <span style="font-size:12px;color:var(--text-tertiary);">高分替代表达：</span>
+                          ${item.alt.map((a) => `<span class="fc-chip">${escapeHtml(a)}</span>`).join('')}
+                        </div>`
+                      : ''
+                  }
+
+                  ${
+                    item.example_en
+                      ? `<div class="fc-example">
+                          <div class="fc-example-en">
+                            <span>${escapeHtml(item.example_en)}</span>
+                            <button type="button" class="btn btn-sm btn-icon btn-subtle" id="btn-sight-speak-ex" title="朗读例句" aria-label="朗读例句">
+                              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            </button>
+                          </div>
+                          ${item.example_cn ? `<div class="fc-example-cn">${escapeHtml(item.example_cn)}</div>` : ''}
+                        </div>`
+                      : ''
+                  }
+
+                  ${item.pitfall ? `<div class="fc-tip fc-tip--warning"><strong>避坑提醒：</strong>${escapeHtml(item.pitfall)}</div>` : ''}
+                </div>`
+              : `<div class="fc-hint">点击卡片或按空格键核对官方高分英文与避坑提示</div>`
+          }
+        </div>
+
+        <div style="text-align:center;font-size:12px;color:var(--text-tertiary);">
+          ${viewState.drillFlipped ? '标记熟练度后自动进入下一词，反复眼熟直至脱口而出' : '先在脑中默译一遍，再翻面校准措辞与介词'}
+        </div>
+      </article>
+
+      <div class="srs-bar" role="group" aria-label="翻译眼熟熟练度打分">
+        <button type="button" class="srs-btn srs-btn--unknown ${st === 'unfamiliar' ? 'is-selected' : ''}" data-sight-rate="unfamiliar">
+          <span class="srs-btn-title">1 · 陌生</span>
+          <span class="srs-btn-sub">容易写成中式英语</span>
+        </button>
+        <button type="button" class="srs-btn srs-btn--fuzzy ${st === 'familiar' ? 'is-selected' : ''}" data-sight-rate="familiar">
+          <span class="srs-btn-title">2 · 眼熟</span>
+          <span class="srs-btn-sub">有印象但略卡顿</span>
+        </button>
+        <button type="button" class="srs-btn srs-btn--mastered ${st === 'fluent' ? 'is-selected' : ''}" data-sight-rate="fluent">
+          <span class="srs-btn-title">3 · 脱口而出</span>
+          <span class="srs-btn-sub">考场直接准确拼写</span>
+        </button>
+      </div>
+
+      <div class="fc-nav-row">
+        <button type="button" class="btn" id="btn-sight-prev" ${viewState.drillIndex <= 0 ? 'disabled' : ''}>← 上一词</button>
+        <button type="button" class="btn btn-subtle" id="btn-sight-flip">${viewState.drillFlipped ? '收起英文' : '查看官方译法'}</button>
+        <button type="button" class="btn" id="btn-sight-next" ${viewState.drillIndex >= filtered.length - 1 ? 'disabled' : ''}>下一词 →</button>
+      </div>
+
+      <div class="kbd-bar" aria-hidden="true">
+        <span><kbd class="kbd">Space</kbd>查看译法</span>
+        <span><kbd class="kbd">1</kbd><kbd class="kbd">2</kbd><kbd class="kbd">3</kbd>标记熟练度</span>
+        <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd>切换</span>
+        <span><kbd class="kbd">R</kbd>朗读</span>
+      </div>
+    </div>
+  `;
+
+  function rateAndAdvance(level) {
+    store.rateTranslationPhrase(item.id, level);
+    const labelMap = { unfamiliar: '待强化', familiar: '已眼熟', fluent: '脱口而出' };
+    showToast(`「${item.cn}」已标记为${labelMap[level]}`);
+    if (viewState.drillOnlyUnmastered && level === 'fluent') {
+      viewState.drillFlipped = false;
+    } else if (viewState.drillIndex < filtered.length - 1) {
+      viewState.drillIndex += 1;
+      viewState.drillFlipped = false;
+    } else {
+      viewState.drillFlipped = false;
+    }
+    renderWriting(container, ctx);
+  }
+
+  const cardEl = stage.querySelector('#sight-flash-card');
+  cardEl?.addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    cardEl.classList.add('is-flipping');
+    window.setTimeout(() => {
+      viewState.drillFlipped = !viewState.drillFlipped;
+      renderWriting(container, ctx);
+    }, 90);
+  });
+
+  stage.querySelector('#btn-sight-speak')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    speakText(item.en, { accent: store.state.accent });
+  });
+
+  stage.querySelector('#btn-sight-speak-ex')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    speakText(item.example_en, { accent: store.state.accent, rate: 0.92 });
+  });
+
+  stage.querySelector('#btn-sight-notebook')?.addEventListener('click', () => {
+    const added = store.toggleNotebook({
+      word: item.en,
+      phonetic: '',
+      meaning: `${item.cn}${item.pitfall ? `（${item.pitfall}）` : ''}`,
+      tag: '翻译热词',
+      source: item.category
+    });
+    showToast(added ? `已将「${item.en}」加入生词本` : `已从生词本移除「${item.en}」`);
+    renderWriting(container, ctx);
+  });
+
+  stage.querySelectorAll('[data-sight-rate]').forEach((btn) => {
+    btn.addEventListener('click', () => rateAndAdvance(btn.getAttribute('data-sight-rate')));
+  });
+
+  stage.querySelector('#btn-sight-prev')?.addEventListener('click', () => {
+    if (viewState.drillIndex > 0) {
+      viewState.drillIndex -= 1;
+      viewState.drillFlipped = false;
+      renderWriting(container, ctx);
+    }
+  });
+
+  stage.querySelector('#btn-sight-next')?.addEventListener('click', () => {
+    if (viewState.drillIndex < filtered.length - 1) {
+      viewState.drillIndex += 1;
+      viewState.drillFlipped = false;
+      renderWriting(container, ctx);
+    }
+  });
+
+  stage.querySelector('#btn-sight-flip')?.addEventListener('click', () => {
+    viewState.drillFlipped = !viewState.drillFlipped;
+    renderWriting(container, ctx);
+  });
+
+  ctx.setKeyHandler((e) => {
+    if (e.key === ' ') {
+      if (e.target?.tagName === 'BUTTON') return;
+      e.preventDefault();
+      viewState.drillFlipped = !viewState.drillFlipped;
+      renderWriting(container, ctx);
+    } else if (e.key === 'ArrowRight' && viewState.drillIndex < filtered.length - 1) {
+      e.preventDefault();
+      viewState.drillIndex += 1;
+      viewState.drillFlipped = false;
+      renderWriting(container, ctx);
+    } else if (e.key === 'ArrowLeft' && viewState.drillIndex > 0) {
+      e.preventDefault();
+      viewState.drillIndex -= 1;
+      viewState.drillFlipped = false;
+      renderWriting(container, ctx);
+    } else if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      speakText(item.en, { accent: store.state.accent });
+    } else if (e.key === '1') {
+      e.preventDefault();
+      rateAndAdvance('unfamiliar');
+    } else if (e.key === '2') {
+      e.preventDefault();
+      rateAndAdvance('familiar');
+    } else if (e.key === '3') {
+      e.preventDefault();
+      rateAndAdvance('fluent');
+    }
+  });
+}
+
+function renderDrillQuiz(stage, filtered, allPhrases, phraseMap, container, ctx) {
+  if (!viewState.quizCurrentId || !filtered.some((p) => p.id === viewState.quizCurrentId)) {
+    prepareNextQuizQuestion(filtered, allPhrases);
+  }
+  const item = phraseMap.get(viewState.quizCurrentId) || filtered[0];
+  const answered = viewState.quizPicked !== null;
+  const isRight = answered && viewState.quizPicked === item.en;
+  const acc = viewState.quizAnswered ? Math.round((viewState.quizCorrect / viewState.quizAnswered) * 100) : 100;
+
+  stage.innerHTML = `
+    <div class="sight-stage">
+      <div class="flashcard-topbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="combo-pill">连对 ×${viewState.quizCombo}</span>
+          <span class="badge">本轮已测 ${viewState.quizAnswered} 题 · 正确率 ${acc}%</span>
+        </div>
+        <span class="badge badge--accent">${escapeHtml(item.category)}</span>
+      </div>
+
+      <section class="card" style="padding:28px 30px;">
+        <div style="text-align:center;">
+          <div style="font-size:12px;color:var(--text-tertiary);margin-bottom:8px;">看中选英速测 · 辨别官方地道译法与中式英语陷阱</div>
+          <h3 class="sight-cn-main">${escapeHtml(item.cn)}</h3>
+        </div>
+
+        <div class="sight-quiz-grid">
+          ${viewState.quizOptions
+            .map((opt, idx) => {
+              const letter = ['A', 'B', 'C', 'D'][idx];
+              let cls = '';
+              if (answered) {
+                if (opt === item.en) cls = 'is-correct';
+                else if (opt === viewState.quizPicked) cls = 'is-wrong';
+              }
+              return `
+                <button type="button" class="sight-quiz-opt ${cls}" data-quiz-pick="${escapeHtml(opt)}" ${answered ? 'disabled' : ''}>
+                  <span style="font-family:var(--font-sans);font-weight:700;color:var(--text-tertiary);">${letter}.</span>
+                  <span>${escapeHtml(opt)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+
+        ${
+          answered
+            ? `<div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border-hairline);animation:fadeUp 180ms var(--ease-spring);">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                  <span class="badge ${isRight ? 'badge--success' : 'badge--danger'}">${isRight ? '回答正确！+1 连对' : `选错了 · 官方译法：${item.en}`}</span>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn btn-sm" id="btn-quiz-speak">朗读正确译法</button>
+                    <button type="button" class="btn btn-sm btn-primary" id="btn-quiz-next">下一题 (Enter) →</button>
+                  </div>
+                </div>
+                ${item.pitfall ? `<div class="fc-tip fc-tip--warning" style="margin-bottom:8px;"><strong>避坑解析：</strong>${escapeHtml(item.pitfall)}</div>` : ''}
+                ${
+                  item.example_en
+                    ? `<div class="fc-example" style="margin-bottom:0;">
+                        <div class="fc-example-en"><span>${escapeHtml(item.example_en)}</span></div>
+                        ${item.example_cn ? `<div class="fc-example-cn">${escapeHtml(item.example_cn)}</div>` : ''}
+                      </div>`
+                    : ''
+                }
+              </div>`
+            : ''
+        }
+      </section>
+    </div>
+  `;
+
+  function pickOption(opt) {
+    if (viewState.quizPicked !== null) return;
+    viewState.quizPicked = opt;
+    viewState.quizAnswered += 1;
+    if (opt === item.en) {
+      viewState.quizCorrect += 1;
+      viewState.quizCombo += 1;
+      store.recordTranslationQuizCombo(viewState.quizCombo);
+      const curSt = store.getTranslationPhraseStatus(item.id);
+      if (curSt !== 'fluent') store.rateTranslationPhrase(item.id, 'familiar');
+    } else {
+      viewState.quizCombo = 0;
+      store.rateTranslationPhrase(item.id, 'unfamiliar');
+    }
+    renderWriting(container, ctx);
+  }
+
+  stage.querySelectorAll('[data-quiz-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => pickOption(btn.getAttribute('data-quiz-pick')));
+  });
+
+  stage.querySelector('#btn-quiz-speak')?.addEventListener('click', () => {
+    speakText(item.en, { accent: store.state.accent });
+  });
+
+  stage.querySelector('#btn-quiz-next')?.addEventListener('click', () => {
+    prepareNextQuizQuestion(filtered, allPhrases);
+    renderWriting(container, ctx);
+  });
+
+  ctx.setKeyHandler((e) => {
+    if (!answered && ['1', '2', '3', '4'].includes(e.key)) {
+      const idx = Number(e.key) - 1;
+      if (viewState.quizOptions[idx]) {
+        e.preventDefault();
+        pickOption(viewState.quizOptions[idx]);
+      }
+    } else if (answered && (e.key === 'Enter' || e.key === 'ArrowRight' || e.key === ' ')) {
+      e.preventDefault();
+      prepareNextQuizQuestion(filtered, allPhrases);
+      renderWriting(container, ctx);
+    }
+  });
+}
+
+function renderDrillSheet(stage, filtered, phraseMap, container, ctx) {
+  stage.innerHTML = `
+    <div style="margin-bottom:10px;font-size:12.5px;color:var(--text-tertiary);" class="tabular">
+      共 ${filtered.length} 个词组 · 鼠标划过或点击英文区可快速自查考前眼熟度
+    </div>
+    <div class="phrase-sheet-grid">
+      ${filtered
+        .map((item) => {
+          const st = store.getTranslationPhraseStatus(item.id);
+          const badge = drillLevelBadge(st);
+          const revealed = viewState.drillRevealAll || viewState.drillRevealedIds.has(item.id);
+          const inNb = store.isInNotebook(item.en);
+          return `
+            <article class="card phrase-row ${revealed ? 'is-revealed' : ''}" data-phrase-id="${escapeHtml(item.id)}">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                <div>
+                  <strong style="font-size:16.5px;">${escapeHtml(item.cn)}</strong>
+                  <div style="margin-top:3px;display:flex;gap:5px;flex-wrap:wrap;">
+                    <span class="badge badge--accent">${escapeHtml(item.category)}</span>
+                    ${st ? `<span class="badge ${badge.cls}">${escapeHtml(badge.text)}</span>` : ''}
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-icon btn-subtle" data-sheet-act="speak" title="朗读英文" aria-label="朗读">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+              </div>
+
+              <div class="meaning-mask" data-sheet-act="reveal" role="button" tabindex="0">
+                <div class="meaning-mask-text" style="font-family:var(--font-serif);font-size:15.5px;font-weight:600;">${escapeHtml(item.en)}</div>
+                <div class="meaning-mask-label">划过或点击查看官方英文译法</div>
+              </div>
+
+              ${item.pitfall ? `<div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">${escapeHtml(item.pitfall)}</div>` : ''}
+
+              <div class="word-card-foot">
+                <div class="word-card-btns">
+                  <button type="button" class="btn btn-sm ${st === 'fluent' ? 'btn-success-soft' : ''}" data-sheet-act="fluent">脱口而出</button>
+                  <button type="button" class="btn btn-sm ${st === 'familiar' ? 'btn-subtle' : ''}" data-sheet-act="familiar">眼熟</button>
+                </div>
+                <button type="button" class="btn btn-sm ${inNb ? 'btn-warning-soft' : 'btn-subtle'}" data-sheet-act="notebook">${inNb ? '已在生词本' : '+ 生词本'}</button>
+              </div>
+            </article>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+
+  stage.addEventListener('click', (e) => {
+    const actEl = e.target.closest('[data-sheet-act]');
+    const card = e.target.closest('[data-phrase-id]');
+    if (!actEl || !card) return;
+    const id = card.getAttribute('data-phrase-id');
+    const item = phraseMap.get(id);
+    if (!item) return;
+
+    const act = actEl.getAttribute('data-sheet-act');
+    if (act === 'speak') {
+      speakText(item.en, { accent: store.state.accent });
+    } else if (act === 'reveal') {
+      if (viewState.drillRevealedIds.has(id)) viewState.drillRevealedIds.delete(id);
+      else viewState.drillRevealedIds.add(id);
+      card.classList.toggle('is-revealed', viewState.drillRevealAll || viewState.drillRevealedIds.has(id));
+    } else if (act === 'fluent' || act === 'familiar') {
+      store.rateTranslationPhrase(id, act);
+      showToast(`「${item.cn}」已标记为${act === 'fluent' ? '脱口而出' : '已眼熟'}`);
+      renderWriting(container, ctx);
+    } else if (act === 'notebook') {
+      const added = store.toggleNotebook({
+        word: item.en,
+        phonetic: '',
+        meaning: `${item.cn}${item.pitfall ? `（${item.pitfall}）` : ''}`,
+        tag: '翻译热词',
+        source: item.category
+      });
+      showToast(added ? `已将「${item.en}」加入生词本` : `已从生词本移除「${item.en}」`);
+      renderWriting(container, ctx);
+    }
+  });
+}
+
+// =========================================================================
+// Sub-Module B: Writing & Translation Editor Workbench
+// =========================================================================
+
+function bindTopModeSwitch(container, ctx) {
+  container.querySelectorAll('[data-wt-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.getAttribute('data-wt-mode');
+      if (next === viewState.mode) return;
+      viewState.mode = next;
+      viewState.showCompare = false;
+      viewState.drawerTab = 'outline';
+      renderWriting(container, ctx);
+    });
+  });
+}
+
+function renderEditorView(container, ctx, headerHtml, wt) {
   const writingTasks = wt.writing_tasks || [];
   const translationTasks = wt.translation_tasks || [];
   const templates = wt.templates || [];
@@ -37,7 +775,8 @@ export function renderWriting(container, ctx) {
   const task = taskList.find((t) => t.id === activeId) || taskList[0];
 
   if (!task) {
-    container.innerHTML = `<div class="empty-state"><h3>暂无写译真题数据</h3><p>请在 ./data/writing_translation.json 中配置题目。</p></div>`;
+    container.innerHTML = `${headerHtml}<div class="empty-state"><h3>暂无写译真题数据</h3><p>请在 ./data/writing_translation.json 中配置题目。</p></div>`;
+    bindTopModeSwitch(container, ctx);
     return;
   }
 
@@ -84,17 +823,7 @@ export function renderWriting(container, ctx) {
     : '<span class="badge">六级段落翻译 · 建议 110–150 词</span>';
 
   container.innerHTML = `
-    <div class="section-header">
-      <div>
-        <h2 class="section-title">翻译与写作实战工作台</h2>
-        <p class="section-desc">直击 2022–2026 六级 100% 首句给定续写与时政科技段落翻译 · 内置去伪存真版高分模板抽屉</p>
-      </div>
-
-      <div class="segmented" role="group" aria-label="写作或翻译切换">
-        <button type="button" class="segmented-btn" data-wt-mode="writing" aria-pressed="${isWriting}">六级写作 (${writingTasks.length})</button>
-        <button type="button" class="segmented-btn" data-wt-mode="translation" aria-pressed="${!isWriting}">段落翻译 (${translationTasks.length})</button>
-      </div>
-    </div>
+    ${headerHtml}
 
     <div class="selector-strip" role="group" aria-label="选择真题题目">
       ${taskList
@@ -158,7 +887,6 @@ export function renderWriting(container, ctx) {
             : ''
         }
 
-        <!-- Templates & High-Score Expressions Drawer -->
         <div class="drawer-box">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <span style="font-size:12.5px;font-weight:650;">高分句型与模板抽屉</span>
@@ -212,14 +940,11 @@ export function renderWriting(container, ctx) {
       </section>
     </div>
 
-    ${
-      viewState.showCompare
-        ? renderComparePanel(isWriting, task, draftText, wordsCount)
-        : ''
-    }
+    ${viewState.showCompare ? renderComparePanel(isWriting, task, draftText, wordsCount) : ''}
   `;
 
   if (viewState.timerRunning) startTimer();
+  bindTopModeSwitch(container, ctx);
 
   const textarea = container.querySelector('#wt-textarea');
 
@@ -249,16 +974,6 @@ export function renderWriting(container, ctx) {
   textarea?.addEventListener('input', () => {
     viewState.drafts[task.id] = textarea.value;
     updateCounters();
-  });
-
-  // Mode & Task switches
-  container.querySelectorAll('[data-wt-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      viewState.mode = btn.getAttribute('data-wt-mode');
-      viewState.showCompare = false;
-      viewState.drawerTab = 'outline';
-      renderWriting(container, ctx);
-    });
   });
 
   container.querySelectorAll('[data-wt-task]').forEach((btn) => {
@@ -300,8 +1015,7 @@ export function renderWriting(container, ctx) {
 
   container.querySelectorAll('[data-copy-snippet]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const text = btn.getAttribute('data-copy-snippet');
-      await copyToClipboard(text);
+      await copyToClipboard(btn.getAttribute('data-copy-snippet'));
       showToast('已复制到剪贴板');
     });
   });
@@ -313,7 +1027,6 @@ export function renderWriting(container, ctx) {
     });
   });
 
-  // Timer
   container.querySelector('#btn-wt-timer-toggle')?.addEventListener('click', () => {
     if (viewState.timerRunning) stopTimer();
     else startTimer();
@@ -330,7 +1043,6 @@ export function renderWriting(container, ctx) {
     if (btn) btn.textContent = '开始 30m';
   });
 
-  // Save to local history
   container.querySelector('#btn-wt-save')?.addEventListener('click', () => {
     const content = (textarea?.value || '').trim();
     if (!content) {
@@ -348,7 +1060,6 @@ export function renderWriting(container, ctx) {
     showToast('已保存至本地写译历史记录');
   });
 
-  // Complete & Compare side-by-side
   container.querySelector('#btn-wt-compare')?.addEventListener('click', () => {
     stopTimer();
     const content = (textarea?.value || '').trim();
@@ -381,9 +1092,7 @@ function renderDrawerTab(tab, isWriting, task, templates, goldenSentences, upgra
   if (tab === 'outline') {
     const items = isWriting ? task.outline || [] : task.grammar_notes || [];
     if (!items.length) return '<div style="font-size:12.5px;color:var(--text-tertiary);">暂无本篇提示</div>';
-    return items
-      .map((line) => `<div class="tpl-card" style="line-height:1.6;">${escapeHtml(line)}</div>`)
-      .join('');
+    return items.map((line) => `<div class="tpl-card" style="line-height:1.6;">${escapeHtml(line)}</div>`).join('');
   }
 
   if (tab === 'templates') {
