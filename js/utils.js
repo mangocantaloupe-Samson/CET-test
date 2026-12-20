@@ -119,7 +119,11 @@ export const SUPPORTS_SPEECH =
 let cachedVoices = [];
 if (SUPPORTS_SPEECH) {
   const loadVoices = () => {
-    cachedVoices = window.speechSynthesis.getVoices() || [];
+    try {
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    } catch {
+      cachedVoices = [];
+    }
   };
   loadVoices();
   if ('onvoiceschanged' in window.speechSynthesis) {
@@ -127,48 +131,360 @@ if (SUPPORTS_SPEECH) {
   }
 }
 
-function pickVoice(accent = 'en-US') {
-  if (!cachedVoices.length && SUPPORTS_SPEECH) {
-    cachedVoices = window.speechSynthesis.getVoices() || [];
+const PREFERRED_VOICE_PATTERNS = [
+  /samantha/i,
+  /daniel/i,
+  /alex/i,
+  /ava/i,
+  /allison/i,
+  /karen/i,
+  /moira/i,
+  /serena/i,
+  /natural/i,
+  /enhanced/i,
+  /premium/i,
+  /microsoft\s+(aria|jenny|guy|sonia|libby|zira|david|hazel|george)/i
+];
+
+function scoreVoice(voice, accent) {
+  const vLang = String(voice.lang || '').toLowerCase().replace('_', '-');
+  const target = String(accent || 'en-US').toLowerCase().replace('_', '-');
+  const targetBase = target.slice(0, 2);
+  if (!vLang.startsWith(targetBase)) return -1;
+
+  let score = 0;
+  // Strongly prefer local on-device voices so Chrome never hangs on unreachable cloud TTS
+  if (voice.localService) score += 100;
+  if (vLang === target) score += 50;
+  else if (vLang.startsWith(target)) score += 40;
+  else score += 15;
+
+  if (PREFERRED_VOICE_PATTERNS.some((re) => re.test(voice.name || ''))) {
+    score += 20;
   }
-  const target = accent.toLowerCase();
-  return (
-    cachedVoices.find((v) => v.lang && v.lang.toLowerCase() === target) ||
-    cachedVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith(target.slice(0, 2))) ||
-    null
-  );
+  // Penalize Chrome remote Google voices that hang silently when Google TTS is blocked
+  if (!voice.localService && /google/i.test(voice.name || '')) {
+    score -= 40;
+  }
+  return score;
+}
+
+function pickVoice(accent = 'en-US') {
+  if (SUPPORTS_SPEECH) {
+    const fresh = window.speechSynthesis.getVoices() || [];
+    if (fresh.length) cachedVoices = fresh;
+  }
+  let best = null;
+  let bestScore = -1;
+  for (const v of cachedVoices) {
+    const sc = scoreVoice(v, accent);
+    if (sc > bestScore) {
+      bestScore = sc;
+      best = v;
+    }
+  }
+  return best;
+}
+
+function sanitizeForSpeech(raw) {
+  return String(raw || '')
+    .replace(/\s*\/\s*/g, ', ')
+    .replace(/\bsth\.?/gi, 'something')
+    .replace(/\bsb\.?/gi, 'somebody')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildAudioSources(cleanText, accent) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return [];
+  if (!cleanText || cleanText.length > 220) return [];
+
+  const isUk = String(accent || 'en-US').toLowerCase().startsWith('en-gb');
+  const enc = encodeURIComponent(cleanText);
+  const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${enc}&type=${isUk ? 1 : 2}`;
+  const baiduUrl = `https://fanyi.baidu.com/gettts?lan=${isUk ? 'uk' : 'en'}&text=${enc}&spd=3&source=web`;
+
+  const wordCount = cleanText.split(/\s+/).filter(Boolean).length;
+  const isWordOrShortPhrase = wordCount <= 4 && cleanText.length <= 45 && !/[.?!;]/.test(cleanText);
+
+  return isWordOrShortPhrase ? [youdaoUrl, baiduUrl] : [baiduUrl];
+}
+
+let speechSeq = 0;
+let activeAudio = null;
+let activeUtterance = null;
+let activeTriggerEl = null;
+let activeTimer = null;
+
+function clearActiveVisual() {
+  if (activeTriggerEl) {
+    activeTriggerEl.classList.remove('is-speaking');
+    activeTriggerEl = null;
+  }
+}
+
+function clearPendingTimer() {
+  if (activeTimer) {
+    window.clearTimeout(activeTimer);
+    activeTimer = null;
+  }
+}
+
+function getSharedAudio() {
+  if (!activeAudio && typeof Audio !== 'undefined') {
+    activeAudio = new Audio();
+    activeAudio.preload = 'auto';
+  }
+  return activeAudio;
 }
 
 export function stopSpeech() {
+  speechSeq += 1;
+  clearPendingTimer();
+  clearActiveVisual();
+  activeUtterance = null;
+
+  if (activeAudio) {
+    try {
+      activeAudio.onplaying = null;
+      activeAudio.onended = null;
+      activeAudio.onerror = null;
+      activeAudio.pause();
+    } catch {
+      // Ignore
+    }
+  }
+
   if (SUPPORTS_SPEECH) {
     try {
-      window.speechSynthesis.cancel();
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+      }
     } catch {
       // Ignore
     }
   }
 }
 
-export function speakText(text, { accent = 'en-US', rate = 0.95, onEnd = null, onError = null } = {}) {
-  if (!SUPPORTS_SPEECH || !text) {
-    if (onError) onError();
+function speakWithWebSpeech(cleanText, { accent, rate, seq, allowDefaultRetry, onEnd, onError }) {
+  if (!SUPPORTS_SPEECH) {
+    if (seq === speechSeq) {
+      clearActiveVisual();
+      showToast('当前无法播放语音，请检查网络连接或系统音量');
+      if (onError) onError();
+    }
     return false;
   }
+
+  const synth = window.speechSynthesis;
+  const startUtterance = () => {
+    if (seq !== speechSeq) return;
+    try {
+      if (synth.paused) synth.resume();
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = accent;
+      utter.rate = Math.min(1.8, Math.max(0.5, rate));
+      utter.volume = 1.0;
+
+      if (allowDefaultRetry) {
+        const voice = pickVoice(accent);
+        if (voice) utter.voice = voice;
+      }
+
+      // Pin utterance reference to prevent premature Chromium GC
+      activeUtterance = utter;
+      let started = false;
+      let settled = false;
+
+      const watchdog = window.setTimeout(() => {
+        if (seq !== speechSeq || started || settled) return;
+        settled = true;
+        try {
+          synth.cancel();
+        } catch {
+          // Ignore
+        }
+        if (allowDefaultRetry) {
+          // Retry once without pinning a specific voice (lets OS default engine speak)
+          speakWithWebSpeech(cleanText, {
+            accent,
+            rate,
+            seq,
+            allowDefaultRetry: false,
+            onEnd,
+            onError
+          });
+        } else {
+          clearActiveVisual();
+          showToast('当前浏览器暂无可用英文语音包，请检查网络或切换浏览器');
+          if (onError) onError();
+        }
+      }, 1500);
+
+      utter.onstart = () => {
+        if (seq !== speechSeq) return;
+        started = true;
+        window.clearTimeout(watchdog);
+      };
+
+      utter.onend = () => {
+        window.clearTimeout(watchdog);
+        if (seq !== speechSeq || settled) return;
+        settled = true;
+        activeUtterance = null;
+        clearActiveVisual();
+        if (onEnd) onEnd();
+      };
+
+      utter.onerror = (evt) => {
+        window.clearTimeout(watchdog);
+        if (seq !== speechSeq || settled) return;
+        if (evt && (evt.error === 'interrupted' || evt.error === 'canceled')) return;
+        settled = true;
+        activeUtterance = null;
+        if (allowDefaultRetry) {
+          speakWithWebSpeech(cleanText, {
+            accent,
+            rate,
+            seq,
+            allowDefaultRetry: false,
+            onEnd,
+            onError
+          });
+        } else {
+          clearActiveVisual();
+          showToast('语音播放失败，请检查网络连接或设备音量');
+          if (onError) onError();
+        }
+      };
+
+      synth.speak(utter);
+    } catch {
+      if (seq === speechSeq) {
+        clearActiveVisual();
+        if (onError) onError();
+      }
+    }
+  };
+
   try {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(String(text));
-    utter.lang = accent;
-    utter.rate = rate;
-    const voice = pickVoice(accent);
-    if (voice) utter.voice = voice;
-    if (onEnd) utter.onend = onEnd;
-    if (onError) utter.onerror = onError;
-    window.speechSynthesis.speak(utter);
+    if (synth.speaking || synth.pending) {
+      synth.cancel();
+      // Avoid Chromium race where cancel() immediately followed by speak() drops the new utterance
+      activeTimer = window.setTimeout(startUtterance, 45);
+    } else {
+      startUtterance();
+    }
     return true;
   } catch {
+    if (seq === speechSeq) {
+      clearActiveVisual();
+      if (onError) onError();
+    }
+    return false;
+  }
+}
+
+export function speakText(
+  text,
+  { accent = 'en-US', rate = 0.95, onEnd = null, onError = null, triggerEl = null } = {}
+) {
+  const cleanText = sanitizeForSpeech(text);
+  if (!cleanText) {
     if (onError) onError();
     return false;
   }
+
+  stopSpeech();
+  const seq = speechSeq;
+
+  if (triggerEl && triggerEl.classList) {
+    activeTriggerEl = triggerEl;
+    triggerEl.classList.add('is-speaking');
+  }
+
+  const sources = buildAudioSources(cleanText, accent);
+  const audio = getSharedAudio();
+
+  if (!sources.length || !audio) {
+    return speakWithWebSpeech(cleanText, {
+      accent,
+      rate,
+      seq,
+      allowDefaultRetry: true,
+      onEnd,
+      onError
+    });
+  }
+
+  let srcIdx = 0;
+
+  const tryNextAudio = () => {
+    if (seq !== speechSeq) return;
+    clearPendingTimer();
+
+    if (srcIdx >= sources.length) {
+      speakWithWebSpeech(cleanText, {
+        accent,
+        rate,
+        seq,
+        allowDefaultRetry: true,
+        onEnd,
+        onError
+      });
+      return;
+    }
+
+    const url = sources[srcIdx++];
+    let started = false;
+
+    const failAndFallback = () => {
+      if (seq !== speechSeq || started) return;
+      clearPendingTimer();
+      audio.onplaying = null;
+      audio.onended = null;
+      audio.onerror = null;
+      try {
+        audio.pause();
+      } catch {
+        // Ignore
+      }
+      tryNextAudio();
+    };
+
+    audio.onplaying = () => {
+      if (seq !== speechSeq) return;
+      started = true;
+      clearPendingTimer();
+    };
+
+    audio.onended = () => {
+      if (seq !== speechSeq) return;
+      clearPendingTimer();
+      clearActiveVisual();
+      if (onEnd) onEnd();
+    };
+
+    audio.onerror = failAndFallback;
+
+    // Timeout guard if a CDN stalls or is blocked by firewall
+    activeTimer = window.setTimeout(failAndFallback, 2600);
+
+    try {
+      audio.src = url;
+      audio.playbackRate = Math.min(1.5, Math.max(0.65, rate));
+      if ('preservesPitch' in audio) audio.preservesPitch = true;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(failAndFallback);
+      }
+    } catch {
+      failAndFallback();
+    }
+  };
+
+  tryNextAudio();
+  return true;
 }
 
 export function playSoftChime() {

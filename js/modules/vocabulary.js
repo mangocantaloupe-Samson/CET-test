@@ -7,7 +7,7 @@
  */
 
 import { store } from '../store.js';
-import { escapeHtml, showToast, speakText, wordKey } from '../utils.js';
+import { escapeHtml, showToast, speakText, stopSpeech, wordKey } from '../utils.js';
 
 const viewState = {
   queue: 'review', // 'review' | 'all'
@@ -263,8 +263,11 @@ export function renderVocabulary(container, ctx, params = {}) {
     renderVocabulary(container, ctx);
   });
 
+  ctx.registerCleanup(() => stopSpeech());
+
   // Register active keyboard handler for flashcard mode
   ctx.setKeyHandler((e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (viewState.mode !== 'flashcard' || filtered.length === 0) return;
     const item = filtered[viewState.fcIndex];
     if (!item) return;
@@ -288,10 +291,13 @@ export function renderVocabulary(container, ctx, params = {}) {
         viewState.fcFlipped = false;
         renderVocabulary(container, ctx);
       }
-    } else if (e.key === 'r' || e.key === 'R') {
+    } else if (e.key === 'r' || e.key === 'R' || e.code === 'KeyR') {
       e.preventDefault();
-      speakText(item.word, { accent: store.state.accent });
-    } else if (e.key === 'b' || e.key === 'B') {
+      speakText(item.word, {
+        accent: store.state.accent,
+        triggerEl: container.querySelector('#btn-fc-speak-word')
+      });
+    } else if (e.key === 'b' || e.key === 'B' || e.code === 'KeyB') {
       e.preventDefault();
       const added = store.toggleNotebook({ ...item, source: '核心词库' });
       showToast(added ? `已将「${item.word}」加入生词本` : `已从生词本移除「${item.word}」`);
@@ -477,12 +483,12 @@ function renderFlashcardStage(stage, filtered, ctx, container) {
 
   stage.querySelector('#btn-fc-speak-word')?.addEventListener('click', (e) => {
     e.stopPropagation();
-    speakText(item.word, { accent: store.state.accent });
+    speakText(item.word, { accent: store.state.accent, triggerEl: e.currentTarget });
   });
 
   stage.querySelector('#btn-fc-speak-ex')?.addEventListener('click', (e) => {
     e.stopPropagation();
-    speakText(item.example_en, { accent: store.state.accent, rate: 0.92 });
+    speakText(item.example_en, { accent: store.state.accent, rate: 0.92, triggerEl: e.currentTarget });
   });
 
   stage.querySelector('#btn-fc-notebook')?.addEventListener('click', () => {
@@ -609,9 +615,9 @@ function renderListStage(stage, filtered, ctx, container, wordMap) {
 
     const act = actionEl.getAttribute('data-list-action');
     if (act === 'speak') {
-      speakText(item.word, { accent: store.state.accent });
+      speakText(item.word, { accent: store.state.accent, triggerEl: actionEl });
     } else if (act === 'speak-example') {
-      speakText(item.example_en, { accent: store.state.accent, rate: 0.92 });
+      speakText(item.example_en, { accent: store.state.accent, rate: 0.92, triggerEl: actionEl });
     } else if (act === 'toggle-reveal') {
       if (viewState.revealedKeys.has(key)) viewState.revealedKeys.delete(key);
       else viewState.revealedKeys.add(key);

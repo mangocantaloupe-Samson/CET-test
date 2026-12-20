@@ -794,6 +794,13 @@ select:focus-visible,
   padding: 0;
 }
 
+.btn.is-speaking {
+  color: var(--accent);
+  background-color: var(--accent-bg);
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
 .btn-success-soft {
   color: var(--success);
   background-color: var(--success-bg);

@@ -469,12 +469,12 @@ function renderDrillFlash(stage, filtered, container, ctx) {
 
   stage.querySelector('#btn-sight-speak')?.addEventListener('click', (e) => {
     e.stopPropagation();
-    speakText(item.en, { accent: store.state.accent });
+    speakText(item.en, { accent: store.state.accent, triggerEl: e.currentTarget });
   });
 
   stage.querySelector('#btn-sight-speak-ex')?.addEventListener('click', (e) => {
     e.stopPropagation();
-    speakText(item.example_en, { accent: store.state.accent, rate: 0.92 });
+    speakText(item.example_en, { accent: store.state.accent, rate: 0.92, triggerEl: e.currentTarget });
   });
 
   stage.querySelector('#btn-sight-notebook')?.addEventListener('click', () => {
@@ -515,6 +515,7 @@ function renderDrillFlash(stage, filtered, container, ctx) {
   });
 
   ctx.setKeyHandler((e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === ' ') {
       if (e.target?.tagName === 'BUTTON') return;
       e.preventDefault();
@@ -530,9 +531,12 @@ function renderDrillFlash(stage, filtered, container, ctx) {
       viewState.drillIndex -= 1;
       viewState.drillFlipped = false;
       renderWriting(container, ctx);
-    } else if (e.key === 'r' || e.key === 'R') {
+    } else if (e.key === 'r' || e.key === 'R' || e.code === 'KeyR') {
       e.preventDefault();
-      speakText(item.en, { accent: store.state.accent });
+      speakText(item.en, {
+        accent: store.state.accent,
+        triggerEl: stage.querySelector('#btn-sight-speak')
+      });
     } else if (e.key === '1') {
       e.preventDefault();
       rateAndAdvance('unfamiliar');
