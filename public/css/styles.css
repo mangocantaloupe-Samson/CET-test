@@ -2836,6 +2836,14 @@ select:focus-visible,
   border-bottom: 1px solid var(--border-hairline);
 }
 
+.setting-row > :first-child {
+  min-width: 0;
+}
+
+.setting-row > :last-child {
+  flex-shrink: 0;
+}
+
 .setting-row:last-child {
   border-bottom: none;
   padding-bottom: 0;
@@ -2848,8 +2856,10 @@ select:focus-visible,
 
 .setting-sub {
   font-size: 12.5px;
+  line-height: 1.45;
   color: var(--text-tertiary);
   margin-top: 2px;
+  text-wrap: pretty;
 }
 
 .notebook-list {

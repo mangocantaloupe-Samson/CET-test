@@ -368,7 +368,7 @@ function renderSettingsTab(stage, container, ctx) {
         <div class="setting-row">
           <div>
             <div class="setting-label">默认单词与例句发音口音</div>
-            <div class="setting-sub">优先真人词典 MP3 发音，离线自动降级本机语音</div>
+            <div class="setting-sub">优先真人词典 MP3，离线自动降级本机语音</div>
           </div>
           <div class="segmented">
             <button type="button" class="segmented-btn" style="height:26px;padding:0 10px;font-size:12px;" data-set-accent="en-US" aria-pressed="${accent === 'en-US'}">美音 US</button>
