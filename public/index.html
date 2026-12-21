@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/styles.css?v=20261221xmas">
   <script>
     (function () {
       try {
@@ -38,12 +38,56 @@
     })();
   </script>
 </head>
-<body>
+<body class="has-xmas">
+  <!-- Delicate Nordic Botanical Pine & Warm Fairy-Light Edge Garland -->
+  <div class="xmas-garland-bar" aria-hidden="true">
+    <svg class="xmas-garland-svg" viewBox="0 0 1440 28" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 4 Q120 18 240 6 T480 8 T720 6 T960 9 T1200 6 T1450 5" stroke="#b8924a" stroke-width="0.9" stroke-opacity="0.52"/>
+      <!-- Soft spruce sprigs -->
+      <g stroke="#2d5a47" stroke-width="1.25" stroke-linecap="round" stroke-opacity="0.62">
+        <path d="M72 8 l-6 8 M72 8 l0 10 M72 8 l7 8 M65 10 l-7 3 M79 10 l7 2"/>
+        <path d="M298 7 l-6 8 M298 7 l1 10 M298 7 l6 8 M290 9 l-6 2 M306 9 l6 2"/>
+        <path d="M542 9 l-6 8 M542 9 l0 9 M542 9 l6 8 M535 11 l-6 2 M549 11 l6 2"/>
+        <path d="M812 8 l-6 8 M812 8 l1 10 M812 8 l7 7 M804 10 l-6 3 M820 10 l6 2"/>
+        <path d="M1066 8 l-6 8 M1066 8 l0 10 M1066 8 l6 8 M1058 10 l-6 2 M1073 10 l6 2"/>
+        <path d="M1324 7 l-6 8 M1324 7 l1 10 M1324 7 l6 8 M1317 9 l-6 2 M1331 9 l6 2"/>
+      </g>
+      <!-- Tiny holly berry clusters -->
+      <g fill="#a63a30" fill-opacity="0.72">
+        <circle cx="72" cy="11" r="1.8"/><circle cx="75.5" cy="13.2" r="1.6"/><circle cx="69" cy="13.4" r="1.5"/>
+        <circle cx="542" cy="12" r="1.8"/><circle cx="545.2" cy="14" r="1.5"/><circle cx="539" cy="14.2" r="1.5"/>
+        <circle cx="1066" cy="11" r="1.8"/><circle cx="1069.5" cy="13.2" r="1.5"/><circle cx="1063" cy="13.4" r="1.5"/>
+      </g>
+      <!-- Subtle brass hanging stars -->
+      <g fill="#c9a45c" fill-opacity="0.65">
+        <path d="M298 16 l1.1 3.1 3.1 1.1 -3.1 1.1 -1.1 3.1 -1.1 -3.1 -3.1 -1.1 3.1 -1.1z"/>
+        <path d="M812 16 l1.1 3.1 3.1 1.1 -3.1 1.1 -1.1 3.1 -1.1 -3.1 -3.1 -1.1 3.1 -1.1z"/>
+        <path d="M1324 15 l1.1 3.1 3.1 1.1 -3.1 1.1 -1.1 3.1 -1.1 -3.1 -3.1 -1.1 3.1 -1.1z"/>
+      </g>
+    </svg>
+    <div class="xmas-fairy-lights">
+      <span class="xmas-bulb xmas-bulb--gold" style="left:11%;animation-delay:0s"></span>
+      <span class="xmas-bulb xmas-bulb--warm" style="left:27%;animation-delay:1.3s"></span>
+      <span class="xmas-bulb xmas-bulb--berry" style="left:43%;animation-delay:2.4s"></span>
+      <span class="xmas-bulb xmas-bulb--gold" style="left:60%;animation-delay:0.8s"></span>
+      <span class="xmas-bulb xmas-bulb--pine" style="left:77%;animation-delay:1.9s"></span>
+      <span class="xmas-bulb xmas-bulb--warm" style="left:91%;animation-delay:3.1s"></span>
+    </div>
+  </div>
+
   <div class="app-shell">
     <!-- Desktop Left Sidebar -->
     <aside class="sidebar" aria-label="主导航">
       <div class="sidebar-brand">
-        <span class="brand-mark" id="sidebar-brand-mark" aria-hidden="true">C4</span>
+        <span class="brand-mark-wrap">
+          <span class="brand-mark" id="sidebar-brand-mark" aria-hidden="true">C4</span>
+          <svg class="xmas-hat" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+            <path d="M4 16 C6 5, 16 1, 24 8 C22 12, 20 14, 19 16 Z" fill="#a63a30"/>
+            <path d="M7 13 C9 7, 15 4, 21 8" stroke="#c95a4e" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.65"/>
+            <rect x="2.2" y="14.5" width="18.2" height="4.4" rx="2.2" fill="#faf9f5" stroke="#dfd7cd" stroke-width="0.7"/>
+            <circle cx="24.5" cy="9.2" r="2.7" fill="#faf9f5" stroke="#dfd7cd" stroke-width="0.7"/>
+          </svg>
+        </span>
         <div class="brand-text">
           <span class="brand-name" id="sidebar-brand-name">CET-4 备考站</span>
           <span class="brand-sub" id="sidebar-brand-sub">四六级双轨沉浸学习</span>
@@ -112,6 +156,11 @@
       </nav>
 
       <div class="sidebar-footer">
+        <div class="xmas-sidebar-note" aria-hidden="true">
+          <span class="xmas-star-glyph">✦</span>
+          <span>Merry Christmas · 岁末常安</span>
+          <span class="xmas-star-glyph">✦</span>
+        </div>
         <div class="sidebar-account-row" id="sidebar-account-row" hidden>
           <span class="sidebar-account-name" id="sidebar-account-name" title="当前登录账号">--</span>
           <button type="button" class="sidebar-logout-btn" id="btn-sidebar-logout" title="退出登录">退出</button>
@@ -180,6 +229,14 @@
             </svg>
             <span id="global-accent-code">US</span>
             <span class="accent-btn-label" id="global-accent-label">美音</span>
+          </button>
+
+          <!-- Subtle Winter Snow Toggle -->
+          <button type="button" class="xmas-snow-btn" id="btn-snow-toggle" aria-pressed="true" title="冬日飘雪：已开启（点击暂停）" aria-label="切换冬日飘雪效果">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/>
+              <path d="m9 4 3 3 3-3"/><path d="m9 20 3-3 3 3"/>
+            </svg>
           </button>
 
           <!-- 3-Way Theme Switcher: Light / Paper / Dark -->
@@ -270,6 +327,6 @@
   <!-- Global Toast Stack -->
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/main.js?v=20261221xmas"></script>
 </body>
 </html>

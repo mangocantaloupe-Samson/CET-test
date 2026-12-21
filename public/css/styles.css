@@ -3700,6 +3700,260 @@ select:focus-visible,
   }
 }
 
+/* ==========================================================================
+   Nordic Winter Christmas Edition ("冬日暖灯 · 圣诞特别版")
+   Restrained Botanical Pine · Champagne Brass · Berry Crimson · Soft Snow
+   ========================================================================== */
+
+:root {
+  --xmas-berry: #a63a30;
+  --xmas-pine: #2d5a47;
+  --xmas-gold: #b8924a;
+  --xmas-gold-soft: rgba(184, 146, 74, 0.14);
+  --xmas-gold-border: rgba(184, 146, 74, 0.34);
+  --xmas-pine-soft: rgba(45, 90, 71, 0.09);
+  --xmas-garland-opacity: 0.92;
+}
+
+[data-theme="dark"] {
+  --xmas-berry: #d86c60;
+  --xmas-pine: #5fa382;
+  --xmas-gold: #e2c27f;
+  --xmas-gold-soft: rgba(226, 194, 127, 0.14);
+  --xmas-gold-border: rgba(226, 194, 127, 0.32);
+  --xmas-pine-soft: rgba(95, 163, 130, 0.14);
+  --xmas-garland-opacity: 0.78;
+}
+
+/* Soft Canvas2D snowfall layer — never blocks clicks or covers modals/popovers */
+.xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 35;
+  pointer-events: none;
+}
+
+/* Whisper-thin botanical pine & warm fairy-light edge strip */
+.xmas-garland-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 13px;
+  z-index: 36;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--xmas-garland-opacity);
+}
+
+.xmas-garland-svg {
+  display: block;
+  width: 100%;
+  height: 13px;
+}
+
+body.has-xmas .topbar {
+  height: calc(var(--topbar-height) + 8px);
+  padding-top: 10px;
+}
+
+body.has-xmas .sidebar {
+  padding-top: 22px;
+}
+
+.xmas-fairy-lights {
+  position: absolute;
+  inset: 0;
+}
+
+.xmas-bulb {
+  position: absolute;
+  top: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: xmasBulbBreath 4.8s ease-in-out infinite;
+}
+
+.xmas-bulb--gold {
+  background-color: #e6c373;
+  box-shadow: 0 0 8px 2px rgba(230, 195, 115, 0.62);
+}
+
+.xmas-bulb--warm {
+  background-color: #f4d998;
+  box-shadow: 0 0 9px 2px rgba(244, 217, 152, 0.56);
+}
+
+.xmas-bulb--berry {
+  background-color: #d46256;
+  box-shadow: 0 0 8px 2px rgba(212, 98, 86, 0.5);
+}
+
+.xmas-bulb--pine {
+  background-color: #6ab091;
+  box-shadow: 0 0 8px 2px rgba(106, 176, 145, 0.5);
+}
+
+@keyframes xmasBulbBreath {
+  0%, 100% { opacity: 0.52; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* Tailored miniature velvet Santa hat atop brand mark */
+.brand-mark-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.xmas-hat {
+  position: absolute;
+  top: -11px;
+  right: -9px;
+  width: 24px;
+  height: 19px;
+  transform: rotate(18deg);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1.5px rgba(20, 20, 19, 0.16));
+}
+
+/* Soft snow toggle button in topbar */
+.xmas-snow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+}
+
+.xmas-snow-btn:hover {
+  background-color: var(--bg-cream-card);
+  color: var(--text-primary);
+}
+
+.xmas-snow-btn.is-active {
+  color: var(--xmas-gold);
+  background-color: var(--xmas-gold-soft);
+  border-color: var(--xmas-gold-border);
+}
+
+/* Sidebar micro holiday caption */
+.xmas-sidebar-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 6px 4px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--xmas-gold);
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+.xmas-star-glyph {
+  font-size: 9px;
+  opacity: 0.78;
+}
+
+/* Dashboard Nordic holiday eyebrow pill */
+.xmas-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 4px 11px 4px 9px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--xmas-pine-soft), var(--xmas-gold-soft));
+  border: 1px solid var(--xmas-gold-border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-body-strong);
+  line-height: 1.3;
+}
+
+.xmas-holly-icon {
+  width: 17px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.xmas-eyebrow-sep {
+  color: var(--xmas-gold);
+  opacity: 0.7;
+}
+
+.xmas-eyebrow-sub {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Delicate golden botanical watermark inside the dark charcoal countdown card */
+.countdown-card {
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(circle at 88% 14%, rgba(226, 194, 127, 0.12), transparent 44%),
+    radial-gradient(circle at 10% 92%, rgba(95, 163, 130, 0.1), transparent 46%);
+}
+
+.countdown-card > :not(.xmas-card-ornament) {
+  position: relative;
+  z-index: 1;
+}
+
+.xmas-card-ornament {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  width: 170px;
+  height: 132px;
+  opacity: 0.24;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Warm subtle festive touch on dark sidebar active border & scrollbar */
+body.has-xmas .zone-card.is-active {
+  box-shadow: inset 0 0 0 1px rgba(184, 146, 74, 0.22);
+}
+
+@media (max-width: 640px) {
+  .xmas-eyebrow-sub,
+  .xmas-eyebrow-sep {
+    display: none;
+  }
+
+  .xmas-card-ornament {
+    width: 128px;
+    height: 100px;
+    opacity: 0.18;
+  }
+
+  .xmas-snow-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .xmas-garland-bar {
+    height: 12px;
+  }
+
+  .xmas-garland-svg {
+    height: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

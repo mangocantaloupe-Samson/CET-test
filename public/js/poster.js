@@ -66,6 +66,23 @@ const POSTER_THEMES = {
     accent6: '#D48266',
     heat: ['#2B2925', '#233C37', '#2F6057', '#458E80', '#5DB8A6'],
     heat6: ['#2B2925', '#4C3329', '#7C4938', '#B06249', '#D48266']
+  },
+  xmas: {
+    label: '圣诞暖冬',
+    bg: '#10241D',
+    card: '#163128',
+    subtle: '#214438',
+    border: '#C9A45C',
+    ink: '#FAF6EE',
+    sub: '#E2DCCF',
+    muted: '#B5AEA0',
+    quoteBg: '#0E1F19',
+    quoteInk: '#FAF6EE',
+    quoteSub: '#B8B1A2',
+    accent4: '#DFBE78',
+    accent6: '#DFBE78',
+    heat: ['#214438', '#336150', '#578772', '#A6894C', '#DFBE78'],
+    heat6: ['#214438', '#4F3530', '#8A3F36', '#B95446', '#DFBE78']
   }
 };
 
@@ -132,14 +149,51 @@ function drawCheckinPoster(canvas, styleKey, datasets) {
   ctx.fillStyle = t.card;
   ctx.fill();
   ctx.strokeStyle = t.border;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = styleKey === 'xmas' ? 1.8 : 2;
   ctx.stroke();
+
+  // Optional delicate champagne-gold snowflake & holly accents on Christmas theme
+  if (styleKey === 'xmas') {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(223, 190, 120, 0.28)';
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = 'round';
+    const drawFlake = (cx, cy, r) => {
+      for (let i = 0; i < 6; i += 1) {
+        const a = (i * Math.PI) / 3;
+        const dx = Math.cos(a) * r;
+        const dy = Math.sin(a) * r;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + dx, cy + dy);
+        ctx.stroke();
+        const bx = cx + dx * 0.6;
+        const by = cy + dy * 0.6;
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a + 0.85) * r * 0.28, by + Math.sin(a + 0.85) * r * 0.28);
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(a - 0.85) * r * 0.28, by + Math.sin(a - 0.85) * r * 0.28);
+        ctx.stroke();
+      }
+    };
+    drawFlake(W - 142, 310, 44);
+    drawFlake(136, 1272, 22);
+    // Tiny warm holly berries in top-right corner
+    ctx.fillStyle = 'rgba(216, 108, 96, 0.85)';
+    [[W - 102, 92, 6], [W - 91, 101, 5], [W - 108, 104, 5]].forEach(([bx, by, br]) => {
+      ctx.beginPath();
+      ctx.arc(bx, by, br, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
 
   // Top bar: Warm monogram mark + editorial serif brand
   roundRect(ctx, 112, 118, 68, 68, 14);
   ctx.fillStyle = accent;
   ctx.fill();
-  ctx.fillStyle = styleKey === 'dark' ? '#141413' : '#FAF9F5';
+  ctx.fillStyle = styleKey === 'dark' || styleKey === 'xmas' ? '#141413' : '#FAF9F5';
   ctx.font = `500 30px ${SERIF}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -306,14 +360,16 @@ function drawCheckinPoster(canvas, styleKey, datasets) {
   ctx.textAlign = 'right';
   ctx.fillStyle = accent;
   ctx.font = `500 20px ${SANS}`;
-  ctx.fillText('KEEP GOING ↗', W - 112, H - 96);
+  ctx.fillText(styleKey === 'xmas' ? 'MERRY CHRISTMAS ✦' : 'KEEP GOING ↗', W - 112, H - 96);
 }
 
 export function openCheckinPosterModal(datasets) {
   const modal = document.getElementById('poster-modal');
   if (!modal) return;
 
-  let styleKey = store.state.theme || 'light';
+  const now = new Date();
+  const isXmasWeek = now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 26;
+  let styleKey = isXmasWeek ? 'xmas' : store.state.theme || 'light';
   const meta = store.trackMeta;
 
   modal.innerHTML = `

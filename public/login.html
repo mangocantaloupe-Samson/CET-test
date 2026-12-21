@@ -352,6 +352,7 @@
     }
 
     @media (max-width: 780px) {
+      body { padding: 34px 18px 68px; }
       .auth-shell {
         grid-template-columns: 1fr;
         max-width: 440px;
@@ -364,17 +365,218 @@
       .aside-desc { margin-bottom: 0; font-size: 13px; }
       .auth-main { padding: 30px 26px; }
     }
+
+    /* Nordic Christmas Editorial Edition */
+    body {
+      position: relative;
+      background-image:
+        radial-gradient(circle at 16% 18%, rgba(45, 90, 71, 0.08), transparent 42%),
+        radial-gradient(circle at 84% 12%, rgba(184, 146, 74, 0.11), transparent 40%),
+        radial-gradient(circle at 82% 88%, rgba(166, 58, 48, 0.06), transparent 42%);
+    }
+
+    .xmas-snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .xmas-garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .xmas-garland svg {
+      display: block;
+      width: 100%;
+      height: 28px;
+    }
+
+    .xmas-bulb {
+      position: fixed;
+      top: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      z-index: 5;
+      pointer-events: none;
+      animation: xmasPulse 4.6s ease-in-out infinite;
+    }
+
+    .xmas-bulb--gold { background: #e6c373; box-shadow: 0 0 9px 2.5px rgba(230, 195, 115, 0.65); }
+    .xmas-bulb--warm { background: #f4d998; box-shadow: 0 0 10px 2.5px rgba(244, 217, 152, 0.58); }
+    .xmas-bulb--berry { background: #d46256; box-shadow: 0 0 9px 2px rgba(212, 98, 86, 0.52); }
+    .xmas-bulb--pine { background: #6ab091; box-shadow: 0 0 9px 2px rgba(106, 176, 145, 0.52); }
+
+    @keyframes xmasPulse {
+      0%, 100% { opacity: 0.48; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .auth-shell {
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 22px 54px rgba(20, 20, 19, 0.08), 0 1px 4px rgba(20, 20, 19, 0.04);
+    }
+
+    .auth-aside {
+      position: relative;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(226, 194, 127, 0.16), transparent 46%),
+        radial-gradient(circle at 14% 92%, rgba(95, 163, 130, 0.14), transparent 48%);
+    }
+
+    .auth-aside > :not(.aside-xmas-art) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .aside-xmas-art {
+      position: absolute;
+      right: -12px;
+      bottom: -8px;
+      width: 210px;
+      height: 170px;
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .brand-mark-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    .xmas-hat {
+      position: absolute;
+      top: -12px;
+      right: -10px;
+      width: 25px;
+      height: 20px;
+      transform: rotate(18deg);
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+    }
+
+    .xmas-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      border: 1px solid rgba(226, 194, 127, 0.34);
+      background-color: rgba(226, 194, 127, 0.11);
+      color: #f0dfb4;
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+    }
+
+    .snow-toggle {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline);
+      background-color: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 150ms;
+    }
+
+    .snow-toggle:hover { color: var(--ink); border-color: #c9a45c; }
+    .snow-toggle.is-active { color: #9c7426; border-color: rgba(184, 146, 74, 0.42); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-bulb { animation: none; opacity: 0.85; }
+    }
   </style>
 </head>
 <body>
+  <canvas class="xmas-snow" id="xmas-snow" aria-hidden="true"></canvas>
+  <div class="xmas-garland" aria-hidden="true">
+    <svg viewBox="0 0 1440 28" preserveAspectRatio="xMidYMin slice" fill="none">
+      <path d="M-10 4 Q120 18 240 6 T480 8 T720 6 T960 9 T1200 6 T1450 5" stroke="#b8924a" stroke-width="0.9" stroke-opacity="0.52"/>
+      <g stroke="#2d5a47" stroke-width="1.25" stroke-linecap="round" stroke-opacity="0.64">
+        <path d="M90 8 l-6 8 M90 8 l0 10 M90 8 l7 8 M83 10 l-7 3 M97 10 l7 2"/>
+        <path d="M360 7 l-6 8 M360 7 l1 10 M360 7 l6 8 M352 9 l-6 2 M368 9 l6 2"/>
+        <path d="M680 9 l-6 8 M680 9 l0 9 M680 9 l6 8 M673 11 l-6 2 M687 11 l6 2"/>
+        <path d="M1010 8 l-6 8 M1010 8 l1 10 M1010 8 l7 7 M1002 10 l-6 3 M1018 10 l6 2"/>
+        <path d="M1320 7 l-6 8 M1320 7 l1 10 M1320 7 l6 8 M1313 9 l-6 2 M1327 9 l6 2"/>
+      </g>
+      <g fill="#a63a30" fill-opacity="0.74">
+        <circle cx="90" cy="11" r="1.8"/><circle cx="93.5" cy="13.2" r="1.6"/><circle cx="87" cy="13.4" r="1.5"/>
+        <circle cx="680" cy="12" r="1.8"/><circle cx="683.2" cy="14" r="1.5"/><circle cx="677" cy="14.2" r="1.5"/>
+        <circle cx="1320" cy="10" r="1.8"/><circle cx="1323.5" cy="12.2" r="1.6"/>
+      </g>
+    </svg>
+  </div>
+  <span class="xmas-bulb xmas-bulb--gold" style="left:13%;animation-delay:0s" aria-hidden="true"></span>
+  <span class="xmas-bulb xmas-bulb--warm" style="left:30%;animation-delay:1.4s" aria-hidden="true"></span>
+  <span class="xmas-bulb xmas-bulb--berry" style="left:49%;animation-delay:2.5s" aria-hidden="true"></span>
+  <span class="xmas-bulb xmas-bulb--pine" style="left:69%;animation-delay:0.7s" aria-hidden="true"></span>
+  <span class="xmas-bulb xmas-bulb--gold" style="left:87%;animation-delay:2.0s" aria-hidden="true"></span>
+
+  <button type="button" class="snow-toggle is-active" id="btn-snow-toggle" aria-pressed="true" title="切换冬日飘雪">
+    <span>❄</span><span id="snow-toggle-text">飘雪</span>
+  </button>
+
   <main class="auth-shell">
     <!-- Left Showcase -->
     <aside class="auth-aside">
+      <svg class="aside-xmas-art" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+        <g stroke="#e2c27f" stroke-width="1.15" stroke-linecap="round">
+          <path d="M168 18 v62 M137 49 h62 M146 27 l44 44 M190 27 l-44 44"/>
+          <path d="M168 28 l-6 -5 M168 28 l6 -5 M168 70 l-6 5 M168 70 l6 5 M147 49 l-5 -6 M147 49 l-5 6 M189 49 l5 -6 M189 49 l5 6"/>
+        </g>
+        <g stroke="#e2c27f" stroke-width="1" stroke-linecap="round" stroke-opacity="0.72">
+          <path d="M84 134 C118 134, 158 148, 206 168"/>
+          <path d="M110 137 l-8 16 M124 140 l-4 18 M138 144 l2 19 M156 150 l6 18 M174 156 l10 15"/>
+          <path d="M118 138 l13 -11 M136 143 l14 -10 M154 149 l14 -8"/>
+        </g>
+        <g fill="#d86c60" fill-opacity="0.82">
+          <circle cx="122" cy="138" r="3.6"/><circle cx="129" cy="143" r="3.1"/><circle cx="117" cy="144" r="2.9"/>
+        </g>
+        <g fill="#e2c27f" fill-opacity="0.78">
+          <path d="M74 36 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8z"/>
+          <path d="M118 76 l1.2 3.2 3.2 1.2 -3.2 1.2 -1.2 3.2 -1.2 -3.2 -3.2 -1.2 3.2 -1.2z"/>
+        </g>
+      </svg>
+
       <div>
         <div class="brand-row">
-          <span class="brand-mark">C6</span>
+          <span class="brand-mark-wrap">
+            <span class="brand-mark">C6</span>
+            <svg class="xmas-hat" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+              <path d="M4 16 C6 5, 16 1, 24 8 C22 12, 20 14, 19 16 Z" fill="#a63a30"/>
+              <path d="M7 13 C9 7, 15 4, 21 8" stroke="#c95a4e" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.65"/>
+              <rect x="2.2" y="14.5" width="18.2" height="4.4" rx="2.2" fill="#faf9f5" stroke="#dfd7cd" stroke-width="0.7"/>
+              <circle cx="24.5" cy="9.2" r="2.7" fill="#faf9f5" stroke="#dfd7cd" stroke-width="0.7"/>
+            </svg>
+          </span>
           <span class="brand-name">CET Studio 沉浸备考站</span>
         </div>
+        <div class="xmas-pill">✦ Merry Christmas · 冬日暖灯特别版</div>
       </div>
 
       <div>
@@ -401,7 +603,7 @@
 
       <div class="aside-foot">
         <span>CET-4 / CET-6 Dual-Track</span>
-        <span>Private Access Gateway</span>
+        <span>愿你岁末常安，如期上岸</span>
       </div>
     </aside>
 
@@ -606,6 +808,84 @@
           activateBtn.textContent = '完成激活并进入学习站';
         }
       });
+
+      // Gentle ambient Nordic snowfall (syncs with main app preference)
+      (function initSnow() {
+        const c = document.getElementById('xmas-snow');
+        const btn = document.getElementById('btn-snow-toggle');
+        const label = document.getElementById('snow-toggle-text');
+        const ctx = c && c.getContext ? c.getContext('2d') : null;
+        if (!ctx) return;
+
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let enabled = !reduced;
+        try {
+          const saved = localStorage.getItem('cet_xmas_snow');
+          if (saved === 'on' || saved === 'off') enabled = saved === 'on';
+        } catch {}
+
+        let w = 0, h = 0, t = 0, raf = null, flakes = [];
+        const mk = (ry) => ({
+          x: Math.random() * w,
+          y: ry ? Math.random() * h : -12,
+          r: Math.random() < 0.25 ? 3.5 + Math.random() * 2.5 : 1.2 + Math.random() * 2.4,
+          v: 13 + Math.random() * 20,
+          s: 8 + Math.random() * 14,
+          p: Math.random() * 6.28,
+          a: 0.28 + Math.random() * 0.36,
+          gold: Math.random() < 0.2,
+          star: Math.random() < 0.25
+        });
+        const resize = () => {
+          w = window.innerWidth; h = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          flakes = Array.from({ length: w < 640 ? 15 : 28 }, () => mk(true));
+        };
+        const drawStar = (x, y, r, rot) => {
+          ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = i * Math.PI / 3;
+            ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          ctx.stroke(); ctx.restore();
+        };
+        const tick = () => {
+          if (!enabled || document.hidden) { raf = null; return; }
+          t += 0.016; ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i]; f.y += f.v * 0.016;
+            if (f.y > h + 14) { flakes[i] = mk(false); continue; }
+            const col = f.gold ? `rgba(184,140,58,${f.a})` : `rgba(126,148,166,${f.a})`;
+            ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 0.85;
+            const px = f.x + Math.sin(t * 0.8 + f.p) * f.s;
+            if (f.star) drawStar(px, f.y, f.r, t * 0.25 + f.p);
+            else { ctx.beginPath(); ctx.arc(px, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
+          }
+          raf = requestAnimationFrame(tick);
+        };
+        const sync = () => {
+          if (btn) {
+            btn.classList.toggle('is-active', enabled);
+            btn.setAttribute('aria-pressed', String(enabled));
+          }
+          if (label) label.textContent = enabled ? '飘雪' : '已关';
+        };
+        resize(); sync();
+        if (enabled) raf = requestAnimationFrame(tick);
+        window.addEventListener('resize', resize);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && raf) { cancelAnimationFrame(raf); raf = null; }
+          else if (!document.hidden && enabled && !raf) raf = requestAnimationFrame(tick);
+        });
+        btn?.addEventListener('click', () => {
+          enabled = !enabled;
+          try { localStorage.setItem('cet_xmas_snow', enabled ? 'on' : 'off'); } catch {}
+          sync();
+          if (enabled && !raf) raf = requestAnimationFrame(tick);
+          else if (!enabled) { if (raf) cancelAnimationFrame(raf); raf = null; ctx.clearRect(0, 0, w, h); }
+        });
+      })();
     })();
   </script>
 </body>

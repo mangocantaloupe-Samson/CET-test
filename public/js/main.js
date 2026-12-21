@@ -9,6 +9,7 @@ import { store, TRACK_META } from './store.js';
 import { daysUntil, formatClock, playSoftChime, showToast, stopSpeech } from './utils.js';
 import { createCommandPalette } from './palette.js';
 import { openCheckinPosterModal } from './poster.js';
+import { initChristmasTheme } from './christmas.js';
 import { renderDashboard } from './modules/dashboard.js';
 import { renderVocabulary } from './modules/vocabulary.js';
 import { renderReading } from './modules/reading.js';
@@ -521,6 +522,8 @@ async function bootstrap() {
   store.subscribe(() => {
     syncSidebarBadges();
   });
+
+  initChristmasTheme();
 
   // Verify authenticated session & populate account UI before fetching protected datasets
   const authed = await loadAccountInfo();

@@ -10,12 +10,14 @@
 
 import { store, TRACK_META } from '../store.js';
 import { daysUntil, escapeHtml, showToast } from '../utils.js';
+import { getChristmasGreeting } from '../christmas.js';
 
 export function renderDashboard(container, ctx) {
   const { datasets, allTrackDatasets, navigate, switchTrack, openPoster } = ctx;
   const meta = store.trackMeta;
   const trackId = store.track;
   const curState = store.current;
+  const xmas = getChristmasGreeting();
 
   const words = datasets.words || [];
   const readings = datasets.readings || [];
@@ -69,13 +71,16 @@ export function renderDashboard(container, ctx) {
   );
 
   const DAILY_EPIGRAPHS = [
+    { en: 'Quiet winter nights make the brightest breakthroughs.', cn: '安静的冬夜里，灯下每一页都在为春天蓄力。' },
     { en: 'Small daily improvements over time lead to quiet mastery.', cn: '每日微小的推进，终将沉淀为从容的掌控感。' },
     { en: 'Read slowly, listen deeply, and trust the compound curve.', cn: '慢读精思、专注精听，时间会给你复利回报。' },
     { en: 'Fluency is built one word and one passage at a time.', cn: '真正的流利，由每一个词与每一段精读砌成。' },
-    { en: 'Calm consistency outlasts last-minute intensity.', cn: '松弛而笃定的坚持，胜过考前焦虑的冲刺。' },
-    { en: 'Show up for twenty focused minutes; momentum does the rest.', cn: '先专注开启二十分钟，心流会带你走完剩下的路。' }
+    { en: 'Calm consistency outlasts last-minute intensity.', cn: '松弛而笃定的坚持，胜过考前焦虑的冲刺。' }
   ];
-  const epigraph = DAILY_EPIGRAPHS[new Date().getDate() % DAILY_EPIGRAPHS.length];
+  const epigraph =
+    new Date().getMonth() === 11 && new Date().getDate() >= 21 && new Date().getDate() <= 26
+      ? DAILY_EPIGRAPHS[0]
+      : DAILY_EPIGRAPHS[new Date().getDate() % DAILY_EPIGRAPHS.length];
 
   const sightSubExample =
     trackId === 'cet4'
@@ -90,6 +95,18 @@ export function renderDashboard(container, ctx) {
   container.innerHTML = `
     <div class="section-header">
       <div>
+        <div class="xmas-eyebrow-pill" aria-label="圣诞冬日限定问候">
+          <svg class="xmas-holly-icon" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+            <path d="M9.5 7 C6.5 3.2, 2.2 3.8, 1 6.8 C3.6 7.4, 5.2 9.4, 9.5 7 Z" fill="#2d5a47"/>
+            <path d="M10.5 7 C13.5 3.2, 17.8 3.8, 19 6.8 C16.4 7.4, 14.8 9.4, 10.5 7 Z" fill="#396d57"/>
+            <circle cx="10" cy="7.5" r="2.1" fill="#a63a30"/>
+            <circle cx="8" cy="9.8" r="1.7" fill="#b84a3f"/>
+            <circle cx="12" cy="9.8" r="1.7" fill="#9c3228"/>
+          </svg>
+          <span>${escapeHtml(xmas.pill)}</span>
+          <span class="xmas-eyebrow-sep">·</span>
+          <span class="xmas-eyebrow-sub">${escapeHtml(xmas.sub)}</span>
+        </div>
         <h2 class="section-title">${escapeHtml(meta.short)} ${escapeHtml(meta.cn)}学习总览</h2>
         <p class="section-desc">当前专区收录 ${words.length} 个实证高频词 · ${readings.length} 篇历年真题精读 · ${phrases.length} 个翻译热词 · ${listenings.length} 篇原版考场人声听力。</p>
       </div>
@@ -140,6 +157,24 @@ export function renderDashboard(container, ctx) {
 
     <div class="dash-hero">
       <section class="card countdown-card" aria-label="${escapeHtml(meta.cn)}考试倒计时与综合进度">
+        <svg class="xmas-card-ornament" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+          <g stroke="#e2c27f" stroke-width="1" stroke-linecap="round">
+            <path d="M142 18 v52 M116 44 h52 M123.6 25.6 l36.8 36.8 M160.4 25.6 l-36.8 36.8"/>
+            <path d="M142 26 l-5 -4 M142 26 l5 -4 M142 62 l-5 4 M142 62 l5 4 M124 44 l-4 -5 M124 44 l-4 5 M160 44 l4 -5 M160 44 l4 5"/>
+          </g>
+          <g stroke="#e2c27f" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.72">
+            <path d="M88 92 C112 96, 138 112, 168 128"/>
+            <path d="M108 98 l-6 12 M118 102 l-3 14 M128 106 l2 14 M140 112 l6 13 M152 119 l8 10"/>
+            <path d="M114 99 l10 -8 M126 105 l12 -7 M140 112 l12 -5"/>
+          </g>
+          <g fill="#d86c60" fill-opacity="0.78">
+            <circle cx="117" cy="99" r="3"/><circle cx="122" cy="103" r="2.6"/><circle cx="113" cy="104" r="2.4"/>
+          </g>
+          <g fill="#e2c27f" fill-opacity="0.75">
+            <path d="M62 24 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6z"/>
+            <circle cx="96" cy="36" r="1.6"/><circle cx="164" cy="84" r="1.5"/>
+          </g>
+        </svg>
         <div class="countdown-top">
           <div>
             <div class="countdown-label">距目标 ${escapeHtml(meta.short)} ${escapeHtml(meta.cn)}考试</div>

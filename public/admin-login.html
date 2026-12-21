@@ -166,13 +166,59 @@
       text-decoration: none;
     }
     a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* Nordic Christmas Editorial Edition */
+    body {
+      position: relative;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(45, 90, 71, 0.08), transparent 45%),
+        radial-gradient(circle at 82% 16%, rgba(184, 146, 74, 0.12), transparent 42%);
+    }
+    .xmas-snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .xmas-garland { position: fixed; top: 0; left: 0; right: 0; height: 26px; pointer-events: none; z-index: 3; overflow: hidden; }
+    .xmas-garland svg { display: block; width: 100%; height: 26px; }
+    .xmas-bulb { position: fixed; top: 4px; width: 4.5px; height: 4.5px; border-radius: 50%; z-index: 4; pointer-events: none; animation: xmasPulse 4.6s ease-in-out infinite; }
+    .xmas-bulb--gold { background: #e6c373; box-shadow: 0 0 8px 2px rgba(230, 195, 115, 0.65); }
+    .xmas-bulb--berry { background: #d46256; box-shadow: 0 0 8px 2px rgba(212, 98, 86, 0.5); }
+    .xmas-bulb--pine { background: #6ab091; box-shadow: 0 0 8px 2px rgba(106, 176, 145, 0.5); }
+    @keyframes xmasPulse { 0%, 100% { opacity: 0.48; } 50% { opacity: 1; } }
+    .card { position: relative; z-index: 2; box-shadow: 0 18px 46px rgba(20, 20, 19, 0.06); }
+    .brand-mark-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
+    .xmas-hat { position: absolute; top: -11px; right: -9px; width: 22px; height: 18px; transform: rotate(18deg); pointer-events: none; }
+    .xmas-tag { display: inline-block; margin-left: auto; font-size: 11px; color: #9c7426; background: rgba(184, 146, 74, 0.12); border: 1px solid rgba(184, 146, 74, 0.3); padding: 2px 8px; border-radius: 9999px; }
+    @media (prefers-reduced-motion: reduce) { .xmas-bulb { animation: none; opacity: 0.85; } }
   </style>
 </head>
 <body>
+  <canvas class="xmas-snow" id="xmas-snow" aria-hidden="true"></canvas>
+  <div class="xmas-garland" aria-hidden="true">
+    <svg viewBox="0 0 1440 26" preserveAspectRatio="xMidYMin slice" fill="none">
+      <path d="M-10 4 Q160 18 320 6 T640 8 T960 6 T1280 8 T1450 5" stroke="#b8924a" stroke-width="0.9" stroke-opacity="0.5"/>
+      <g stroke="#2d5a47" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.62">
+        <path d="M160 9 l-6 8 M160 9 l0 10 M160 9 l6 8"/><path d="M720 8 l-6 8 M720 8 l0 10 M720 8 l6 8"/><path d="M1260 8 l-6 8 M1260 8 l0 10 M1260 8 l6 8"/>
+      </g>
+      <g fill="#a63a30" fill-opacity="0.74">
+        <circle cx="160" cy="12" r="1.8"/><circle cx="163" cy="14" r="1.5"/><circle cx="720" cy="11" r="1.8"/><circle cx="1260" cy="11" r="1.8"/>
+      </g>
+    </svg>
+  </div>
+  <span class="xmas-bulb xmas-bulb--gold" style="left:16%;animation-delay:0s" aria-hidden="true"></span>
+  <span class="xmas-bulb xmas-bulb--berry" style="left:38%;animation-delay:1.5s" aria-hidden="true"></span>
+  <span class="xmas-bulb xmas-bulb--pine" style="left:62%;animation-delay:2.6s" aria-hidden="true"></span>
+  <span class="xmas-bulb xmas-bulb--gold" style="left:84%;animation-delay:0.9s" aria-hidden="true"></span>
+
   <main class="card">
     <div class="brand">
-      <span class="brand-mark">A</span>
+      <span class="brand-mark-wrap">
+        <span class="brand-mark">A</span>
+        <svg class="xmas-hat" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+          <path d="M4 16 C6 5, 16 1, 24 8 C22 12, 20 14, 19 16 Z" fill="#a63a30"/>
+          <rect x="2.2" y="14.5" width="18.2" height="4.4" rx="2.2" fill="#faf9f5" stroke="#dfd7cd" stroke-width="0.7"/>
+          <circle cx="24.5" cy="9.2" r="2.7" fill="#faf9f5" stroke="#dfd7cd" stroke-width="0.7"/>
+        </svg>
+      </span>
       <span class="brand-text">CET Studio · 授权管理后台</span>
+      <span class="xmas-tag">✦ 圣诞季</span>
     </div>
 
     <h1>管理员登录</h1>
@@ -196,7 +242,7 @@
 
     <div class="foot">
       <a href="/login">← 返回学员登录</a>
-      <span>Admin Only</span>
+      <span>Merry Christmas · Admin Only</span>
     </div>
   </main>
 
@@ -242,6 +288,37 @@
           btn.textContent = '进入管理后台';
         }
       });
+
+      // Gentle ambient snowfall
+      const c = document.getElementById('xmas-snow');
+      const ctx = c && c.getContext ? c.getContext('2d') : null;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let enabled = !reduced;
+      try { if (localStorage.getItem('cet_xmas_snow') === 'off') enabled = false; } catch {}
+      if (ctx && enabled) {
+        let w = 0, h = 0, t = 0, flakes = [];
+        const mk = (ry) => ({ x: Math.random() * w, y: ry ? Math.random() * h : -10, r: 1.2 + Math.random() * 2.4, v: 14 + Math.random() * 20, a: 0.25 + Math.random() * 0.34, p: Math.random() * 6.28, g: Math.random() < 0.2 });
+        const sz = () => {
+          w = window.innerWidth; h = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          flakes = Array.from({ length: w < 640 ? 14 : 26 }, () => mk(true));
+        };
+        sz();
+        window.addEventListener('resize', sz);
+        const loop = () => {
+          if (document.hidden) return setTimeout(loop, 400);
+          t += 0.016; ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i]; f.y += f.v * 0.016;
+            if (f.y > h + 10) { flakes[i] = mk(false); continue; }
+            ctx.fillStyle = f.g ? `rgba(184,146,74,${f.a})` : `rgba(150,168,182,${f.a})`;
+            ctx.beginPath(); ctx.arc(f.x + Math.sin(t + f.p) * 14, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+          }
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }
     })();
   </script>
 </body>
