@@ -1,0 +1,3602 @@
+[
+  {
+    "word": "identify",
+    "phonetic": "/aɪˈdentɪfaɪ/",
+    "meaning": "v. 识别，辨认；确定，查明；认同",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×14（11 套）",
+    "example_en": "Researchers used data from ten schools to identify the main causes of exam stress.",
+    "example_cn": "研究人员利用十所学校的数据查明了考试压力的主要成因。",
+    "collocations": [
+      "identify the cause",
+      "identify with",
+      "accurately identify"
+    ],
+    "synonyms": [
+      "recognize",
+      "pinpoint",
+      "determine"
+    ],
+    "exam_tip": "2023–2025 四级真题头号高频词，选词填空常考 identify + 问题/原因，identify with 表示“认同、产生共鸣”。"
+  },
+  {
+    "word": "maintain",
+    "phonetic": "/meɪnˈteɪn/",
+    "meaning": "v. 维持，保持；维修，保养；主张，坚持认为",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×10（7 套）",
+    "example_en": "Regular exercise and balanced sleep help students maintain a healthy weight.",
+    "example_cn": "规律运动和充足睡眠有助于学生保持健康体重。",
+    "collocations": [
+      "maintain a balance",
+      "maintain good health",
+      "maintain that"
+    ],
+    "synonyms": [
+      "preserve",
+      "sustain",
+      "uphold"
+    ],
+    "exam_tip": "选词填空与阅读双料常客，除“维持”外，后接 that 从句时意为“主张、声称”，常对应阅读观点题。"
+  },
+  {
+    "word": "alter",
+    "phonetic": "/ˈɔːltər/",
+    "meaning": "v. 改变，更改，修改",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×6（6 套）",
+    "example_en": "Extreme weather has forced local farmers to alter their traditional planting schedule.",
+    "example_cn": "极端天气迫使当地农民改变了传统的种植时间表。",
+    "collocations": [
+      "alter one's habits",
+      "fundamentally alter",
+      "alter the plan"
+    ],
+    "synonyms": [
+      "modify",
+      "adjust",
+      "change"
+    ],
+    "exam_tip": "侧重局部或性质上的改变，选词填空常与 change/modify 形成近义替换，注意形近词 altar（祭坛）。"
+  },
+  {
+    "word": "adopt",
+    "phonetic": "/əˈdɑːpt/",
+    "meaning": "v. 采取，采用；正式通过；收养",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×9（5 套）",
+    "example_en": "More universities have begun to adopt digital platforms for interactive teaching.",
+    "example_cn": "越来越多高校开始采用数字化平台开展互动教学。",
+    "collocations": [
+      "adopt a measure",
+      "adopt a positive attitude",
+      "adopt new technology"
+    ],
+    "synonyms": [
+      "embrace",
+      "implement",
+      "take up"
+    ],
+    "exam_tip": "四级必考形近辨析组 adopt（采取/收养）vs adapt（适应/改编），看清字母 o 和 a。"
+  },
+  {
+    "word": "adapt",
+    "phonetic": "/əˈdæpt/",
+    "meaning": "v. （使）适应；改编，改写",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×6（5 套）",
+    "example_en": "Freshmen usually need a few weeks to adapt to independent life on campus.",
+    "example_cn": "大一新生通常需要几周时间来适应校园里的独立生活。",
+    "collocations": [
+      "adapt to changes",
+      "adapt oneself to",
+      "adapt a novel for film"
+    ],
+    "synonyms": [
+      "adjust",
+      "accommodate",
+      "tailor"
+    ],
+    "exam_tip": "固定搭配 adapt to（适应……），选词填空若空格后紧跟介词 to 且表“适应环境”，首选 adapt。"
+  },
+  {
+    "word": "available",
+    "phonetic": "/əˈveɪləbl/",
+    "meaning": "adj. 可获得的，可用的；有空的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×6（5 套）",
+    "example_en": "Free online courses are now widely available to anyone with a smartphone.",
+    "example_cn": "如今只要有智能手机，任何人都能方便地获取免费网课。",
+    "collocations": [
+      "widely available",
+      "be available to",
+      "make resources available"
+    ],
+    "synonyms": [
+      "accessible",
+      "obtainable",
+      "handy"
+    ],
+    "exam_tip": "四级高频形容词，可作后置定语（the best option available），固定搭配 be available to sb.。"
+  },
+  {
+    "word": "vital",
+    "phonetic": "/ˈvaɪtl/",
+    "meaning": "adj. 至关重要的，必不可少的；充满活力的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×6（5 套）",
+    "example_en": "Clean drinking water is vital to public health and community development.",
+    "example_cn": "洁净的饮用水对公共卫生和社区发展至关重要。",
+    "collocations": [
+      "play a vital role in",
+      "be vital to",
+      "vital information"
+    ],
+    "synonyms": [
+      "crucial",
+      "essential",
+      "indispensable"
+    ],
+    "exam_tip": "选词填空与翻译作文通吃词，play a vital role in 和 be vital to 均可高分替代 important。"
+  },
+  {
+    "word": "vary",
+    "phonetic": "/ˈveri/",
+    "meaning": "v. 变化，各不相同；使多样化",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×5（5 套）",
+    "example_en": "Tuition fees vary greatly from one region to another across the country.",
+    "example_cn": "全国各地的学费在不同地区之间差异很大。",
+    "collocations": [
+      "vary from...to...",
+      "vary widely",
+      "vary with the seasons"
+    ],
+    "synonyms": [
+      "differ",
+      "fluctuate",
+      "diversify"
+    ],
+    "exam_tip": "常考固定句型 vary from A to B（从 A 到 B 不等）与 vary with（随……变化），派生词为 various / variety。"
+  },
+  {
+    "word": "negative",
+    "phonetic": "/ˈneɡətɪv/",
+    "meaning": "adj. 消极的，负面的；否定的；阴性的 n. 负数；否定",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×16（4 套）",
+    "example_en": "Excessive screen time before bed can have a negative impact on sleep quality.",
+    "example_cn": "睡前过度使用电子屏幕会对睡眠质量产生负面影响。",
+    "collocations": [
+      "negative impact",
+      "negative attitude",
+      "test negative"
+    ],
+    "synonyms": [
+      "adverse",
+      "harmful",
+      "unfavorable"
+    ],
+    "exam_tip": "四级阅读与选词极高频词，注意医疗语境中 test negative 表示“检测呈阴性（未感染）”。"
+  },
+  {
+    "word": "aware",
+    "phonetic": "/əˈwer/",
+    "meaning": "adj. 意识到的，知道的，发觉的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×6（4 套）",
+    "example_en": "Young consumers are increasingly aware of the need to protect personal privacy.",
+    "example_cn": "年轻消费者越来越意识到保护个人隐私的必要性。",
+    "collocations": [
+      "be aware of",
+      "become fully aware",
+      "raise public awareness"
+    ],
+    "synonyms": [
+      "conscious",
+      "mindful",
+      "informed"
+    ],
+    "exam_tip": "仅作表语不直接修饰名词，必背搭配 be aware of + 名词 / be aware that + 从句。"
+  },
+  {
+    "word": "essential",
+    "phonetic": "/ɪˈsenʃl/",
+    "meaning": "adj. 必不可少的，基本的；本质的 n. 必需品，要点",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×6（4 套）",
+    "example_en": "Clear communication is essential for building trust within a project team.",
+    "example_cn": "清晰的沟通对于在项目团队内建立信任必不可少。",
+    "collocations": [
+      "be essential to",
+      "daily essentials",
+      "essential skills"
+    ],
+    "synonyms": [
+      "vital",
+      "fundamental",
+      "indispensable"
+    ],
+    "exam_tip": "注意固定句型 It is essential that sb. (should) do sth.，虚拟语气中 should 常省略。"
+  },
+  {
+    "word": "relevant",
+    "phonetic": "/ˈreləvənt/",
+    "meaning": "adj. 相关的，切题的；有意义的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×6（4 套）",
+    "example_en": "Applicants should highlight work experience that is directly relevant to the job.",
+    "example_cn": "求职者应当重点突出与该岗位直接相关的工作经历。",
+    "collocations": [
+      "be relevant to",
+      "relevant information",
+      "relevant experience"
+    ],
+    "synonyms": [
+      "related",
+      "pertinent",
+      "applicable"
+    ],
+    "exam_tip": "固定介词搭配为 be relevant to（勿误用 with），反义词 irrelevant 在阅读选项中也常考。"
+  },
+  {
+    "word": "motivate",
+    "phonetic": "/ˈmoʊtɪveɪt/",
+    "meaning": "v. 激励，激发；成为……的动机",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×5（4 套）",
+    "example_en": "Constructive feedback from teachers can strongly motivate students to keep improving.",
+    "example_cn": "老师富有建设性的反馈能够有力激励学生不断进步。",
+    "collocations": [
+      "motivate sb. to do",
+      "be motivated by",
+      "highly motivated"
+    ],
+    "synonyms": [
+      "inspire",
+      "encourage",
+      "drive"
+    ],
+    "exam_tip": "选词填空常考被动分词 motivated（有动力的，如 be motivated by curiosity）。"
+  },
+  {
+    "word": "respond",
+    "phonetic": "/rɪˈspɑːnd/",
+    "meaning": "v. 回应，答复；作出反应",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×4（4 套）",
+    "example_en": "Local authorities responded quickly to the snowstorm by clearing major roads.",
+    "example_cn": "当地部门对暴雪迅速作出反应，及时清理了主干道。",
+    "collocations": [
+      "respond to",
+      "respond positively",
+      "respond promptly"
+    ],
+    "synonyms": [
+      "reply",
+      "react",
+      "answer"
+    ],
+    "exam_tip": "不及物动词，接宾语必须加介词 to（respond to），切勿直接写 respond the question。"
+  },
+  {
+    "word": "constant",
+    "phonetic": "/ˈkɑːnstənt/",
+    "meaning": "adj. 持续不断的；恒定的，不变的 n. 常数",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "Constant phone notifications make it hard for learners to stay deeply focused.",
+    "example_cn": "源源不断的手机消息推送让学习者很难保持深度专注。",
+    "collocations": [
+      "constant change",
+      "at a constant speed",
+      "constant pressure"
+    ],
+    "synonyms": [
+      "continuous",
+      "steady",
+      "persistent"
+    ],
+    "exam_tip": "形近词辨析：constant（持续的/恒定的）vs consistent（一贯的/一致的），选词填空极易混考。"
+  },
+  {
+    "word": "guarantee",
+    "phonetic": "/ˌɡærənˈtiː/",
+    "meaning": "v. 保证，担保；确保 n. 保证，保修单",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "A famous university degree alone cannot guarantee lifelong career success.",
+    "example_cn": "仅凭一张名校文凭并不能保证终身的职业成功。",
+    "collocations": [
+      "guarantee quality",
+      "under guarantee",
+      "a guarantee of"
+    ],
+    "synonyms": [
+      "ensure",
+      "assure",
+      "promise"
+    ],
+    "exam_tip": "既作动词也作名词；阅读中“no guarantee that...”常用来表达作者的审慎或质疑态度。"
+  },
+  {
+    "word": "vanish",
+    "phonetic": "/ˈvænɪʃ/",
+    "meaning": "v. 突然消失，不复存在，绝迹",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "Many traditional crafts may vanish unless younger generations learn to pass them on.",
+    "example_cn": "如果年轻一代不学习传承，许多传统手工艺可能会逐渐消失。",
+    "collocations": [
+      "vanish into thin air",
+      "gradually vanish",
+      "almost vanished"
+    ],
+    "synonyms": [
+      "disappear",
+      "fade away",
+      "evaporate"
+    ],
+    "exam_tip": "不及物动词，没有被动语态（勿写 be vanished），阅读中常与 disappear 互为同义替换。"
+  },
+  {
+    "word": "consume",
+    "phonetic": "/kənˈsuːm/",
+    "meaning": "v. 消耗，耗费；消费，吃喝",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×7（2 套）",
+    "example_en": "Electric vehicles consume far less energy than traditional gasoline cars.",
+    "example_cn": "电动汽车消耗的能源远低于传统燃油汽车。",
+    "collocations": [
+      "consume energy",
+      "consume time",
+      "time-consuming"
+    ],
+    "synonyms": [
+      "use up",
+      "expend",
+      "absorb"
+    ],
+    "exam_tip": "词族庞大且高频：consumer（消费者）、consumption（消费/消耗）、time-consuming（耗时的）。"
+  },
+  {
+    "word": "excess",
+    "phonetic": "/ɪkˈses/",
+    "meaning": "n. 过量，过度；超出部分 adj. 过量的，额外的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×5（2 套）",
+    "example_en": "Eating sugar in excess increases the risk of obesity and heart disease.",
+    "example_cn": "过量摄入糖分会增加患肥胖症和心脏病的风险。",
+    "collocations": [
+      "in excess of",
+      "excess weight",
+      "in excess"
+    ],
+    "synonyms": [
+      "surplus",
+      "overabundance",
+      "extra"
+    ],
+    "exam_tip": "形近词必辨：excess（过量）vs access（入口/获取机会），注意短语 in excess of（超过）。"
+  },
+  {
+    "word": "preserve",
+    "phonetic": "/prɪˈzɜːrv/",
+    "meaning": "v. 保护，保存，维护；腌制 n. 保护区",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×4（2 套）",
+    "example_en": "Effective policies are needed to preserve historic neighborhoods during urban renewal.",
+    "example_cn": "在城市更新过程中，需要有力政策来保护历史街区。",
+    "collocations": [
+      "preserve cultural heritage",
+      "preserve the environment",
+      "well-preserved"
+    ],
+    "synonyms": [
+      "protect",
+      "conserve",
+      "maintain"
+    ],
+    "exam_tip": "文化与环保题材高频词，注意区分 preserve（保护免遭破坏）与 reserve（预订/保留）。"
+  },
+  {
+    "word": "flexible",
+    "phonetic": "/ˈfleksəbl/",
+    "meaning": "adj. 灵活的，可变通的；柔韧的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×3（2 套）",
+    "example_en": "Flexible working hours allow parents to better balance career and family life.",
+    "example_cn": "弹性工作时间让父母能更好地平衡事业与家庭生活。",
+    "collocations": [
+      "flexible schedule",
+      "flexible approach",
+      "remain flexible"
+    ],
+    "synonyms": [
+      "adaptable",
+      "adjustable",
+      "versatile"
+    ],
+    "exam_tip": "职场与网课类阅读/写作高频褒义词，反义词为 rigid（僵化的）或 inflexible。"
+  },
+  {
+    "word": "shift",
+    "phonetic": "/ʃɪft/",
+    "meaning": "v. 转移，改变，切换 n. 转变；轮班",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×3（2 套）",
+    "example_en": "Consumer preferences have begun to shift toward eco-friendly and low-sugar foods.",
+    "example_cn": "消费者的偏好已开始转向环保和低糖食品。",
+    "collocations": [
+      "shift from...to...",
+      "a dramatic shift",
+      "night shift"
+    ],
+    "synonyms": [
+      "switch",
+      "transfer",
+      "transition"
+    ],
+    "exam_tip": "常考搭配 shift from A to B（从 A 转向 B）；作名词还可表“倒班、轮班（work in shifts）”。"
+  },
+  {
+    "word": "acquire",
+    "phonetic": "/əˈkwaɪər/",
+    "meaning": "v. 获得，学到，习得；收购",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Students can acquire practical skills by taking part in summer internships.",
+    "example_cn": "学生可以通过参加暑期实习获得实用技能。",
+    "collocations": [
+      "acquire knowledge",
+      "acquire a skill",
+      "newly acquired"
+    ],
+    "synonyms": [
+      "obtain",
+      "gain",
+      "attain"
+    ],
+    "exam_tip": "强调通过持续努力或学习“习得”知识与技能，比 get 更具书面感；形近词 require（需要）、inquire（询问）。"
+  },
+  {
+    "word": "adequate",
+    "phonetic": "/ˈædɪkwət/",
+    "meaning": "adj. 充足的，足够的；胜任的，合乎需要的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Without adequate preparation, even bright candidates may struggle in job interviews.",
+    "example_cn": "若没有充分准备，再聪明的求职者在面试中也可能会捉襟见肘。",
+    "collocations": [
+      "adequate funding",
+      "adequate preparation",
+      "be adequate for"
+    ],
+    "synonyms": [
+      "sufficient",
+      "enough",
+      "satisfactory"
+    ],
+    "exam_tip": "选词填空高频形容词，常与 sufficient 互换，反义前缀为 inadequate（不足的）。"
+  },
+  {
+    "word": "adjust",
+    "phonetic": "/əˈdʒʌst/",
+    "meaning": "v. 调整，调节；适应",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Teachers often adjust their teaching pace based on students' classroom feedback.",
+    "example_cn": "教师常常根据学生的课堂反馈来调整教学节奏。",
+    "collocations": [
+      "adjust to",
+      "adjust the budget",
+      "make adjustments"
+    ],
+    "synonyms": [
+      "adapt",
+      "regulate",
+      "modify"
+    ],
+    "exam_tip": "与 adapt 一样，表“适应”时作不及物动词接 to（adjust to）；表“调节参数/计划”时作及物动词。"
+  },
+  {
+    "word": "applicable",
+    "phonetic": "/əˈplɪkəbl/",
+    "meaning": "adj. 适用的，可应用的，合适的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "This discount policy is only applicable to full-time university students.",
+    "example_cn": "这项优惠政策仅适用于全日制在校大学生。",
+    "collocations": [
+      "be applicable to",
+      "widely applicable",
+      "directly applicable"
+    ],
+    "synonyms": [
+      "relevant",
+      "appropriate",
+      "suitable"
+    ],
+    "exam_tip": "apply 的高频形容词派生词，固定搭配 be applicable to sth.，常在选词与说明文阅读中出现。"
+  },
+  {
+    "word": "distinguish",
+    "phonetic": "/dɪˈstɪŋɡwɪʃ/",
+    "meaning": "v. 区分，辨别；使有别于；使杰出",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Critical thinking helps readers distinguish reliable facts from online rumors.",
+    "example_cn": "批判性思维有助于读者将可靠事实与网络谣言区分开来。",
+    "collocations": [
+      "distinguish A from B",
+      "distinguish between",
+      "distinguished scholar"
+    ],
+    "synonyms": [
+      "differentiate",
+      "tell apart",
+      "discern"
+    ],
+    "exam_tip": "必记搭配 distinguish A from B 和 distinguish between A and B；形容词 distinguished 意为“杰出的”。"
+  },
+  {
+    "word": "inevitable",
+    "phonetic": "/ɪnˈevɪtəbl/",
+    "meaning": "adj. 不可避免的，必然发生的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Temporary setbacks are an inevitable part of mastering any difficult skill.",
+    "example_cn": "暂时的挫折是掌握任何高难度技能过程中不可避免的一部分。",
+    "collocations": [
+      "an inevitable result",
+      "seem inevitable",
+      "inevitable trend"
+    ],
+    "synonyms": [
+      "unavoidable",
+      "certain",
+      "inescapable"
+    ],
+    "exam_tip": "构词记忆 in-（不）+ evit（避开）+ -able，副词 inevitably 常考于选词填空句中修饰动词。"
+  },
+  {
+    "word": "interfere",
+    "phonetic": "/ˌɪntərˈfɪr/",
+    "meaning": "v. 干涉，介入；妨碍，干扰",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Late-night noise from nearby construction can seriously interfere with students' sleep.",
+    "example_cn": "附近工地的深夜噪音会严重干扰学生的睡眠。",
+    "collocations": [
+      "interfere with",
+      "interfere in",
+      "outside interference"
+    ],
+    "synonyms": [
+      "intervene",
+      "disrupt",
+      "meddle"
+    ],
+    "exam_tip": "区分介词搭配：interfere with（妨碍、干扰某事）；interfere in（干涉他人事务）。"
+  },
+  {
+    "word": "rely",
+    "phonetic": "/rɪˈlaɪ/",
+    "meaning": "v. 依赖，依靠；信赖",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Many commuters rely heavily on subway networks to avoid morning traffic jams.",
+    "example_cn": "许多通勤者高度依赖地铁网络来避开早高峰拥堵。",
+    "collocations": [
+      "rely on",
+      "rely heavily on",
+      "reliable source"
+    ],
+    "synonyms": [
+      "depend on",
+      "count on",
+      "lean on"
+    ],
+    "exam_tip": "必接介词 on/upon，形容词 reliable（可靠的）与名词 reliance（依赖）均为四级高频词。"
+  },
+  {
+    "word": "stable",
+    "phonetic": "/ˈsteɪbl/",
+    "meaning": "adj. 稳定的，稳固的；沉稳的 n. 马厩",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "A stable internet connection is essential for taking online courses smoothly.",
+    "example_cn": "稳定的网络连接对于顺利上网课至关重要。",
+    "collocations": [
+      "stable economy",
+      "remain stable",
+      "emotionally stable"
+    ],
+    "synonyms": [
+      "steady",
+      "secure",
+      "consistent"
+    ],
+    "exam_tip": "经济与科技类选词高频形容词，名词形式为 stability（稳定性），反义词 unstable。"
+  },
+  {
+    "word": "abundant",
+    "phonetic": "/əˈbʌndənt/",
+    "meaning": "adj. 丰富的，充裕的，大量的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "Harbin has abundant ice and snow resources that draw millions of tourists each winter.",
+    "example_cn": "哈尔滨拥有丰富的冰雪资源，每年冬天吸引数百万游客。",
+    "collocations": [
+      "abundant resources",
+      "be abundant in",
+      "abundant evidence"
+    ],
+    "synonyms": [
+      "plentiful",
+      "ample",
+      "rich"
+    ],
+    "exam_tip": "选词填空常与 scarce（稀缺的）形成反义对照；翻译“丰富的资源”首选 abundant resources。"
+  },
+  {
+    "word": "evaluate",
+    "phonetic": "/ɪˈvæljueɪt/",
+    "meaning": "v. 评估，评价，估算",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "Universities use multiple criteria to evaluate teaching quality each semester.",
+    "example_cn": "高校每学期都会采用多项标准来评估教学质量。",
+    "collocations": [
+      "evaluate performance",
+      "carefully evaluate",
+      "evaluation system"
+    ],
+    "synonyms": [
+      "assess",
+      "appraise",
+      "judge"
+    ],
+    "exam_tip": "词根 valu（价值）派生，科研与教育类阅读极高频，常与 assess 互为同义替换。"
+  },
+  {
+    "word": "modify",
+    "phonetic": "/ˈmɑːdɪfaɪ/",
+    "meaning": "v. 修改，调整，改进；修饰",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "The design team had to modify the app interface after collecting user feedback.",
+    "example_cn": "收集用户反馈后，设计团队不得不对应用界面进行了修改。",
+    "collocations": [
+      "modify a plan",
+      "genetically modified",
+      "slightly modify"
+    ],
+    "synonyms": [
+      "alter",
+      "revise",
+      "adjust"
+    ],
+    "exam_tip": "强调为了让事物更合适而作“局部修改”，genetically modified（转基因的）是科普阅读常客。"
+  },
+  {
+    "word": "consistent",
+    "phonetic": "/kənˈsɪstənt/",
+    "meaning": "adj. 一贯的，始终如一的；一致的，吻合的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Consistent daily practice is far more effective than cramming right before an exam.",
+    "example_cn": "持之以恒的日常练习远比考前突击死记硬背有效得多。",
+    "collocations": [
+      "be consistent with",
+      "consistent effort",
+      "consistent results"
+    ],
+    "synonyms": [
+      "steady",
+      "coherent",
+      "uniform"
+    ],
+    "exam_tip": "固定搭配 be consistent with（与……一致），注意区分 consist of（由……组成）。"
+  },
+  {
+    "word": "derive",
+    "phonetic": "/dɪˈraɪv/",
+    "meaning": "v. 源自，来自；获得，取得",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Many students derive a strong sense of satisfaction from volunteer service.",
+    "example_cn": "许多学生从志愿服务中获得了强烈的满足感。",
+    "collocations": [
+      "derive from",
+      "derive benefit from",
+      "be derived from"
+    ],
+    "synonyms": [
+      "originate from",
+      "stem from",
+      "obtain"
+    ],
+    "exam_tip": "选词填空必认搭配 derive A from B（从 B 中获得 A）与 be derived from（源自……）。"
+  },
+  {
+    "word": "equivalent",
+    "phonetic": "/ɪˈkwɪvələnt/",
+    "meaning": "adj. 相等的，等价的，相当的 n. 相等物，对应词",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "One hour of brisk walking is roughly equivalent to jogging for thirty minutes.",
+    "example_cn": "一小时快走大致相当于慢跑三十分钟的运动量。",
+    "collocations": [
+      "be equivalent to",
+      "rough equivalent",
+      "cash equivalent"
+    ],
+    "synonyms": [
+      "equal",
+      "comparable",
+      "corresponding"
+    ],
+    "exam_tip": "注意固定搭配 be equivalent to（等同于），to 为介词，后面接名词或动名词。"
+  },
+  {
+    "word": "restrict",
+    "phonetic": "/rɪˈstrɪkt/",
+    "meaning": "v. 限制，限定，约束",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Some campuses restrict vehicle entry during class hours to ensure student safety.",
+    "example_cn": "部分高校在上课期间限制车辆入校，以保障学生安全。",
+    "collocations": [
+      "restrict access to",
+      "be restricted to",
+      "strict restrictions"
+    ],
+    "synonyms": [
+      "limit",
+      "confine",
+      "curb"
+    ],
+    "exam_tip": "常考被动结构 be restricted to（仅限于……），名词 restriction 常用复数表示各项限制措施。"
+  },
+  {
+    "word": "retain",
+    "phonetic": "/rɪˈteɪn/",
+    "meaning": "v. 保持，保留；记住；留住（人才）",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Taking handwritten notes often helps students retain new vocabulary much longer.",
+    "example_cn": "手写笔记往往能帮助学生把新词汇记得更牢更久。",
+    "collocations": [
+      "retain talent",
+      "retain information",
+      "retain control"
+    ],
+    "synonyms": [
+      "keep",
+      "preserve",
+      "hold on to"
+    ],
+    "exam_tip": "构词 re-（回）+ tain（拿住），区分 obtain（获得）、maintain（维持）、sustain（支撑）。"
+  },
+  {
+    "word": "substantial",
+    "phonetic": "/səbˈstænʃl/",
+    "meaning": "adj. 大量的，可观的；实质性的，重大的",
+    "tag": "选词填空高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Private enterprises have made substantial investments in artificial intelligence research.",
+    "example_cn": "民营企业在人工智能研发领域投入了可观的资金。",
+    "collocations": [
+      "substantial progress",
+      "substantial investment",
+      "substantial increase"
+    ],
+    "synonyms": [
+      "considerable",
+      "significant",
+      "sizable"
+    ],
+    "exam_tip": "选词与写作高频升档形容词，可替代 large/big 修饰 progress、funding、growth 等抽象名词。"
+  },
+  {
+    "word": "data",
+    "phonetic": "/ˈdeɪtə/",
+    "meaning": "n. 数据，资料（datum 的复数）",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×16（8 套）",
+    "example_en": "Scientists analyzed five years of climate data to track shifting rainfall patterns.",
+    "example_cn": "科学家分析了五年的气候数据，以追踪降雨模式的变化。",
+    "collocations": [
+      "collect data",
+      "data analysis",
+      "personal data"
+    ],
+    "synonyms": [
+      "statistics",
+      "figures",
+      "information"
+    ],
+    "exam_tip": "2023–2025 四级阅读极高频词，现代英语中作不可数或复数均可（data shows / data show）。"
+  },
+  {
+    "word": "extreme",
+    "phonetic": "/ɪkˈstriːm/",
+    "meaning": "adj. 极端的，极度的，偏激的 n. 极端，最大程度",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×10（3 套）",
+    "example_en": "Cities are upgrading drainage systems to cope with extreme summer rainstorms.",
+    "example_cn": "各城市正在升级排水系统，以应对夏季极端暴雨天气。",
+    "collocations": [
+      "extreme weather",
+      "go to extremes",
+      "in extreme cases"
+    ],
+    "synonyms": [
+      "severe",
+      "intense",
+      "radical"
+    ],
+    "exam_tip": "环保与气候阅读高频词，选项中含 extreme 绝对化语气时常为干扰项，审题须警惕。"
+  },
+  {
+    "word": "reputation",
+    "phonetic": "/ˌrepjuˈteɪʃn/",
+    "meaning": "n. 名誉，声望，口碑",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×7（3 套）",
+    "example_en": "The university has earned a strong reputation for practical engineering research.",
+    "example_cn": "这所大学因务实的工程研究赢得了良好声誉。",
+    "collocations": [
+      "earn a reputation for",
+      "damage one's reputation",
+      "live up to one's reputation"
+    ],
+    "synonyms": [
+      "fame",
+      "prestige",
+      "standing"
+    ],
+    "exam_tip": "常见搭配 have a reputation for（以……闻名）和 live up to one's reputation（名副其实）。"
+  },
+  {
+    "word": "previous",
+    "phonetic": "/ˈpriːviəs/",
+    "meaning": "adj. 先前的，以前的，上一次的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×5（3 套）",
+    "example_en": "The new study challenges several assumptions held by previous researchers.",
+    "example_cn": "这项新研究对先前研究人员所持的几项假设提出了挑战。",
+    "collocations": [
+      "previous experience",
+      "previous studies",
+      "previous to"
+    ],
+    "synonyms": [
+      "prior",
+      "former",
+      "earlier"
+    ],
+    "exam_tip": "科研阅读中 previous studies 往往引出旧观点，紧接着的转折词后才是作者真正的新发现。"
+  },
+  {
+    "word": "maximum",
+    "phonetic": "/ˈmæksɪməm/",
+    "meaning": "n. 最大量，最高限度 adj. 最大的，最高的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×4（3 套）",
+    "example_en": "The reading room sets a maximum capacity of two hundred visitors during peak hours.",
+    "example_cn": "阅览室在高峰时段设定了最多两百名访客的容量上限。",
+    "collocations": [
+      "maximum capacity",
+      "reach a maximum",
+      "at a maximum"
+    ],
+    "synonyms": [
+      "peak",
+      "utmost",
+      "highest"
+    ],
+    "exam_tip": "阅读细节题常考数量上限，与 minimum（最小值）构成反义对照，动词形式为 maximize（最大化）。"
+  },
+  {
+    "word": "decade",
+    "phonetic": "/ˈdekeɪd/",
+    "meaning": "n. 十年，十年期",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "Over the past decade, mobile payments have reshaped everyday shopping in China.",
+    "example_cn": "在过去十年间，移动支付重塑了中国的日常购物方式。",
+    "collocations": [
+      "over the past decade",
+      "for decades",
+      "in the coming decade"
+    ],
+    "synonyms": [
+      "ten years",
+      "era",
+      "period"
+    ],
+    "exam_tip": "时间定位高频词，看到 over the past decade 主句通常配现在完成时，翻译作文亦极常用。"
+  },
+  {
+    "word": "emotional",
+    "phonetic": "/ɪˈmoʊʃənl/",
+    "meaning": "adj. 情绪的，情感的；易动感情的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "Close friendships offer crucial emotional support during stressful exam seasons.",
+    "example_cn": "亲密的友谊在压力重重的考试季提供了宝贵的情感支持。",
+    "collocations": [
+      "emotional support",
+      "emotional well-being",
+      "emotional intelligence"
+    ],
+    "synonyms": [
+      "psychological",
+      "mental",
+      "sentimental"
+    ],
+    "exam_tip": "心理健康类阅读核心词，常与 physical（身体上的）并列出现（physical and emotional health）。"
+  },
+  {
+    "word": "ruin",
+    "phonetic": "/ˈruːɪn/",
+    "meaning": "v. 毁坏，破坏，糟蹋 n. 毁灭；【复】废墟，遗迹",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "A single careless rumor can ruin a small business built over many years.",
+    "example_cn": "一条不负责任的谣言就可能毁掉一家经营多年的小企业。",
+    "collocations": [
+      "ruin one's chances",
+      "in ruins",
+      "ancient ruins"
+    ],
+    "synonyms": [
+      "destroy",
+      "spoil",
+      "wreck"
+    ],
+    "exam_tip": "注意复数 ruins 表示“古迹、废墟”，介词短语 in ruins 意为“成为废墟、毁于一旦”。"
+  },
+  {
+    "word": "wander",
+    "phonetic": "/ˈwɑːndər/",
+    "meaning": "v. 漫步，闲逛；走神，偏离主题",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "Young travelers love to wander through quiet lanes and discover hidden cafes.",
+    "example_cn": "年轻旅行者喜欢漫步在安静的小巷中，发掘隐藏的咖啡馆。",
+    "collocations": [
+      "wander through",
+      "let one's mind wander",
+      "wander off"
+    ],
+    "synonyms": [
+      "stroll",
+      "roam",
+      "drift"
+    ],
+    "exam_tip": "四级极高频形近词辨析：wander（漫步/走神）vs wonder（想知道/奇迹），2025.12 城市漫步真题核心词。"
+  },
+  {
+    "word": "debate",
+    "phonetic": "/dɪˈbeɪt/",
+    "meaning": "n./v. 辩论，争论，讨论",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×6（2 套）",
+    "example_en": "Whether campus libraries should open to the public remains a subject of lively debate.",
+    "example_cn": "高校图书馆是否应向公众开放仍是热烈争论的话题。",
+    "collocations": [
+      "heated debate",
+      "under debate",
+      "debate whether"
+    ],
+    "synonyms": [
+      "discussion",
+      "argument",
+      "controversy"
+    ],
+    "exam_tip": "议论文阅读首段高频词，出现 spark a debate / under debate 时说明文章即将展开正反观点对比。"
+  },
+  {
+    "word": "display",
+    "phonetic": "/dɪˈspleɪ/",
+    "meaning": "v. 陈列，展示；显露 n. 展览，陈列；显示屏",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×6（2 套）",
+    "example_en": "The museum will display rare ancient maps alongside interactive digital screens.",
+    "example_cn": "博物馆将把珍贵的古地图与互动数字屏幕一同展出。",
+    "collocations": [
+      "on display",
+      "display confidence",
+      "digital display"
+    ],
+    "synonyms": [
+      "exhibit",
+      "showcase",
+      "demonstrate"
+    ],
+    "exam_tip": "必记短语 on display（正在展出中），除“展览实物”外，常引申为“展现出某种品质或情绪”。"
+  },
+  {
+    "word": "security",
+    "phonetic": "/sɪˈkjʊrəti/",
+    "meaning": "n. 安全，保障；保安部门；证券",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×5（2 套）",
+    "example_en": "Hybrid rice technology has made major contributions to global food security.",
+    "example_cn": "杂交水稻技术为全球粮食安全作出了重大贡献。",
+    "collocations": [
+      "food security",
+      "social security",
+      "sense of security"
+    ],
+    "synonyms": [
+      "safety",
+      "protection",
+      "assurance"
+    ],
+    "exam_tip": "辨析：food security（粮食供应安全）vs food safety（食品卫生安全）；job security 指“工作稳定性”。"
+  },
+  {
+    "word": "duration",
+    "phonetic": "/duˈreɪʃn/",
+    "meaning": "n. 持续时间，期间",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×4（2 套）",
+    "example_en": "Doctors advise limiting the duration of afternoon naps to around twenty minutes.",
+    "example_cn": "医生建议将午睡的持续时间控制在二十分钟左右。",
+    "collocations": [
+      "for the duration of",
+      "short duration",
+      "sleep duration"
+    ],
+    "synonyms": [
+      "length",
+      "period",
+      "span"
+    ],
+    "exam_tip": "词根 dur（持久）派生，科学实验与健康睡眠类阅读中 sleep duration / workout duration 极高频。"
+  },
+  {
+    "word": "rival",
+    "phonetic": "/ˈraɪvl/",
+    "meaning": "n. 竞争对手，敌手 adj. 竞争的 v. 与……相匹敌",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×4（2 套）",
+    "example_en": "Several rival tech firms are racing to build more energy-efficient batteries.",
+    "example_cn": "多家竞争对手科技公司正竞相研发更节能的电池。",
+    "collocations": [
+      "business rival",
+      "rival company",
+      "without rival"
+    ],
+    "synonyms": [
+      "competitor",
+      "opponent",
+      "match"
+    ],
+    "exam_tip": "商业与科技新闻阅读常客，作动词表“媲美、比得上”（few cities can rival its nightlife）。"
+  },
+  {
+    "word": "optimistic",
+    "phonetic": "/ˌɑːptɪˈmɪstɪk/",
+    "meaning": "adj. 乐观的，抱有希望的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×3（2 套）",
+    "example_en": "Despite short-term hurdles, economists remain optimistic about green energy growth.",
+    "example_cn": "尽管存在短期障碍，经济学家仍对绿色能源增长保持乐观。",
+    "collocations": [
+      "be optimistic about",
+      "cautiously optimistic",
+      "remain optimistic"
+    ],
+    "synonyms": [
+      "hopeful",
+      "positive",
+      "upbeat"
+    ],
+    "exam_tip": "阅读作者态度题四大高频选项词之一，与 pessimistic（悲观的）、neutral（中立的）成组记忆。"
+  },
+  {
+    "word": "principle",
+    "phonetic": "/ˈprɪnsəpl/",
+    "meaning": "n. 原则，准则；原理，法则",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×3（2 套）",
+    "example_en": "Academic honesty is a core principle that every university student must uphold.",
+    "example_cn": "学术诚信是每位大学生都必须坚守的核心原则。",
+    "collocations": [
+      "in principle",
+      "basic principle",
+      "stick to one's principles"
+    ],
+    "synonyms": [
+      "rule",
+      "standard",
+      "doctrine"
+    ],
+    "exam_tip": "四级必考形近词辨析：principle（原则/原理，名词）vs principal（主要的/校长），切勿拼混。"
+  },
+  {
+    "word": "tendency",
+    "phonetic": "/ˈtendənsi/",
+    "meaning": "n. 倾向，趋势，偏好",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×3（2 套）",
+    "example_en": "People have a natural tendency to remember vivid stories better than dry numbers.",
+    "example_cn": "人们天生倾向于记住生动的故事，而非枯燥的数字。",
+    "collocations": [
+      "have a tendency to",
+      "growing tendency",
+      "natural tendency"
+    ],
+    "synonyms": [
+      "trend",
+      "inclination",
+      "habit"
+    ],
+    "exam_tip": "tend 的名词形式，固定搭配 have a tendency to do sth.，在阅读中常与 tend to do 互换改写。"
+  },
+  {
+    "word": "burden",
+    "phonetic": "/ˈbɜːrdn/",
+    "meaning": "n. 负担，重担 v. 使负重，烦扰",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Digital paperwork has greatly reduced the administrative burden on school teachers.",
+    "example_cn": "无纸化办公大大减轻了学校教师的行政负担。",
+    "collocations": [
+      "financial burden",
+      "ease the burden",
+      "be burdened with"
+    ],
+    "synonyms": [
+      "load",
+      "pressure",
+      "strain"
+    ],
+    "exam_tip": "高频搭配 ease/reduce/relieve the burden on（减轻……的负担），教育与养老题材阅读写作通用。"
+  },
+  {
+    "word": "deserve",
+    "phonetic": "/dɪˈzɜːrv/",
+    "meaning": "v. 值得，应得，应受",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Public healthcare workers deserve greater recognition for their tireless service.",
+    "example_cn": "公共医疗工作者因孜孜不倦的服务理应获得更多认可。",
+    "collocations": [
+      "deserve attention",
+      "deserve to be praised",
+      "well-deserved"
+    ],
+    "synonyms": [
+      "merit",
+      "earn",
+      "warrant"
+    ],
+    "exam_tip": "语法考点：deserve doing 主动形式表被动意义，等价于 deserve to be done（值得被……）。"
+  },
+  {
+    "word": "evolve",
+    "phonetic": "/ɪˈvɑːlv/",
+    "meaning": "v. 演变，逐步发展；进化",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Online courses have evolved from simple video recordings into interactive classrooms.",
+    "example_cn": "网课已经从简单的录播视频演变为互动式课堂。",
+    "collocations": [
+      "evolve into",
+      "evolve from",
+      "rapidly evolving"
+    ],
+    "synonyms": [
+      "develop",
+      "progress",
+      "transform"
+    ],
+    "exam_tip": "常考搭配 evolve from A into B（从 A 演变成 B），名词 evolution（演变/进化）同为高频阅读词。"
+  },
+  {
+    "word": "infer",
+    "phonetic": "/ɪnˈfɜːr/",
+    "meaning": "v. 推断，推论，猜想",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "What can we infer from the author's description of urban green parks?",
+    "example_cn": "从作者对城市绿色公园的描述中，我们可以推断出什么？",
+    "collocations": [
+      "infer from",
+      "be inferred that",
+      "logical inference"
+    ],
+    "synonyms": [
+      "deduce",
+      "conclude",
+      "gather"
+    ],
+    "exam_tip": "四级阅读推断题题干标志原词！注意区分 infer（读者推断）与 imply（作者暗示）。"
+  },
+  {
+    "word": "target",
+    "phonetic": "/ˈtɑːrɡɪt/",
+    "meaning": "n. 目标，靶子，对象 v. 针对，瞄准，把……作为目标",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "The new reading program targets rural primary schools with limited library books.",
+    "example_cn": "这项新阅读项目专门针对图书资源有限的乡村小学。",
+    "collocations": [
+      "set a target",
+      "target audience",
+      "be targeted at"
+    ],
+    "synonyms": [
+      "aim",
+      "goal",
+      "focus on"
+    ],
+    "exam_tip": "阅读商业与政策文章高频动词：target + 群体 或 be targeted at（以……为目标群体）。"
+  },
+  {
+    "word": "tone",
+    "phonetic": "/toʊn/",
+    "meaning": "n. 语气，腔调；基调，氛围；音调",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "A calm and respectful tone makes group discussions much more productive.",
+    "example_cn": "平和且尊重他人的语气能让小组讨论高效得多。",
+    "collocations": [
+      "set the tone",
+      "critical tone",
+      "tone of voice"
+    ],
+    "synonyms": [
+      "attitude",
+      "mood",
+      "manner"
+    ],
+    "exam_tip": "阅读主旨/态度题高频题干词（What is the tone of the passage?），set the tone 意为“定下基调”。"
+  },
+  {
+    "word": "trace",
+    "phonetic": "/treɪs/",
+    "meaning": "v. 追溯，追踪，查出 n. 痕迹，踪迹；微量",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Historians can trace the lunar calendar back to ancient observations of the sky.",
+    "example_cn": "历史学家可以将农历追溯到古人对天象的观测。",
+    "collocations": [
+      "trace back to",
+      "leave no trace",
+      "trace the origin"
+    ],
+    "synonyms": [
+      "track",
+      "follow",
+      "sign"
+    ],
+    "exam_tip": "文化历史阅读与翻译必背 trace back to（追溯至……），相当于 date back to。"
+  },
+  {
+    "word": "venture",
+    "phonetic": "/ˈventʃər/",
+    "meaning": "n. 风险投资，商业冒险，探险 v. 冒险前往，大胆尝试",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×9",
+    "example_en": "Two college graduates launched a joint venture selling eco-friendly packaging.",
+    "example_cn": "两名大学毕业生创办了一家销售环保包装的合资企业。",
+    "collocations": [
+      "joint venture",
+      "venture into",
+      "venture capital"
+    ],
+    "synonyms": [
+      "enterprise",
+      "undertaking",
+      "risk"
+    ],
+    "exam_tip": "经济商业阅读高频词，joint venture（合资企业）、venture capital（风险投资）须一眼识出。"
+  },
+  {
+    "word": "arouse",
+    "phonetic": "/əˈraʊz/",
+    "meaning": "v. 唤起，激起，引起；唤醒",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "Hands-on science experiments can quickly arouse young students' curiosity.",
+    "example_cn": "动手操作的科学实验能够迅速激发年轻学生的好奇心。",
+    "collocations": [
+      "arouse interest",
+      "arouse public concern",
+      "arouse suspicion"
+    ],
+    "synonyms": [
+      "provoke",
+      "spark",
+      "awaken"
+    ],
+    "exam_tip": "及物动词，固定接抽象情感名词（curiosity / interest / concern）；注意区分不及物动词 arise（出现）。"
+  },
+  {
+    "word": "estimate",
+    "phonetic": "/ˈestɪmeɪt/",
+    "meaning": "v. 估计，估算，评判 n. 估计，估价",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "Experts estimate that electric cars will account for half of new sales by 2030.",
+    "example_cn": "专家预计到 2030 年电动汽车将占新车销量的一半。",
+    "collocations": [
+      "it is estimated that",
+      "rough estimate",
+      "underestimate"
+    ],
+    "synonyms": [
+      "calculate",
+      "assess",
+      "project"
+    ],
+    "exam_tip": "科普与数据类阅读高频句型 It is estimated that...（据估计……），派生词 underestimate（低估）常考。"
+  },
+  {
+    "word": "external",
+    "phonetic": "/ɪkˈstɜːrnl/",
+    "meaning": "adj. 外部的，外在的，外来的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "Lasting motivation comes from inner interest rather than external rewards alone.",
+    "example_cn": "持久的动力源自内在兴趣，而非单纯依赖外部奖励。",
+    "collocations": [
+      "external factors",
+      "external pressure",
+      "external environment"
+    ],
+    "synonyms": [
+      "outside",
+      "outer",
+      "exterior"
+    ],
+    "exam_tip": "阅读逻辑对比常客，常与 internal（内部的）成对出现，用来区分内外因。"
+  },
+  {
+    "word": "neutral",
+    "phonetic": "/ˈnuːtrəl/",
+    "meaning": "adj. 中立的，不偏不倚的；中性的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "A good news reporter tries to maintain a neutral stance on controversial topics.",
+    "example_cn": "优秀的新闻记者在争议性话题上会力求保持中立立场。",
+    "collocations": [
+      "remain neutral",
+      "carbon neutral",
+      "neutral attitude"
+    ],
+    "synonyms": [
+      "impartial",
+      "objective",
+      "unbiased"
+    ],
+    "exam_tip": "阅读作者态度题经典选项词，同时留意近年热点搭配 carbon neutral（碳中和的）。"
+  },
+  {
+    "word": "prior",
+    "phonetic": "/ˈpraɪər/",
+    "meaning": "adj. 在前的，先前的；优先的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "Visitors must make an online reservation at least one day prior to entry.",
+    "example_cn": "访客须至少在入馆前一天完成线上预约。",
+    "collocations": [
+      "prior to",
+      "prior knowledge",
+      "prior experience"
+    ],
+    "synonyms": [
+      "previous",
+      "earlier",
+      "preceding"
+    ],
+    "exam_tip": "必背介词短语 prior to（在……之前），to 为介词，后面接名词或动名词；名词 priority（优先事项）。"
+  },
+  {
+    "word": "submit",
+    "phonetic": "/səbˈmɪt/",
+    "meaning": "v. 提交，呈递；屈服，顺从",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "Students are invited to submit essays on hometown changes by Friday evening.",
+    "example_cn": "欢迎同学们在周五晚前提交关于家乡变化的征文。",
+    "collocations": [
+      "submit an application",
+      "submit a report",
+      "submit to"
+    ],
+    "synonyms": [
+      "hand in",
+      "present",
+      "yield"
+    ],
+    "exam_tip": "校园征文与职场高频词（2023.12 四级作文题干 submission 词根），submit to 表示“屈服于、接受”。"
+  },
+  {
+    "word": "ultimate",
+    "phonetic": "/ˈʌltɪmət/",
+    "meaning": "adj. 最终的，根本的，终极的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "The ultimate goal of education is to help learners think independently.",
+    "example_cn": "教育的最终目标是帮助学习者学会独立思考。",
+    "collocations": [
+      "ultimate goal",
+      "ultimate responsibility",
+      "ultimately lead to"
+    ],
+    "synonyms": [
+      "final",
+      "fundamental",
+      "eventual"
+    ],
+    "exam_tip": "常修饰 goal / aim / purpose，副词 ultimately（最终、归根结底）常在阅读段尾引出核心结论。"
+  },
+  {
+    "word": "variable",
+    "phonetic": "/ˈveriəbl/",
+    "meaning": "n. 变量，可变因素 adj. 多变的，易变的，可调节的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "Researchers controlled several key variables to ensure the experiment was fair.",
+    "example_cn": "研究人员控制了几个关键变量，以确保实验结果公平可靠。",
+    "collocations": [
+      "key variable",
+      "variable weather",
+      "control variables"
+    ],
+    "synonyms": [
+      "factor",
+      "changeable",
+      "unpredictable"
+    ],
+    "exam_tip": "vary 的高频派生词，科研实验类阅读几乎必见，作名词指“影响结果的变量”。"
+  },
+  {
+    "word": "arise",
+    "phonetic": "/əˈraɪz/",
+    "meaning": "v. 出现，产生，发生；由……引起",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Misunderstandings often arise when team members fail to share updates promptly.",
+    "example_cn": "当团队成员未能及时同步进展时，误解便常常产生。",
+    "collocations": [
+      "arise from",
+      "problems arise",
+      "opportunities arise"
+    ],
+    "synonyms": [
+      "emerge",
+      "occur",
+      "stem from"
+    ],
+    "exam_tip": "不及物动词（过去式 arose，过去分词 arisen），无被动语态；arise from 表“起因于、由……产生”。"
+  },
+  {
+    "word": "commit",
+    "phonetic": "/kəˈmɪt/",
+    "meaning": "v. 犯（错/罪）；承诺，投入；致力于",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "More young doctors have committed themselves to serving rural health clinics.",
+    "example_cn": "越来越多年轻医生投身于服务乡村卫生诊所。",
+    "collocations": [
+      "be committed to",
+      "commit a mistake",
+      "commit oneself to"
+    ],
+    "synonyms": [
+      "dedicate",
+      "devote",
+      "pledge"
+    ],
+    "exam_tip": "必背高分搭配 be committed to + doing（致力于……），注意 to 是介词，切勿直接接动词原形。"
+  },
+  {
+    "word": "encounter",
+    "phonetic": "/ɪnˈkaʊntər/",
+    "meaning": "v. 遭遇，遇到（困难）；偶遇 n. 邂逅，遭遇",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Startups frequently encounter funding shortages during their first two years.",
+    "example_cn": "初创企业在头两年里经常会遇到资金短缺的难题。",
+    "collocations": [
+      "encounter difficulties",
+      "chance encounter",
+      "encounter resistance"
+    ],
+    "synonyms": [
+      "face",
+      "confront",
+      "run into"
+    ],
+    "exam_tip": "书面高频动词，搭配 difficulties / obstacles / challenges，写作与翻译中完美替代 meet。"
+  },
+  {
+    "word": "expand",
+    "phonetic": "/ɪkˈspænd/",
+    "meaning": "v. 扩大，扩展，扩张；详述",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Reading widely helps college students expand both their vocabulary and worldview.",
+    "example_cn": "广泛阅读有助于大学生同时拓展词汇量与世界观。",
+    "collocations": [
+      "expand horizons",
+      "rapidly expand",
+      "expand access to"
+    ],
+    "synonyms": [
+      "enlarge",
+      "broaden",
+      "extend"
+    ],
+    "exam_tip": "词根 pand 表“展开”，名词 expansion（扩张/拓展）；注意形近词 expend（花费、消耗）。"
+  },
+  {
+    "word": "exploit",
+    "phonetic": "/ɪkˈsplɔɪt/",
+    "meaning": "v. 充分开发，利用；剥削，占……便宜 n. 英勇事迹",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Local towns are learning to exploit solar energy without harming fragile ecosystems.",
+    "example_cn": "当地城镇正在探索如何在不破坏脆弱生态的前提下开发太阳能。",
+    "collocations": [
+      "exploit natural resources",
+      "fully exploit",
+      "exploit workers"
+    ],
+    "synonyms": [
+      "utilize",
+      "harness",
+      "take advantage of"
+    ],
+    "exam_tip": "褒贬双面词：接自然资源或技术多译“开发利用”，接人或漏洞时带贬义译“剥削、利用”。"
+  },
+  {
+    "word": "generate",
+    "phonetic": "/ˈdʒenəreɪt/",
+    "meaning": "v. 产生，生成，引起；发电",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Ice and snow tourism has generated thousands of seasonal jobs across Northeast China.",
+    "example_cn": "冰雪旅游业在中国东北地区创造了数以千计的季节性就业岗位。",
+    "collocations": [
+      "generate income",
+      "generate electricity",
+      "generate interest"
+    ],
+    "synonyms": [
+      "produce",
+      "create",
+      "yield"
+    ],
+    "exam_tip": "经济与科技题材核心动词，表达“创造收益/就业/热量/数据”均首选 generate。"
+  },
+  {
+    "word": "hostile",
+    "phonetic": "/ˈhɑːstl/",
+    "meaning": "adj. 敌对的，怀有敌意的；恶劣的，不利的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Some desert plants have evolved thick leaves to survive in hostile climates.",
+    "example_cn": "一些沙漠植物进化出了厚叶片，以在恶劣气候中生存下来。",
+    "collocations": [
+      "hostile attitude",
+      "hostile environment",
+      "be hostile to"
+    ],
+    "synonyms": [
+      "unfriendly",
+      "antagonistic",
+      "harsh"
+    ],
+    "exam_tip": "阅读态度题常见强负向选项词（意为“充满敌意的”），在四级中较少作正确态度答案但必须认识。"
+  },
+  {
+    "word": "impose",
+    "phonetic": "/ɪmˈpoʊz/",
+    "meaning": "v. 推行，强制实行；征（税）；把……强加于",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Several European cities plan to impose daily tourist caps during peak summer months.",
+    "example_cn": "几个欧洲城市计划在夏季高峰期实行每日游客限额。",
+    "collocations": [
+      "impose a ban on",
+      "impose limits on",
+      "impose on"
+    ],
+    "synonyms": [
+      "enforce",
+      "levy",
+      "force upon"
+    ],
+    "exam_tip": "政策法规类阅读高频动词，必记搭配 impose sth. on sb./sth.（对……征收/施加/强制实行）。"
+  },
+  {
+    "word": "interpret",
+    "phonetic": "/ɪnˈtɜːrprɪt/",
+    "meaning": "v. 解释，解读，理解；口译",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Different readers may interpret the same literary symbol in completely different ways.",
+    "example_cn": "不同的读者可能会以截然不同的方式解读同一个文学意象。",
+    "collocations": [
+      "interpret data",
+      "interpret...as...",
+      "simultaneous interpreting"
+    ],
+    "synonyms": [
+      "explain",
+      "decode",
+      "translate"
+    ],
+    "exam_tip": "科研文章中常指“解读数据/现象”（interpret findings），名词 interpretation（解读/诠释）。"
+  },
+  {
+    "word": "isolate",
+    "phonetic": "/ˈaɪsəleɪt/",
+    "meaning": "v. 使孤立，使隔离；分离出",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Spending too much time alone online can gradually isolate teenagers from real friends.",
+    "example_cn": "独自花过多时间上网可能会让青少年逐渐与现实朋友疏离。",
+    "collocations": [
+      "isolate...from...",
+      "feel isolated",
+      "isolated case"
+    ],
+    "synonyms": [
+      "separate",
+      "detach",
+      "cut off"
+    ],
+    "exam_tip": "固定搭配 isolate A from B；短语 an isolated case（孤立个案）与 social isolation（社会孤立）阅读常考。"
+  },
+  {
+    "word": "mature",
+    "phonetic": "/məˈtʃʊr/",
+    "meaning": "adj. 成熟的，慎重的；到期的 v. 成熟，成长",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Living away from home helps young adults grow into more mature decision-makers.",
+    "example_cn": "离家独立生活有助于年轻人成长为更成熟的决策者。",
+    "collocations": [
+      "emotionally mature",
+      "mature market",
+      "reach maturity"
+    ],
+    "synonyms": [
+      "grown-up",
+      "developed",
+      "seasoned"
+    ],
+    "exam_tip": "既可形容人的心智成熟，也可修饰市场/技术成熟（mature technology），反义词 immature。"
+  },
+  {
+    "word": "modest",
+    "phonetic": "/ˈmɑːdɪst/",
+    "meaning": "adj. 谦虚的，谦逊的；适度的，不太大的，朴素的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Even modest daily changes in diet can lead to noticeable health improvements.",
+    "example_cn": "即便日常饮食中适度的小改变，也能带来明显的健康改善。",
+    "collocations": [
+      "modest growth",
+      "modest budget",
+      "remain modest"
+    ],
+    "synonyms": [
+      "humble",
+      "moderate",
+      "unassuming"
+    ],
+    "exam_tip": "阅读中修饰数字/增幅/预算时不要译“谦虚的”，应精准译为“适度的、温和的、不算大的”。"
+  },
+  {
+    "word": "mutual",
+    "phonetic": "/ˈmjuːtʃuəl/",
+    "meaning": "adj. 相互的，彼此的；共同的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Healthy roommate relationships depend on mutual respect and open communication.",
+    "example_cn": "融洽的室友关系取决于相互尊重与坦诚沟通。",
+    "collocations": [
+      "mutual respect",
+      "mutual understanding",
+      "mutual benefit"
+    ],
+    "synonyms": [
+      "reciprocal",
+      "shared",
+      "common"
+    ],
+    "exam_tip": "人际与国际合作题材高频褒义词，写作常用 mutual understanding / mutual benefit（互利共赢）。"
+  },
+  {
+    "word": "neglect",
+    "phonetic": "/nɪˈɡlekt/",
+    "meaning": "v./n. 忽视，疏忽，忽略；疏于照顾",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Students who chase high exam scores should not neglect physical exercise.",
+    "example_cn": "追求考试高分的学生不应忽视体育锻炼。",
+    "collocations": [
+      "neglect one's duty",
+      "neglect health",
+      "suffer from neglect"
+    ],
+    "synonyms": [
+      "ignore",
+      "overlook",
+      "disregard"
+    ],
+    "exam_tip": "侧重对本应照顾或重视的事物“疏忽失职”，比 ignore 更具书面色彩，作文反面论证极好用。"
+  },
+  {
+    "word": "prospect",
+    "phonetic": "/ˈprɑːspekt/",
+    "meaning": "n. 前景，前途；预期，可能性；景色",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Graduates with both language and digital skills enjoy bright career prospects.",
+    "example_cn": "兼具语言与数字技能的毕业生拥有光明的职业前景。",
+    "collocations": [
+      "career prospects",
+      "bright prospect",
+      "in prospect"
+    ],
+    "synonyms": [
+      "outlook",
+      "future",
+      "possibility"
+    ],
+    "exam_tip": "表示“就业前景/发展前途”时常用复数 career prospects，注意与 aspect（方面）、respect 区分。"
+  },
+  {
+    "word": "resemble",
+    "phonetic": "/rɪˈzembl/",
+    "meaning": "v. 类似，像，与……相似",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Modern smart classrooms barely resemble the blackboard lecture halls of thirty years ago.",
+    "example_cn": "现代智慧教室与三十年前的黑板阶梯教室已大不相同。",
+    "collocations": [
+      "closely resemble",
+      "resemble each other",
+      "bear a resemblance to"
+    ],
+    "synonyms": [
+      "look like",
+      "mirror",
+      "parallel"
+    ],
+    "exam_tip": "直接及物动词，切勿加介词 to/with（勿写 resemble with）；且通常不用于进行时和被动语态。"
+  },
+  {
+    "word": "resistant",
+    "phonetic": "/rɪˈzɪstənt/",
+    "meaning": "adj. 抵抗的，有抵抗力的；抵制的，抗拒的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "The new rice variety is far more resistant to drought and common plant diseases.",
+    "example_cn": "这种水稻新品种抗旱和抗常见病害的能力强得多。",
+    "collocations": [
+      "be resistant to",
+      "drought-resistant",
+      "resistant to change"
+    ],
+    "synonyms": [
+      "immune",
+      "opposed",
+      "unwilling"
+    ],
+    "exam_tip": "2025.06 杂交水稻翻译核心词：be resistant to（抗……的/抵制……的），注意与 consistent 区分。"
+  },
+  {
+    "word": "resolve",
+    "phonetic": "/rɪˈzɑːlv/",
+    "meaning": "v. 解决（问题/分歧）；下定决心 n. 决心，坚毅",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Open dialogue is usually the fastest way to resolve conflicts among classmates.",
+    "example_cn": "坦诚对话通常是化解同学间矛盾最快捷的方式。",
+    "collocations": [
+      "resolve a conflict",
+      "resolve to do sth.",
+      "firm resolve"
+    ],
+    "synonyms": [
+      "settle",
+      "solve",
+      "determine"
+    ],
+    "exam_tip": "比 solve 更适合搭配 conflict / dispute / dilemma（化解矛盾与困境），名词 resolution（决议/决心）。"
+  },
+  {
+    "word": "reveal",
+    "phonetic": "/rɪˈviːl/",
+    "meaning": "v. 揭示，显示，表明；透露，泄露",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "A national survey reveals that over seventy percent of youth enjoy outdoor walks.",
+    "example_cn": "一项全国调查显示，超过七成年轻人喜爱户外漫步。",
+    "collocations": [
+      "reveal that",
+      "reveal the truth",
+      "be revealed to"
+    ],
+    "synonyms": [
+      "disclose",
+      "uncover",
+      "show"
+    ],
+    "exam_tip": "四级科研与调查报告阅读第一信号词，Studies/Surveys reveal that 后紧跟核心结论与出题点。"
+  },
+  {
+    "word": "sensible",
+    "phonetic": "/ˈsensəbl/",
+    "meaning": "adj. 明智的，合乎情理的，切实可行的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Setting daily visitor limits is a sensible way to manage campus library crowds.",
+    "example_cn": "设定每日访客限额是管理高校图书馆人流的明智办法。",
+    "collocations": [
+      "sensible decision",
+      "sensible advice",
+      "sensible management"
+    ],
+    "synonyms": [
+      "wise",
+      "reasonable",
+      "practical"
+    ],
+    "exam_tip": "四级经典形近必辨组：sensible（明智理智的）vs sensitive（敏感易受影响的），切莫望文生义！"
+  },
+  {
+    "word": "sensitive",
+    "phonetic": "/ˈsensətɪv/",
+    "meaning": "adj. 敏感的，易受影响的；灵敏的；体贴的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Coral reefs are extremely sensitive to even slight rises in ocean temperature.",
+    "example_cn": "珊瑚礁对哪怕极其微小的海水升温都极为敏感。",
+    "collocations": [
+      "be sensitive to",
+      "price-sensitive",
+      "sensitive data"
+    ],
+    "synonyms": [
+      "delicate",
+      "responsive",
+      "susceptible"
+    ],
+    "exam_tip": "必记搭配 be sensitive to（对……敏感），环保、心理及隐私安全（sensitive information）阅读均常考。"
+  },
+  {
+    "word": "severe",
+    "phonetic": "/sɪˈvɪr/",
+    "meaning": "adj. 严峻的，严重的；严厉的；剧烈的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Severe droughts have prompted farmers to adopt water-saving irrigation systems.",
+    "example_cn": "严重的干旱促使农民采用了节水灌溉系统。",
+    "collocations": [
+      "severe shortage",
+      "severe weather",
+      "severe consequences"
+    ],
+    "synonyms": [
+      "serious",
+      "harsh",
+      "acute"
+    ],
+    "exam_tip": "比 serious 程度更强，常修饰 shortage、crisis、weather、pain、criticism 等负面场景。"
+  },
+  {
+    "word": "shrink",
+    "phonetic": "/ʃrɪŋk/",
+    "meaning": "v. 缩小，缩水，减少；退缩",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Traditional print newspaper circulation has continued to shrink over the past decade.",
+    "example_cn": "过去十年里，传统纸质报纸的发行量持续缩减。",
+    "collocations": [
+      "shrink rapidly",
+      "shrink the gap",
+      "shrink from"
+    ],
+    "synonyms": [
+      "decrease",
+      "decline",
+      "contract"
+    ],
+    "exam_tip": "不规则变化 shrink–shrank–shrunk；经济与生态阅读高频动词，反义词 expand（扩张）。"
+  },
+  {
+    "word": "sophisticated",
+    "phonetic": "/səˈfɪstɪkeɪtɪd/",
+    "meaning": "adj. 精密的，高度复杂的；老练的，富有经验的；精致的",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Modern weather satellites rely on sophisticated sensors to track developing storms.",
+    "example_cn": "现代气象卫星依靠精密传感器来追踪正在形成的风暴。",
+    "collocations": [
+      "sophisticated technology",
+      "sophisticated system",
+      "sophisticated taste"
+    ],
+    "synonyms": [
+      "advanced",
+      "complex",
+      "refined"
+    ],
+    "exam_tip": "科技阅读高频褒义词，修饰设备/算法/系统时译“精密先进的、复杂的”，修饰人则译“老练世故的”。"
+  },
+  {
+    "word": "undergo",
+    "phonetic": "/ˌʌndərˈɡoʊ/",
+    "meaning": "v. 经历，经受，承受（变化、测试、手术等）",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "China's urban transit system has undergone remarkable changes in recent decades.",
+    "example_cn": "近几十年来，中国的城市交通体系经历了显著变化。",
+    "collocations": [
+      "undergo changes",
+      "undergo training",
+      "undergo testing"
+    ],
+    "synonyms": [
+      "experience",
+      "go through",
+      "endure"
+    ],
+    "exam_tip": "不规则变化 undergo–underwent–undergone；翻译“发生显著变化”常用 undergo significant changes。"
+  },
+  {
+    "word": "undertake",
+    "phonetic": "/ˌʌndərˈteɪk/",
+    "meaning": "v. 承担，着手从事，开展；承诺",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "University labs often undertake long-term research projects funded by the state.",
+    "example_cn": "高校实验室经常承担由国家资助的长期科研项目。",
+    "collocations": [
+      "undertake a task",
+      "undertake research",
+      "undertake responsibility"
+    ],
+    "synonyms": [
+      "take on",
+      "carry out",
+      "assume"
+    ],
+    "exam_tip": "区分 undergo（被动经历变化/考验）与 undertake（主动承担任务/项目），阅读和写作极高频。"
+  },
+  {
+    "word": "urge",
+    "phonetic": "/ɜːrdʒ/",
+    "meaning": "v. 敦促，力劝，催促 n. 强烈的冲动，迫切愿望",
+    "tag": "阅读核心词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Health experts urge college students to limit late-night caffeine intake.",
+    "example_cn": "健康专家敦促大学生减少深夜咖啡因的摄入。",
+    "collocations": [
+      "urge sb. to do",
+      "resist the urge",
+      "urgent need"
+    ],
+    "synonyms": [
+      "encourage",
+      "press",
+      "impulse"
+    ],
+    "exam_tip": "常见结构 urge sb. to do sth. 或 urge that sb. (should) do sth.；resist the urge 意为“克制冲动”。"
+  },
+  {
+    "word": "accelerate",
+    "phonetic": "/əkˈseləreɪt/",
+    "meaning": "v. （使）加速，加快，促进",
+    "tag": "阅读核心词",
+    "frequency": "四级高频词库核心",
+    "example_en": "Artificial intelligence is expected to accelerate breakthroughs in medical research.",
+    "example_cn": "人工智能有望加速医学研究领域的突破。",
+    "collocations": [
+      "accelerate growth",
+      "accelerate the pace of",
+      "rapidly accelerate"
+    ],
+    "synonyms": [
+      "speed up",
+      "hasten",
+      "boost"
+    ],
+    "exam_tip": "词根 celer（速度）派生，科技与经济类阅读及翻译中表达“加速发展”的高分动词。"
+  },
+  {
+    "word": "obstacle",
+    "phonetic": "/ˈɑːbstəkl/",
+    "meaning": "n. 障碍，阻碍，绊脚石",
+    "tag": "阅读核心词",
+    "frequency": "四级高频词库核心",
+    "example_en": "High living costs remain a major obstacle for young graduates moving to big cities.",
+    "example_cn": "高昂的生活成本仍是年轻毕业生移居大城市的一大障碍。",
+    "collocations": [
+      "overcome an obstacle",
+      "major obstacle to",
+      "remove obstacles"
+    ],
+    "synonyms": [
+      "barrier",
+      "hurdle",
+      "hindrance"
+    ],
+    "exam_tip": "注意固定介词 to（an obstacle to progress，前进道路上的障碍），搭配动词常用 overcome / remove。"
+  },
+  {
+    "word": "prominent",
+    "phonetic": "/ˈprɑːmɪnənt/",
+    "meaning": "adj. 突出的，显眼的；著名的，杰出的",
+    "tag": "阅读核心词",
+    "frequency": "四级高频词库核心",
+    "example_en": "Traditional festivals play a prominent role in strengthening family bonds.",
+    "example_cn": "传统节日在维系家庭纽带方面发挥着突出作用。",
+    "collocations": [
+      "play a prominent role",
+      "prominent figure",
+      "prominent feature"
+    ],
+    "synonyms": [
+      "outstanding",
+      "notable",
+      "leading"
+    ],
+    "exam_tip": "人物介绍与社会阅读高频褒义词，可优雅替代 famous / important，注意与 permanent（永久的）区分。"
+  },
+  {
+    "word": "reluctant",
+    "phonetic": "/rɪˈlʌktənt/",
+    "meaning": "adj. 不情愿的，勉强的，犹豫的",
+    "tag": "阅读核心词",
+    "frequency": "四级高频词库核心",
+    "example_en": "Many small shops were initially reluctant to adopt cashless payment systems.",
+    "example_cn": "许多小商铺起初并不情愿采用无现金支付系统。",
+    "collocations": [
+      "be reluctant to do",
+      "reluctant acceptance",
+      "seem reluctant"
+    ],
+    "synonyms": [
+      "unwilling",
+      "hesitant",
+      "loath"
+    ],
+    "exam_tip": "必背搭配 be reluctant to do sth.（不愿做某事），阅读态度/观点细节题极常用来同义替换 unwilling。"
+  },
+  {
+    "word": "tremendous",
+    "phonetic": "/trəˈmendəs/",
+    "meaning": "adj. 极大的，巨大的；惊人的，了不起的",
+    "tag": "阅读核心词",
+    "frequency": "四级高频词库核心",
+    "example_en": "Digital platforms have created tremendous opportunities for rural entrepreneurs.",
+    "example_cn": "数字平台为乡村创业者创造了巨大的发展机遇。",
+    "collocations": [
+      "tremendous impact",
+      "tremendous progress",
+      "tremendous pressure"
+    ],
+    "synonyms": [
+      "enormous",
+      "huge",
+      "massive"
+    ],
+    "exam_tip": "阅读与写作高频强程度形容词，修饰 impact / progress / potential / pressure 时远胜 big。"
+  },
+  {
+    "word": "survey",
+    "phonetic": "/ˈsɜːrveɪ/",
+    "meaning": "n. 问卷调查；概览；勘测 v. 调查；审视",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×9（7 套）",
+    "example_en": "A recent campus survey shows that most students prefer hybrid learning modes.",
+    "example_cn": "最近一项校园调查显示，大多数学生偏爱线上线下混合学习模式。",
+    "collocations": [
+      "conduct a survey",
+      "survey results",
+      "online survey"
+    ],
+    "synonyms": [
+      "poll",
+      "study",
+      "investigation"
+    ],
+    "exam_tip": "四级听力新闻与短文最高频开场词之一，听到 According to a recent survey 立即集中精力抓结论。"
+  },
+  {
+    "word": "career",
+    "phonetic": "/kəˈrɪr/",
+    "meaning": "n. 职业，生涯，事业",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×12（5 套）",
+    "example_en": "The campus career center offers free resume reviews every Wednesday afternoon.",
+    "example_cn": "校园就业指导中心每周三下午提供免费简历修改服务。",
+    "collocations": [
+      "career planning",
+      "career path",
+      "pursue a career in"
+    ],
+    "synonyms": [
+      "profession",
+      "occupation",
+      "vocation"
+    ],
+    "exam_tip": "长对话求职与职业规划场景核心词，常与 internship、interview、resume 等场景词连用。"
+  },
+  {
+    "word": "campus",
+    "phonetic": "/ˈkæmpəs/",
+    "meaning": "n. （大学）校园，校区",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×4（3 套）",
+    "example_en": "Shuttle buses run every ten minutes between the north and south campus gates.",
+    "example_cn": "校车每十分钟在南北校门之间发车一班。",
+    "collocations": [
+      "on campus",
+      "campus life",
+      "off-campus housing"
+    ],
+    "synonyms": [
+      "university grounds",
+      "college",
+      "schoolyard"
+    ],
+    "exam_tip": "注意固定介词搭配 on campus（在校内）和 off campus（在校外），听力校园通知与对话必听词。"
+  },
+  {
+    "word": "ceremony",
+    "phonetic": "/ˈserəmoʊni/",
+    "meaning": "n. 典礼，仪式，礼节",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×4（3 套）",
+    "example_en": "Over three thousand graduates attended the outdoor commencement ceremony.",
+    "example_cn": "三千多名毕业生参加了露天毕业典礼。",
+    "collocations": [
+      "opening ceremony",
+      "graduation ceremony",
+      "award ceremony"
+    ],
+    "synonyms": [
+      "ritual",
+      "celebration",
+      "event"
+    ],
+    "exam_tip": "新闻听力与校园对话高频词，注意重音在第一音节 /ˈserəmoʊni/，常见 opening/closing/award ceremony。"
+  },
+  {
+    "word": "leisure",
+    "phonetic": "/ˈliːʒər/",
+    "meaning": "n. 闲暇，空闲时间 adj. 空闲的，休闲的",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×7（3 套）",
+    "example_en": "More office workers spend their leisure time hiking in suburban forest parks.",
+    "example_cn": "越来越多上班族利用闲暇时间去近郊森林公园徒步。",
+    "collocations": [
+      "leisure time",
+      "leisure activities",
+      "at one's leisure"
+    ],
+    "synonyms": [
+      "free time",
+      "recreation",
+      "spare time"
+    ],
+    "exam_tip": "生活休闲与文旅话题高频听力词，美音读 /ˈliːʒər/、英音可读 /ˈleʒər/，两种读音均须听辨熟悉。"
+  },
+  {
+    "word": "mood",
+    "phonetic": "/muːd/",
+    "meaning": "n. 心情，情绪；气氛，氛围",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×6（3 套）",
+    "example_en": "A brisk twenty-minute walk outdoors can quickly lift your mood after exams.",
+    "example_cn": "考后去户外快走二十分钟能迅速改善心情。",
+    "collocations": [
+      "in a good mood",
+      "lift one's mood",
+      "be in the mood for"
+    ],
+    "synonyms": [
+      "temper",
+      "spirits",
+      "atmosphere"
+    ],
+    "exam_tip": "心理健康类听力短文常客，短语 be in no mood to do sth. 表示“根本没心情做某事”。"
+  },
+  {
+    "word": "calendar",
+    "phonetic": "/ˈkælɪndər/",
+    "meaning": "n. 日历，历法；日程表",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×5（3 套）",
+    "example_en": "Please check the academic calendar before booking your winter holiday flights.",
+    "example_cn": "预订寒假机票前，请先核对校历安排。",
+    "collocations": [
+      "lunar calendar",
+      "academic calendar",
+      "mark on the calendar"
+    ],
+    "synonyms": [
+      "schedule",
+      "timetable",
+      "almanac"
+    ],
+    "exam_tip": "校园对话中 academic calendar 指“校历”，2024.06 翻译真题 the lunar calendar 指“农历”。"
+  },
+  {
+    "word": "luxury",
+    "phonetic": "/ˈlʌkʃəri/",
+    "meaning": "n. 奢华，奢侈品；难得的享受 adj. 奢华的",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×6（3 套）",
+    "example_en": "Having a quiet single room felt like a real luxury during final exam week.",
+    "example_cn": "期末考试周能有一间安静的单人房简直是一种奢侈的享受。",
+    "collocations": [
+      "luxury goods",
+      "luxury hotel",
+      "in luxury"
+    ],
+    "synonyms": [
+      "extravagance",
+      "comfort",
+      "splendor"
+    ],
+    "exam_tip": "消费与旅行听力常见词，口语中常指“并非必需但令人惬意的小享受”，注意发音中的 /kʃ/ 音。"
+  },
+  {
+    "word": "delay",
+    "phonetic": "/dɪˈleɪ/",
+    "meaning": "v. 推迟，耽搁，延误 n. 延迟，延误",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×5（2 套）",
+    "example_en": "Heavy fog at the airport caused a two-hour delay for several morning flights.",
+    "example_cn": "机场大雾导致多趟早班航班延误了两小时。",
+    "collocations": [
+      "without delay",
+      "flight delay",
+      "delay doing sth."
+    ],
+    "synonyms": [
+      "postpone",
+      "put off",
+      "defer"
+    ],
+    "exam_tip": "交通出行听力必考词！注意 delay 后接动名词（delay leaving），without delay 意为“立即、毫不拖延”。"
+  },
+  {
+    "word": "debt",
+    "phonetic": "/det/",
+    "meaning": "n. 债务，欠款；人情债",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×3（2 套）",
+    "example_en": "Many graduates look for part-time jobs to pay off their student loan debt early.",
+    "example_cn": "许多毕业生寻找兼职工作以尽早还清助学贷款债务。",
+    "collocations": [
+      "in debt",
+      "pay off debt",
+      "student debt"
+    ],
+    "synonyms": [
+      "loan",
+      "obligation",
+      "liability"
+    ],
+    "exam_tip": "注意字母 b 不发音（读 /det/），听力消费与财经新闻高频短语 in debt（负债）与 out of debt（还清债务）。"
+  },
+  {
+    "word": "automatic",
+    "phonetic": "/ˌɔːtəˈmætɪk/",
+    "meaning": "adj. 自动的；无意识的，习惯性的",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "The library sends automatic email reminders two days before books are due.",
+    "example_cn": "图书馆会在图书到期前两天自动发送邮件提醒。",
+    "collocations": [
+      "automatic renewal",
+      "automatic door",
+      "automatic system"
+    ],
+    "synonyms": [
+      "automated",
+      "self-operating",
+      "instinctive"
+    ],
+    "exam_tip": "科技生活与校园服务听力高频词，反义词为 manual（手动的/人工的），副词 automatically。"
+  },
+  {
+    "word": "launch",
+    "phonetic": "/lɔːntʃ/",
+    "meaning": "v. 发起，推出（活动/产品）；发射 n. 发射，发布",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "The city plans to launch a bike-sharing upgrade ahead of the spring holiday.",
+    "example_cn": "该市计划在春季假期前推出共享单车升级项目。",
+    "collocations": [
+      "launch a campaign",
+      "launch a satellite",
+      "product launch"
+    ],
+    "synonyms": [
+      "initiate",
+      "introduce",
+      "kick off"
+    ],
+    "exam_tip": "四级新闻听力头号动词！航天新闻译“发射”，商业/市政新闻译“启动、推出（新产品/新举措）”。"
+  },
+  {
+    "word": "release",
+    "phonetic": "/rɪˈliːs/",
+    "meaning": "v. 发布，公开；释放，排放；上映 n. 发布，释放",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "The research center will release its annual employment report next Monday.",
+    "example_cn": "该研究中心将于下周一发布年度就业报告。",
+    "collocations": [
+      "release a report",
+      "release stress",
+      "press release"
+    ],
+    "synonyms": [
+      "publish",
+      "emit",
+      "free"
+    ],
+    "exam_tip": "新闻与生活听力多义高频词：发布报告/电影（release a report/film）、排放气体、释放压力（release stress）。"
+  },
+  {
+    "word": "urgent",
+    "phonetic": "/ˈɜːrdʒənt/",
+    "meaning": "adj. 紧急的，紧迫的，急切的",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "She had to cancel dinner because an urgent repair was needed at the lab.",
+    "example_cn": "因为实验室急需紧急维修，她不得不取消了晚餐安排。",
+    "collocations": [
+      "urgent matter",
+      "urgent need",
+      "in urgent need of"
+    ],
+    "synonyms": [
+      "pressing",
+      "critical",
+      "immediate"
+    ],
+    "exam_tip": "听力对话解释突发变故或求助原因的高频词，in urgent need of（急需……）在新闻播报中也极常见。"
+  },
+  {
+    "word": "victim",
+    "phonetic": "/ˈvɪktɪm/",
+    "meaning": "n. 受害者，遇难者，罹难者",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Volunteers quickly delivered food and blankets to victims of the summer flood.",
+    "example_cn": "志愿者迅速为夏季洪灾受灾群众送去了食物和毛毯。",
+    "collocations": [
+      "fall victim to",
+      "accident victim",
+      "disaster victims"
+    ],
+    "synonyms": [
+      "casualty",
+      "sufferer",
+      "prey"
+    ],
+    "exam_tip": "灾害、治安与网络诈骗新闻听力高频词，必记短语 fall victim to（成为……的受害者）。"
+  },
+  {
+    "word": "appetite",
+    "phonetic": "/ˈæpɪtaɪt/",
+    "meaning": "n. 胃口，食欲；强烈欲望",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×3",
+    "example_en": "Walking for two hours in the cool mountain air gave everyone a huge appetite.",
+    "example_cn": "在凉爽的山间空气中步行两小时后，大家胃口大开。",
+    "collocations": [
+      "lose one's appetite",
+      "have a good appetite",
+      "appetite for learning"
+    ],
+    "synonyms": [
+      "hunger",
+      "craving",
+      "desire"
+    ],
+    "exam_tip": "饮食与健康短文听力高频词，也常引申为“对某事的浓厚兴趣或渴望”（an appetite for adventure）。"
+  },
+  {
+    "word": "agency",
+    "phonetic": "/ˈeɪdʒənsi/",
+    "meaning": "n. 代理机构，中介，旅行社；（政府）局，署",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "They booked their mountain tour through a licensed local travel agency.",
+    "example_cn": "他们通过一家有资质的当地旅行社预订了山区跟团游。",
+    "collocations": [
+      "travel agency",
+      "news agency",
+      "government agency"
+    ],
+    "synonyms": [
+      "bureau",
+      "organization",
+      "firm"
+    ],
+    "exam_tip": "新闻听力高频机构词：travel agency（旅行社）、space agency（航天局）、news agency（通讯社）。"
+  },
+  {
+    "word": "deposit",
+    "phonetic": "/dɪˈpɑːzɪt/",
+    "meaning": "n. 押金，定金；存款；沉积物 v. 存入，寄存；沉淀",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Landlords must return the security deposit once tenants leave the flat clean.",
+    "example_cn": "只要租客退房时保持公寓整洁，房东就必须退还押金。",
+    "collocations": [
+      "security deposit",
+      "make a deposit",
+      "bank deposit"
+    ],
+    "synonyms": [
+      "down payment",
+      "savings",
+      "store"
+    ],
+    "exam_tip": "租房、酒店预订和银行场景对话必考词，与 withdraw（取款）互为反义动作。"
+  },
+  {
+    "word": "expense",
+    "phonetic": "/ɪkˈspens/",
+    "meaning": "n. 费用，开支，花费；代价",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Cooking simple meals at home helps students cut down on monthly living expenses.",
+    "example_cn": "自己在家做简单饭菜有助于学生削减每月的日常开销。",
+    "collocations": [
+      "living expenses",
+      "at the expense of",
+      "cover the expenses"
+    ],
+    "synonyms": [
+      "cost",
+      "spending",
+      "expenditure"
+    ],
+    "exam_tip": "生活开支用复数 expenses；高频短语 at the expense of（以……为代价）在阅读写作中同样高频。"
+  },
+  {
+    "word": "incident",
+    "phonetic": "/ˈɪnsɪdənt/",
+    "meaning": "n. 事件，事变，小插曲",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Police said no passengers were injured in the minor bus incident this morning.",
+    "example_cn": "警方称今早这起轻微公交事故中没有乘客受伤。",
+    "collocations": [
+      "minor incident",
+      "without incident",
+      "report an incident"
+    ],
+    "synonyms": [
+      "event",
+      "occurrence",
+      "episode"
+    ],
+    "exam_tip": "新闻听力常用来指代意外、冲突或小插曲；区分 accident（造成损伤的事故）与 incident（一般事件）。"
+  },
+  {
+    "word": "insurance",
+    "phonetic": "/ɪnˈʃʊrəns/",
+    "meaning": "n. 保险，保险费；保障措施",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Students studying abroad are advised to purchase basic medical insurance.",
+    "example_cn": "建议出国留学的学生购买基础医疗保险。",
+    "collocations": [
+      "health insurance",
+      "travel insurance",
+      "insurance policy"
+    ],
+    "synonyms": [
+      "coverage",
+      "protection",
+      "assurance"
+    ],
+    "exam_tip": "出行、租车、医疗对话高频词，insurance policy 指“保险单”，动词为 insure（投保）。"
+  },
+  {
+    "word": "prescribe",
+    "phonetic": "/prɪˈskraɪb/",
+    "meaning": "v. 开处方，开药；规定，指定",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "The clinic doctor prescribed rest and warm fluids instead of strong medicine.",
+    "example_cn": "校医院医生嘱咐多休息、多喝温水，而没有开强效药。",
+    "collocations": [
+      "prescribe medicine",
+      "prescription drug",
+      "as prescribed"
+    ],
+    "synonyms": [
+      "recommend",
+      "order",
+      "stipulate"
+    ],
+    "exam_tip": "就医场景听力必认词，名词 prescription（处方、药方），注意区别 describe（描述）。"
+  },
+  {
+    "word": "quit",
+    "phonetic": "/kwɪt/",
+    "meaning": "v. 辞职；戒掉，停止；离开",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "He decided to quit his office job and open a neighborhood bakery.",
+    "example_cn": "他决定辞去办公室工作，在社区开一家面包店。",
+    "collocations": [
+      "quit a job",
+      "quit smoking",
+      "call it quits"
+    ],
+    "synonyms": [
+      "resign",
+      "give up",
+      "stop"
+    ],
+    "exam_tip": "职场与生活对话极高频动词，后接动名词（quit smoking），过去式/过去分词通常同形（quit）。"
+  },
+  {
+    "word": "rescue",
+    "phonetic": "/ˈreskjuː/",
+    "meaning": "v./n. 营救，救援，解救",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Mountain rescue teams worked through the night to locate two lost hikers.",
+    "example_cn": "山地救援队连夜搜救，终于找到了两名迷路的徒步者。",
+    "collocations": [
+      "rescue team",
+      "come to one's rescue",
+      "rescue operation"
+    ],
+    "synonyms": [
+      "save",
+      "recover",
+      "aid"
+    ],
+    "exam_tip": "四级新闻听力突发事件（地震、洪水、迷路、流浪动物救助）必听词，固定搭配 rescue sb. from sth.。"
+  },
+  {
+    "word": "route",
+    "phonetic": "/ruːt/",
+    "meaning": "n. 路线，路途；途径，渠道",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "City walkers often follow a themed route past historic bridges and local markets.",
+    "example_cn": "城市漫步者常常沿着主题路线，走过古老桥梁和当地集市。",
+    "collocations": [
+      "themed route",
+      "bus route",
+      "en route"
+    ],
+    "synonyms": [
+      "path",
+      "course",
+      "itinerary"
+    ],
+    "exam_tip": "交通指路与旅游听力高频词，美音可读 /ruːt/ 或 /raʊt/，2025.12 城市漫步翻译“主题路线”亦用到它。"
+  },
+  {
+    "word": "tuition",
+    "phonetic": "/tuˈɪʃn/",
+    "meaning": "n. 学费；教学，指导",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "A merit scholarship covered half of her annual tuition at the university.",
+    "example_cn": "一项优秀奖学金替她减免了大学一半的年度学费。",
+    "collocations": [
+      "tuition fees",
+      "pay tuition",
+      "tuition waiver"
+    ],
+    "synonyms": [
+      "school fees",
+      "instruction",
+      "teaching"
+    ],
+    "exam_tip": "校园财务、奖学金和兼职场景对话必考词，常与 scholarship（奖学金）、loan（贷款）一同出现。"
+  },
+  {
+    "word": "vehicle",
+    "phonetic": "/ˈviːəkl/",
+    "meaning": "n. 车辆，交通工具；传播媒介，载体",
+    "tag": "听力高频词",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Sales of new-energy vehicles have risen sharply across major Chinese cities.",
+    "example_cn": "新能源汽车的销量在中国各大城市大幅攀升。",
+    "collocations": [
+      "electric vehicle",
+      "motor vehicle",
+      "vehicle emissions"
+    ],
+    "synonyms": [
+      "car",
+      "transport",
+      "medium"
+    ],
+    "exam_tip": "注意字母 h 不发音（读 /ˈviːəkl/），环保与交通新闻听力极高频，new-energy vehicle 指“新能源汽车”。"
+  },
+  {
+    "word": "cancel",
+    "phonetic": "/ˈkænsl/",
+    "meaning": "v. 取消，撤销；删去",
+    "tag": "听力高频词",
+    "frequency": "四级高频词库核心",
+    "example_en": "The outdoor concert was canceled at the last minute due to a heavy thunderstorm.",
+    "example_cn": "由于突降强雷暴雨，这场户外音乐会在最后一刻被取消了。",
+    "collocations": [
+      "cancel a flight",
+      "cancel a reservation",
+      "free cancellation"
+    ],
+    "synonyms": [
+      "call off",
+      "withdraw",
+      "revoke"
+    ],
+    "exam_tip": "四级听力对话“计划变更”高频核心词，听到 cancel / call off 时往往伴随转折与真正考点。"
+  },
+  {
+    "word": "semester",
+    "phonetic": "/sɪˈmestər/",
+    "meaning": "n. 学期（尤指半年制大学学期）",
+    "tag": "听力高频词",
+    "frequency": "四级高频词库核心",
+    "example_en": "All freshmen are required to take an academic writing workshop this semester.",
+    "example_cn": "本学期所有大一新生都必须参加一场学术写作工作坊。",
+    "collocations": [
+      "fall semester",
+      "next semester",
+      "semester break"
+    ],
+    "synonyms": [
+      "term",
+      "academic period",
+      "session"
+    ],
+    "exam_tip": "校园选课与时间安排对话高频词，相当于英式英语的 term，注意听清 this/next/last semester。"
+  },
+  {
+    "word": "facility",
+    "phonetic": "/fəˈsɪləti/",
+    "meaning": "n. 【常用复数】设施，设备；场所；便利",
+    "tag": "听力高频词",
+    "frequency": "四级高频词库核心",
+    "example_en": "Students debated whether university sports facilities should stay open to residents.",
+    "example_cn": "同学们讨论了大学体育设施是否应当向周边居民开放。",
+    "collocations": [
+      "sports facilities",
+      "public facilities",
+      "medical facilities"
+    ],
+    "synonyms": [
+      "equipment",
+      "amenities",
+      "center"
+    ],
+    "exam_tip": "2024.06 四级作文原词（university sports facilities），表具体硬件设施时几乎总是用复数 facilities。"
+  },
+  {
+    "word": "tend",
+    "phonetic": "/tend/",
+    "meaning": "v. 趋向，往往会；【僻】照料，看护",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×17（6 套）",
+    "example_en": "Elderly residents in the community often tend small vegetable gardens together.",
+    "example_cn": "社区里的老年居民经常一起照料小菜园。",
+    "collocations": [
+      "tend to do sth.",
+      "tend a garden",
+      "tend the sick"
+    ],
+    "synonyms": [
+      "incline",
+      "care for",
+      "look after"
+    ],
+    "exam_tip": "常见义为 tend to do（倾向于/往往会），四级阅读和故事短文中常考熟词僻义“照料、护理”。"
+  },
+  {
+    "word": "range",
+    "phonetic": "/reɪndʒ/",
+    "meaning": "n. 范围，一系列；【僻】山脉 v. （在……内）变动",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×5（5 套）",
+    "example_en": "Campus clubs range from robotics teams to traditional calligraphy societies.",
+    "example_cn": "校园社团涵盖范围很广，从机器人团队到传统书法社应有尽有。",
+    "collocations": [
+      "a wide range of",
+      "range from...to...",
+      "mountain range"
+    ],
+    "synonyms": [
+      "span",
+      "vary",
+      "scope"
+    ],
+    "exam_tip": "注意动词用法 range from A to B（涵盖从 A 到 B），在阅读中常以分词短语 ranging from 出现。"
+  },
+  {
+    "word": "appropriate",
+    "phonetic": "/əˈproʊpriət/",
+    "meaning": "adj. 适当的，恰当的；【僻】v. 拨出（款项）；挪用",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×4（4 套）",
+    "example_en": "Students should learn the appropriate use of AI tools to assist academic study.",
+    "example_cn": "学生应当学会恰当地使用人工智能工具来辅助学业。",
+    "collocations": [
+      "appropriate use",
+      "be appropriate for",
+      "appropriate funds"
+    ],
+    "synonyms": [
+      "suitable",
+      "proper",
+      "allocate"
+    ],
+    "exam_tip": "2025.06 四级作文题干原词；作动词读 /əˈproʊprieɪt/，表“拨款、挪用”，阅读政务经济题材偶有考查。"
+  },
+  {
+    "word": "casual",
+    "phonetic": "/ˈkæʒuəl/",
+    "meaning": "adj. 随便的，休闲的；【僻】临时的；偶然的，漫不经心的",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×4（4 套）",
+    "example_en": "Even a casual remark from a teacher can leave a lasting mark on a student.",
+    "example_cn": "即便老师一句不经意的话，也可能在学生心中留下持久印记。",
+    "collocations": [
+      "casual conversation",
+      "casual worker",
+      "casual wear"
+    ],
+    "synonyms": [
+      "informal",
+      "temporary",
+      "offhand"
+    ],
+    "exam_tip": "除了“休闲装（casual wear）”，四级高频考“漫不经心的（casual remark）”与“临时工（casual labor）”。"
+  },
+  {
+    "word": "appeal",
+    "phonetic": "/əˈpiːl/",
+    "meaning": "v./n. 吸引，有感染力；【僻】呼吁，恳求；上诉",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "The charity launched a campaign to appeal for winter coats for rural children.",
+    "example_cn": "该慈善机构发起了一项活动，呼吁为乡村儿童捐赠冬衣。",
+    "collocations": [
+      "appeal to",
+      "appeal for",
+      "broad appeal"
+    ],
+    "synonyms": [
+      "attract",
+      "plead",
+      "call on"
+    ],
+    "exam_tip": "介词决定词义：appeal to sb. 多译“吸引某人”或“向某人呼吁”，appeal for sth. 专指“呼吁/请求获得某物”。"
+  },
+  {
+    "word": "discipline",
+    "phonetic": "/ˈdɪsəplɪn/",
+    "meaning": "n. 纪律，自律；【僻】学科，科目 v. 训练，管教",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×5（2 套）",
+    "example_en": "Solving climate change requires close teamwork across many academic disciplines.",
+    "example_cn": "应对气候变化需要众多学科之间的紧密协作。",
+    "collocations": [
+      "academic discipline",
+      "self-discipline",
+      "maintain discipline"
+    ],
+    "synonyms": [
+      "subject",
+      "field",
+      "self-control"
+    ],
+    "exam_tip": "大学教育题材阅读头号熟词僻义：看到 academic disciplines 或 across disciplines 立刻译为“学科”。"
+  },
+  {
+    "word": "approach",
+    "phonetic": "/əˈproʊtʃ/",
+    "meaning": "v. 靠近，接近；【僻】着手处理 n. 方法，途径",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×4（2 套）",
+    "example_en": "A balanced approach to online learning combines flexibility with active interaction.",
+    "example_cn": "平衡的在线学习方法将灵活性与积极互动结合了起来。",
+    "collocations": [
+      "an approach to",
+      "approach a problem",
+      "as exams approach"
+    ],
+    "synonyms": [
+      "method",
+      "strategy",
+      "tackle"
+    ],
+    "exam_tip": "作名词表“方法”时固定接介词 to（approach to learning）；作及物动词接 problem 表示“着手处理问题”。"
+  },
+  {
+    "word": "scale",
+    "phonetic": "/skeɪl/",
+    "meaning": "n. 规模，比例；等级；【僻】天平，体重秤 v. 攀登",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×4（2 套）",
+    "example_en": "Online platforms allow universities to share courses on a much larger scale.",
+    "example_cn": "在线平台使高校能够在更大规模上共享优质课程。",
+    "collocations": [
+      "on a large scale",
+      "rating scale",
+      "scale back"
+    ],
+    "synonyms": [
+      "extent",
+      "proportion",
+      "climb"
+    ],
+    "exam_tip": "必记短语 on a large scale（大规模地）与 scale back（缩减规模）；医疗/生活语境中 scales 指体重秤。"
+  },
+  {
+    "word": "spot",
+    "phonetic": "/spɑːt/",
+    "meaning": "n. 地点，斑点；【僻】v. 发现，认出，注意到",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×3（2 套）",
+    "example_en": "Careful proofreading helps writers spot grammar errors before submitting essays.",
+    "example_cn": "仔细校对有助于作者在提交作文前发现语法错误。",
+    "collocations": [
+      "spot a mistake",
+      "tourist spot",
+      "on the spot"
+    ],
+    "synonyms": [
+      "notice",
+      "detect",
+      "locate"
+    ],
+    "exam_tip": "动词义“发现、认出”在四级听力与阅读中极高频；固定短语 on the spot 意为“当场、在现场”。"
+  },
+  {
+    "word": "issue",
+    "phonetic": "/ˈɪʃuː/",
+    "meaning": "n. 议题，问题；【僻】（报刊）期号 v. 颁布，发行，发布",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "The weather bureau issued an orange alert ahead of the heavy weekend snowstorm.",
+    "example_cn": "气象局在周末强暴雪来临前发布了橙色预警。",
+    "collocations": [
+      "issue a warning",
+      "issue a policy",
+      "the latest issue"
+    ],
+    "synonyms": [
+      "release",
+      "publish",
+      "matter"
+    ],
+    "exam_tip": "新闻听力与阅读高频熟词僻义：issue a warning/statement/report（发布预警/声明/报告）。"
+  },
+  {
+    "word": "register",
+    "phonetic": "/ˈredʒɪstər/",
+    "meaning": "v. 登记，注册；【僻】显示，记录；意识到 n. 登记簿",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "The thermometer registered a record high of forty degrees Celsius this July.",
+    "example_cn": "今年七月温度计记录到了四十摄氏度的历史新高。",
+    "collocations": [
+      "register for a course",
+      "register a complaint",
+      "cash register"
+    ],
+    "synonyms": [
+      "enroll",
+      "record",
+      "indicate"
+    ],
+    "exam_tip": "校园听力常考 register for（选课/报名），新闻与科技阅读常考“（仪器）显示读数”或“正式提出投诉”。"
+  },
+  {
+    "word": "secure",
+    "phonetic": "/sɪˈkjʊr/",
+    "meaning": "adj. 安全的，稳固的；【僻】v. 获得，争取到；固定",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Strong internship experience helped her secure a full-time offer before graduation.",
+    "example_cn": "扎实的实习经历帮助她在毕业前就争取到了一份全职录用通知。",
+    "collocations": [
+      "secure a job",
+      "secure funding",
+      "feel secure"
+    ],
+    "synonyms": [
+      "obtain",
+      "safe",
+      "fasten"
+    ],
+    "exam_tip": "阅读与职场听力必背动词义“历经努力获得、敲定（职位/资金/协议）”，名词为 security（安全/保障）。"
+  },
+  {
+    "word": "resume",
+    "phonetic": "/rɪˈzuːm/",
+    "meaning": "v. 【僻】重新开始，恢复，继续 n. 简历（résumé）",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×4",
+    "example_en": "High-speed train services quickly resumed after engineers cleared the fallen trees.",
+    "example_cn": "工程师清理完倒伏树木后，高铁服务很快恢复了运行。",
+    "collocations": [
+      "resume work",
+      "resume normal operations",
+      "submit a resume"
+    ],
+    "synonyms": [
+      "restart",
+      "continue",
+      "CV"
+    ],
+    "exam_tip": "动词读 /rɪˈzuːm/（恢复/继续），名词“简历”读 /ˈrezəmeɪ/，新闻听力里“恢复通车/复课”极常考动词义。"
+  },
+  {
+    "word": "faculty",
+    "phonetic": "/ˈfæklti/",
+    "meaning": "n. 全体教员，院系；【僻】才能，官能，天赋",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Regular reading and social activity help keep older adults' mental faculties sharp.",
+    "example_cn": "经常阅读和参加社交活动有助于让老年人的思维能力保持敏锐。",
+    "collocations": [
+      "faculty members",
+      "mental faculties",
+      "faculty of engineering"
+    ],
+    "synonyms": [
+      "staff",
+      "ability",
+      "department"
+    ],
+    "exam_tip": "校园语境指“教职员工/学院”，生理心理类阅读中复数 faculties 指“感官、心智机能”。"
+  },
+  {
+    "word": "manual",
+    "phonetic": "/ˈmænjuəl/",
+    "meaning": "n. 手册，指南；【僻】adj. 手工的，体力的，手动的",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Smart machines are gradually replacing repetitive manual labor in modern factories.",
+    "example_cn": "智能机器正逐步取代现代工厂中重复性的体力劳动。",
+    "collocations": [
+      "manual labor",
+      "user manual",
+      "manual control"
+    ],
+    "synonyms": [
+      "physical",
+      "hand-operated",
+      "handbook"
+    ],
+    "exam_tip": "词根 manu 表“手”，看到 manual labor / manual work 立即理解为“体力/手工劳动”，与 automatic 构成反义。"
+  },
+  {
+    "word": "render",
+    "phonetic": "/ˈrendər/",
+    "meaning": "v. 【僻】致使，使变得；给予，提供；翻译",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "A sudden power outage rendered the entire subway ticketing system unusable.",
+    "example_cn": "突如其来的停电致使整个地铁售票系统无法使用。",
+    "collocations": [
+      "render sb. helpless",
+      "render assistance",
+      "render into English"
+    ],
+    "synonyms": [
+      "make",
+      "cause to be",
+      "provide"
+    ],
+    "exam_tip": "高阶高频结构 render + 宾语 + 形容词（使……变得……），在阅读长难句中相当于书面版 make。"
+  },
+  {
+    "word": "strike",
+    "phonetic": "/straɪk/",
+    "meaning": "v. 击打；侵袭；【僻】突然想到，给……留下印象 n. 罢工",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Visitors are often struck by the calm beauty of traditional Beijing courtyards.",
+    "example_cn": "游客常常被北京传统四合院宁静之美所打动。",
+    "collocations": [
+      "strike a balance",
+      "be struck by",
+      "on strike"
+    ],
+    "synonyms": [
+      "impress",
+      "hit",
+      "occur to"
+    ],
+    "exam_tip": "写作必背 strike a balance between A and B（在 A 与 B 之间取得平衡）；be struck by 表“深受触动”。"
+  },
+  {
+    "word": "yield",
+    "phonetic": "/jiːld/",
+    "meaning": "v. 【僻】产出，产生（收益/结果）；屈服，让步 n. 产量",
+    "tag": "熟词僻义",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Super hybrid rice can yield up to thirty percent more grain per hectare.",
+    "example_cn": "超级杂交水稻每公顷可多产出高达百分之三十的粮食。",
+    "collocations": [
+      "yield results",
+      "crop yield",
+      "yield to pressure"
+    ],
+    "synonyms": [
+      "produce",
+      "generate",
+      "give in"
+    ],
+    "exam_tip": "2025.06 杂交水稻与 2024.06 农历翻译双料核心词：作名词/及物动词表“产量/产出”，yield to 表“屈服于”。"
+  },
+  {
+    "word": "environment",
+    "phonetic": "/ɪnˈvaɪrənmənt/",
+    "meaning": "n. 环境，自然环境；周围状况，氛围",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×9（6 套）",
+    "example_en": "A quiet and tidy study environment helps students stay focused for longer hours.",
+    "example_cn": "安静整洁的学习环境有助于学生更长时间地保持专注。",
+    "collocations": [
+      "living environment",
+      "protect the environment",
+      "learning environment"
+    ],
+    "synonyms": [
+      "surroundings",
+      "setting",
+      "habitat"
+    ],
+    "exam_tip": "拼写高危词：中间的 n 切勿漏写（en-vi-ron-ment），写作与四合院/环保类翻译高频出现。"
+  },
+  {
+    "word": "academic",
+    "phonetic": "/ˌækəˈdemɪk/",
+    "meaning": "adj. 学术的，学业的，院校的 n. 学者，大学教师",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×9（5 套）",
+    "example_en": "Learning academic writing equips students to present clear, well-supported ideas.",
+    "example_cn": "学习学术写作使学生能够清晰、有理有据地阐述观点。",
+    "collocations": [
+      "academic writing",
+      "academic performance",
+      "academic integrity"
+    ],
+    "synonyms": [
+      "scholarly",
+      "educational",
+      "intellectual"
+    ],
+    "exam_tip": "2025.12 四级作文题干原词！写作必背组合 academic writing / academic performance / academic resources。"
+  },
+  {
+    "word": "focus",
+    "phonetic": "/ˈfoʊkəs/",
+    "meaning": "v. 集中，聚焦于 n. 焦点，重点",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×9（5 套）",
+    "example_en": "Universities should focus on developing both practical skills and creative thinking.",
+    "example_cn": "高校应当注重同时培养学生的实践能力与创新思维。",
+    "collocations": [
+      "focus on",
+      "stay focused",
+      "the focus of attention"
+    ],
+    "synonyms": [
+      "concentrate",
+      "center",
+      "highlight"
+    ],
+    "exam_tip": "四级作文高频动词 focus on，在翻译“注重/专注于”时非常自然，比 pay attention to 更精炼。"
+  },
+  {
+    "word": "trend",
+    "phonetic": "/trend/",
+    "meaning": "n. 趋势，潮流，动向 v. 趋向",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×7（5 套）",
+    "example_en": "City walk has quickly become a popular travel trend among young Chinese people.",
+    "example_cn": "城市漫步已迅速成为中国年轻人中备受欢迎的旅游新潮流。",
+    "collocations": [
+      "a new trend",
+      "growing trend",
+      "follow the trend"
+    ],
+    "synonyms": [
+      "tendency",
+      "fashion",
+      "movement"
+    ],
+    "exam_tip": "2025.12 城市漫步翻译与议论文首段高频词，表达“成为一种新潮流”首选 become a new trend。"
+  },
+  {
+    "word": "necessity",
+    "phonetic": "/nəˈsesəti/",
+    "meaning": "n. 必要性，必然性；必需品",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×6（5 套）",
+    "example_en": "Lifelong learning is no longer a choice but a necessity in a fast-changing era.",
+    "example_cn": "在瞬息万变的时代，终身学习已不再是可选项，而是必需。",
+    "collocations": [
+      "the necessity of",
+      "daily necessities",
+      "out of necessity"
+    ],
+    "synonyms": [
+      "need",
+      "requirement",
+      "essential"
+    ],
+    "exam_tip": "2025.06 四级作文题干原词（the necessity of...），注意拼写为单 c 双 s（ne-ces-si-ty）。"
+  },
+  {
+    "word": "private",
+    "phonetic": "/ˈpraɪvət/",
+    "meaning": "adj. 民营的，私营的；私人的，隐私的",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×11（4 套）",
+    "example_en": "China has introduced supportive policies to boost the growth of private enterprises.",
+    "example_cn": "中国出台了一系列支持政策，以推动民营企业发展壮大。",
+    "collocations": [
+      "private economy",
+      "private enterprise",
+      "private space"
+    ],
+    "synonyms": [
+      "personal",
+      "non-state",
+      "confidential"
+    ],
+    "exam_tip": "2025.12 四级翻译真题核心词：民营经济 private economy、民营企业 private enterprises，勿误译为 personal。"
+  },
+  {
+    "word": "professional",
+    "phonetic": "/prəˈfeʃənl/",
+    "meaning": "adj. 专业的，职业的 n. 专业人士",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×4（4 套）",
+    "example_en": "Strong communication skills are vital for future professional development.",
+    "example_cn": "良好的沟通能力对未来的职业发展至关重要。",
+    "collocations": [
+      "professional skills",
+      "professional advice",
+      "young professionals"
+    ],
+    "synonyms": [
+      "expert",
+      "skilled",
+      "career-related"
+    ],
+    "exam_tip": "拼写注意单 f 双 s（pro-fes-sion-al），作文中写“职业成长/专业指导”极常用。"
+  },
+  {
+    "word": "competition",
+    "phonetic": "/ˌkɑːmpəˈtɪʃn/",
+    "meaning": "n. 竞争；比赛，竞赛",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×9（3 套）",
+    "example_en": "Healthy competition encourages enterprises to invest more in original innovation.",
+    "example_cn": "良性竞争鼓励企业在原始创新上加大投入。",
+    "collocations": [
+      "fierce competition",
+      "core competitiveness",
+      "in competition with"
+    ],
+    "synonyms": [
+      "rivalry",
+      "contest",
+      "race"
+    ],
+    "exam_tip": "派生词 competitiveness（竞争力）是 2025.12 翻译真题“核心竞争力（core competitiveness）”得分点。"
+  },
+  {
+    "word": "talent",
+    "phonetic": "/ˈtælənt/",
+    "meaning": "n. 人才；才能，天赋",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×9（3 套）",
+    "example_en": "Universities serve as vital bases for cultivating innovative young talent.",
+    "example_cn": "高校是培养创新型青年人才的重要基地。",
+    "collocations": [
+      "talent cultivation",
+      "have a talent for",
+      "attract talent"
+    ],
+    "synonyms": [
+      "gift",
+      "ability",
+      "skilled people"
+    ],
+    "exam_tip": "2023.06 终身教育翻译原词：“人才培养”可译为 talent cultivation 或 cultivating talent。"
+  },
+  {
+    "word": "opportunity",
+    "phonetic": "/ˌɑːpərˈtuːnəti/",
+    "meaning": "n. 机会，时机，机遇",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×4（3 套）",
+    "example_en": "Rising demand for healthy diets has brought fresh opportunities to the food industry.",
+    "example_cn": "人们对健康饮食需求的提升为食品产业带来了新的机遇。",
+    "collocations": [
+      "seize an opportunity",
+      "provide opportunities for",
+      "equal opportunity"
+    ],
+    "synonyms": [
+      "chance",
+      "opening",
+      "occasion"
+    ],
+    "exam_tip": "2023.12 健康饮食翻译必用词，比 chance 更具书面正式感，搭配 provide/create/seize opportunities。"
+  },
+  {
+    "word": "harmony",
+    "phonetic": "/ˈhɑːrməni/",
+    "meaning": "n. 和谐，融洽，协调",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "Green urban planning helps residents live in harmony with the natural world.",
+    "example_cn": "绿色城市规划帮助居民与自然界和谐共处。",
+    "collocations": [
+      "in harmony with",
+      "social harmony",
+      "live in harmony"
+    ],
+    "synonyms": [
+      "balance",
+      "unity",
+      "accord"
+    ],
+    "exam_tip": "环保与社会文化写作万金油名词，必背搭配 live in harmony with nature（与自然和谐共生），形容词 harmonious。"
+  },
+  {
+    "word": "pursue",
+    "phonetic": "/pərˈsuː/",
+    "meaning": "v. 追求，致力于；继续从事；追赶",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "City walk encourages travelers to slow down rather than pursue packed itineraries.",
+    "example_cn": "城市漫步鼓励旅行者放慢脚步，而不是一味追求紧凑的打卡行程。",
+    "collocations": [
+      "pursue one's dreams",
+      "pursue higher education",
+      "in pursuit of"
+    ],
+    "synonyms": [
+      "seek",
+      "strive for",
+      "chase"
+    ],
+    "exam_tip": "写作翻译高频动词，注意名词形式拼写为 pursuit（u 在 i 前），常用于 in pursuit of（追求……）。"
+  },
+  {
+    "word": "unique",
+    "phonetic": "/juˈniːk/",
+    "meaning": "adj. 独特的，独一无二的，特有的",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×3（3 套）",
+    "example_en": "Siheyuan is cherished for its unique architectural style and warm family atmosphere.",
+    "example_cn": "四合院因其独特的建筑风格和温馨的家庭氛围而备受珍视。",
+    "collocations": [
+      "unique style",
+      "unique charm",
+      "be unique to"
+    ],
+    "synonyms": [
+      "distinctive",
+      "one-of-a-kind",
+      "special"
+    ],
+    "exam_tip": "2024.06 四合院与 2025.06 冰雪民俗翻译高频词，注意 unique 表绝对独特性，通常不加 very/most 修饰。"
+  },
+  {
+    "word": "promote",
+    "phonetic": "/prəˈmoʊt/",
+    "meaning": "v. 促进，推动；宣传，推广；晋升",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×4（2 套）",
+    "example_en": "Opening campus libraries wisely can promote lifelong learning across the community.",
+    "example_cn": "科学合理地开放高校图书馆能够推动全社会的终身学习。",
+    "collocations": [
+      "promote development",
+      "promote healthy eating",
+      "promote mutual understanding"
+    ],
+    "synonyms": [
+      "foster",
+      "boost",
+      "advance"
+    ],
+    "exam_tip": "四级翻译与作文出镜率最高的万能动词之一，可精准翻译“提倡、推广、促进、推进”。"
+  },
+  {
+    "word": "community",
+    "phonetic": "/kəˈmjuːnəti/",
+    "meaning": "n. 社区，社群，群体；共同体",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Campus clubs help freshmen build a warm sense of community away from home.",
+    "example_cn": "校园社团帮助离家求学的新生建立起温暖的群体归属感。",
+    "collocations": [
+      "local community",
+      "campus community",
+      "community service"
+    ],
+    "synonyms": [
+      "neighborhood",
+      "society",
+      "group"
+    ],
+    "exam_tip": "社会民生与校园类写作核心词，翻译“社区服务/当地社区”直接用 community service / local community。"
+  },
+  {
+    "word": "emphasize",
+    "phonetic": "/ˈemfəsaɪz/",
+    "meaning": "v. 强调，重视，着重指出",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Educators emphasize that AI should assist thinking rather than replace student effort.",
+    "example_cn": "教育工作者强调，人工智能应当辅助思考，而非取代学生自身努力。",
+    "collocations": [
+      "emphasize the importance of",
+      "strongly emphasize",
+      "put emphasis on"
+    ],
+    "synonyms": [
+      "stress",
+      "highlight",
+      "underline"
+    ],
+    "exam_tip": "及物动词直接接宾语（勿加 on！），但名词形式必须加 on：place/put emphasis on。"
+  },
+  {
+    "word": "individual",
+    "phonetic": "/ˌɪndɪˈvɪdʒuəl/",
+    "meaning": "n. 个人，个体 adj. 个人的，单独的，个别的",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "Progress relies on both public policy and responsible individual choices.",
+    "example_cn": "社会进步既依托公共政策，也离不开负责任的个人选择。",
+    "collocations": [
+      "individual effort",
+      "individual needs",
+      "as an individual"
+    ],
+    "synonyms": [
+      "person",
+      "personal",
+      "single"
+    ],
+    "exam_tip": "写作高级替换词：用 individuals 替代反复出现的 people/person，议论文分“个人与社会”双层论证必备。"
+  },
+  {
+    "word": "phenomenon",
+    "phonetic": "/fəˈnɑːmɪnən/",
+    "meaning": "n. 现象；非凡的人或事物",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "This growing phenomenon reflects young people's desire for slower, deeper travel.",
+    "example_cn": "这一日益兴起的现象折射出年轻人对更慢、更深度旅行的向往。",
+    "collocations": [
+      "common phenomenon",
+      "social phenomenon",
+      "growing phenomenon"
+    ],
+    "synonyms": [
+      "trend",
+      "occurrence",
+      "fact"
+    ],
+    "exam_tip": "四级作文首段高频词，切记不规则复数形式为 phenomena（勿写成 phenomenons）。"
+  },
+  {
+    "word": "transform",
+    "phonetic": "/trænsˈfɔːrm/",
+    "meaning": "v. 使彻底改观，转变，改造",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×2（2 套）",
+    "example_en": "High-speed rail has transformed my hometown into a vibrant regional hub.",
+    "example_cn": "高铁将我的家乡转变成了一座充满活力的区域枢纽。",
+    "collocations": [
+      "transform...into...",
+      "digital transformation",
+      "profoundly transform"
+    ],
+    "synonyms": [
+      "convert",
+      "reshape",
+      "revolutionize"
+    ],
+    "exam_tip": "比 change 更有力度，2023.12 家乡变化作文与科技类写作必备句型 transform A into B。"
+  },
+  {
+    "word": "conservation",
+    "phonetic": "/ˌkɑːnsərˈveɪʃn/",
+    "meaning": "n. 保护（自然/文物）；节约，保存",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×6",
+    "example_en": "Water conservation and green transport are key steps toward sustainable cities.",
+    "example_cn": "节约用水与绿色出行是迈向可持续发展城市的关键举措。",
+    "collocations": [
+      "wildlife conservation",
+      "energy conservation",
+      "cultural conservation"
+    ],
+    "synonyms": [
+      "preservation",
+      "protection",
+      "saving"
+    ],
+    "exam_tip": "环保与文化遗产写作高频词，注意与 conversation（谈话）拼写极像，审题书写务必看清字母顺序！"
+  },
+  {
+    "word": "diverse",
+    "phonetic": "/daɪˈvɜːrs/",
+    "meaning": "adj. 多种多样的，多元的，不同的",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "The student union should host diverse events that appeal to students of all majors.",
+    "example_cn": "学生会应当举办丰富多彩的活动，以吸引各专业同学参与。",
+    "collocations": [
+      "diverse cultures",
+      "culturally diverse",
+      "diverse activities"
+    ],
+    "synonyms": [
+      "various",
+      "varied",
+      "multifaceted"
+    ],
+    "exam_tip": "作文与翻译中替代 all kinds of / many different 的高分形容词，名词为 diversity（多样性）。"
+  },
+  {
+    "word": "prosperity",
+    "phonetic": "/prɑːˈsperəti/",
+    "meaning": "n. 繁荣，兴旺，昌盛",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×2",
+    "example_en": "Hanging the character fu expresses hopes for family joy and national prosperity.",
+    "example_cn": "贴“福”字寄托了人们对家庭幸福与国家昌盛的美好期盼。",
+    "collocations": [
+      "economic prosperity",
+      "national prosperity",
+      "common prosperity"
+    ],
+    "synonyms": [
+      "flourishing",
+      "wealth",
+      "boom"
+    ],
+    "exam_tip": "2024.06 福字翻译“国家昌盛（national prosperity）”与经济类翻译高频核心词，形容词 prosperous。"
+  },
+  {
+    "word": "accomplish",
+    "phonetic": "/əˈkɑːmplɪʃ/",
+    "meaning": "v. 完成，实现，达成（目标/任务）",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Clear weekly plans help students accomplish demanding study goals step by step.",
+    "example_cn": "清晰的周计划帮助学生循序渐进地达成高难度学习目标。",
+    "collocations": [
+      "accomplish a goal",
+      "accomplish a task",
+      "sense of accomplishment"
+    ],
+    "synonyms": [
+      "achieve",
+      "fulfill",
+      "complete"
+    ],
+    "exam_tip": "写作中优雅替代 finish / achieve，名词 accomplishment（成就）常用于 personal accomplishment。"
+  },
+  {
+    "word": "appreciate",
+    "phonetic": "/əˈpriːʃieɪt/",
+    "meaning": "v. 欣赏，鉴赏；感激，感谢；理解，领会",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Visitors to Harbin can appreciate stunning ice sculptures and warm local customs.",
+    "example_cn": "来到哈尔滨的游客既能欣赏绝美的冰雕，也能体验热情的当地民俗。",
+    "collocations": [
+      "appreciate the beauty of",
+      "deeply appreciate",
+      "appreciate cultural heritage"
+    ],
+    "synonyms": [
+      "admire",
+      "value",
+      "cherish"
+    ],
+    "exam_tip": "2025.12 城市漫步与 2025.06 冰雪大世界翻译“欣赏”首选词；注意表感谢时直接接事不接人（appreciate your help）。"
+  },
+  {
+    "word": "explore",
+    "phonetic": "/ɪkˈsplɔːr/",
+    "meaning": "v. 探索，探究；游历，探险",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Universities are working to explore new pathways for lifelong continuing education.",
+    "example_cn": "许多高校正努力探索终身继续教育的发展新路。",
+    "collocations": [
+      "explore a new path",
+      "explore local culture",
+      "explore possibilities"
+    ],
+    "synonyms": [
+      "investigate",
+      "discover",
+      "probe"
+    ],
+    "exam_tip": "2023.06 终身教育翻译“探索发展新路”与城市漫步“探索城市文化”双料核心动词，名词 exploration。"
+  },
+  {
+    "word": "stimulate",
+    "phonetic": "/ˈstɪmjuleɪt/",
+    "meaning": "v. 激发，刺激，促进，鼓舞",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Interactive group quizzes can stimulate student interest during online classes.",
+    "example_cn": "互动小组小测能够在网课期间激发学生的学习兴趣。",
+    "collocations": [
+      "stimulate interest",
+      "stimulate economic growth",
+      "stimulate innovation"
+    ],
+    "synonyms": [
+      "spark",
+      "boost",
+      "inspire"
+    ],
+    "exam_tip": "经济与教育作文双料升级动词：表达“激发兴趣/创造力”或“拉动消费/经济增长”都极其地道。"
+  },
+  {
+    "word": "strategy",
+    "phonetic": "/ˈstrætədʒi/",
+    "meaning": "n. 战略，策略，规划",
+    "tag": "翻译写作高频",
+    "frequency": "2023–2025 真题出现 ×1 · 四级核心词",
+    "example_en": "Developing continuing education plays a larger role in national development strategies.",
+    "example_cn": "发展继续教育在国家发展战略中发挥着越来越大的作用。",
+    "collocations": [
+      "national development strategy",
+      "effective strategy",
+      "learning strategy"
+    ],
+    "synonyms": [
+      "plan",
+      "approach",
+      "policy"
+    ],
+    "exam_tip": "2023.06 终身教育翻译“国家发展战略（national development strategy）”原词，形容词 strategic。"
+  }
+]

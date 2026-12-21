@@ -21,22 +21,24 @@ const viewState = {
 
 export function renderNotebook(container, ctx, params = {}) {
   if (params.tab) viewState.tab = params.tab;
+  const meta = store.trackMeta;
+  const cur = store.current;
 
   const wordsLookup = new Map((ctx.datasets.words || []).map((w) => [wordKey(w.word), w]));
   const nbList = store.getNotebookList();
-  const mistakes = store.state.readingMistakes || [];
-  const history = store.state.writingHistory || [];
+  const mistakes = cur.readingMistakes || [];
+  const history = cur.writingHistory || [];
 
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <h2 class="section-title">生词本、错题本与设置中心</h2>
-        <p class="section-desc">集中复盘个人沉淀，支持导出 Markdown 笔记与 JSON 全量同步备份（电脑 / iPad 跨端迁移）</p>
+        <h2 class="section-title">${escapeHtml(meta.short)} 生词本、错题本与设置中心</h2>
+        <p class="section-desc">当前展示 ${escapeHtml(meta.badge)} 个人沉淀（四六级独立分区存储），支持导出 Markdown 笔记与 JSON 双轨全量同步备份</p>
       </div>
 
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm" id="btn-export-md">导出 Markdown 笔记</button>
-        <button type="button" class="btn btn-sm btn-primary" id="btn-export-json-top">导出 JSON 备份</button>
+        <button type="button" class="btn btn-sm" id="btn-export-md">导出 ${escapeHtml(meta.short)} 笔记</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btn-export-json-top">导出双轨 JSON 备份</button>
       </div>
     </div>
 
@@ -79,14 +81,14 @@ export function renderNotebook(container, ctx, params = {}) {
 
   container.querySelector('#btn-export-md')?.addEventListener('click', () => {
     const md = store.exportMarkdownNotes(wordsLookup);
-    downloadTextFile(`cet6-study-notes-${getTodayKey()}.md`, md, 'text/markdown;charset=utf-8');
-    showToast('已导出 Markdown 复习笔记');
+    downloadTextFile(`${meta.id}-study-notes-${getTodayKey()}.md`, md, 'text/markdown;charset=utf-8');
+    showToast(`已导出 ${meta.short} Markdown 复习笔记`);
   });
 
   container.querySelector('#btn-export-json-top')?.addEventListener('click', () => {
     const json = store.exportBackupJson();
-    downloadTextFile(`cet6-backup-${getTodayKey()}.json`, json, 'application/json;charset=utf-8');
-    showToast('已导出 JSON 全量学习数据备份');
+    downloadTextFile(`cet46-backup-${getTodayKey()}.json`, json, 'application/json;charset=utf-8');
+    showToast('已导出四六级双轨 JSON 全量备份');
   });
 }
 
@@ -253,7 +255,7 @@ function renderWritingHistoryTab(stage, history, container, ctx) {
             <article class="card" style="padding:16px 18px;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span class="badge badge--accent">${h.type === 'writing' ? '六级写作' : '段落翻译'}</span>
+                  <span class="badge badge--accent">${h.type === 'writing' ? `${escapeHtml(store.trackMeta.cn)}写作` : '段落翻译'}</span>
                   <strong>${escapeHtml(h.title)}</strong>
                   <span class="badge">${h.wordCount || 0} 词</span>
                 </div>
@@ -296,6 +298,7 @@ function renderWritingHistoryTab(stage, history, container, ctx) {
 
 function renderSettingsTab(stage, container, ctx) {
   const { theme, accent, examDate, pomodoro } = store.state;
+  const meta = store.trackMeta;
 
   stage.innerHTML = `
     <div class="settings-grid">
@@ -304,8 +307,19 @@ function renderSettingsTab(stage, container, ctx) {
 
         <div class="setting-row">
           <div>
-            <div class="setting-label">目标六级考试日期</div>
-            <div class="setting-sub">影响总览看板与侧边栏倒计时天数</div>
+            <div class="setting-label">当前备考专区（四六级独立分区）</div>
+            <div class="setting-sub">四级与六级的词库、真题、原声听力与学习进度完全独立保存</div>
+          </div>
+          <div class="segmented">
+            <button type="button" class="segmented-btn" style="height:26px;padding:0 10px;font-size:12px;" data-set-track="cet4" aria-pressed="${store.track === 'cet4'}">CET-4 四级</button>
+            <button type="button" class="segmented-btn" style="height:26px;padding:0 10px;font-size:12px;" data-set-track="cet6" aria-pressed="${store.track === 'cet6'}">CET-6 六级</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">目标${escapeHtml(meta.cn)}考试日期</div>
+            <div class="setting-sub">影响总览看板、打卡海报与侧边栏倒计时天数</div>
           </div>
           <input type="date" id="set-exam-date" class="date-inline-input" value="${escapeHtml(examDate)}">
         </div>
@@ -324,8 +338,8 @@ function renderSettingsTab(stage, container, ctx) {
 
         <div class="setting-row">
           <div>
-            <div class="setting-label">默认语音合成口音</div>
-            <div class="setting-sub">用于词汇、例句及阅读划词发音</div>
+            <div class="setting-label">默认单词与例句发音口音</div>
+            <div class="setting-sub">优先真人词典 MP3 发音，离线自动降级本机语音</div>
           </div>
           <div class="segmented">
             <button type="button" class="segmented-btn" style="height:26px;padding:0 10px;font-size:12px;" data-set-accent="en-US" aria-pressed="${accent === 'en-US'}">美音 US</button>
@@ -352,8 +366,8 @@ function renderSettingsTab(stage, container, ctx) {
 
         <div class="setting-row">
           <div>
-            <div class="setting-label">导出学习数据（JSON）</div>
-            <div class="setting-sub">包含艾宾浩斯词汇进度、生词本、错题本、写译历史与打卡记录</div>
+            <div class="setting-label">导出四六级全量学习数据（JSON）</div>
+            <div class="setting-sub">一次性备份 CET-4 与 CET-6 双轨进度、生词本、错题本与热力图</div>
           </div>
           <button type="button" class="btn btn-sm btn-primary" id="btn-settings-export">导出 JSON</button>
         </div>
@@ -361,7 +375,7 @@ function renderSettingsTab(stage, container, ctx) {
         <div class="setting-row">
           <div>
             <div class="setting-label">导入恢复学习数据</div>
-            <div class="setting-sub">将电脑或 iPad 导出的 JSON 备份恢复到当前浏览器</div>
+            <div class="setting-sub">兼容新版双轨备份与旧版六级 JSON 备份，电脑 / iPad 无缝迁移</div>
           </div>
           <div>
             <input type="file" id="input-import-json" accept="application/json,.json" hidden>
@@ -371,14 +385,29 @@ function renderSettingsTab(stage, container, ctx) {
 
         <div class="setting-row">
           <div>
-            <div class="setting-label">重置所有本地学习记录</div>
-            <div class="setting-sub">清空词汇进度、生词本、错题本与写译历史（不影响词库 JSON 文件）</div>
+            <div class="setting-label">清空当前专区（仅 ${escapeHtml(meta.short)}）进度</div>
+            <div class="setting-sub">仅重置 ${escapeHtml(meta.badge)} 的进度与生词本，不影响另一专区</div>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-settings-reset-track">清空 ${escapeHtml(meta.short)}</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">重置四六级全部本地记录</div>
+            <div class="setting-sub">清空 CET-4 与 CET-6 所有进度与记录（不影响题库 JSON 文件）</div>
           </div>
           <button type="button" class="btn btn-sm btn-danger-soft" id="btn-settings-reset-all">全部清空</button>
         </div>
       </section>
     </div>
   `;
+
+  stage.querySelectorAll('[data-set-track]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-set-track');
+      if (target !== store.track) ctx.switchTrack(target, 'notebook');
+    });
+  });
 
   stage.querySelector('#set-exam-date')?.addEventListener('change', (e) => {
     if (e.target.value) {
@@ -415,8 +444,8 @@ function renderSettingsTab(stage, container, ctx) {
 
   stage.querySelector('#btn-settings-export')?.addEventListener('click', () => {
     const json = store.exportBackupJson();
-    downloadTextFile(`cet6-backup-${getTodayKey()}.json`, json, 'application/json;charset=utf-8');
-    showToast('已下载 JSON 学习数据备份');
+    downloadTextFile(`cet46-backup-${getTodayKey()}.json`, json, 'application/json;charset=utf-8');
+    showToast('已下载四六级双轨 JSON 备份');
   });
 
   const fileInput = stage.querySelector('#input-import-json');
@@ -437,8 +466,15 @@ function renderSettingsTab(stage, container, ctx) {
     }
   });
 
+  stage.querySelector('#btn-settings-reset-track')?.addEventListener('click', () => {
+    if (!window.confirm(`确定清空「${meta.badge}」的全部本地进度、生词本与错题记录吗？`)) return;
+    store.clearSection('track');
+    showToast(`已清空 ${meta.short} 本地进度`);
+    renderNotebook(container, ctx);
+  });
+
   stage.querySelector('#btn-settings-reset-all')?.addEventListener('click', () => {
-    if (!window.confirm('确定要清空所有本地学习进度、生词本、错题本与写作记录吗？此操作无法撤销。')) return;
+    if (!window.confirm('确定要清空四级与六级所有本地学习进度、生词本、错题本与写作记录吗？此操作无法撤销。')) return;
     store.clearSection('all');
     showToast('已清空所有本地学习记录');
     renderNotebook(container, ctx);

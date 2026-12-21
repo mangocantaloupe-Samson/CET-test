@@ -1,0 +1,2551 @@
+[
+  {
+    "id": "c4-tp-001",
+    "cn": "农历",
+    "en": "the lunar calendar",
+    "alt": [
+      "the Chinese lunar calendar"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 3,
+    "example_en": "Traditional Chinese festivals like the Spring Festival are dated according to the lunar calendar.",
+    "example_cn": "春节等中国传统节日的日期都是依据农历确定的。",
+    "pitfall": "2024.06 四级真题原词！农历特指固定历法须加定冠词 the，勿直译成 farm calendar ❌。",
+    "distractors": [
+      "farm calendar",
+      "moon date book",
+      "agriculture calendar"
+    ]
+  },
+  {
+    "id": "c4-tp-002",
+    "cn": "二十四节气",
+    "en": "the 24 Solar Terms",
+    "alt": [
+      "the Twenty-Four Solar Terms"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 3,
+    "example_en": "The 24 Solar Terms reflect seasonal changes and still guide agricultural activities in China.",
+    "example_cn": "二十四节气反映了季节变化，至今仍指导着中国的农业生产活动。",
+    "pitfall": "专有名词 Solar Terms 首字母须大写且用复数，勿直译成 24 season words ❌。",
+    "distractors": [
+      "24 season words",
+      "twenty-four weather points",
+      "24 climate periods"
+    ]
+  },
+  {
+    "id": "c4-tp-003",
+    "cn": "非物质文化遗产",
+    "en": "intangible cultural heritage",
+    "alt": [
+      "ICH"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 3,
+    "example_en": "Many traditional crafts in China have been listed as UNESCO intangible cultural heritage.",
+    "example_cn": "中国许多传统手工艺已被联合国教科文组织列入非物质文化遗产名录。",
+    "pitfall": "heritage 为不可数名词不可加 -s，且“非物质”用 intangible，勿写 non-material heritages ❌。",
+    "distractors": [
+      "non-material cultural heritages",
+      "invisible culture legacy",
+      "unphysical tradition relics"
+    ]
+  },
+  {
+    "id": "c4-tp-004",
+    "cn": "四合院",
+    "en": "siheyuan",
+    "alt": [
+      "traditional courtyard residence",
+      "quadrangle courtyard"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 3,
+    "example_en": "Siheyuan is a traditional Chinese courtyard residence known for its peaceful living environment.",
+    "example_cn": "四合院是中国传统庭院式住宅，以宁静的居住环境而闻名。",
+    "pitfall": "2024.06 四级真题原词！可用音译 siheyuan 或意译 courtyard residence，勿直译成 four-join yard ❌。",
+    "distractors": [
+      "four-join yard",
+      "four-wall house",
+      "square-door apartment"
+    ]
+  },
+  {
+    "id": "c4-tp-005",
+    "cn": "贴“福”字",
+    "en": "pasting the character \"Fu\"",
+    "alt": [
+      "putting up the character \"Fu\""
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 3,
+    "example_en": "Pasting the character \"Fu\" on doors during the Spring Festival expresses wishes for good fortune.",
+    "example_cn": "春节期间在门上贴“福”字表达了人们对好运与幸福的期盼。",
+    "pitfall": "2024.06 四级真题考点！“汉字”用 character 而非 word，勿译成 sticking the word Fu ❌。",
+    "distractors": [
+      "sticking the word Fu",
+      "gluing happy letter",
+      "taping fortune sign"
+    ]
+  },
+  {
+    "id": "c4-tp-006",
+    "cn": "京剧",
+    "en": "Peking Opera",
+    "alt": [
+      "Beijing Opera"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 3,
+    "example_en": "Peking Opera combines singing, dialogue, acting, and martial arts into a vivid stage art.",
+    "example_cn": "京剧集唱、念、做、打于一体，是一门生动的舞台艺术。",
+    "pitfall": "官方与教材通用 Peking Opera（两个词首字母均大写），勿写成 Beijing play ❌。",
+    "distractors": [
+      "Beijing play",
+      "capital singing drama",
+      "Peking music show"
+    ]
+  },
+  {
+    "id": "c4-tp-007",
+    "cn": "中国书法",
+    "en": "Chinese calligraphy",
+    "alt": [
+      "the art of Chinese calligraphy"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 3,
+    "example_en": "Practicing Chinese calligraphy helps learners cultivate patience and appreciate beauty.",
+    "example_cn": "练习中国书法有助于学习者培养耐心并学会欣赏美。",
+    "pitfall": "calligraphy 为不可数名词，勿直译成 Chinese brush writing ❌。",
+    "distractors": [
+      "Chinese brush writing",
+      "China penmanship art",
+      "ink-brush handwriting"
+    ]
+  },
+  {
+    "id": "c4-tp-008",
+    "cn": "中医",
+    "en": "Traditional Chinese Medicine (TCM)",
+    "alt": [
+      "TCM",
+      "Chinese herbal medicine"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 3,
+    "example_en": "Traditional Chinese Medicine emphasizes balancing the body and preventing illness before it occurs.",
+    "example_cn": "中医强调调理身体平衡以及“治未病”。",
+    "pitfall": "medicine 指医学体系时不可数，勿写成 Chinese doctor 或 Chinese medicines ❌。",
+    "distractors": [
+      "Chinese doctor system",
+      "China herb medicines",
+      "old Chinese healing"
+    ]
+  },
+  {
+    "id": "c4-tp-009",
+    "cn": "国潮",
+    "en": "China-chic",
+    "alt": [
+      "Guochao",
+      "Chinese trendy style"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 3,
+    "example_en": "Blending traditional motifs with modern design, China-chic products appeal strongly to young buyers.",
+    "example_cn": "国潮产品将传统元素与现代设计相融合，对年轻消费者极具吸引力。",
+    "pitfall": "媒体权威译法为 China-chic（带连字符），勿逐字译成 country wave ❌。",
+    "distractors": [
+      "country wave",
+      "national tide fashion",
+      "China wind trend"
+    ]
+  },
+  {
+    "id": "c4-tp-010",
+    "cn": "茶文化",
+    "en": "tea culture",
+    "alt": [
+      "Chinese tea culture"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Chinese tea culture embodies hospitality, harmony, and respect for nature.",
+    "example_cn": "中国茶文化体现了待客之道、和谐精神以及对自然的敬畏。",
+    "pitfall": "抽象概念 tea culture 前一般不加冠词 a，勿写成 a tea's culture ❌。",
+    "distractors": [
+      "a tea's culture",
+      "tea-drinking civilization",
+      "leaf beverage custom"
+    ]
+  },
+  {
+    "id": "c4-tp-011",
+    "cn": "剪纸",
+    "en": "paper-cutting",
+    "alt": [
+      "Chinese paper-cutting",
+      "paper cuts"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Red paper-cutting is often placed on windows to create a festive atmosphere during holidays.",
+    "example_cn": "人们常在节日期间贴红色窗花剪纸以增添喜庆气氛。",
+    "pitfall": "指这项传统技艺用 paper-cutting，指具体作品可用 paper cuts，勿写 cut-paper ❌。",
+    "distractors": [
+      "cut-paper art",
+      "scissors paper work",
+      "red paper carving"
+    ]
+  },
+  {
+    "id": "c4-tp-012",
+    "cn": "春节习俗",
+    "en": "Spring Festival customs",
+    "alt": [
+      "Chinese New Year traditions"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Family reunion dinners and setting off fireworks are cherished Spring Festival customs.",
+    "example_cn": "吃年夜饭和放烟花是深受珍视的春节习俗。",
+    "pitfall": "custom 作“风俗习惯”可数，泛指多项习俗用复数 customs，勿误拼成 customers ❌。",
+    "distractors": [
+      "Spring Holiday customers",
+      "New Year habits",
+      "festival manners"
+    ]
+  },
+  {
+    "id": "c4-tp-013",
+    "cn": "端午赛龙舟",
+    "en": "dragon boat racing",
+    "alt": [
+      "Dragon Boat Festival races"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Dragon boat racing is held across southern China to honor the ancient poet Qu Yuan.",
+    "example_cn": "中国南方各地举办端午赛龙舟活动以纪念古代诗人屈原。",
+    "pitfall": "表达比赛项目用动名词 racing，勿直译成 dragon ship running ❌。",
+    "distractors": [
+      "dragon ship running",
+      "loong boat competition",
+      "rowing dragon game"
+    ]
+  },
+  {
+    "id": "c4-tp-014",
+    "cn": "中秋赏月",
+    "en": "admiring the full moon on Mid-Autumn Festival",
+    "alt": [
+      "Mid-Autumn moon-gazing"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Families gather to eat mooncakes while admiring the full moon on Mid-Autumn Festival.",
+    "example_cn": "家家户户团聚在一起，在中秋节品尝月饼、共赏明月。",
+    "pitfall": "“赏月”地道动词为 admire / enjoy the full moon，勿直译成 watch moon ❌。",
+    "distractors": [
+      "watching moon in middle autumn",
+      "seeing round moon",
+      "looking at autumn moon"
+    ]
+  },
+  {
+    "id": "c4-tp-015",
+    "cn": "贴春联",
+    "en": "putting up Spring Festival couplets",
+    "alt": [
+      "pasting New Year couplets"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Putting up Spring Festival couplets symbolizes bidding farewell to the old year.",
+    "example_cn": "贴春联象征着辞旧迎新。",
+    "pitfall": "“对联”固定用复数 couplets（上下联成对），勿写成 spring two-lines ❌。",
+    "distractors": [
+      "sticking spring two-lines",
+      "posting red sentences",
+      "gluing New Year poems"
+    ]
+  },
+  {
+    "id": "c4-tp-016",
+    "cn": "民俗文化",
+    "en": "folk culture",
+    "alt": [
+      "local folk customs"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Harbin's winter events allow tourists to experience unique northeastern folk culture.",
+    "example_cn": "哈尔滨的冬季活动让游客能够体验独特的东北民俗文化。",
+    "pitfall": "2025.06 四级真题高频词！“民俗”用 folk，勿直译成 people's habit culture ❌。",
+    "distractors": [
+      "people's habit culture",
+      "civilian custom art",
+      "commoner lifestyle"
+    ]
+  },
+  {
+    "id": "c4-tp-017",
+    "cn": "文化传承",
+    "en": "cultural inheritance",
+    "alt": [
+      "cultural heritage preservation",
+      "passing down culture"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Protecting historic alleys plays a vital part in cultural inheritance across generations.",
+    "example_cn": "保护历史街巷在代际文化传承中发挥着关键作用。",
+    "pitfall": "2024.06 四级真题原词！修饰名词须用形容词 cultural，勿写 culture inherit ❌。",
+    "distractors": [
+      "culture inherit",
+      "tradition handing",
+      "cultural pass-on"
+    ]
+  },
+  {
+    "id": "c4-tp-018",
+    "cn": "丝绸之路",
+    "en": "the Silk Road",
+    "alt": [
+      "the ancient Silk Road"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "The Silk Road served as a vital bridge for trade and cultural exchange between East and West.",
+    "example_cn": "丝绸之路曾是东西方贸易与文化交流的重要桥梁。",
+    "pitfall": "专有名词须加定冠词 the 且 Silk Road 首字母大写，勿写成 Silk Way ❌。",
+    "distractors": [
+      "Silk Way",
+      "the Cloth Street",
+      "China Silk Path"
+    ]
+  },
+  {
+    "id": "c4-tp-019",
+    "cn": "儒家思想",
+    "en": "Confucianism",
+    "alt": [
+      "Confucian philosophy",
+      "Confucian thought"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Confucianism places great emphasis on family harmony, benevolence, and lifelong learning.",
+    "example_cn": "儒家思想高度重视家庭和睦、仁爱以及终身学习。",
+    "pitfall": "表示思想体系直接用专有名词 Confucianism，勿直译成 Confucius's thinking ❌。",
+    "distractors": [
+      "Confucius's thinking",
+      "Ruist brain ideas",
+      "ancient scholar mind"
+    ]
+  },
+  {
+    "id": "c4-tp-020",
+    "cn": "太极拳",
+    "en": "tai chi",
+    "alt": [
+      "Taijiquan"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Every morning, many seniors gather in city parks to practice tai chi for better health.",
+    "example_cn": "每天清晨，许多老年人聚集在城市公园里打太极拳以强身健体。",
+    "pitfall": "英文固定表达为 tai chi，搭配动词 practice / do，勿写成 play tai chi ❌。",
+    "distractors": [
+      "tai chi boxing",
+      "slow Chinese fist",
+      "play tai chi"
+    ]
+  },
+  {
+    "id": "c4-tp-021",
+    "cn": "中国瓷器",
+    "en": "Chinese porcelain",
+    "alt": [
+      "Chinese ceramics",
+      "fine china"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Exquisite Chinese porcelain was once among the most sought-after goods along maritime trade routes.",
+    "example_cn": "精美的中国瓷器曾是海上贸易航线上最受追捧的商品之一。",
+    "pitfall": "porcelain 不可数，且勿将“瓷器”误写成大写 China（大写指中国）❌。",
+    "distractors": [
+      "Chinese porcelains",
+      "China clay bowls",
+      "white mud vessels"
+    ]
+  },
+  {
+    "id": "c4-tp-022",
+    "cn": "汉服热",
+    "en": "the Hanfu craze",
+    "alt": [
+      "the growing popularity of Hanfu"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "The Hanfu craze reflects young people's growing pride in traditional Chinese aesthetics.",
+    "example_cn": "汉服热反映了年轻人对中国传统美学日益增强的自豪感。",
+    "pitfall": "表达“……热/热潮”用 craze 或 boom，勿直译成 Hanfu fever / Hanfu hot ❌。",
+    "distractors": [
+      "Hanfu hot",
+      "Han clothes fever",
+      "ancient dress heat"
+    ]
+  },
+  {
+    "id": "c4-tp-023",
+    "cn": "吉祥象征",
+    "en": "auspicious symbol",
+    "alt": [
+      "symbol of good fortune"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "In Chinese culture, the color red is widely regarded as an auspicious symbol of joy and luck.",
+    "example_cn": "在中国文化中，红色被广泛视为象征喜庆与好运的吉祥符号。",
+    "pitfall": "2024.06 四级真题高频词！“吉祥的”用 auspicious，勿直译成 lucky mark ❌。",
+    "distractors": [
+      "lucky mark",
+      "good-omen logo",
+      "fortune icon"
+    ]
+  },
+  {
+    "id": "c4-tp-024",
+    "cn": "传统手工艺",
+    "en": "traditional handicrafts",
+    "alt": [
+      "traditional craftsmanship"
+    ],
+    "category": "传统文化与非遗",
+    "hot_level": 2,
+    "example_en": "Young artisans are using modern platforms to bring traditional handicrafts back to daily life.",
+    "example_cn": "年轻手艺人正借助现代平台让传统手工艺重回日常生活。",
+    "pitfall": "handicrafts 泛指各类手工艺品常作复数，勿直译成 old hand-made works ❌。",
+    "distractors": [
+      "old hand-made works",
+      "ancient finger arts",
+      "manual tradition goods"
+    ]
+  },
+  {
+    "id": "c4-tp-025",
+    "cn": "长城",
+    "en": "the Great Wall",
+    "alt": [
+      "the Great Wall of China"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 3,
+    "example_en": "Stretching across northern China, the Great Wall is one of the greatest wonders of the world.",
+    "example_cn": "蜿蜒于中国北方的长城是世界最伟大的奇迹之一。",
+    "pitfall": "专有名词必须加定冠词 the 且 Great Wall 首字母大写，勿写成 Long Wall ❌。",
+    "distractors": [
+      "Long Wall",
+      "China Big Wall",
+      "the Tall Wall"
+    ]
+  },
+  {
+    "id": "c4-tp-026",
+    "cn": "故宫",
+    "en": "the Forbidden City",
+    "alt": [
+      "the Palace Museum"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 3,
+    "example_en": "Located in central Beijing, the Forbidden City attracts millions of visitors every year.",
+    "example_cn": "坐落于北京市中心的故宫每年吸引数以百万计的游客。",
+    "pitfall": "“故宫”对应 the Forbidden City，“故宫博物院”为 the Palace Museum，勿译 Old Palace ❌。",
+    "distractors": [
+      "Old Palace",
+      "Ancient Emperor House",
+      "the Past Royal City"
+    ]
+  },
+  {
+    "id": "c4-tp-027",
+    "cn": "京杭大运河",
+    "en": "the Beijing-Hangzhou Grand Canal",
+    "alt": [
+      "the Grand Canal"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 3,
+    "example_en": "The Beijing-Hangzhou Grand Canal is the longest and oldest artificial waterway in the world.",
+    "example_cn": "京杭大运河是世界上最长、最古老的人工运河。",
+    "pitfall": "“运河”是 Canal（河流是 River），前面须加定冠词 the，勿写成 Big Shipping River ❌。",
+    "distractors": [
+      "Beijing-Hangzhou Big River",
+      "Great Water Road",
+      "China Long Waterway"
+    ]
+  },
+  {
+    "id": "c4-tp-028",
+    "cn": "黄河",
+    "en": "the Yellow River",
+    "alt": [
+      "China's Mother River"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 3,
+    "example_en": "Known as the cradle of Chinese civilization, the Yellow River flows through nine provinces.",
+    "example_cn": "被誉为中华文明摇篮的黄河流经九个省区。",
+    "pitfall": "江河名称前必须加定冠词 the，切勿漏掉 the 写成 Yellow River ❌。",
+    "distractors": [
+      "Yellow River",
+      "Huanghe Water",
+      "the Golden Stream"
+    ]
+  },
+  {
+    "id": "c4-tp-029",
+    "cn": "江南水乡",
+    "en": "water towns south of the Yangtze River",
+    "alt": [
+      "Jiangnan water towns"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 3,
+    "example_en": "Water towns south of the Yangtze River are famous for stone bridges and white-walled houses.",
+    "example_cn": "江南水乡以石桥和白墙黑瓦的民居而闻名。",
+    "pitfall": "“江南”最地道意译为 south of the Yangtze River，勿直译成 river-south water village ❌。",
+    "distractors": [
+      "river-south water village",
+      "Jiangnan wet countryside",
+      "south-stream hometown"
+    ]
+  },
+  {
+    "id": "c4-tp-030",
+    "cn": "国家公园",
+    "en": "national parks",
+    "alt": [
+      "the national park system"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 3,
+    "example_en": "China has established several national parks to protect rare species and fragile ecosystems.",
+    "example_cn": "中国已建立多个国家公园，以保护珍稀物种和脆弱的生态系统。",
+    "pitfall": "泛指多个公园用复数 national parks，勿写成 country gardens ❌。",
+    "distractors": [
+      "country gardens",
+      "state green squares",
+      "nation nature yards"
+    ]
+  },
+  {
+    "id": "c4-tp-031",
+    "cn": "世界文化遗产",
+    "en": "World Cultural Heritage site",
+    "alt": [
+      "UNESCO World Heritage site"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 3,
+    "example_en": "The classical gardens of Suzhou were inscribed as a World Cultural Heritage site in 1997.",
+    "example_cn": "苏州古典园林于1997年被列入世界文化遗产名录。",
+    "pitfall": "指具体一处遗产地须加 site（可数），勿直译成 world old culture legacy ❌。",
+    "distractors": [
+      "world old culture legacy",
+      "global history heritage place",
+      "world tradition relics"
+    ]
+  },
+  {
+    "id": "c4-tp-032",
+    "cn": "旅游胜地",
+    "en": "popular tourist destination",
+    "alt": [
+      "famous tourist attraction"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 3,
+    "example_en": "Once feared for its freezing cold, Harbin has now become a popular tourist destination.",
+    "example_cn": "曾经因严寒令人畏惧的哈尔滨如今已成为深受欢迎的旅游胜地。",
+    "pitfall": "2025.06 四级真题高频词！“目的地/胜地”用 destination，勿直译成 travel victory place ❌。",
+    "distractors": [
+      "travel victory place",
+      "famous tour winning spot",
+      "visitor best ground"
+    ]
+  },
+  {
+    "id": "c4-tp-033",
+    "cn": "长江流域",
+    "en": "the Yangtze River Basin",
+    "alt": [
+      "the Yangtze River Valley"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "Ecological protection along the Yangtze River Basin has achieved remarkable results.",
+    "example_cn": "长江流域的生态保护工作已取得显著成效。",
+    "pitfall": "“流域”地道译法为 Basin 或 Valley，且须加 the，勿译成 Yangtze River area ❌。",
+    "distractors": [
+      "Yangtze River area",
+      "Long River water zone",
+      "Changjiang stream belt"
+    ]
+  },
+  {
+    "id": "c4-tp-034",
+    "cn": "名山大川",
+    "en": "famous mountains and great rivers",
+    "alt": [
+      "majestic mountains and rivers"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "China boasts vast territory filled with famous mountains and great rivers.",
+    "example_cn": "中国幅员辽阔，境内分布着众多名山大川。",
+    "pitfall": "并列复数名词须加 -s，切勿漏掉复数写成 famous mountain and big river ❌。",
+    "distractors": [
+      "famous mountain and big river",
+      "known hills and huge water",
+      "celebrity peaks and streams"
+    ]
+  },
+  {
+    "id": "c4-tp-035",
+    "cn": "兵马俑",
+    "en": "the Terracotta Warriors",
+    "alt": [
+      "the Terracotta Army"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "Discovered in Xi'an, the Terracotta Warriors vividly showcase the craftsmanship of the Qin Dynasty.",
+    "example_cn": "出土于西安的兵马俑生动展现了秦代的高超工艺。",
+    "pitfall": "国际通用专有名词为 the Terracotta Warriors / Army，勿直译成 clay soldiers and horses ❌。",
+    "distractors": [
+      "clay soldiers and horses",
+      "mud army statues",
+      "earth warrior figures"
+    ]
+  },
+  {
+    "id": "c4-tp-036",
+    "cn": "苏州园林",
+    "en": "classical gardens of Suzhou",
+    "alt": [
+      "Suzhou classical gardens"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "Classical gardens of Suzhou artfully combine pavilions, ponds, and rockeries in compact spaces.",
+    "example_cn": "苏州古典园林在有限空间内巧妙融合了亭台、池塘与假山。",
+    "pitfall": "形容传统园林用 classical（古典的），勿混淆成 classic（经典的）或写成 Suzhou parks ❌。",
+    "distractors": [
+      "Suzhou public parks",
+      "Suzhou old yards",
+      "classic Suzhou backyards"
+    ]
+  },
+  {
+    "id": "c4-tp-037",
+    "cn": "敦煌莫高窟",
+    "en": "the Mogao Grottoes in Dunhuang",
+    "alt": [
+      "the Dunhuang Mogao Caves"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "The Mogao Grottoes in Dunhuang preserve thousands of Buddhist murals and painted sculptures.",
+    "example_cn": "敦煌莫高窟保存着数以千计的佛教壁画和彩塑。",
+    "pitfall": "“石窟”用复数 Grottoes 或 Caves，并加定冠词 the，勿写成 Mogao Stone Holes ❌。",
+    "distractors": [
+      "Mogao Stone Holes",
+      "Dunhuang Rock Rooms",
+      "the Mogao Mountain Pit"
+    ]
+  },
+  {
+    "id": "c4-tp-038",
+    "cn": "桂林山水",
+    "en": "the landscape of Guilin",
+    "alt": [
+      "the scenic mountains and waters of Guilin"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "The landscape of Guilin is hailed as the finest under heaven for its karst peaks and clear river.",
+    "example_cn": "桂林山水因喀斯特奇峰与清澈漓江而被誉为“甲天下”。",
+    "pitfall": "中文“山水”概括自然风貌用 landscape 或 scenery，勿生硬译成 Guilin hill and water ❌。",
+    "distractors": [
+      "Guilin hill and water",
+      "Guilin mountain liquid",
+      "Guilin peak stream"
+    ]
+  },
+  {
+    "id": "c4-tp-039",
+    "cn": "西湖",
+    "en": "the West Lake",
+    "alt": [
+      "West Lake in Hangzhou"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "The West Lake in Hangzhou has inspired countless Chinese poets and painters over the centuries.",
+    "example_cn": "杭州西湖数百年来激发了无数中国诗人和画家的创作灵感。",
+    "pitfall": "专有名词 West Lake 首字母大写，勿写成 western lake ❌。",
+    "distractors": [
+      "western lake",
+      "Hangzhou west pond",
+      "the Sunset Pool"
+    ]
+  },
+  {
+    "id": "c4-tp-040",
+    "cn": "泰山",
+    "en": "Mount Tai",
+    "alt": [
+      "Mount Taishan"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "Mount Tai is revered as the foremost of China's Five Great Mountains and draws sunrise viewers.",
+    "example_cn": "泰山被尊为五岳之首，吸引着众多前来观日出的游客。",
+    "pitfall": "单座山峰常用 Mount + 山名且不加 the（Mount Tai），勿写成 the Tai Mountain ❌。",
+    "distractors": [
+      "the Tai Mountain",
+      "Taishan Hill",
+      "Big Mountain Tai"
+    ]
+  },
+  {
+    "id": "c4-tp-041",
+    "cn": "特色建筑",
+    "en": "distinctive architecture",
+    "alt": [
+      "characteristic buildings"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "During a city walk, visitors can slow down and admire distinctive architecture along quiet lanes.",
+    "example_cn": "在城市漫步中，游客可以放慢脚步，欣赏静谧小巷沿途的特色建筑。",
+    "pitfall": "2025.12 四级真题高频词！architecture 不可数，勿写成 special architectures ❌。",
+    "distractors": [
+      "special architectures",
+      "feature constructions",
+      "unique build-ups"
+    ]
+  },
+  {
+    "id": "c4-tp-042",
+    "cn": "历史文化名城",
+    "en": "famous historical and cultural city",
+    "alt": [
+      "historic and cultural city"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "As a famous historical and cultural city, Nanjing blends ancient city walls with modern skyscrapers.",
+    "example_cn": "作为一座历史文化名城，南京将古老城墙与现代摩天大楼融为一体。",
+    "pitfall": "并列形容词须用 historical and cultural，勿用名词堆砌成 history culture famous city ❌。",
+    "distractors": [
+      "history culture famous city",
+      "old story town",
+      "famous past-culture city"
+    ]
+  },
+  {
+    "id": "c4-tp-043",
+    "cn": "古代水利工程",
+    "en": "ancient water conservancy project",
+    "alt": [
+      "ancient irrigation system"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "Built over 2,200 years ago, Dujiangyan is an ancient water conservancy project still in use today.",
+    "example_cn": "始建于2200多年前的都江堰是一座至今仍在发挥作用的古代水利工程。",
+    "pitfall": "“水利”固定译法为 water conservancy，勿直译成 water benefit project ❌。",
+    "distractors": [
+      "old water benefit project",
+      "ancient water profit engineering",
+      "past river control work"
+    ]
+  },
+  {
+    "id": "c4-tp-044",
+    "cn": "风景名胜区",
+    "en": "scenic spot",
+    "alt": [
+      "scenic area",
+      "place of scenic beauty"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "Many scenic spots now require online reservations to prevent overcrowding during public holidays.",
+    "example_cn": "如今许多风景名胜区要求线上预约，以防节假日期间过度拥挤。",
+    "pitfall": "“风景名胜区”常用 scenic spot / scenic area，勿直译成 view famous place ❌。",
+    "distractors": [
+      "view famous place",
+      "scenery victory zone",
+      "landscape popular area"
+    ]
+  },
+  {
+    "id": "c4-tp-045",
+    "cn": "壮丽的自然风光",
+    "en": "magnificent natural scenery",
+    "alt": [
+      "breathtaking natural landscapes"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "Qinghai Province attracts photographers with its magnificent natural scenery and clear blue skies.",
+    "example_cn": "青海省凭借壮丽的自然风光与澄澈蓝天吸引着众多摄影爱好者。",
+    "pitfall": "scenery 为不可数名词绝对不可加 -s，切勿写成 natural sceneries ❌。",
+    "distractors": [
+      "magnificent natural sceneries",
+      "grand nature sights",
+      "splendid outdoor views"
+    ]
+  },
+  {
+    "id": "c4-tp-046",
+    "cn": "建筑风格",
+    "en": "architectural style",
+    "alt": [
+      "style of architecture"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "Traditional courtyard houses are treasured for their unique architectural style and cultural value.",
+    "example_cn": "传统四合院因其独特的建筑风格和文化价值而备受珍视。",
+    "pitfall": "2024.06 四级真题高频词！须用形容词 architectural 修饰 style，勿写 building's style ❌。",
+    "distractors": [
+      "building's style",
+      "construct fashion",
+      "architecture type"
+    ]
+  },
+  {
+    "id": "c4-tp-047",
+    "cn": "冬暖夏凉",
+    "en": "warm in winter and cool in summer",
+    "alt": [
+      "comfortable all year round"
+    ],
+    "category": "名胜建筑与地理风貌",
+    "hot_level": 2,
+    "example_en": "Well-designed siheyuan courtyards are usually warm in winter and cool in summer.",
+    "example_cn": "设计精巧的四合院通常冬暖夏凉。",
+    "pitfall": "2024.06 四级真题原句！英文须补足介词 in，切勿照字面写成 winter warm summer cool ❌。",
+    "distractors": [
+      "winter warm summer cool",
+      "hot in winter cold in summer",
+      "warm winter cool summer"
+    ]
+  },
+  {
+    "id": "c4-tp-048",
+    "cn": "城市漫步",
+    "en": "city walk",
+    "alt": [
+      "urban strolling"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 3,
+    "example_en": "In recent years, city walk has quietly emerged as a new travel trend among young Chinese.",
+    "example_cn": "近年来，“城市漫步”在中国年轻人中悄然兴起，成为一种旅游新潮流。",
+    "pitfall": "2025.12 四级真题核心主题词！固定写作 city walk，勿直译成 town slow walking ❌。",
+    "distractors": [
+      "town slow walking",
+      "urban casual stepping",
+      "street wandering tour"
+    ]
+  },
+  {
+    "id": "c4-tp-049",
+    "cn": "移动支付",
+    "en": "mobile payment",
+    "alt": [
+      "smartphone payment"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 3,
+    "example_en": "Mobile payment allows shoppers to settle bills in seconds by simply scanning a QR code.",
+    "example_cn": "移动支付让消费者只需扫一扫二维码，几秒钟内即可完成结账。",
+    "pitfall": "“移动的”用 mobile 而非 moving，切勿写成 moving pay ❌。",
+    "distractors": [
+      "moving pay",
+      "handphone paying",
+      "portable money transfer"
+    ]
+  },
+  {
+    "id": "c4-tp-050",
+    "cn": "外卖配送",
+    "en": "food delivery service",
+    "alt": [
+      "takeout delivery"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 3,
+    "example_en": "Fast food delivery service has brought great convenience to busy office workers and students.",
+    "example_cn": "快捷的外卖配送服务给忙碌的上班族和学生带来了极大便利。",
+    "pitfall": "注意勿将“外卖”直译成 outside selling ❌，标准表达为 food delivery / takeout。",
+    "distractors": [
+      "outside selling service",
+      "take-away sending",
+      "meal out-post"
+    ]
+  },
+  {
+    "id": "c4-tp-051",
+    "cn": "网购与快递",
+    "en": "online shopping and express delivery",
+    "alt": [
+      "e-commerce and parcel delivery"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 3,
+    "example_en": "Online shopping and express delivery make it easy for rural residents to buy quality goods.",
+    "example_cn": "网购与快递让农村居民也能轻松买到优质商品。",
+    "pitfall": "“快递”标准译法为 express delivery，勿写成 fast mail 或 quick send ❌。",
+    "distractors": [
+      "net buying and fast mail",
+      "web shopping and quick send",
+      "internet purchase and speed post"
+    ]
+  },
+  {
+    "id": "c4-tp-052",
+    "cn": "直播电商",
+    "en": "livestream e-commerce",
+    "alt": [
+      "live-streaming shopping"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 3,
+    "example_en": "Livestream e-commerce enables farmers to sell fresh produce directly to consumers nationwide.",
+    "example_cn": "直播电商让农民能够直接向全国消费者销售新鲜农产品。",
+    "pitfall": "“直播”作定语用 livestream / live-streaming，勿直译成 direct broadcast shop ❌。",
+    "distractors": [
+      "direct broadcast shop",
+      "live show business",
+      "real-time TV selling"
+    ]
+  },
+  {
+    "id": "c4-tp-053",
+    "cn": "均衡饮食",
+    "en": "balanced diet",
+    "alt": [
+      "well-balanced diet",
+      "healthy diet"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 3,
+    "example_en": "Maintaining a balanced diet rich in vegetables and whole grains is essential for good health.",
+    "example_cn": "保持富含蔬菜和全谷物的均衡饮食对身体健康至关重要。",
+    "pitfall": "2023.12 四级真题核心主题！diet 作可数名词常加 a（a balanced diet），勿写 equal eating ❌。",
+    "distractors": [
+      "equal eating",
+      "average food plan",
+      "balance meal"
+    ]
+  },
+  {
+    "id": "c4-tp-054",
+    "cn": "全民健身",
+    "en": "nationwide fitness",
+    "alt": [
+      "national fitness campaign"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 3,
+    "example_en": "More community sports parks have been built to promote nationwide fitness across China.",
+    "example_cn": "各地新建了更多社区体育公园，以推动全民健身热潮。",
+    "pitfall": "“健身”用 fitness（不可数），勿直译成 all-people body building ❌。",
+    "distractors": [
+      "all-people body building",
+      "whole-nation exercise",
+      "everyone healthy sport"
+    ]
+  },
+  {
+    "id": "c4-tp-055",
+    "cn": "银发旅游",
+    "en": "silver tourism",
+    "alt": [
+      "senior tourism"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 3,
+    "example_en": "With improved healthcare and pensions, silver tourism is becoming a booming market in China.",
+    "example_cn": "随着医疗和养老保障的改善，银发旅游正成为中国蓬勃发展的新市场。",
+    "pitfall": "“银发”指老年群体，国际媒体通用 silver 或 senior，勿直译成 white-hair travel ❌。",
+    "distractors": [
+      "white-hair travel",
+      "old-man touring",
+      "gray-head sightseeing"
+    ]
+  },
+  {
+    "id": "c4-tp-056",
+    "cn": "人工智能助手",
+    "en": "AI assistant",
+    "alt": [
+      "artificial intelligence assistant"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 3,
+    "example_en": "Many students use an AI assistant to organize study notes and practice spoken English.",
+    "example_cn": "许多学生借助人工智能助手整理学习笔记并练习英语口语。",
+    "pitfall": "“助手”用 assistant（以 -ant 结尾），勿误拼为 assistance（名词“帮助”）❌。",
+    "distractors": [
+      "AI assistance",
+      "smart robot helper",
+      "artificial brain secretary"
+    ]
+  },
+  {
+    "id": "c4-tp-057",
+    "cn": "共享单车",
+    "en": "shared bicycles",
+    "alt": [
+      "bike-sharing"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Shared bicycles offer a convenient and eco-friendly solution for the last mile of urban commutes.",
+    "example_cn": "共享单车为城市通勤的“最后一公里”提供了便捷环保的出行方案。",
+    "pitfall": "“共享的”修饰名词须用过去分词 shared，切勿写成 sharing bicycles ❌。",
+    "distractors": [
+      "sharing bicycles",
+      "common bikes",
+      "public borrow cycles"
+    ]
+  },
+  {
+    "id": "c4-tp-058",
+    "cn": "社区养老",
+    "en": "community-based elderly care",
+    "alt": [
+      "community elderly care"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Community-based elderly care allows seniors to receive daily support in familiar neighborhoods.",
+    "example_cn": "社区养老让老年人在熟悉的邻里环境中就能获得日常照料。",
+    "pitfall": "“养老”地道译法为 elderly care，勿直译成 raising old people ❌。",
+    "distractors": [
+      "neighborhood raising old people",
+      "community old-age keeping",
+      "area senior feeding"
+    ]
+  },
+  {
+    "id": "c4-tp-059",
+    "cn": "智能家居",
+    "en": "smart home",
+    "alt": [
+      "smart home devices"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Voice-controlled lighting and smart home appliances are making daily chores much easier.",
+    "example_cn": "语音控制照明和智能家居设备让日常家务变得更加轻松。",
+    "pitfall": "“智能的”修饰家电或家居用 smart，勿直译成 clever house ❌。",
+    "distractors": [
+      "clever house",
+      "wise family furniture",
+      "brainy home tools"
+    ]
+  },
+  {
+    "id": "c4-tp-060",
+    "cn": "地道小吃",
+    "en": "authentic local snacks",
+    "alt": [
+      "local delicacies"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "City walkers love wandering into historic alleys to taste authentic local snacks.",
+    "example_cn": "城市漫步者喜欢走进历史小巷，品尝地道小吃。",
+    "pitfall": "2025.12 四级真题高频词！“地道的”用 authentic，勿直译成 real-ground small eating ❌。",
+    "distractors": [
+      "real-ground small eating",
+      "native tiny food",
+      "true-place street bite"
+    ]
+  },
+  {
+    "id": "c4-tp-061",
+    "cn": "有机食品",
+    "en": "organic food",
+    "alt": [
+      "organic produce"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Low-fat, low-sugar, and organic food products are widely favored by health-conscious shoppers.",
+    "example_cn": "低脂、低糖和有机食品受到注重健康的消费者的普遍欢迎。",
+    "pitfall": "2023.12 四级真题原词！“有机的”固定用 organic，勿直译成 machine-free food ❌。",
+    "distractors": [
+      "machine-free food",
+      "natural-grown meals",
+      "green-farm eating"
+    ]
+  },
+  {
+    "id": "c4-tp-062",
+    "cn": "提升幸福感",
+    "en": "enhance people's sense of well-being",
+    "alt": [
+      "boost the sense of happiness"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Ensuring food safety is essential to enhance people's sense of well-being.",
+    "example_cn": "保障食品安全是提升人民幸福感的必然要求。",
+    "pitfall": "2023.12 四级真题高频搭配！“幸福感”推荐 sense of well-being / happiness，勿写 happy feeling ❌。",
+    "distractors": [
+      "lift happy feeling",
+      "raise luck emotion",
+      "higher joyful mind"
+    ]
+  },
+  {
+    "id": "c4-tp-063",
+    "cn": "生活水平",
+    "en": "living standards",
+    "alt": [
+      "standard of living"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "As living standards continue to rise, Chinese families spend more on culture and leisure.",
+    "example_cn": "随着生活水平不断提升，中国家庭在文化和休闲上的支出越来越多。",
+    "pitfall": "2023.12 四级真题高频词！用 living standards 或 standard of living，勿写 life level ❌。",
+    "distractors": [
+      "life level",
+      "living height",
+      "daily quality grade"
+    ]
+  },
+  {
+    "id": "c4-tp-064",
+    "cn": "夜间经济",
+    "en": "nighttime economy",
+    "alt": [
+      "night economy"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Vibrant night markets and late-night bookstores have boosted the urban nighttime economy.",
+    "example_cn": "热闹的夜市和深夜书店有力拉动了城市夜间经济。",
+    "pitfall": "标准译法为 nighttime economy，勿写成 evening business ❌。",
+    "distractors": [
+      "evening business",
+      "dark-hour market",
+      "midnight money system"
+    ]
+  },
+  {
+    "id": "c4-tp-065",
+    "cn": "无现金社会",
+    "en": "cashless society",
+    "alt": [
+      "a cash-free society"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Thanks to digital wallets, many Chinese cities are rapidly moving toward a cashless society.",
+    "example_cn": "得益于电子钱包的普及，许多中国城市正快速迈向无现金社会。",
+    "pitfall": "“无现金的”用派生形容词 cashless，勿直译成 no-money society ❌。",
+    "distractors": [
+      "no-money society",
+      "zero-cash community",
+      "without-coin world"
+    ]
+  },
+  {
+    "id": "c4-tp-066",
+    "cn": "短视频平台",
+    "en": "short-video platforms",
+    "alt": [
+      "short-form video platforms"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Short-video platforms have become a popular channel for sharing travel tips and traditional crafts.",
+    "example_cn": "短视频平台已成为分享旅行攻略与传统手艺的热门渠道。",
+    "pitfall": "复合定语 short-video 需加连字符，勿写成 small movie stages ❌。",
+    "distractors": [
+      "small movie stages",
+      "brief film websites",
+      "quick video grounds"
+    ]
+  },
+  {
+    "id": "c4-tp-067",
+    "cn": "消费升级",
+    "en": "consumption upgrading",
+    "alt": [
+      "upgrading of consumption"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Consumption upgrading drives companies to focus more on product quality and user experience.",
+    "example_cn": "消费升级促使企业更加注重产品质量与用户体验。",
+    "pitfall": "“消费”作名词用 consumption（非动词 consume），勿写成 buying up-level ❌。",
+    "distractors": [
+      "buying up-level",
+      "consume rising",
+      "spending level-up"
+    ]
+  },
+  {
+    "id": "c4-tp-068",
+    "cn": "志愿服务",
+    "en": "volunteer service",
+    "alt": [
+      "voluntary service",
+      "volunteering"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "College students actively participate in volunteer service at museums and major sports events.",
+    "example_cn": "大学生积极参与博物馆和大型体育赛事的志愿服务。",
+    "pitfall": "作定语用 volunteer service 或 voluntary service，勿写成 free-help work ❌。",
+    "distractors": [
+      "free-help work",
+      "willing-heart job",
+      "no-pay serving"
+    ]
+  },
+  {
+    "id": "c4-tp-069",
+    "cn": "乡村民宿",
+    "en": "rural homestays",
+    "alt": [
+      "countryside B&Bs"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Stylish rural homestays let city dwellers unwind amidst green hills and fresh air.",
+    "example_cn": "格调雅致的乡村民宿让都市人得以在青山与清新空气中放松身心。",
+    "pitfall": "“民宿”地道译法为 homestay（可数），勿直译成 village people hotel ❌。",
+    "distractors": [
+      "village people hotel",
+      "farm family hostel",
+      "rural resident inn"
+    ]
+  },
+  {
+    "id": "c4-tp-070",
+    "cn": "博物馆热",
+    "en": "museum craze",
+    "alt": [
+      "museum boom"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "The ongoing museum craze shows that young people are eager to connect with Chinese history.",
+    "example_cn": "持续升温的博物馆热表明年轻人渴望与中国历史建立联结。",
+    "pitfall": "“热潮”用 craze 或 boom，切勿写成 museum hot ❌。",
+    "distractors": [
+      "museum hot",
+      "exhibition fever",
+      "gallery heat wave"
+    ]
+  },
+  {
+    "id": "c4-tp-071",
+    "cn": "居家办公",
+    "en": "working from home",
+    "alt": [
+      "remote work",
+      "telecommuting"
+    ],
+    "category": "数字生活与民生新风",
+    "hot_level": 2,
+    "example_en": "Cloud tools have made working from home a flexible option for many internet professionals.",
+    "example_cn": "云端办公工具使居家办公成为许多互联网从业者的灵活选择。",
+    "pitfall": "地道表达为 working from home / remote work，勿直译成 home-staying office ❌。",
+    "distractors": [
+      "home-staying office",
+      "at-house desk work",
+      "indoor family working"
+    ]
+  },
+  {
+    "id": "c4-tp-072",
+    "cn": "终身教育",
+    "en": "lifelong education",
+    "alt": [
+      "lifelong learning"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 3,
+    "example_en": "China attaches growing importance to building a comprehensive lifelong education system.",
+    "example_cn": "中国越来越重视构建完善的终身教育体系。",
+    "pitfall": "2023.06 四级真题核心主题词！lifelong 为一个词无空格，勿写成 all-life education ❌。",
+    "distractors": [
+      "all-life education",
+      "whole-age schooling",
+      "forever teaching"
+    ]
+  },
+  {
+    "id": "c4-tp-073",
+    "cn": "职业教育",
+    "en": "vocational education",
+    "alt": [
+      "technical and vocational training"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 3,
+    "example_en": "High-quality vocational education supplies skilled technicians vital for modern manufacturing.",
+    "example_cn": "高质量的职业教育为现代制造业输送了关键的技术技能人才。",
+    "pitfall": "“职业教育”专词为 vocational education，勿直译成 job education ❌。",
+    "distractors": [
+      "job education",
+      "career school teaching",
+      "work-skill study"
+    ]
+  },
+  {
+    "id": "c4-tp-074",
+    "cn": "杂交水稻",
+    "en": "hybrid rice",
+    "alt": [
+      "super hybrid rice"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 3,
+    "example_en": "Yuan Longping and his team overcame great challenges to develop high-yield hybrid rice.",
+    "example_cn": "袁隆平和他的团队克服重重困难，成功研发出高产杂交水稻。",
+    "pitfall": "2025.06 四级真题原词！“杂交的”用 hybrid，且 rice 不可数，勿写成 mixed rices ❌。",
+    "distractors": [
+      "mixed rices",
+      "cross-plant grain",
+      "combined paddy"
+    ]
+  },
+  {
+    "id": "c4-tp-075",
+    "cn": "高铁网络",
+    "en": "high-speed rail network",
+    "alt": [
+      "high-speed railway network"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 3,
+    "example_en": "China's extensive high-speed rail network has dramatically shortened travel time between cities.",
+    "example_cn": "中国四通八达的高铁网络大幅缩短了城市之间的通行时间。",
+    "pitfall": "作定语须加连字符 high-speed，勿漏连字符或写成 fast train net ❌。",
+    "distractors": [
+      "fast train net",
+      "high-velocity rail web",
+      "quick railway line"
+    ]
+  },
+  {
+    "id": "c4-tp-076",
+    "cn": "港珠澳大桥",
+    "en": "the Hong Kong-Zhuhai-Macao Bridge",
+    "alt": [
+      "HZMB"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 3,
+    "example_en": "The Hong Kong-Zhuhai-Macao Bridge is the longest sea-crossing bridge-and-tunnel system worldwide.",
+    "example_cn": "港珠澳大桥是全球最长的跨海桥隧工程。",
+    "pitfall": "三地名之间用连字符连接且前加定冠词 the，澳门官方拼写为 Macao，勿漏 the ❌。",
+    "distractors": [
+      "Hong Kong Zhuhai Macao Big Bridge",
+      "Gang-Zhu-Ao Bridge",
+      "Pearl Sea Crossing"
+    ]
+  },
+  {
+    "id": "c4-tp-077",
+    "cn": "北斗卫星导航系统",
+    "en": "the BeiDou Navigation Satellite System",
+    "alt": [
+      "BeiDou navigation system",
+      "BDS"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 3,
+    "example_en": "The BeiDou Navigation Satellite System offers reliable global positioning and timing services.",
+    "example_cn": "北斗卫星导航系统提供可靠的全球定位与授时服务。",
+    "pitfall": "官方专有名词为 Navigation Satellite System（带定冠词 the），勿直译成 North Star Guiding ❌。",
+    "distractors": [
+      "North Star Guiding Net",
+      "Big Dipper Map System",
+      "Beidou Space Direction"
+    ]
+  },
+  {
+    "id": "c4-tp-078",
+    "cn": "载人航天",
+    "en": "manned spaceflight",
+    "alt": [
+      "human spaceflight"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 3,
+    "example_en": "China's manned spaceflight program has achieved landmark milestones with the Tiangong station.",
+    "example_cn": "随着天宫空间站建成，中国载人航天工程实现了里程碑式突破。",
+    "pitfall": "“载人的”用 manned 或 human，勿直译成 carry-people space flying ❌。",
+    "distractors": [
+      "carry-people space flying",
+      "person-loaded sky flight",
+      "human-taking rocket"
+    ]
+  },
+  {
+    "id": "c4-tp-079",
+    "cn": "人工智能",
+    "en": "artificial intelligence (AI)",
+    "alt": [
+      "AI technology"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 3,
+    "example_en": "Private tech companies are investing heavily in artificial intelligence and cloud computing.",
+    "example_cn": "民营科技企业正大力投资人工智能和云计算领域。",
+    "pitfall": "2025.12 四级真题高频词！intelligence 不可数，勿写成 artificial intelligences ❌。",
+    "distractors": [
+      "man-made smartness",
+      "artificial intelligences",
+      "human-built brain"
+    ]
+  },
+  {
+    "id": "c4-tp-080",
+    "cn": "继续教育",
+    "en": "continuing education",
+    "alt": [
+      "adult continuing education"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "Universities play a central role in developing continuing education to meet social needs.",
+    "example_cn": "高校在发展继续教育以满足社会需求方面理应发挥主体作用。",
+    "pitfall": "2023.06 四级真题原词！固定用现在分词 continuing，勿写成 continued education ❌。",
+    "distractors": [
+      "continued education",
+      "keep-on studying",
+      "follow-up schooling"
+    ]
+  },
+  {
+    "id": "c4-tp-081",
+    "cn": "在线学习",
+    "en": "online learning",
+    "alt": [
+      "e-learning",
+      "online courses"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "Online learning breaks geographical barriers and gives students access to top lectures.",
+    "example_cn": "在线学习打破了地域限制，让学生能够聆听名师课程。",
+    "pitfall": "online 本身作定语无需加介词，勿写成 on-the-line study ❌。",
+    "distractors": [
+      "on-the-line study",
+      "internet-desk learning",
+      "web-screen schooling"
+    ]
+  },
+  {
+    "id": "c4-tp-082",
+    "cn": "义务教育",
+    "en": "compulsory education",
+    "alt": [
+      "nine-year compulsory education"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "China guarantees nine-year compulsory education for every school-age child nationwide.",
+    "example_cn": "中国保障全国每一名适龄儿童接受九年义务教育。",
+    "pitfall": "“义务的/强制的”专词为 compulsory，切勿望文生义译成 duty education ❌。",
+    "distractors": [
+      "duty education",
+      "free-task schooling",
+      "must-do teaching"
+    ]
+  },
+  {
+    "id": "c4-tp-083",
+    "cn": "人才培养",
+    "en": "talent cultivation",
+    "alt": [
+      "cultivating talent",
+      "talent development"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "As bases for talent cultivation, universities constantly update their teaching methods.",
+    "example_cn": "高校作为人才培养的基地，不断更新教学方法。",
+    "pitfall": "2023.06 四级真题原词！talent 泛指人才作不可数名词，勿写 talents growing ❌。",
+    "distractors": [
+      "talents growing",
+      "smart-people planting",
+      "genius raising"
+    ]
+  },
+  {
+    "id": "c4-tp-084",
+    "cn": "研发投入",
+    "en": "R&D investment",
+    "alt": [
+      "investment in research and development"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "Steadily rising R&D investment has helped Chinese firms achieve key technological breakthroughs.",
+    "example_cn": "稳步增加的研发投入帮助中国企业取得了多项关键技术突破。",
+    "pitfall": "2025.12 四级真题原词！R&D 即 research and development，勿写成 study-make input ❌。",
+    "distractors": [
+      "study-make input",
+      "research-invent spending",
+      "science-build cost"
+    ]
+  },
+  {
+    "id": "c4-tp-085",
+    "cn": "民营企业",
+    "en": "private enterprises",
+    "alt": [
+      "private businesses",
+      "private firms"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "Private enterprises account for over 90 percent of all registered businesses in China.",
+    "example_cn": "民营企业占全国注册企业总量的90%以上。",
+    "pitfall": "2025.12 四级真题核心主题词！固定译为 private enterprises，勿译成 people-run companies ❌。",
+    "distractors": [
+      "people-run companies",
+      "civilian factories",
+      "non-official shops"
+    ]
+  },
+  {
+    "id": "c4-tp-086",
+    "cn": "核心竞争力",
+    "en": "core competitiveness",
+    "alt": [
+      "core competitive edge"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "Continuous innovation strengthens the core competitiveness of China's manufacturing sector.",
+    "example_cn": "持续创新增强了中国制造业的核心竞争力。",
+    "pitfall": "2025.12 四级真题原词！“竞争力”用名词 competitiveness，勿写成 core compete power ❌。",
+    "distractors": [
+      "core compete power",
+      "center fighting ability",
+      "heart competition force"
+    ]
+  },
+  {
+    "id": "c4-tp-087",
+    "cn": "5G通信技术",
+    "en": "5G telecommunications technology",
+    "alt": [
+      "5G communication technology"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "5G telecommunications technology enables ultra-fast data transmission and smart factories.",
+    "example_cn": "5G通信技术实现了超高速数据传输和智能工厂应用。",
+    "pitfall": "technology 泛指技术不可数，勿写成 5G talking technologies ❌。",
+    "distractors": [
+      "5G talking technologies",
+      "5G message skills",
+      "fifth-G signal tech"
+    ]
+  },
+  {
+    "id": "c4-tp-088",
+    "cn": "探月工程",
+    "en": "lunar exploration program",
+    "alt": [
+      "lunar exploration project"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "China's lunar exploration program successfully brought back samples from the far side of the moon.",
+    "example_cn": "中国探月工程成功带回了月球背面样品。",
+    "pitfall": "“月球的”学术定语用 lunar，勿直译成 moon-searching work ❌。",
+    "distractors": [
+      "moon-searching work",
+      "moon-check engineering",
+      "lunar-finding plan"
+    ]
+  },
+  {
+    "id": "c4-tp-089",
+    "cn": "国产大飞机",
+    "en": "domestically developed large passenger aircraft",
+    "alt": [
+      "China's homegrown large passenger jet"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "The C919 is China's first domestically developed large passenger aircraft to enter commercial service.",
+    "example_cn": "C919是中国首款投入商业运营的国产大飞机。",
+    "pitfall": "aircraft 单复数同形绝对不可加 -s，切勿写成 big home planes ❌。",
+    "distractors": [
+      "big home planes",
+      "China-made huge aircrafts",
+      "domestic large flying-machines"
+    ]
+  },
+  {
+    "id": "c4-tp-090",
+    "cn": "城市轨道交通",
+    "en": "urban rail transit",
+    "alt": [
+      "urban rail transport"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "Expanding urban rail transit greatly eases traffic congestion during morning rush hours.",
+    "example_cn": "不断扩展的城市轨道交通极大缓解了早高峰交通拥堵。",
+    "pitfall": "“轨道交通”标准术语为 rail transit，勿直译成 city track traffic ❌。",
+    "distractors": [
+      "city track traffic",
+      "urban iron-road transport",
+      "metro rail moving"
+    ]
+  },
+  {
+    "id": "c4-tp-091",
+    "cn": "基础设施建设",
+    "en": "infrastructure construction",
+    "alt": [
+      "infrastructure development"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "Sustained infrastructure construction has connected remote mountainous villages to major markets.",
+    "example_cn": "持续的基础设施建设将偏远山村与各大市场连接起来。",
+    "pitfall": "infrastructure 为不可数名词严禁加 -s，切勿写成 basic facilities building ❌。",
+    "distractors": [
+      "basic facilities building",
+      "infrastructures construction",
+      "ground equipment making"
+    ]
+  },
+  {
+    "id": "c4-tp-092",
+    "cn": "现代物流",
+    "en": "modern logistics",
+    "alt": [
+      "smart logistics"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "Supported by automated warehouses, modern logistics delivers parcels across China within days.",
+    "example_cn": "在自动化仓库的支撑下，现代物流数日内即可将包裹送达全国各地。",
+    "pitfall": "logistics 作“物流”时形式带 -s 但作单数概念使用，勿直译成 modern goods-flow ❌。",
+    "distractors": [
+      "modern goods-flow",
+      "new cargo moving",
+      "fast thing-shipping"
+    ]
+  },
+  {
+    "id": "c4-tp-093",
+    "cn": "科技成果转化",
+    "en": "commercialization of scientific achievements",
+    "alt": [
+      "application of scientific research results"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "Universities and firms collaborate closely to speed up the commercialization of scientific achievements.",
+    "example_cn": "高校与企业紧密合作，加快科技成果转化。",
+    "pitfall": "“成果转化”指推向市场应用，宜用 commercialization / application，勿写 tech result change ❌。",
+    "distractors": [
+      "tech result change",
+      "science fruit turning",
+      "research output switch"
+    ]
+  },
+  {
+    "id": "c4-tp-094",
+    "cn": "数字图书馆",
+    "en": "digital library",
+    "alt": [
+      "online library"
+    ],
+    "category": "教育科技与交通基建",
+    "hot_level": 2,
+    "example_en": "A university digital library lets readers download e-books and journals anytime, anywhere.",
+    "example_cn": "高校数字图书馆让读者可以随时随地下载电子书和学术期刊。",
+    "pitfall": "“数字化的”用 digital，勿误写成 number library ❌。",
+    "distractors": [
+      "number library",
+      "figure book-room",
+      "electronic book house"
+    ]
+  },
+  {
+    "id": "c4-tp-095",
+    "cn": "冰雪经济",
+    "en": "ice-and-snow economy",
+    "alt": [
+      "winter tourism economy"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 3,
+    "example_en": "Northeast China is vigorously developing its ice-and-snow economy to boost regional growth.",
+    "example_cn": "中国东北地区正大力发展冰雪经济以促进区域经济增长。",
+    "pitfall": "2025.06 四级真题紧密相关热词！作定语用连字符 ice-and-snow，勿写成 cold weather economy ❌。",
+    "distractors": [
+      "cold weather economy",
+      "frozen snow business",
+      "winter ice market"
+    ]
+  },
+  {
+    "id": "c4-tp-096",
+    "cn": "新能源汽车",
+    "en": "new energy vehicles (NEVs)",
+    "alt": [
+      "electric vehicles"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 3,
+    "example_en": "China leads the world in both the production and sales of new energy vehicles.",
+    "example_cn": "中国在新能源汽车产销量方面均位居世界前列。",
+    "pitfall": "官方统一译法为 new energy vehicles（简称 NEVs），勿写成 fresh power cars ❌。",
+    "distractors": [
+      "fresh power cars",
+      "new-power motorcars",
+      "new-force vehicles"
+    ]
+  },
+  {
+    "id": "c4-tp-097",
+    "cn": "绿色出行",
+    "en": "green travel",
+    "alt": [
+      "eco-friendly commuting",
+      "low-carbon travel"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 3,
+    "example_en": "Taking subways and cycling are simple ways to practice green travel in daily life.",
+    "example_cn": "乘坐地铁和骑自行车是日常生活中践行绿色出行的简便方式。",
+    "pitfall": "travel 作不可数名词泛指出行，勿写成 green go-out ❌。",
+    "distractors": [
+      "green go-out",
+      "eco-color walking",
+      "green outside trip"
+    ]
+  },
+  {
+    "id": "c4-tp-098",
+    "cn": "垃圾分类",
+    "en": "waste sorting",
+    "alt": [
+      "garbage classification"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 3,
+    "example_en": "Waste sorting has become a daily habit in many Chinese communities, improving recycling rates.",
+    "example_cn": "垃圾分类已成为中国许多社区的日常习惯，提高了资源回收率。",
+    "pitfall": "地道常用 waste sorting 或 garbage classification，勿直译成 rubbish dividing ❌。",
+    "distractors": [
+      "rubbish dividing",
+      "trash grouping",
+      "litter cutting"
+    ]
+  },
+  {
+    "id": "c4-tp-099",
+    "cn": "低碳生活",
+    "en": "low-carbon lifestyle",
+    "alt": [
+      "low-carbon living"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 3,
+    "example_en": "More young people are embracing a low-carbon lifestyle by reducing single-use plastics.",
+    "example_cn": "越来越多年轻人通过减少一次性塑料的使用来践行低碳生活。",
+    "pitfall": "low-carbon 须加连字符，“生活方式”用 lifestyle，勿写成 less-coal life ❌。",
+    "distractors": [
+      "less-coal life",
+      "small-carbon living",
+      "short-smoke lifestyle"
+    ]
+  },
+  {
+    "id": "c4-tp-100",
+    "cn": "乡村振兴",
+    "en": "rural revitalization",
+    "alt": [
+      "revitalization of rural areas"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 3,
+    "example_en": "Specialty agriculture and eco-tourism have injected strong momentum into rural revitalization.",
+    "example_cn": "特色农业与生态旅游为乡村振兴注入了强劲动力。",
+    "pitfall": "官方标准译法为 rural revitalization，勿直译成 village rise-up ❌。",
+    "distractors": [
+      "village rise-up",
+      "countryside rebuild",
+      "rural rich plan"
+    ]
+  },
+  {
+    "id": "c4-tp-101",
+    "cn": "可持续发展",
+    "en": "sustainable development",
+    "alt": [
+      "long-term sustainability"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 3,
+    "example_en": "Balancing economic growth with ecological protection is key to sustainable development.",
+    "example_cn": "平衡经济增长与生态保护是实现可持续发展的关键。",
+    "pitfall": "“可持续的”专词为 sustainable，勿拼错或写成 keeping development ❌。",
+    "distractors": [
+      "keeping development",
+      "continue-able growth",
+      "forever expanding"
+    ]
+  },
+  {
+    "id": "c4-tp-102",
+    "cn": "绿水青山",
+    "en": "lucid waters and lush mountains",
+    "alt": [
+      "clear waters and green mountains"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 3,
+    "example_en": "China adheres to the philosophy that lucid waters and lush mountains are invaluable assets.",
+    "example_cn": "中国坚持“绿水青山就是金山银山”的发展理念。",
+    "pitfall": "官方经典译法为 lucid waters and lush mountains，注意 waters 用复数表广阔水域，勿写 green water blue hill ❌。",
+    "distractors": [
+      "green water blue hill",
+      "clean river tall mountain",
+      "fresh water green peak"
+    ]
+  },
+  {
+    "id": "c4-tp-103",
+    "cn": "植树造林",
+    "en": "afforestation",
+    "alt": [
+      "reforestation",
+      "large-scale tree planting"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Decades of large-scale afforestation have turned vast desert areas into green oases.",
+    "example_cn": "数十年的大规模植树造林将大片荒漠变成了绿洲。",
+    "pitfall": "“植树造林”书面高分词为 afforestation，勿直译成 plant trees make woods ❌。",
+    "distractors": [
+      "plant trees make woods",
+      "wood-making work",
+      "forest building job"
+    ]
+  },
+  {
+    "id": "c4-tp-104",
+    "cn": "退耕还林",
+    "en": "returning farmland to forest",
+    "alt": [
+      "converting cropland to forest"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Returning farmland to forest has effectively curbed soil erosion in western China.",
+    "example_cn": "退耕还林有效遏制了中国西部地区的水土流失。",
+    "pitfall": "固定搭配 return A to B（把A归还为B），勿直译成 quit farming give back woods ❌。",
+    "distractors": [
+      "quit farming give back woods",
+      "leave field to trees",
+      "stop crop grow forest"
+    ]
+  },
+  {
+    "id": "c4-tp-105",
+    "cn": "清洁能源",
+    "en": "clean energy",
+    "alt": [
+      "renewable energy"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Developing clean energy is essential for lowering air pollution and cutting carbon emissions.",
+    "example_cn": "发展清洁能源对减少空气污染和降低碳排放至关重要。",
+    "pitfall": "energy 作“能源”不可数，切勿写成 clean energies ❌。",
+    "distractors": [
+      "clean energies",
+      "washed power",
+      "pure fuel source"
+    ]
+  },
+  {
+    "id": "c4-tp-106",
+    "cn": "生物多样性",
+    "en": "biodiversity",
+    "alt": [
+      "biological diversity"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Wetland restoration projects provide safe habitats and help preserve local biodiversity.",
+    "example_cn": "湿地修复工程提供了安全栖息地，有助于保护当地生物多样性。",
+    "pitfall": "高分合成词 biodiversity（不可数），勿直译成 living things many kinds ❌。",
+    "distractors": [
+      "living things many kinds",
+      "biology variety",
+      "creature differences"
+    ]
+  },
+  {
+    "id": "c4-tp-107",
+    "cn": "野生动物保护",
+    "en": "wildlife conservation",
+    "alt": [
+      "wildlife protection"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Strict laws and nature reserves have led to major progress in wildlife conservation.",
+    "example_cn": "严格的法律和自然保护区推动野生动物保护取得了重大进展。",
+    "pitfall": "wildlife 是集合不可数名词不可加 -s，切勿写成 wildlives protection ❌。",
+    "distractors": [
+      "wildlives protection",
+      "wild animal saving",
+      "nature beast guarding"
+    ]
+  },
+  {
+    "id": "c4-tp-108",
+    "cn": "荒漠化治理",
+    "en": "desertification control",
+    "alt": [
+      "combating desertification"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "China's success in desertification control offers valuable experience to other arid regions.",
+    "example_cn": "中国在荒漠化治理方面的成功经验为其他干旱地区提供了宝贵借鉴。",
+    "pitfall": "“荒漠化”用 desertification，“治理”用 control / combat，勿写成 desert cure ❌。",
+    "distractors": [
+      "desert cure",
+      "sand land fixing",
+      "dryness governance"
+    ]
+  },
+  {
+    "id": "c4-tp-109",
+    "cn": "生态旅游",
+    "en": "ecotourism",
+    "alt": [
+      "ecological tourism"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Ecotourism allows visitors to enjoy pristine nature while supporting local conservation.",
+    "example_cn": "生态旅游让游客既能欣赏原生态自然美景，又能支持当地环保事业。",
+    "pitfall": "标准合写词 ecotourism（不可数），勿写成 nature-friendly touring ❌。",
+    "distractors": [
+      "nature-friendly touring",
+      "ecology sightseeing",
+      "green-land travel"
+    ]
+  },
+  {
+    "id": "c4-tp-110",
+    "cn": "全球粮食安全",
+    "en": "global food security",
+    "alt": [
+      "world food security"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Hybrid rice technology has been widely adopted abroad, contributing greatly to global food security.",
+    "example_cn": "杂交水稻技术在海外得到广泛应用，为全球粮食安全做出了重大贡献。",
+    "pitfall": "2025.06 四级真题原词！“粮食安全（供应保障）”用 security 而非 safety（食品安全卫生）❌。",
+    "distractors": [
+      "global food safety",
+      "world grain safeness",
+      "earth meal protection"
+    ]
+  },
+  {
+    "id": "c4-tp-111",
+    "cn": "节能减排",
+    "en": "energy conservation and emission reduction",
+    "alt": [
+      "saving energy and cutting emissions"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Factories are upgrading old machinery to achieve energy conservation and emission reduction.",
+    "example_cn": "工厂正在升级老旧设备，以实现节能减排目标。",
+    "pitfall": "“减排”用 emission reduction（emission 指气体排放），勿写成 energy save and gas cut ❌。",
+    "distractors": [
+      "energy save and gas cut",
+      "power keeping and smoke drop",
+      "fuel economy and air less"
+    ]
+  },
+  {
+    "id": "c4-tp-112",
+    "cn": "太阳能与风能",
+    "en": "solar and wind power",
+    "alt": [
+      "solar and wind energy"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Vast northwestern plateaus provide abundant resources for generating solar and wind power.",
+    "example_cn": "辽阔的西北高原为发展太阳能与风能提供了丰富资源。",
+    "pitfall": "“太阳能”用形容词 solar，切勿直译成 sun energy ❌。",
+    "distractors": [
+      "sun energy and breeze force",
+      "sunshine and wind powers",
+      "daylight air electricity"
+    ]
+  },
+  {
+    "id": "c4-tp-113",
+    "cn": "循环经济",
+    "en": "circular economy",
+    "alt": [
+      "recycling economy"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Promoting a circular economy encourages repairing, reusing, and recycling industrial materials.",
+    "example_cn": "推动循环经济发展鼓励对工业材料进行维修、复用与回收。",
+    "pitfall": "官方术语为 circular economy，勿直译成 circle economy ❌。",
+    "distractors": [
+      "circle economy",
+      "round-loop business",
+      "turn-around market"
+    ]
+  },
+  {
+    "id": "c4-tp-114",
+    "cn": "碳中和",
+    "en": "carbon neutrality",
+    "alt": [
+      "net-zero carbon emissions"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "China is accelerating its green transition to achieve carbon neutrality before 2060.",
+    "example_cn": "中国正加快绿色转型，力争在2060年前实现碳中和。",
+    "pitfall": "名词形式为 neutrality，切勿把形容词 neutral 当名词写成 carbon neutral ❌。",
+    "distractors": [
+      "carbon neutral",
+      "carbon middle-balance",
+      "zero-coal balance"
+    ]
+  },
+  {
+    "id": "c4-tp-115",
+    "cn": "生态文明",
+    "en": "ecological civilization",
+    "alt": [
+      "eco-civilization"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Building an ecological civilization promotes harmonious coexistence between humans and nature.",
+    "example_cn": "建设生态文明倡导人与自然和谐共生。",
+    "pitfall": "须用形容词 ecological 修饰 civilization，勿写成 ecology civilization ❌。",
+    "distractors": [
+      "ecology civilization",
+      "nature-life culture",
+      "green society spirit"
+    ]
+  },
+  {
+    "id": "c4-tp-116",
+    "cn": "水资源保护",
+    "en": "water resource protection",
+    "alt": [
+      "conservation of water resources"
+    ],
+    "category": "生态环保与绿色经济",
+    "hot_level": 2,
+    "example_en": "Public awareness campaigns encourage citizens to participate in water resource protection.",
+    "example_cn": "公益宣传活动鼓励市民积极参与水资源保护。",
+    "pitfall": "作复合定语用 water resource protection，勿直译成 water saving guard ❌。",
+    "distractors": [
+      "water saving guard",
+      "liquid wealth defense",
+      "river source keeping"
+    ]
+  },
+  {
+    "id": "c4-tp-117",
+    "cn": "历史悠久",
+    "en": "have a long history of",
+    "alt": [
+      "boast a long history",
+      "date back thousands of years"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "Chinese tea drinking has a long history of more than four thousand years.",
+    "example_cn": "中国饮茶有着四千多年的悠久历史。",
+    "pitfall": "切勿逐字写成 history is very long ❌，主语为人/物/国家时用 have / boast a long history。",
+    "distractors": [
+      "history is very long",
+      "own old past",
+      "keep far history"
+    ]
+  },
+  {
+    "id": "c4-tp-118",
+    "cn": "坐落于",
+    "en": "be located in",
+    "alt": [
+      "be situated in",
+      "lie in"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "The Forbidden City is located in the heart of Beijing and draws visitors worldwide.",
+    "example_cn": "故宫坐落于北京市中心，吸引着世界各地的游客。",
+    "pitfall": "locate 表“使坐落于”必须用被动 be located in，严禁主动写成 locates in ❌。",
+    "distractors": [
+      "locates in",
+      "sit down at",
+      "be placed inside of"
+    ]
+  },
+  {
+    "id": "c4-tp-119",
+    "cn": "被誉为",
+    "en": "be hailed as",
+    "alt": [
+      "be known as",
+      "be praised as"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "Yuan Longping is hailed as the \"Father of Hybrid Rice\" around the world.",
+    "example_cn": "袁隆平在全世界被誉为“杂交水稻之父”。",
+    "pitfall": "2025.06 四级真题首句原词！须用被动结构 be hailed / known as，勿漏 be 或写成 called to be ❌。",
+    "distractors": [
+      "be called to be",
+      "hail as",
+      "be honored like"
+    ]
+  },
+  {
+    "id": "c4-tp-120",
+    "cn": "发挥重要作用",
+    "en": "play a vital role in",
+    "alt": [
+      "play an important part in"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "For centuries, the lunar calendar has played a vital role in agricultural production.",
+    "example_cn": "数百年来，农历在农业生产中发挥着重要作用。",
+    "pitfall": "2024.06 四级真题高频词块！介词固定搭配 in，切勿写成 play a role on / for ❌。",
+    "distractors": [
+      "play an important role on",
+      "make a big effect in",
+      "act a key function for"
+    ]
+  },
+  {
+    "id": "c4-tp-121",
+    "cn": "越来越受欢迎",
+    "en": "become increasingly popular",
+    "alt": [
+      "gain growing popularity"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "Organic food has become increasingly popular among health-conscious Chinese families.",
+    "example_cn": "有机食品在注重健康的中国家庭中越来越受欢迎。",
+    "pitfall": "2025.06 & 2023.12 四级真题高频！用 increasingly popular，勿写 more and more welcome ❌。",
+    "distractors": [
+      "become more and more welcome",
+      "get popularer and popularer",
+      "turn very favorite"
+    ]
+  },
+  {
+    "id": "c4-tp-122",
+    "cn": "致力于",
+    "en": "be committed to",
+    "alt": [
+      "be dedicated to",
+      "be devoted to"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "Chinese universities are committed to cultivating innovative talents for the future.",
+    "example_cn": "中国高校致力于为未来培养创新型人才。",
+    "pitfall": "超级避坑：此处的 to 为介词，后必须接名词或动名词 doing，严禁接动词原形 ❌。",
+    "distractors": [
+      "be committed to do",
+      "effort to",
+      "try heart in"
+    ]
+  },
+  {
+    "id": "c4-tp-123",
+    "cn": "随着……的发展",
+    "en": "with the rapid development of",
+    "alt": [
+      "with the advancement of"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "With the rapid development of modern cities, traditional courtyards have gradually declined.",
+    "example_cn": "随着现代城市的快速发展，传统四合院已逐渐减少。",
+    "pitfall": "2024.06 四级真题原句！with 引导介词短语，切勿与 as 混用写成 with ... develops ❌。",
+    "distractors": [
+      "along the developing of",
+      "with cities develop fast",
+      "following the growth for"
+    ]
+  },
+  {
+    "id": "c4-tp-124",
+    "cn": "与……息息相关",
+    "en": "be closely linked to",
+    "alt": [
+      "be closely related to",
+      "be tightly connected with"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "A healthy diet is closely linked to people's longevity and overall happiness.",
+    "example_cn": "健康饮食与人们的健康长寿和整体幸福感息息相关。",
+    "pitfall": "修饰过去分词须用副词 closely，勿写成 close linked to ❌。",
+    "distractors": [
+      "be close linked to",
+      "breathe together with",
+      "near-connect to"
+    ]
+  },
+  {
+    "id": "c4-tp-125",
+    "cn": "做出重大贡献",
+    "en": "make significant contributions to",
+    "alt": [
+      "contribute greatly to"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "Ice-and-snow tourism is making significant contributions to local economic growth.",
+    "example_cn": "冰雪旅游业正为当地经济发展做出重大贡献。",
+    "pitfall": "2025.06 四级真题两套连考！搭配介词 to（非 for），且勿写成 do contributions ❌。",
+    "distractors": [
+      "do big contributions for",
+      "make great contribution on",
+      "give huge help toward"
+    ]
+  },
+  {
+    "id": "c4-tp-126",
+    "cn": "高度重视",
+    "en": "attach great importance to",
+    "alt": [
+      "place high value on"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 3,
+    "example_en": "In recent years, the Chinese government has attached great importance to private enterprises.",
+    "example_cn": "近年来，中国政府高度重视民营企业的发展。",
+    "pitfall": "2025.12 & 2023.12 四级真题首句原词！介词为 to，勿直译成 high-degree look-heavy on ❌。",
+    "distractors": [
+      "highly look at",
+      "put big importance on",
+      "pay tall attention for"
+    ]
+  },
+  {
+    "id": "c4-tp-127",
+    "cn": "得益于",
+    "en": "benefit from",
+    "alt": [
+      "thanks to",
+      "owe much to"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Millions of rural families have benefited from improved roads and e-commerce platforms.",
+    "example_cn": "数百万农村家庭得益于日益完善的道路和电商平台。",
+    "pitfall": "主语是受益者时直接用主动语态 benefit from，切勿误写成 be benefited from ❌。",
+    "distractors": [
+      "be benefited from",
+      "get good by",
+      "gain profit of"
+    ]
+  },
+  {
+    "id": "c4-tp-128",
+    "cn": "起源于",
+    "en": "originate in",
+    "alt": [
+      "date back to",
+      "have its origins in"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "The lunar calendar originated in China thousands of years ago.",
+    "example_cn": "农历起源于数千年前的中国。",
+    "pitfall": "2024.06 四级真题原词！originate 为不及物动词，严禁写成 be originated in ❌。",
+    "distractors": [
+      "be originated in",
+      "start out from",
+      "born in"
+    ]
+  },
+  {
+    "id": "c4-tp-129",
+    "cn": "克服重重困难",
+    "en": "overcome numerous difficulties",
+    "alt": [
+      "surmount countless obstacles"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Scientists overcame numerous difficulties before developing the super hybrid rice.",
+    "example_cn": "科研人员克服重重困难，最终研发出了超级杂交水稻。",
+    "pitfall": "2025.06 四级真题原词！overcome 为及物动词直接加宾语，勿写成 win over difficulties ❌。",
+    "distractors": [
+      "win over heavy difficulties",
+      "defeat many troubles",
+      "beat layer-by-layer hard"
+    ]
+  },
+  {
+    "id": "c4-tp-130",
+    "cn": "采取有效措施",
+    "en": "take effective measures to",
+    "alt": [
+      "adopt effective steps to"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Governments at all levels are taking effective measures to guarantee healthy diets.",
+    "example_cn": "各级政府正在采取有效措施以保障人民饮食健康。",
+    "pitfall": "2023.12 四级真题高频搭配！measure 表“措施”常作复数且搭配动词 take，勿用 make ❌。",
+    "distractors": [
+      "make effective measure to",
+      "do useful ways to",
+      "use strong actions for"
+    ]
+  },
+  {
+    "id": "c4-tp-131",
+    "cn": "具有……的特点",
+    "en": "be characterized by",
+    "alt": [
+      "be marked by",
+      "be distinguished by"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Traditional courtyard houses are characterized by four buildings enclosing a central yard.",
+    "example_cn": "传统四合院的特点是四面房屋将中间院子合围起来。",
+    "pitfall": "2024.06 四级真题高频句型！固定搭配 be characterized by，勿写成 have character of ❌。",
+    "distractors": [
+      "have character of",
+      "be characteristic with",
+      "own feature in"
+    ]
+  },
+  {
+    "id": "c4-tp-132",
+    "cn": "由来已久的习俗",
+    "en": "a long-standing custom",
+    "alt": [
+      "a time-honored tradition"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Pasting the character \"Fu\" on doors is a long-standing custom across China.",
+    "example_cn": "在门上贴“福”字是中国各地由来已久的习俗。",
+    "pitfall": "2024.06 四级真题原句！用复合形容词 long-standing，勿直译成 come-from-long-ago habit ❌。",
+    "distractors": [
+      "a come-from-long-ago habit",
+      "an old-origin manner",
+      "a far-time custom"
+    ]
+  },
+  {
+    "id": "c4-tp-133",
+    "cn": "不仅……而且……",
+    "en": "not only ... but also ...",
+    "alt": [
+      "both ... and ..."
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Private firms have not only grown steadily in number but also improved in quality.",
+    "example_cn": "民营企业不仅数量稳步增长，而且质量也在不断提升。",
+    "pitfall": "2025.12 四级真题句型！须连接对等成分；若 not only 置句首须部分倒装，勿写 not only ... and ❌。",
+    "distractors": [
+      "not only ... and ...",
+      "no only ... but too ...",
+      "not just ... also but ..."
+    ]
+  },
+  {
+    "id": "c4-tp-134",
+    "cn": "吸引来自四面八方的游客",
+    "en": "attract tourists from all directions",
+    "alt": [
+      "draw visitors from far and wide"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Harbin's ice-and-snow scenery attracts tourists from all directions every winter.",
+    "example_cn": "哈尔滨的冰雪景观每年冬天都吸引着来自四面八方的游客。",
+    "pitfall": "2025.06 四级真题原句！“四面八方”译为 from all directions / far and wide，勿写 four sides eight ways ❌。",
+    "distractors": [
+      "pull visitors from four sides eight ways",
+      "attract tourists of everywhere",
+      "draw guests from eight corners"
+    ]
+  },
+  {
+    "id": "c4-tp-135",
+    "cn": "深受……喜爱",
+    "en": "be deeply loved by",
+    "alt": [
+      "be widely favored by",
+      "enjoy great popularity among"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Local street snacks are deeply loved by both residents and curious travelers.",
+    "example_cn": "当地街头小吃深受本地居民和慕名而来的游客喜爱。",
+    "pitfall": "修饰过去分词 loved 用副词 deeply，勿写成 be deep love by ❌。",
+    "distractors": [
+      "be deep love by",
+      "receive heavy like from",
+      "be strongly fond by"
+    ]
+  },
+  {
+    "id": "c4-tp-136",
+    "cn": "由……组成",
+    "en": "consist of",
+    "alt": [
+      "be made up of",
+      "be composed of"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "A balanced meal should consist of grains, protein, fresh vegetables, and fruit.",
+    "example_cn": "一顿均衡的膳食应当由谷物、蛋白质、新鲜蔬菜和水果组成。",
+    "pitfall": "四级头号语法陷阱：consist of 绝无被动语态！严禁写成 be consisted of ❌。",
+    "distractors": [
+      "be consisted of",
+      "make up of",
+      "compose with"
+    ]
+  },
+  {
+    "id": "c4-tp-137",
+    "cn": "占……的比例",
+    "en": "account for",
+    "alt": [
+      "make up"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Private enterprises now account for 92.3 percent of all companies in China.",
+    "example_cn": "民营企业目前占中国企业总量的92.3%。",
+    "pitfall": "2025.12 四级真题高频数据表达！固定用 account for，勿直译成 take the percent of ❌。",
+    "distractors": [
+      "take the percent of",
+      "occupy the rate for",
+      "hold proportion in"
+    ]
+  },
+  {
+    "id": "c4-tp-138",
+    "cn": "对……具有重要意义",
+    "en": "be of great significance to",
+    "alt": [
+      "be of great importance to",
+      "mean a great deal to"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Siheyuan is of great significance to the study of Chinese history and culture.",
+    "example_cn": "四合院对中国历史与文化的研究具有重要意义。",
+    "pitfall": "2024.06 四级真题压轴句型！“be of + 抽象名词”等价于形容词，勿漏介词 of ❌。",
+    "distractors": [
+      "be great significance to",
+      "have big meaning for",
+      "be important meaning to"
+    ]
+  },
+  {
+    "id": "c4-tp-139",
+    "cn": "满足……的需求",
+    "en": "meet the needs of",
+    "alt": [
+      "satisfy the demands of",
+      "cater to the needs of"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Universities are updating courses to better meet the needs of modern society.",
+    "example_cn": "高校正不断更新课程，以更好地满足现代社会的需求。",
+    "pitfall": "2023.06 & 2023.12 四级真题高频！用 meet / satisfy，切勿直译成 full the needs ❌。",
+    "distractors": [
+      "full the needs of",
+      "fill the wants for",
+      "answer the requests to"
+    ]
+  },
+  {
+    "id": "c4-tp-140",
+    "cn": "推动高质量发展",
+    "en": "promote high-quality development",
+    "alt": [
+      "drive high-quality growth"
+    ],
+    "category": "四级翻译高频句型词块",
+    "hot_level": 2,
+    "example_en": "Stronger innovation by private firms helps promote high-quality development across China.",
+    "example_cn": "民营企业创新能力的增强有助于推动中国经济高质量发展。",
+    "pitfall": "2025.12 四级真题压轴词块！high-quality 作前置定语加连字符，勿写成 push high quality grow ❌。",
+    "distractors": [
+      "push high quality grow",
+      "move tall-level development",
+      "forward good-quality progress"
+    ]
+  }
+]

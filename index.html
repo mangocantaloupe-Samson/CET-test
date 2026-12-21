@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-track="cet4">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="大学英语六级（CET-6）一站式沉浸式学习平台：艾宾浩斯核心词库、真题双栏精读、写作翻译工作台、听力精听训练与本地数据同步。">
-  <title>CET-6 沉浸式备考站 · 六级一站式学习平台</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='12' font-weight='700' fill='%23ffffff'%3EC6%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="大学英语四六级（CET-4 / CET-6）一站式沉浸式备考平台：双轨独立分区、艾宾浩斯高频词库、历年真题双栏精读、翻译热词眼熟训练、原版考场人声听力、学习热力图与打卡海报。">
+  <title>CET-4 / CET-6 沉浸式备考站 · 四六级一站式学习平台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='11' font-weight='700' fill='%23ffffff'%3ECET%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -14,15 +14,26 @@
   <script>
     (function () {
       try {
-        var raw = localStorage.getItem('cet6_studio_state_v2');
-        var saved = raw ? (JSON.parse(raw).theme || '') : localStorage.getItem('cet_theme');
+        var rawV3 = localStorage.getItem('cet_studio_state_v3');
+        var rawV2 = localStorage.getItem('cet6_studio_state_v2');
+        var parsed = rawV3 ? JSON.parse(rawV3) : (rawV2 ? JSON.parse(rawV2) : null);
+        var savedTheme = parsed ? (parsed.theme || '') : localStorage.getItem('cet_theme');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = (saved === 'light' || saved === 'dark' || saved === 'paper')
-          ? saved
+        var theme = (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'paper')
+          ? savedTheme
           : (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
+
+        var qTrack = new URLSearchParams(window.location.search).get('track');
+        var savedTrack = (qTrack === 'cet4' || qTrack === 'cet6')
+          ? qTrack
+          : (parsed && (parsed.activeTrack === 'cet4' || parsed.activeTrack === 'cet6')
+            ? parsed.activeTrack
+            : (rawV2 ? 'cet6' : 'cet4'));
+        document.documentElement.setAttribute('data-track', savedTrack);
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-track', 'cet4');
       }
     })();
   </script>
@@ -32,11 +43,23 @@
     <!-- Desktop Left Sidebar -->
     <aside class="sidebar" aria-label="主导航">
       <div class="sidebar-brand">
-        <span class="brand-mark" aria-hidden="true">C6</span>
+        <span class="brand-mark" id="sidebar-brand-mark" aria-hidden="true">C4</span>
         <div class="brand-text">
-          <span class="brand-name">CET-6 备考站</span>
-          <span class="brand-sub">六级沉浸式学习</span>
+          <span class="brand-name" id="sidebar-brand-name">CET-4 备考站</span>
+          <span class="brand-sub" id="sidebar-brand-sub">四六级双轨沉浸学习</span>
         </div>
+      </div>
+
+      <!-- Dual-Track Partition Switcher (CET-4 / CET-6) -->
+      <div class="track-switcher" role="group" aria-label="四级/六级专区切换">
+        <button type="button" class="track-btn" data-track-set="cet4" aria-pressed="false">
+          <span class="track-dot track-dot--cet4" aria-hidden="true"></span>
+          <span>CET-4 四级</span>
+        </button>
+        <button type="button" class="track-btn" data-track-set="cet6" aria-pressed="false">
+          <span class="track-dot track-dot--cet6" aria-hidden="true"></span>
+          <span>CET-6 六级</span>
+        </button>
       </div>
 
       <nav class="sidebar-nav" id="sidebar-nav">
@@ -76,6 +99,7 @@
             <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
           </svg>
           <span>听力精听</span>
+          <span class="nav-badge" id="badge-listening">0</span>
         </button>
 
         <button type="button" class="nav-item" data-route="notebook">
@@ -89,7 +113,7 @@
 
       <div class="sidebar-footer">
         <button type="button" class="sidebar-countdown-mini" id="sidebar-countdown-btn" title="前往总览自定义考试日期">
-          <span>距六级考试</span>
+          <span id="sidebar-countdown-label">距四级考试</span>
           <span class="sidebar-countdown-days" id="sidebar-countdown-days">-- 天</span>
         </button>
       </div>
@@ -99,11 +123,26 @@
     <div class="main-wrapper">
       <header class="topbar">
         <div class="topbar-left">
-          <span class="brand-mark mobile-brand-mark" aria-hidden="true">C6</span>
+          <button type="button" class="mobile-track-pill" id="btn-mobile-track" title="一键切换四级 / 六级专区">
+            <span class="track-dot" id="mobile-track-dot" aria-hidden="true"></span>
+            <span id="mobile-track-label">CET-4</span>
+            <svg class="icon" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>
+            </svg>
+          </button>
           <h1 class="page-title" id="topbar-title">总览看板</h1>
         </div>
 
         <div class="topbar-right">
+          <!-- Command Palette Trigger (Cmd/Ctrl + K) -->
+          <button type="button" class="cmd-trigger" id="btn-open-palette" title="全局快速搜索与直达 (Ctrl/⌘ + K)">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="cmd-trigger-label">快速检索</span>
+            <kbd class="kbd cmd-trigger-kbd">⌘K</kbd>
+          </button>
+
           <!-- Global Minimalist Pomodoro Timer -->
           <div class="pomodoro-wrap" id="pomodoro-wrap">
             <button type="button" class="pomo-pill" id="btn-pomo-pill" aria-expanded="false" aria-controls="pomo-popover" title="专注番茄钟">
@@ -162,7 +201,7 @@
 
       <main class="view-root" id="view-root" aria-live="polite">
         <div class="empty-state">
-          <h3>正在加载六级学习资源…</h3>
+          <h3>正在加载四六级学习资源…</h3>
           <p>正在读取本地 ./data/ 词库与真题数据</p>
         </div>
       </main>
@@ -209,6 +248,12 @@
       </button>
     </nav>
   </div>
+
+  <!-- Global Command Palette Modal (Cmd/Ctrl + K) -->
+  <div class="modal-backdrop" id="palette-modal" hidden></div>
+
+  <!-- Shareable Check-in Poster Modal -->
+  <div class="modal-backdrop" id="poster-modal" hidden></div>
 
   <!-- Floating Word Selection Popover (used by Reading) -->
   <div class="selection-popover" id="selection-popover" hidden></div>

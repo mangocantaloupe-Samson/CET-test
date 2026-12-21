@@ -12,6 +12,7 @@ import { store } from '../store.js';
 import { escapeHtml, formatClock, showToast, speakText, wordKey } from '../utils.js';
 
 const viewState = {
+  lastTrack: null,
   passageId: null,
   libraryOpen: false,
   filterYear: '全部',
@@ -107,11 +108,12 @@ function getReadingYears(readings) {
 
 function filterReadings(readings) {
   const q = viewState.filterQuery.trim().toLowerCase();
-  const mistakePassageIds = new Set((store.state.readingMistakes || []).map((m) => m.passageId));
+  const cur = store.current;
+  const mistakePassageIds = new Set((cur.readingMistakes || []).map((m) => m.passageId));
 
   return readings.filter((r) => {
     if (viewState.filterYear !== '全部' && r.year !== viewState.filterYear) return false;
-    const prog = store.state.readingProgress[r.id];
+    const prog = cur.readingProgress[r.id];
     if (viewState.filterStatus === 'todo' && prog?.completed) return false;
     if (viewState.filterStatus === 'done' && !prog?.completed) return false;
     if (viewState.filterStatus === 'mistake' && !mistakePassageIds.has(r.id)) return false;
@@ -127,9 +129,21 @@ function filterReadings(readings) {
 }
 
 export function renderReading(container, ctx, params = {}) {
+  const meta = store.trackMeta;
+  const cur = store.current;
+  if (viewState.lastTrack !== store.track) {
+    viewState.lastTrack = store.track;
+    viewState.passageId = null;
+    viewState.filterYear = '全部';
+    viewState.filterStatus = 'all';
+    viewState.filterQuery = '';
+    viewState.libraryOpen = false;
+    viewState.evidencePara = null;
+  }
+
   const readings = ctx.datasets.readings || [];
   if (!readings.length) {
-    container.innerHTML = `<div class="empty-state"><h3>暂无阅读真题数据</h3><p>请在 ./data/readings.json 中添加阅读篇章。</p></div>`;
+    container.innerHTML = `<div class="empty-state"><h3>暂无 ${escapeHtml(meta.short)} 阅读真题数据</h3><p>请在 ${escapeHtml(meta.dataBase)}/readings.json 中添加阅读篇章。</p></div>`;
     return;
   }
 
@@ -149,9 +163,9 @@ export function renderReading(container, ctx, params = {}) {
 
   const wordsLookup = new Map((ctx.datasets.words || []).map((w) => [wordKey(w.word), w]));
   const kwLookup = new Map((passage.key_words || []).map((w) => [wordKey(w.word), w]));
-  const mistakePassageIds = new Set((store.state.readingMistakes || []).map((m) => m.passageId));
+  const mistakePassageIds = new Set((cur.readingMistakes || []).map((m) => m.passageId));
 
-  const completedCount = readings.filter((r) => store.state.readingProgress[r.id]?.completed).length;
+  const completedCount = readings.filter((r) => cur.readingProgress[r.id]?.completed).length;
   const years = getReadingYears(readings);
   const filteredLibrary = filterReadings(readings);
   const lineHeightMode = lineHeight <= 1.65 ? 'compact' : lineHeight >= 2.0 ? 'relaxed' : 'comfortable';
@@ -195,8 +209,8 @@ export function renderReading(container, ctx, params = {}) {
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <h2 class="section-title">真题阅读与双栏精读</h2>
-        <p class="section-desc">精选 <strong>${readings.length} 篇</strong> 历年六级 Section C 实考真题（共 ${readings.reduce((a, r) => a + (r.questions?.length || 0), 0)} 题）· 已完成 ${completedCount} / ${readings.length} 篇</p>
+        <h2 class="section-title">${escapeHtml(meta.short)} 真题阅读与双栏精读</h2>
+        <p class="section-desc">精选 <strong>${readings.length} 篇</strong> 历年${escapeHtml(meta.cn)} Section C 实考真题（共 ${readings.reduce((a, r) => a + (r.questions?.length || 0), 0)} 题）· 已完成 ${completedCount} / ${readings.length} 篇</p>
       </div>
     </div>
 
@@ -255,7 +269,7 @@ export function renderReading(container, ctx, params = {}) {
               ${filteredLibrary
                 .map((r) => {
                   const globalNum = readings.findIndex((x) => x.id === r.id) + 1;
-                  const prog = store.state.readingProgress[r.id];
+                  const prog = cur.readingProgress[r.id];
                   const hasMistake = mistakePassageIds.has(r.id);
                   const active = r.id === passage.id;
                   const badgeHtml = hasMistake
@@ -269,7 +283,7 @@ export function renderReading(container, ctx, params = {}) {
                         <span class="tabular">#${String(globalNum).padStart(2, '0')} · ${escapeHtml(r.year || '')}</span>
                         ${badgeHtml}
                       </div>
-                      <div class="passage-tile-topic">${escapeHtml(r.topic || '六级阅读')}</div>
+                      <div class="passage-tile-topic">${escapeHtml(r.topic || `${meta.cn}阅读`)}</div>
                       <div class="passage-tile-title">${escapeHtml(r.title)}</div>
                     </button>
                   `;

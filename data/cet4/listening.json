@@ -1,0 +1,5359 @@
+[
+  {
+    "id": "cet4-2024-06-s1-a1",
+    "exam_id": "cet4-2024-06-s1",
+    "exam_label": "2024年6月 第1套",
+    "section": "A",
+    "section_name": "Section A 新闻报道",
+    "unit_order": 1,
+    "unit_code": "News Report 1",
+    "q_range": "Q1–Q2",
+    "audio_url": "./audio/cet4/cet4-2024-06-s1-a1.mp3",
+    "duration_sec": 106.3,
+    "duration_hint": "01:46",
+    "title": "Six Residents Displaced After Norwalk Building Fire",
+    "topic": "大楼失火与居民转移",
+    "segments": [
+      {
+        "speaker": "News Anchor",
+        "start": 2.61,
+        "end": 11.85,
+        "en": "Six people had to move away from their home to another place after a fire broke out in a building on Main Street, Saturday, officials said.",
+        "cn": "官方称，周六主街一栋大楼发生火灾，六名居民被迫搬离住所另觅住处。",
+        "signals": [
+          "after",
+          "officials said"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 13.1,
+        "end": 23.8,
+        "en": "Firefighters responded to the three-story building shortly after 1 p.m. for a reported structure fire, according to Norwalk Deputy Fire Chief Adam Markowitz.",
+        "cn": "据诺沃克副消防局长亚当·马科维茨介绍，消防员在下午1点刚过接到建筑起火报告后，迅速赶往这栋三层楼房。",
+        "signals": [
+          "shortly after",
+          "according to"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 24.69,
+        "end": 30.88,
+        "en": "Markowitz said crews encountered heavy smoke coming from the second floor when they arrived.",
+        "cn": "马科维茨表示，消防队员抵达现场时，看到二楼冒出滚滚浓烟。",
+        "signals": [
+          "heavy smoke"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 31.74,
+        "end": 38.08,
+        "en": "A team of about 25 firefighters then spent about 25 minutes extinguishing the flames.",
+        "cn": "随后，一支约25名消防员组成的队伍花费约25分钟将大火扑灭。",
+        "signals": [
+          "then"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 39.31,
+        "end": 49.36,
+        "en": "Officials described the structure as a mixed-use building that features commercial businesses on the first floor and residential on the second and third floors.",
+        "cn": "官员介绍称，该建筑为商住两用楼，一楼为商业商户，二楼和三楼为住宅区。",
+        "signals": [
+          "mixed-use"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 50.13,
+        "end": 52.84,
+        "en": "Town records list four apartments in the building.",
+        "cn": "镇上的登记记录显示，这栋大楼内共有四套公寓。",
+        "signals": []
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 54.06,
+        "end": 63.35,
+        "en": "Due to smoke and heat damage, the four apartments were declared uninhabitable, and the six residents had to move to another place, officials said.",
+        "cn": "官方表示，由于浓烟和高温造成的损毁，这四套公寓已被宣布无法居住，六名住户不得不搬到别处暂住。",
+        "signals": [
+          "Due to",
+          "uninhabitable"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 64.5,
+        "end": 67.35,
+        "en": "No injuries were reported in connection with the fire.",
+        "cn": "此次火灾未造成人员伤亡报告。",
+        "signals": [
+          "No injuries"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 68.01,
+        "end": 72.45,
+        "en": "The Norwalk Fire Marshal is investigating the cause and origin of the fire.",
+        "cn": "诺沃克消防局调查官目前正在调查起火原因及火源位置。",
+        "signals": [
+          "investigating"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 1,
+        "question": "Why did the six residents have to find another place to stay?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Due to a fire alarm in their apartments."
+          },
+          {
+            "label": "B",
+            "text": "Because of the smoke and heat damage."
+          },
+          {
+            "label": "C",
+            "text": "Due to the water used to extinguish the flames."
+          },
+          {
+            "label": "D",
+            "text": "Because of the collapse of the three-story building."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 6,
+        "explanation": "新闻中明确通过因果信号词 Due to 交代原因：由于浓烟和高温损毁（smoke and heat damage），四套公寓被宣布无法居住，六名住户不得不搬往他处，与 B 项高度一致。A（火警警报）、C（灭火用水）和 D（三层楼倒塌）均未在文中提及或属于无中生有。",
+        "paraphrase_note": "Due to smoke and heat damage ↔ Because of the smoke and heat damage"
+      },
+      {
+        "number": 2,
+        "question": "What does the news report say the Norwalk Fire Marshal is doing?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Investigating the cause of the incident."
+          },
+          {
+            "label": "B",
+            "text": "Helping search for the suspect of the crime."
+          },
+          {
+            "label": "C",
+            "text": "Rescuing the businessmen trapped in the building."
+          },
+          {
+            "label": "D",
+            "text": "Checking town records for the property developer."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 8,
+        "explanation": "新闻结尾明确指出，诺沃克消防局调查官正在调查火灾的原因和起火点（investigating the cause and origin of the fire），直接对应 A 项“调查事件原因”。B（搜捕嫌疑人）、C（营救被困商人）和 D（为开发商查阅镇记录）均属拼凑原文词汇的干扰项。",
+        "paraphrase_note": "investigating the cause and origin of the fire ↔ Investigating the cause of the incident"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s1-a2",
+    "exam_id": "cet4-2024-06-s1",
+    "exam_label": "2024年6月 第1套",
+    "section": "A",
+    "section_name": "Section A 新闻报道",
+    "unit_order": 2,
+    "unit_code": "News Report 2",
+    "q_range": "Q3–Q4",
+    "audio_url": "./audio/cet4/cet4-2024-06-s1-a2.mp3",
+    "duration_sec": 122.4,
+    "duration_hint": "02:02",
+    "title": "Birth Season and Mental Health: New Findings",
+    "topic": "出生季节与心理健康",
+    "segments": [
+      {
+        "speaker": "News Anchor",
+        "start": 2.5,
+        "end": 14.38,
+        "en": "A new study has cast doubt on historic research suggesting that the season or month of someone's birth is associated with an increased risk of certain mental health conditions.",
+        "cn": "一项新研究对以往的研究提出了质疑，此前的研究认为一个人的出生季节或月份与罹患某些心理健康问题的风险增加有关。",
+        "signals": [
+          "cast doubt on",
+          "associated with"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 15.15,
+        "end": 22.5,
+        "en": "The study looks at symptoms of anxiety and depression among more than 70,000 older adults in Europe.",
+        "cn": "这项新研究考察了欧洲七万多名老年人的焦虑和抑郁症状。",
+        "signals": []
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 23.8,
+        "end": 29.82,
+        "en": "A number of past studies have found the link between season of birth and mental health diagnoses.",
+        "cn": "此前已有不少研究发现，出生季节与心理健康诊断结果之间存在关联。",
+        "signals": [
+          "past studies",
+          "link"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 30.73,
+        "end": 34.77,
+        "en": "Researchers have suggested that such links could arise from various things.",
+        "cn": "研究人员提出，这种关联可能源于多种因素。",
+        "signals": [
+          "arise from"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 35.67,
+        "end": 43.99,
+        "en": "These include nutrient intake, sun exposure, climate, and disease exposure varying across the course of the year.",
+        "cn": "这些因素包括一年中不断变化的营养摄入、日照时间、气候以及接触疾病的机会。",
+        "signals": [
+          "include"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 44.87,
+        "end": 47.05,
+        "en": "However, evidence has been mixed.",
+        "cn": "然而，相关证据一直参差不齐。",
+        "signals": [
+          "However",
+          "mixed"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 47.66,
+        "end": 57.24,
+        "en": "More recent studies have suggested that factors such as social class or economic background have more to do with these diagnoses than month of birth.",
+        "cn": "较近期的研究表明，社会阶层或经济背景等因素比出生月份与这些诊断结果的关系更为密切。",
+        "signals": [
+          "More recent",
+          "such as"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 58.58,
+        "end": 67.4,
+        "en": "Overall, the new study found no significant relationship between participants' month of birth and symptoms of depression or anxiety.",
+        "cn": "总体而言，这项新研究发现参与者的出生月份与抑郁或焦虑症状之间并不存在显著关系。",
+        "signals": [
+          "Overall",
+          "no significant relationship"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 68.38,
+        "end": 70.88,
+        "en": "There was some variability in some countries.",
+        "cn": "在一些国家中确实存在一定程度的波动差异。",
+        "signals": [
+          "variability"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 71.62,
+        "end": 76.62,
+        "en": "In Poland, depressive symptoms fluctuated a little depending on birth month.",
+        "cn": "在波兰，抑郁症状会随出生月份略有波动。",
+        "signals": [
+          "fluctuated"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 77.44,
+        "end": 81.2,
+        "en": "In the Czech Republic, the same was true of anxiety symptoms.",
+        "cn": "在捷克共和国，焦虑症状也呈现类似情况。",
+        "signals": []
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 81.9,
+        "end": 84.45,
+        "en": "But on the whole, there was no systematic pattern.",
+        "cn": "但从整体来看，并不存在系统性的规律。",
+        "signals": [
+          "But",
+          "on the whole",
+          "no systematic pattern"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 3,
+        "question": "What have a number of past studies found about season of birth?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It plays a less important role in one's health than nutrient intake."
+          },
+          {
+            "label": "B",
+            "text": "It impacts people's health to a lesser degree than sun exposure."
+          },
+          {
+            "label": "C",
+            "text": "It is associated with people's mental health conditions."
+          },
+          {
+            "label": "D",
+            "text": "It is linked with older adults' symptoms of depression."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 2,
+        "explanation": "原文明确提到“不少过往研究发现出生季节与心理健康诊断之间存在关联（found the link between season of birth and mental health diagnoses）”，开头也点明过往研究认为出生季节与心理健康状况风险相关，直接对应 C 项。D 项中的 older adults 和 symptoms of depression 是“新研究”的考察对象，属于张冠李戴；A、B 项将营养摄入和日照等可能原因歪曲成了重要性比较。",
+        "paraphrase_note": "found the link between season of birth and mental health diagnoses ↔ associated with people's mental health conditions"
+      },
+      {
+        "number": 4,
+        "question": "What did the new study find about the relationship between participants' month of birth and symptoms of depression?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It was indefinite."
+          },
+          {
+            "label": "B",
+            "text": "It was systematic."
+          },
+          {
+            "label": "C",
+            "text": "It was straightforward."
+          },
+          {
+            "label": "D",
+            "text": "It was insignificant."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 7,
+        "explanation": "新闻用总结信号词 Overall 指出，新研究发现参与者的出生月份与抑郁或焦虑症状之间“没有显著关系（no significant relationship）”，精准同义替换为 D 项 insignificant（不显著的）。B 项与末尾 no systematic pattern 相反，A、C 项均未提及。",
+        "paraphrase_note": "found no significant relationship ↔ It was insignificant"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s1-a3",
+    "exam_id": "cet4-2024-06-s1",
+    "exam_label": "2024年6月 第1套",
+    "section": "A",
+    "section_name": "Section A 新闻报道",
+    "unit_order": 3,
+    "unit_code": "News Report 3",
+    "q_range": "Q5–Q7",
+    "audio_url": "./audio/cet4/cet4-2024-06-s1-a3.mp3",
+    "duration_sec": 121.6,
+    "duration_hint": "02:02",
+    "title": "China Clones Star Police Dog to Cut Training",
+    "topic": "中国克隆明星警犬",
+    "segments": [
+      {
+        "speaker": "News Anchor",
+        "start": 2.82,
+        "end": 7.37,
+        "en": "Genetic researchers in China have made a clone of a star police dog.",
+        "cn": "中国的基因研究人员成功克隆出了一只明星警犬。",
+        "signals": [
+          "clone"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 8.12,
+        "end": 12.11,
+        "en": "The clone was born in a laboratory in Beijing in December.",
+        "cn": "这只克隆犬于12月在北京的一家实验室降生。",
+        "signals": []
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 13.34,
+        "end": 18.08,
+        "en": "Tests show that the clone and her mother are almost identical genetically.",
+        "cn": "检测显示，这只克隆犬与她的母犬在基因上几乎完全一致。",
+        "signals": [
+          "Tests show",
+          "almost identical"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 18.91,
+        "end": 22.88,
+        "en": "The mother dog helped solve multiple murders and many other crimes.",
+        "cn": "这只母犬曾协助侦破多起谋杀案以及其他许多刑事案件。",
+        "signals": []
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 23.8,
+        "end": 29.17,
+        "en": "The clone has already performed better than traditionally bred dogs on several tests.",
+        "cn": "在多项测试中，这只克隆犬的表现已经优于传统繁育的犬只。",
+        "signals": [
+          "already",
+          "performed better"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 30.38,
+        "end": 41.23,
+        "en": "If the clone continues to perform as well as expected, it could mean a huge reduction in the training time for police dogs, which usually takes about five years.",
+        "cn": "如果这只克隆犬继续保持预期的优异表现，这可能意味着警犬的训练时间将大幅缩短——通常这一训练需要耗时约五年。",
+        "signals": [
+          "If",
+          "huge reduction"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 42.1,
+        "end": 49.93,
+        "en": "The ultimate goal of scientists is to produce clones of talented police dogs that can be trained in months instead of years.",
+        "cn": "科学家们的最终目标是克隆出天赋出众的警犬，使其在几个月而非数年内就能完成训练。",
+        "signals": [
+          "ultimate goal",
+          "instead of"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 50.96,
+        "end": 56.54,
+        "en": "However, this goal is not yet possible due to the current costs of the technology.",
+        "cn": "然而，由于目前克隆技术的成本高昂，这一目标尚无法实现。",
+        "signals": [
+          "However",
+          "due to",
+          "current costs"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 57.47,
+        "end": 61.36,
+        "en": "This is not the first time a clone has been made of a star police dog.",
+        "cn": "这并非首次对明星警犬进行克隆。",
+        "signals": [
+          "not the first time"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 62.06,
+        "end": 67.07,
+        "en": "In South Korea, six clones began working with the police in 2008.",
+        "cn": "在韩国，早在2008年就有六只克隆犬开始协助警方工作。",
+        "signals": []
+      }
+    ],
+    "questions": [
+      {
+        "number": 5,
+        "question": "What do the researchers' tests show about the cloned dog?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It has helped solve several murder cases."
+          },
+          {
+            "label": "B",
+            "text": "It has become a star police dog in Beijing."
+          },
+          {
+            "label": "C",
+            "text": "It has surpassed its mother in performance."
+          },
+          {
+            "label": "D",
+            "text": "It has done better than naturally born dogs."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 4,
+        "explanation": "原文明确指出，这只克隆犬在多项测试中的表现已经优于传统繁育的犬只（performed better than traditionally bred dogs on several tests），直接对应 D 项“表现优于自然出生的犬只”。A 项把母犬破案的功绩张冠李戴给了克隆犬；B 项仅说它在北京实验室出生，尚未成为明星警犬；C 项偷换概念，原文只说它与母犬基因几乎一致，并未说表现超过母犬。",
+        "paraphrase_note": "performed better than traditionally bred dogs ↔ done better than naturally born dogs"
+      },
+      {
+        "number": 6,
+        "question": "What is the scientists' purpose in cloning police dogs?",
+        "options": [
+          {
+            "label": "A",
+            "text": "To speed up investigation into criminal cases."
+          },
+          {
+            "label": "B",
+            "text": "To test the feasibility of cloning technology."
+          },
+          {
+            "label": "C",
+            "text": "To cut down training expenses."
+          },
+          {
+            "label": "D",
+            "text": "To reduce their training time."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 6,
+        "explanation": "新闻中明确说明科学家的最终目标（ultimate goal）是克隆有天赋的警犬，让它们只需几个月而非几年就能训练完成，前一句也强调“大幅缩短警犬训练时间（huge reduction in the training time）”，与 D 项完全一致。C 项将缩减“时间”偷换为缩减“费用”，A、B 项均非科学家目的。",
+        "paraphrase_note": "trained in months instead of years / reduction in the training time ↔ reduce their training time"
+      },
+      {
+        "number": 7,
+        "question": "Why does the news report say the scientists' goal is not yet possible?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Cloning is too complicated a process."
+          },
+          {
+            "label": "B",
+            "text": "The technology is yet to be accepted."
+          },
+          {
+            "label": "C",
+            "text": "Cloning is ethically controversial."
+          },
+          {
+            "label": "D",
+            "text": "The technology is too expensive."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 7,
+        "explanation": "转折词 However 之后紧跟因果表达 due to：这一目标尚无法实现是因为当前技术的成本问题（due to the current costs of the technology），即“技术太昂贵”，对应 D 项。A（流程复杂）、B（尚未被接受）和 C（伦理争议）原文均未提及。",
+        "paraphrase_note": "due to the current costs of the technology ↔ The technology is too expensive"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s1-b1",
+    "exam_id": "cet4-2024-06-s1",
+    "exam_label": "2024年6月 第1套",
+    "section": "B",
+    "section_name": "Section B 长对话",
+    "unit_order": 4,
+    "unit_code": "Conversation 1",
+    "q_range": "Q8–Q11",
+    "audio_url": "./audio/cet4/cet4-2024-06-s1-b1.mp3",
+    "duration_sec": 169.8,
+    "duration_hint": "02:50",
+    "title": "Discussing The Three-Body Problem Book and Series",
+    "topic": "《三体》原著与剧集",
+    "segments": [
+      {
+        "speaker": "Woman",
+        "start": 2.73,
+        "end": 9.04,
+        "en": "Tom, did you see the article online about the new TV series based on the book The Three-Body Problem?",
+        "cn": "汤姆，你在网上看到那篇关于根据《三体》一书改编的新电视剧的文章了吗？",
+        "signals": [
+          "based on"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 9.89,
+        "end": 16.48,
+        "en": "A colleague mentioned the book, but I've been so busy writing my thesis that I haven't been able to read for pleasure in months.",
+        "cn": "有位同事提过这本书，但我一直忙着写论文，已经好几个月没空看闲书了。",
+        "signals": [
+          "colleague",
+          "but"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 17.01,
+        "end": 21.09,
+        "en": "Well, sounds like if you're going to read anything for fun, this is the book.",
+        "cn": "嗯，听起来如果你打算找本书消遣阅读，这本再合适不过了。",
+        "signals": [
+          "Well"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 21.54,
+        "end": 24.0,
+        "en": "It's written by a Chinese science fiction writer.",
+        "cn": "它是一位中国科幻作家写的。",
+        "signals": []
+      },
+      {
+        "speaker": "Woman",
+        "start": 24.38,
+        "end": 31.58,
+        "en": "I can't remember his name, but he's written three books in all, and The Three-Body Problem is the first in the series.",
+        "cn": "我记不清他的名字了，但他一共写了三部曲，《三体》是这个系列的第一部。",
+        "signals": [
+          "remember his name",
+          "but"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 32.39,
+        "end": 40.7,
+        "en": "I don't want to say too much and spoil it for you, but it's definitely got some amazing technological and sociological concepts in it.",
+        "cn": "我不想说得太多给你剧透，但书里绝对包含了一些令人惊叹的科技和社会学构想。",
+        "signals": [
+          "but",
+          "definitely"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 41.85,
+        "end": 51.44,
+        "en": "It does sound like it would suit my taste, but if they are making a TV series based on it now, I don't know if I should read the book or watch the show first.",
+        "cn": "听起来确实很合我的胃口，不过既然现在正根据它拍电视剧，我不知道该先看书还是先看剧。",
+        "signals": [
+          "but"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 52.02,
+        "end": 62.4,
+        "en": "I think it's better to read the book first. It's rare for the show or movie to be better than the book, and then you just end up ruining the book for yourself if the show isn't very good.",
+        "cn": "我觉得先看原著更好。剧集或电影很少能拍得比原著更精彩，而且如果剧拍得不好，反而会毁掉你读原著的兴致。",
+        "signals": [
+          "rare",
+          "end up"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 63.32,
+        "end": 64.97,
+        "en": "When is the show supposed to start?",
+        "cn": "这部剧预计什么时候开播？",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 65.49,
+        "end": 73.01,
+        "en": "I'm a bit overwhelmed with the amount of data I still need to collect to finish my thesis, but I still need to relax sometimes.",
+        "cn": "为了完成论文，我还有大量数据要收集，搞得有点焦头烂额，不过我有时也确实需要放松一下。",
+        "signals": [
+          "overwhelmed",
+          "collect",
+          "but"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 73.42,
+        "end": 80.31,
+        "en": "I can't remember exactly. It's pretty soon, and it's going to be quite long. There are 24 episodes.",
+        "cn": "具体时间我记不太清了。很快就会播，而且篇幅不短，一共有24集。",
+        "signals": [
+          "pretty soon"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 81.02,
+        "end": 86.62,
+        "en": "Well, maybe you could download an electronic copy of the book and try to read it before the show starts.",
+        "cn": "嗯，也许你可以下载一本电子书，趁开播前尽量读完它。",
+        "signals": [
+          "maybe",
+          "electronic copy",
+          "before"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 87.23,
+        "end": 93.24,
+        "en": "That's a good idea, and then maybe we can watch the series together. Thanks for the tip, Alice.",
+        "cn": "这个主意不错，然后也许我们可以一起追剧。谢谢你的建议，爱丽丝。",
+        "signals": [
+          "good idea",
+          "and then"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 93.54,
+        "end": 94.26,
+        "en": "No problem.",
+        "cn": "不客气。",
+        "signals": []
+      }
+    ],
+    "questions": [
+      {
+        "number": 8,
+        "question": "How did the man get to know about the book The Three-Body Problem?",
+        "options": [
+          {
+            "label": "A",
+            "text": "He read it somewhere online."
+          },
+          {
+            "label": "B",
+            "text": "He heard about it from a coworker."
+          },
+          {
+            "label": "C",
+            "text": "He read an article reviewing it."
+          },
+          {
+            "label": "D",
+            "text": "He watched a TV series based on it."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 1,
+        "explanation": "男士一开口就明确说明“是一位同事提过这本书（A colleague mentioned the book）”，其中 colleague 与 B 项中的 coworker 构成标准同义替换。A、C 项混淆了女士开场提到的网上文章，D 项剧集尚未开播。",
+        "paraphrase_note": "A colleague mentioned the book ↔ heard about it from a coworker"
+      },
+      {
+        "number": 9,
+        "question": "What does the woman say she can't remember about the book's author?",
+        "options": [
+          {
+            "label": "A",
+            "text": "His publications."
+          },
+          {
+            "label": "B",
+            "text": "His first book."
+          },
+          {
+            "label": "C",
+            "text": "His address."
+          },
+          {
+            "label": "D",
+            "text": "His name."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 4,
+        "explanation": "女士介绍作者时原话表示“我记不清他的名字了（I can't remember his name）”，视听高度一致，直接选 D。A（著作数量她清楚记得是三本）、B（第一部是《三体》她也清楚）均与原文不符，C（地址）未提及。",
+        "paraphrase_note": "I can't remember his name ↔ His name"
+      },
+      {
+        "number": 10,
+        "question": "What does the man have to do to finish his thesis?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Collect a lot more data."
+          },
+          {
+            "label": "B",
+            "text": "Relax a bit less often."
+          },
+          {
+            "label": "C",
+            "text": "Clarify many new concepts."
+          },
+          {
+            "label": "D",
+            "text": "Read more reference books."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 9,
+        "explanation": "男士提到自己为了完成论文还有大量数据需要收集，令人应接不暇（overwhelmed with the amount of data I still need to collect to finish my thesis），直接对应 A 项。B 项曲解了他想适当放松的意思，C 项挪用了女士提到的 concepts，D 项未提及。",
+        "paraphrase_note": "the amount of data I still need to collect to finish my thesis ↔ Collect a lot more data"
+      },
+      {
+        "number": 11,
+        "question": "What will the man most probably do first after the conversation?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Find out the show's most interesting episodes."
+          },
+          {
+            "label": "B",
+            "text": "Watch the series together with the woman."
+          },
+          {
+            "label": "C",
+            "text": "Get an e-Copy of the book to read."
+          },
+          {
+            "label": "D",
+            "text": "Check to see when the show starts."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 11,
+        "explanation": "女士建议他先下载一本电子版原著并在开播前读完（download an electronic copy of the book and try to read it before the show starts），男士赞同说“好主意，然后再一起看剧（and then maybe we can watch the series together）”。注意题干问的是 first（最先做什么），因此是先买/下载电子书来读，选 C 而非 B。A、D 项均未提及。",
+        "paraphrase_note": "download an electronic copy of the book and try to read it ↔ Get an e-Copy of the book to read"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s1-b2",
+    "exam_id": "cet4-2024-06-s1",
+    "exam_label": "2024年6月 第1套",
+    "section": "B",
+    "section_name": "Section B 长对话",
+    "unit_order": 5,
+    "unit_code": "Conversation 2",
+    "q_range": "Q12–Q15",
+    "audio_url": "./audio/cet4/cet4-2024-06-s1-b2.mp3",
+    "duration_sec": 163.7,
+    "duration_hint": "02:44",
+    "title": "Vendor Application Inquiry for Vegetarian Food Festival",
+    "topic": "素食节摊位申请咨询",
+    "segments": [
+      {
+        "speaker": "Woman",
+        "start": 2.64,
+        "end": 11.48,
+        "en": "Hello, good afternoon. I have an inquiry to make. It's about the vegetarian food festival you are holding on the 19th of August at the Newcastle City Hall.",
+        "cn": "你好，下午好。我想咨询一件事，是关于你们8月19日在纽卡斯尔市政厅举办的素食美食节的。",
+        "signals": [
+          "inquiry",
+          "vegetarian food festival"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 12.09,
+        "end": 15.28,
+        "en": "Yes, of course. My name's Philip. How can I help you?",
+        "cn": "好的，当然可以。我叫菲利普，请问有什么可以帮您？",
+        "signals": []
+      },
+      {
+        "speaker": "Woman",
+        "start": 15.93,
+        "end": 24.25,
+        "en": "It says on your website that you are still looking for vendors, and I grow organic vegetables on my farm, as well as doing my own home baking.",
+        "cn": "你们网站上写着还在招募摊主，我自己在农场种植有机蔬菜，平时也做家庭烘焙。",
+        "signals": [
+          "still looking for",
+          "vendors",
+          "as well as"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 25.17,
+        "end": 30.28,
+        "en": "Would I be able to sell both the vegetables and items baked from them at the festival?",
+        "cn": "请问我能在美食节上同时售卖这些蔬菜以及用它们制作的烘焙食品吗？",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 31.2,
+        "end": 34.02,
+        "en": "That's exactly the type of thing we are looking for.",
+        "cn": "这正是我们想要招募的类型。",
+        "signals": [
+          "exactly"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 34.69,
+        "end": 36.65,
+        "en": "We are getting close to the deadline, however.",
+        "cn": "不过，我们现在已经临近报名截止日期了。",
+        "signals": [
+          "deadline",
+          "however"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 37.37,
+        "end": 44.41,
+        "en": "Do you prefer to fill out an application on the web or to print it out and fill it in by hand and then post it back to us?",
+        "cn": "您是更倾向于在网站上填写申请表，还是打印出来手填后再邮寄给我们呢？",
+        "signals": [
+          "prefer",
+          "application"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 45.14,
+        "end": 57.56,
+        "en": "Remember that you will have to have all your certificates to hand when you are filling out the forms, as the standards are high and they will be carefully checked before anyone will be able to sell their produce at the event.",
+        "cn": "请记住，填表时务必把所有资质证书都准备在手边，因为我们的标准很高，任何人在活动现场售卖农产品前，相关证件都会经过严格核查。",
+        "signals": [
+          "Remember",
+          "certificates",
+          "carefully checked"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 58.32,
+        "end": 64.97,
+        "en": "I should be fine with doing it on your website, and I already have all my certificates as we run a small farm shop too.",
+        "cn": "我在你们网站上直接填报应该没问题，而且因为我们还经营着一家小型农场商店，所以所有证书都已经齐全了。",
+        "signals": [
+          "already"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 65.56,
+        "end": 67.45,
+        "en": "But can you give me your details anyway?",
+        "cn": "不过您还是能把邮寄联系信息告诉我一下吗？",
+        "signals": [
+          "But",
+          "anyway"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 67.97,
+        "end": 78.39,
+        "en": "Sure. Please address it to the Organic Organization, Vendor Applications, 112 Queens Road, Newcastle, Northumbria.",
+        "cn": "没问题。收件地址请写：诺森布里亚郡纽卡斯尔皇后路112号，有机组织摊位申请部。",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 79.09,
+        "end": 82.63,
+        "en": "The postcode is NU29 3LJ.",
+        "cn": "邮政编码是 NU29 3LJ。",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 83.17,
+        "end": 87.7,
+        "en": "Remember that the closing date is next Tuesday, the 28th of June.",
+        "cn": "请务必记住，申请截止日期是下周二，也就是6月28日。",
+        "signals": [
+          "Remember",
+          "closing date"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 88.39,
+        "end": 92.23,
+        "en": "That's absolutely wonderful. Thank you so much for your help. Goodbye.",
+        "cn": "那真是太好了。非常感谢您的帮助，再见。",
+        "signals": []
+      }
+    ],
+    "questions": [
+      {
+        "number": 12,
+        "question": "Why does the woman call the man?",
+        "options": [
+          {
+            "label": "A",
+            "text": "To check the prices of his farm produce."
+          },
+          {
+            "label": "B",
+            "text": "To ask the way to the Newcastle City Hall."
+          },
+          {
+            "label": "C",
+            "text": "To inquire about the vegetarian food festival."
+          },
+          {
+            "label": "D",
+            "text": "To seek the man's help with her work on the farm."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 0,
+        "explanation": "女士开场就直奔主题：“我想咨询一下关于你们8月19日在纽卡斯尔市政厅举办的素食美食节（have an inquiry to make... about the vegetarian food festival）”，直接对应 C 项。B 项借用 Newcastle City Hall 设陷，A、D 项把女士自家农场的信息胡乱拼接成来电目的。",
+        "paraphrase_note": "have an inquiry to make ... about the vegetarian food festival ↔ To inquire about the vegetarian food festival"
+      },
+      {
+        "number": 13,
+        "question": "What is the man still looking for?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Bakers."
+          },
+          {
+            "label": "B",
+            "text": "Vendors."
+          },
+          {
+            "label": "C",
+            "text": "Vegetarians."
+          },
+          {
+            "label": "D",
+            "text": "Organisers."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 2,
+        "explanation": "女士引用男士机构官网上的信息说道：“网站上写着你们仍在招募摊主（still looking for vendors）”，男士随后也表示肯定，视听完全一致，选 B。其余三项均是利用 baking、vegetarian、organization 等词制造的干扰。",
+        "paraphrase_note": "still looking for vendors ↔ Vendors"
+      },
+      {
+        "number": 14,
+        "question": "What does the man say they are getting close to?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The issuing of certificates to vendors."
+          },
+          {
+            "label": "B",
+            "text": "The completion of the baking task."
+          },
+          {
+            "label": "C",
+            "text": "The festival they are organising."
+          },
+          {
+            "label": "D",
+            "text": "The deadline for application."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 5,
+        "explanation": "男士在转折词 however 所在的句子中明确提醒：“不过，我们快到截止日期了（We are getting close to the deadline, however）”，紧接着询问在线还是纸质填写申请表，可见指的是申请截止日期，对应 D 项。A、B、C 项均偏离 deadline 这一核心词。",
+        "paraphrase_note": "getting close to the deadline ... fill out an application ↔ The deadline for application"
+      },
+      {
+        "number": 15,
+        "question": "What does the man finally ask the woman to remember?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The closing date of submission."
+          },
+          {
+            "label": "B",
+            "text": "The website of his company."
+          },
+          {
+            "label": "C",
+            "text": "The details of the ceremony."
+          },
+          {
+            "label": "D",
+            "text": "The organiser's address."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 12,
+        "explanation": "对话临近结束时，男士最后一次用 Remember 提醒女士：“记住截止日期是下周二6月28日（Remember that the closing date is next Tuesday, the 28th of June）”，与 A 项“提交的截止日期”完全契合。D 项是男士刚报过的邮寄地址，并非最后提醒记住的内容；B、C 项未作为最后提醒出现。",
+        "paraphrase_note": "Remember that the closing date is next Tuesday ↔ The closing date of submission"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s1-c1",
+    "exam_id": "cet4-2024-06-s1",
+    "exam_label": "2024年6月 第1套",
+    "section": "C",
+    "section_name": "Section C 听力短文",
+    "unit_order": 6,
+    "unit_code": "Passage 1",
+    "q_range": "Q16–Q18",
+    "audio_url": "./audio/cet4/cet4-2024-06-s1-c1.mp3",
+    "duration_sec": 149.9,
+    "duration_hint": "02:30",
+    "title": "Wild Camping Boom and Rules in the UK",
+    "topic": "英国野外露营与规范",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "start": 2.46,
+        "end": 7.34,
+        "en": "Supporters call it wild camping. Opponents call it illegal camping.",
+        "cn": "支持者称其为野外露营，反对者则称之为非法露营。",
+        "signals": [
+          "Supporters",
+          "Opponents"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 8.01,
+        "end": 18.89,
+        "en": "What both sides accept is that there has been a boom in the past few months, with increasing numbers of visitors pitching their tents on any bit of land they fancy in the UK.",
+        "cn": "但双方都承认，过去几个月里野外露营出现了井喷式增长，越来越多游客在英国任何自己看中的空地上搭起帐篷。",
+        "signals": [
+          "both sides",
+          "boom"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 19.48,
+        "end": 29.94,
+        "en": "In part, this reflects the fact that official campsites have been wholly or partially closed, or are overflowing, in a summer when fewer people are going abroad.",
+        "cn": "在某种程度上，这反映出在出国旅游人数减少的这个夏天，官方露营地要么全部或部分关闭，要么早已人满为患。",
+        "signals": [
+          "In part",
+          "official campsites",
+          "overflowing"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 31.22,
+        "end": 36.94,
+        "en": "It is also cheap at a time when many are worried about what the economic future holds.",
+        "cn": "在许多人对经济前景感到担忧之际，这种方式也十分省钱。",
+        "signals": [
+          "also"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 37.87,
+        "end": 44.67,
+        "en": "But it may also be an expression of a desire for going outdoors, a response to the months of lockdown.",
+        "cn": "但它也可能表达了人们对走出户外的渴望，是对长达数月封控生活的一种回应。",
+        "signals": [
+          "But",
+          "also"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 46.01,
+        "end": 49.75,
+        "en": "Most of the coverage of the boom in wild camping has been negative.",
+        "cn": "关于这股野外露营热潮的大多数媒体报道都是负面的。",
+        "signals": [
+          "negative"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 50.47,
+        "end": 61.99,
+        "en": "Camping in public parks has now been banned for August and the early part of September because campers dump litter, human waste, and even their tents on the grassland.",
+        "cn": "由于露营者在草地上随意丢弃垃圾、排泄物甚至废弃帐篷，公共公园现已禁止在8月和9月初露营。",
+        "signals": [
+          "banned",
+          "because",
+          "dump litter"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 62.95,
+        "end": 69.26,
+        "en": "Similar action has been taken even in Scotland, where camping is usually permitted on most of its open land.",
+        "cn": "甚至连通常允许在大部分开放土地上露营的苏格兰，如今也采取了类似举措。",
+        "signals": [
+          "Similar action",
+          "even"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 70.35,
+        "end": 72.28,
+        "en": "Clearly, there have to be rules.",
+        "cn": "显然，必须要有相应的规矩。",
+        "signals": [
+          "Clearly"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 72.97,
+        "end": 83.41,
+        "en": "It would make sense that wild campers need to ask for permission to camp from landowners, especially outside Scotland, where the law is far more restrictive.",
+        "cn": "野外露营者理应先征得土地所有者的许可再露营，尤其是在苏格兰以外法律限制严格得多的地区。",
+        "signals": [
+          "make sense",
+          "especially"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 84.15,
+        "end": 89.14,
+        "en": "It would be common sense for people to use small tents and leave no trace of their visit.",
+        "cn": "使用小型帐篷并在离开时不留下任何痕迹，本就是理所应当的常识。",
+        "signals": [
+          "common sense",
+          "leave no trace"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 89.97,
+        "end": 96.51,
+        "en": "They have been attracted by a patch of land that is close to wilderness, and it is their responsibility to keep it that way.",
+        "cn": "既然他们是被一片贴近原野风貌的土地吸引而来，就有责任让它保持原样。",
+        "signals": [
+          "responsibility"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 16,
+        "question": "Why has wild camping become popular in the UK?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Most scenic sites have been closed."
+          },
+          {
+            "label": "B",
+            "text": "Access to official campsites is limited."
+          },
+          {
+            "label": "C",
+            "text": "Health experts advise going outdoors."
+          },
+          {
+            "label": "D",
+            "text": "People have more time during the summer."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 2,
+        "explanation": "短文解释野外露营兴起的第一个原因时明确指出：官方露营地已全部或部分关闭，或者爆满（official campsites have been wholly or partially closed, or are overflowing），即“使用官方露营地的渠道受限”，对应 B 项。A 项将 official campsites 偷换为 scenic sites；C 项无中生有（文中未提健康专家）；D 项偷换了“更少人出国”的语境。",
+        "paraphrase_note": "official campsites have been wholly or partially closed, or are overflowing ↔ Access to official campsites is limited"
+      },
+      {
+        "number": 17,
+        "question": "Why is camping banned for part of the summer in public parks?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It is strongly opposed by nearby residents."
+          },
+          {
+            "label": "B",
+            "text": "It leads to much waste of public money."
+          },
+          {
+            "label": "C",
+            "text": "It has caused environmental concerns."
+          },
+          {
+            "label": "D",
+            "text": "It has created conflicts among campers."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 6,
+        "explanation": "原文用因果词 because 明确交代禁令原因：露营者在草地上丢弃垃圾、排泄物甚至帐篷（dump litter, human waste, and even their tents on the grassland），概括起来就是引发了环境问题，对应 C 项。B 项借用 waste 一词诱导误选“浪费公款”，A、D 项原文均未提及。",
+        "paraphrase_note": "dump litter, human waste, and even their tents on the grassland ↔ caused environmental concerns"
+      },
+      {
+        "number": 18,
+        "question": "What does the speaker suggest campers do?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Look for open land in Scotland."
+          },
+          {
+            "label": "B",
+            "text": "Leave no trace of their camping."
+          },
+          {
+            "label": "C",
+            "text": "Avoid getting close to wilderness."
+          },
+          {
+            "label": "D",
+            "text": "Ask for permission from authorities."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 10,
+        "explanation": "说话者在提出规范建议时明确提到，人们应当使用小帐篷并且“不留下任何造访痕迹（leave no trace of their visit）”，直接对应 B 项。D 项是经典陷阱——原文说的是向土地所有者（landowners）而非官方机构（authorities）请求许可；A、C 项均与文意不符。",
+        "paraphrase_note": "leave no trace of their visit ↔ Leave no trace of their camping"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s1-c2",
+    "exam_id": "cet4-2024-06-s1",
+    "exam_label": "2024年6月 第1套",
+    "section": "C",
+    "section_name": "Section C 听力短文",
+    "unit_order": 7,
+    "unit_code": "Passage 2",
+    "q_range": "Q19–Q21",
+    "audio_url": "./audio/cet4/cet4-2024-06-s1-c2.mp3",
+    "duration_sec": 160.8,
+    "duration_hint": "02:41",
+    "title": "The Pink Dolphins of the Amazon River",
+    "topic": "亚马逊河粉红海豚",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "start": 2.14,
+        "end": 14.89,
+        "en": "Imagine boating down the Amazon River, minding your own business, calmly keeping an eye out for alarmingly large snakes, and a curious pink dolphin appears to swim alongside.",
+        "cn": "想象一下，你正乘船顺着亚马逊河而下，悠然自得地做着自己的事，镇定地留意着体形惊人的巨蛇，这时一只充满好奇心的粉红海豚突然游到船边与你并肩同行。",
+        "signals": [
+          "Imagine"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 16.01,
+        "end": 21.53,
+        "en": "While this may seem like a mythical creature, pink dolphins do exist in the Amazon region.",
+        "cn": "虽然这听起来像神话传说中的生物，但粉红海豚确实存在于亚马逊地区。",
+        "signals": [
+          "While",
+          "do exist"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 22.78,
+        "end": 25.88,
+        "en": "The Amazon River Dolphin is a giant among its species.",
+        "cn": "亚马逊河豚堪称其物种中的庞然大物。",
+        "signals": []
+      },
+      {
+        "speaker": "Narrator",
+        "start": 26.52,
+        "end": 31.93,
+        "en": "It can measure up to two meters long and weigh around 204 kilograms.",
+        "cn": "它的体长可达两米，体重约204公斤。",
+        "signals": [
+          "up to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 33.18,
+        "end": 37.29,
+        "en": "Size isn't the only thing that sets the Amazon River Dolphin apart.",
+        "cn": "体形并非让亚马逊河豚与众不同的唯一特点。",
+        "signals": [
+          "only thing"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 38.36,
+        "end": 47.42,
+        "en": "Thriving in South American rivers and temporary lakes caused by seasonal flooding, this freshwater dolphin is sometimes shockingly pink.",
+        "cn": "这种栖息在南美河流及季节性洪水形成的临时湖泊中的淡水海豚，有时会呈现出令人惊艳的粉红色。",
+        "signals": [
+          "shockingly pink"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 48.48,
+        "end": 55.96,
+        "en": "Although born gray, males of the species are easily identified as they enter adulthood by a decisive pink shade.",
+        "cn": "尽管出生时呈灰色，但雄性海豚进入成年期后，凭借鲜明的粉红色泽很容易被辨认出来。",
+        "signals": [
+          "Although",
+          "easily identified"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 56.8,
+        "end": 66.25,
+        "en": "Their unusual coloring is believed to be the result of scar tissue from dolphin fights, whether play fighting or a serious bid for a mate.",
+        "cn": "人们认为它们独特的体色源于海豚打斗留下的疤痕组织，无论是嬉戏打闹还是为争夺配偶而展开的激烈搏斗。",
+        "signals": [
+          "result of",
+          "scar tissue"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 67.36,
+        "end": 73.77,
+        "en": "The deeper the pink, the more attractive the males are believed to be, and the older the male, the more pink he will have.",
+        "cn": "人们认为粉色越深，雄性海豚就越具吸引力；而且雄性年纪越大，身上的粉色就会越多。",
+        "signals": [
+          "more attractive"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 74.8,
+        "end": 80.55,
+        "en": "There's also a theory that this color helps the dolphins more readily blend in with their surroundings.",
+        "cn": "还有一种理论认为，这种颜色有助于海豚更容易融入周围环境。",
+        "signals": [
+          "also",
+          "blend in"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 81.4,
+        "end": 90.97,
+        "en": "During heavy rains, rivers along the Amazon rainforest turn a pink shade, and with their pink coloring, male dolphins are harder to detect.",
+        "cn": "在大雨期间，亚马逊雨林沿岸的河水会泛出粉色，凭借粉红体色，雄性海豚就更不容易被察觉。",
+        "signals": [
+          "During",
+          "harder to detect"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 92.03,
+        "end": 103.98,
+        "en": "The Amazon Wetland system, fed by the Amazon River, is a crucial place for pink dolphins to breed, and since 2018 has been granted internationally protected status.",
+        "cn": "由亚马逊河补给水源的亚马逊湿地系统是粉红海豚繁衍的重要场所，自2018年起已被授予国际保护地位。",
+        "signals": [
+          "crucial",
+          "internationally protected"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 19,
+        "question": "What does the passage say about pink dolphins?",
+        "options": [
+          {
+            "label": "A",
+            "text": "They outcompete mythical creatures."
+          },
+          {
+            "label": "B",
+            "text": "They usually mind their own business."
+          },
+          {
+            "label": "C",
+            "text": "They truly exist in the Amazon region."
+          },
+          {
+            "label": "D",
+            "text": "They resemble alarmingly large snakes."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 1,
+        "explanation": "短文第二句用让步转折 While 引出核心事实：“尽管听起来像神话生物，但粉红海豚确实存在于亚马逊地区（pink dolphins do exist in the Amazon region）”，其中强调助动词 do 对应 C 项中的 truly。A、B、D 项都是把第一句中 mythical creature、minding your own business（划船的人）和 alarmingly large snakes 胡乱拼凑而成的干扰项。",
+        "paraphrase_note": "pink dolphins do exist in the Amazon region ↔ They truly exist in the Amazon region"
+      },
+      {
+        "number": 20,
+        "question": "What is the unusual coloring of pink dolphins believed to originate in?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Scar tissue from dolphins' fighting."
+          },
+          {
+            "label": "B",
+            "text": "Skin infection from water pollution."
+          },
+          {
+            "label": "C",
+            "text": "Unhealed wounds from snake bites."
+          },
+          {
+            "label": "D",
+            "text": "Swimming along in seasonal floods."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 7,
+        "explanation": "原文明确指出，它们不寻常的体色被认为是海豚打斗留下的疤痕组织造成的（believed to be the result of scar tissue from dolphin fights），与 A 项几乎原词复现。B（水污染皮肤感染）、C（蛇咬伤）和 D（季节性洪水游动）均非体色成因。",
+        "paraphrase_note": "the result of scar tissue from dolphin fights ↔ Scar tissue from dolphins' fighting"
+      },
+      {
+        "number": 21,
+        "question": "What has become of the Amazon Wetland system since 2018?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It has been shrinking at an astonishing pace."
+          },
+          {
+            "label": "B",
+            "text": "It has been placed under international protection."
+          },
+          {
+            "label": "C",
+            "text": "It has been appealing to both freshwater and sea dolphins."
+          },
+          {
+            "label": "D",
+            "text": "It has been abandoned as a battleground for male dolphins."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 11,
+        "explanation": "短文结尾明确交代，亚马逊湿地系统自2018年起被授予了国际保护地位（since 2018 has been granted internationally protected status），精准对应 B 项“被纳入国际保护”。A（急剧萎缩）、C（吸引海豚和淡水豚）和 D（被废弃）均与原文无关或相悖。",
+        "paraphrase_note": "has been granted internationally protected status ↔ has been placed under international protection"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s1-c3",
+    "exam_id": "cet4-2024-06-s1",
+    "exam_label": "2024年6月 第1套",
+    "section": "C",
+    "section_name": "Section C 听力短文",
+    "unit_order": 8,
+    "unit_code": "Passage 3",
+    "q_range": "Q22–Q25",
+    "audio_url": "./audio/cet4/cet4-2024-06-s1-c3.mp3",
+    "duration_sec": 199.7,
+    "duration_hint": "03:20",
+    "title": "Young Adults' Financial Independence and Parental Support",
+    "topic": "青年经济独立与资助",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "start": 2.04,
+        "end": 17.13,
+        "en": "In a new Merrill Lynch Age Wave survey, a full 70% of the early adults said they've received financial support from their parents in the past year, and 58% said they couldn't afford their current lifestyles without it.",
+        "cn": "在美林证券与 Age Wave 联合开展的一项新调查中，整整70%的初入社会的年轻人表示过去一年里接受过父母的经济资助，还有58%的人表示如果没有这份资助就无法维持目前的生活方式。",
+        "signals": [
+          "financial support",
+          "without it"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 18.56,
+        "end": 27.32,
+        "en": "The most common types of financial support include cell phone plans, food, school costs, and car expenses.",
+        "cn": "最常见的经济资助形式包括手机话费套餐、食品开支、学业费用和养车支出。",
+        "signals": [
+          "most common",
+          "include"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 28.29,
+        "end": 35.69,
+        "en": "Parental financial support of early adults, said Ken Dychtwald, CEO of Age Wave, is the new normal.",
+        "cn": "Age Wave 首席执行官肯·迪赫特瓦尔德表示，父母在经济上资助初入社会的年轻人已成为新常态。",
+        "signals": [
+          "new normal"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 36.63,
+        "end": 49.25,
+        "en": "But 64% of the young adults surveyed said parents' financial support to children aged 25 to 34 is a bad thing because it makes those kids dependent.",
+        "cn": "但64%的受访年轻人认为，父母向25至34岁的子女提供经济支持并非好事，因为这会让孩子产生依赖性。",
+        "signals": [
+          "But",
+          "because",
+          "dependent"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 49.9,
+        "end": 56.63,
+        "en": "By contrast, only 29% thought supporting men and women aged 18 to 24 is bad.",
+        "cn": "相比之下，只有29%的人认为资助18至24岁的年轻人不好。",
+        "signals": [
+          "By contrast",
+          "only"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 57.38,
+        "end": 63.09,
+        "en": "The remaining 71% thought that assistance helps the adult children get ahead.",
+        "cn": "其余71%的人认为，这种资助有助于成年子女在人生道路上取得进展。",
+        "signals": [
+          "get ahead"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 64.62,
+        "end": 73.67,
+        "en": "Dychtwald believes the young women and men surveyed were saying that by 25, young adults ought to be financially independent.",
+        "cn": "迪赫特瓦尔德认为，受访青年男女实际想表达的是，年轻人到了25岁就应当实现经济独立。",
+        "signals": [
+          "ought to",
+          "financially independent"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 74.19,
+        "end": 79.34,
+        "en": "In fact, the respondents said financial independence defines adulthood.",
+        "cn": "事实上，受访者表示，经济独立正是成年的标志。",
+        "signals": [
+          "In fact",
+          "defines adulthood"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 80.39,
+        "end": 87.71,
+        "en": "Financial independence is something they were struggling with and challenged by, and it scared them a bit, Dychtwald said.",
+        "cn": "迪赫特瓦尔德说，经济独立正是他们正在苦苦挣扎并倍感挑战的事情，这甚至让他们有些畏惧。",
+        "signals": [
+          "struggling with"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 88.68,
+        "end": 96.65,
+        "en": "One big reason they're struggling is attributed to college loans, of which the average amounts to $37,000.",
+        "cn": "他们举步维艰的一个重要原因在于助学贷款，其平均金额高达3.7万美元。",
+        "signals": [
+          "One big reason",
+          "attributed to",
+          "college loans"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 97.74,
+        "end": 104.62,
+        "en": "Many of the parents have taken on college loans for the kids too, sometimes at the expense of their own finances.",
+        "cn": "许多父母也为孩子背上了助学贷款，有时甚至是以牺牲自己的财务状况为代价。",
+        "signals": [
+          "at the expense of"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 105.35,
+        "end": 111.95,
+        "en": "In the survey, 60% of early adults define financial success as being debt-free.",
+        "cn": "在调查中，60%的初入社会青年将财务成功定义为无债一身轻。",
+        "signals": [
+          "debt-free"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 112.73,
+        "end": 117.74,
+        "en": "Whether that's likely or even possible anytime soon is anyone's guess.",
+        "cn": "至于这在短期内是否有望或有可能实现，那就谁也说不准了。",
+        "signals": [
+          "Whether"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 22,
+        "question": "What do we learn from a new survey by Merrill Lynch Age Wave?",
+        "options": [
+          {
+            "label": "A",
+            "text": "About 58% of young adults call parental support the new normal."
+          },
+          {
+            "label": "B",
+            "text": "Most adult children enjoy increasing sources of financial support."
+          },
+          {
+            "label": "C",
+            "text": "A full 70% of the young adults cannot afford to buy a car by themselves."
+          },
+          {
+            "label": "D",
+            "text": "Most early adults cannot sustain their lifestyles without parental support."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 0,
+        "explanation": "短文开篇公布调查数据：58%（即大多数）的初入社会青年表示没有父母资助就无法负担当前的生活方式（58% said they couldn't afford their current lifestyles without it），与 D 项高度契合。A 项把 CEO 说的 the new normal 张冠李戴给了58%的年轻人；C 项将70%接受资助曲解为70%买不起车；B 项原文未提。",
+        "paraphrase_note": "58% said they couldn't afford their current lifestyles without it ↔ Most early adults cannot sustain their lifestyles without parental support"
+      },
+      {
+        "number": 23,
+        "question": "Why did most young adults in the survey say financial support to children aged 25 to 34 is a bad thing?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It renders them dependent."
+          },
+          {
+            "label": "B",
+            "text": "It causes them to lose dignity."
+          },
+          {
+            "label": "C",
+            "text": "It makes them mentally immature."
+          },
+          {
+            "label": "D",
+            "text": "It hinders them from getting ahead."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 3,
+        "explanation": "转折词 But 之后明确用 because 给出原因：64%的受访年轻人认为资助25至34岁的子女是坏事，因为“这会让孩子变得依赖（because it makes those kids dependent）”，精准同义替换为 A 项 renders them dependent。D 项把对18至24岁子女资助的正面作用 get ahead 反说成负面影响，B、C 项未提及。",
+        "paraphrase_note": "makes those kids dependent ↔ renders them dependent"
+      },
+      {
+        "number": 24,
+        "question": "What did the respondents in the survey say regarding financial independence?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It challenges one's willpower."
+          },
+          {
+            "label": "B",
+            "text": "It results from education."
+          },
+          {
+            "label": "C",
+            "text": "It calls for due assistance."
+          },
+          {
+            "label": "D",
+            "text": "It defines adulthood."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 7,
+        "explanation": "原文用强调信号词 In fact 明确指出，受访者表示“经济独立定义了成年（financial independence defines adulthood）”，与 D 项完全一致。A 项把 challenged by 偷换为挑战意志力，B、C 项均属无中生有。",
+        "paraphrase_note": "financial independence defines adulthood ↔ It defines adulthood"
+      },
+      {
+        "number": 25,
+        "question": "What is one big reason young adults are struggling?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Current lifestyles."
+          },
+          {
+            "label": "B",
+            "text": "Poor budgeting."
+          },
+          {
+            "label": "C",
+            "text": "College loans."
+          },
+          {
+            "label": "D",
+            "text": "Emergency expenses."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 9,
+        "explanation": "原文直接给出原因句：“他们陷入困境的一个主要原因归咎于大学助学贷款（One big reason they're struggling is attributed to college loans）”，平均金额高达37,000美元，视听完全一致，选 C。A 项来自开篇生活方式，B、D 项原文均未提及。",
+        "paraphrase_note": "One big reason they're struggling is attributed to college loans ↔ College loans"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s2-a1",
+    "exam_id": "cet4-2024-06-s2",
+    "exam_label": "2024年6月 第2套",
+    "section": "A",
+    "section_name": "Section A 新闻报道",
+    "unit_order": 1,
+    "unit_code": "News Report 1",
+    "q_range": "Q1–Q2",
+    "audio_url": "./audio/cet4/cet4-2024-06-s2-a1.mp3",
+    "duration_sec": 97.6,
+    "duration_hint": "01:38",
+    "title": "JetBlue Flight Forced to Land After Bird Strike",
+    "topic": "航班撞鸟返航事故",
+    "segments": [
+      {
+        "speaker": "News Anchor",
+        "start": 2.9,
+        "end": 14.5,
+        "en": "A JetBlue Airlines flight from West Palm Beach to New York City was forced to turn around and land Sunday morning after the plane struck a bird.",
+        "cn": "周日上午，捷蓝航空公司一架从西棕榈滩飞往纽约市的航班在撞上一只鸟后被迫掉头降落。",
+        "signals": [
+          "forced to",
+          "after"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 15.0,
+        "end": 24.4,
+        "en": "The flight from Palm Beach International Airport to LaGuardia Airport turned around just minutes after takeoff following the strike.",
+        "cn": "这架从棕榈滩国际机场飞往拉瓜迪亚机场的航班在起飞仅几分钟后，便因撞鸟事故掉头返航。",
+        "signals": [
+          "just minutes after",
+          "following"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 25.1,
+        "end": 33.7,
+        "en": "No injuries were reported on the plane, and the flight took off once again seven and a half hours after the first attempt.",
+        "cn": "机上没有人员伤亡报告，该航班在首次尝试起飞七个半小时后再次起飞。",
+        "signals": [
+          "No injuries",
+          "once again"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 34.6,
+        "end": 43.4,
+        "en": "\"It was like a split second of panic that resulted in this nervous reaction on the plane,\" said passenger Brian Healy.",
+        "cn": "乘客布莱恩·希利说：“那就像一瞬间的恐慌，引发了机上乘客紧张的反应。”",
+        "signals": [
+          "resulted in"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 44.1,
+        "end": 49.6,
+        "en": "\"There was total quiet, and then there was relief when the plane came to a stop.\"",
+        "cn": "“机舱里一片寂静，随后当飞机停稳时，大家都松了一口气。”",
+        "signals": [
+          "and then",
+          "when"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 50.7,
+        "end": 58.0,
+        "en": "An email from JetBlue read, \"Our team is working to accommodate customers on later flights.\"",
+        "cn": "捷蓝航空公司的一封电子邮件写道：“我们的团队正在努力为乘客安排后续航班。”",
+        "signals": []
+      }
+    ],
+    "questions": [
+      {
+        "number": 1,
+        "question": "What do we learn about the JetBlue Airlines flight from the news report?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It hit a bird shortly after takeoff."
+          },
+          {
+            "label": "B",
+            "text": "Its crew members went on strike."
+          },
+          {
+            "label": "C",
+            "text": "It narrowly escaped a plane crash when turning around."
+          },
+          {
+            "label": "D",
+            "text": "Its captain got slightly injured during the forced landing."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 0,
+        "explanation": "新闻首句明确指出，捷蓝航空一架航班在撞上一只鸟后被迫掉头降落（after the plane struck a bird），紧接着补充其在起飞几分钟后便因撞击返航（just minutes after takeoff），与 A 项完全吻合。B 项利用原文 strike（撞击）制造一词多义干扰，歪曲为机组“罢工”；C 项“险些坠机”无中生有；D 项与原文“无人伤亡（No injuries were reported）”直接矛盾。",
+        "paraphrase_note": "struck a bird / just minutes after takeoff ↔ hit a bird shortly after takeoff"
+      },
+      {
+        "number": 2,
+        "question": "How did the passengers feel when the plane came to a stop according to Brian Healy?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Panic."
+          },
+          {
+            "label": "B",
+            "text": "Nervous."
+          },
+          {
+            "label": "C",
+            "text": "Relieved."
+          },
+          {
+            "label": "D",
+            "text": "Contented."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 4,
+        "explanation": "乘客布莱恩·希利先描述了最初一瞬间的恐慌与紧张反应（A、B 项均为事发瞬间的干扰情绪），随后用时间信号词 and then 转折指出，当飞机停稳时大家都松了一口气（there was relief when the plane came to a stop），对应 C 项 Relieved。D 项“满足的”原文未提及。",
+        "paraphrase_note": "there was relief when the plane came to a stop ↔ Relieved"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s2-a2",
+    "exam_id": "cet4-2024-06-s2",
+    "exam_label": "2024年6月 第2套",
+    "section": "A",
+    "section_name": "Section A 新闻报道",
+    "unit_order": 2,
+    "unit_code": "News Report 2",
+    "q_range": "Q3–Q4",
+    "audio_url": "./audio/cet4/cet4-2024-06-s2-a2.mp3",
+    "duration_sec": 103.0,
+    "duration_hint": "01:43",
+    "title": "Deadly Zoo Snake Escapes Enclosure a Second Time",
+    "topic": "动物园毒蛇二度出逃",
+    "segments": [
+      {
+        "speaker": "News Anchor",
+        "start": 2.85,
+        "end": 10.1,
+        "en": "A deadly snake, which had finally been tracked down after escaping a zoo, has slipped away for the second time.",
+        "cn": "一条致命的毒蛇在逃离动物园后好不容易被找到，如今却第二次溜走了。",
+        "signals": [
+          "finally",
+          "for the second time"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 10.8,
+        "end": 18.3,
+        "en": "The poisonous snake forced the closure of the attraction last week when staff noticed the disappearance.",
+        "cn": "上周工作人员发现这条毒蛇失踪后，该景点被迫关闭。",
+        "signals": [
+          "forced"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 18.9,
+        "end": 26.3,
+        "en": "After six days of desperate searching, he was eventually found and placed in a supposedly secure area.",
+        "cn": "经过六天焦急的搜寻，它最终被找到并被安置在一个据称安全的区域。",
+        "signals": [
+          "After",
+          "eventually"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 26.8,
+        "end": 33.9,
+        "en": "But it seems the animal is no fan of the zoo, because yet again he is out on the loose.",
+        "cn": "但这条蛇似乎并不喜欢动物园，因为它再一次出逃在外了。",
+        "signals": [
+          "But",
+          "because",
+          "yet again"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 34.3,
+        "end": 40.6,
+        "en": "The snake is a relative newcomer to the zoo, but has already been frustrating its staff.",
+        "cn": "这条蛇对动物园来说是位“新客”，但它已经让工作人员倍感挫败。",
+        "signals": [
+          "but",
+          "already"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 41.2,
+        "end": 50.5,
+        "en": "The staff believe he squeezed himself out of a gap located around new energy-saving bulbs installed inside the snake house.",
+        "cn": "工作人员认为，它是从蛇屋内新安装的节能灯泡周围的缝隙中挤出来的。",
+        "signals": []
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 51.0,
+        "end": 59.6,
+        "en": "He was only found the first time around because staff brought in a special machine to trace him inside a wall opening.",
+        "cn": "它第一次能被找到，全靠工作人员引进了一台特殊仪器，在一处墙体空隙内追踪到了它。",
+        "signals": [
+          "only",
+          "because"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 60.3,
+        "end": 69.0,
+        "en": "This kind of snake is one of the most deadly and poisonous in the wild, and they can range from three to five meters in length.",
+        "cn": "这种蛇是野外最致命、剧毒的蛇类之一，体长可达三至五米。",
+        "signals": [
+          "most deadly"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 3,
+        "question": "What do we learn about the deadly snake from the news report?",
+        "options": [
+          {
+            "label": "A",
+            "text": "He is now kept in a secure area."
+          },
+          {
+            "label": "B",
+            "text": "He has escaped the zoo once again."
+          },
+          {
+            "label": "C",
+            "text": "He has been caught a second time."
+          },
+          {
+            "label": "D",
+            "text": "He finally disappeared six days ago."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 0,
+        "explanation": "新闻首句直接交代核心事件：这条毒蛇在逃离动物园并被追回后，现已第二次溜走（has slipped away for the second time），第4句亦以 But 转折强调它再次出逃（yet again he is out on the loose），精准对应 B 项。A 项对应之前被安置在所谓安全区域的旧状态，已被再次出逃推翻；C 项将“第二次逃走”反说成“第二次被抓”；D 项把“搜寻六天后被找到”曲解为“六天前彻底失踪”。",
+        "paraphrase_note": "slipped away for the second time / yet again he is out on the loose ↔ escaped the zoo once again"
+      },
+      {
+        "number": 4,
+        "question": "How have the zoo staff been feeling about the snake?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Squeezed."
+          },
+          {
+            "label": "B",
+            "text": "Threatened."
+          },
+          {
+            "label": "C",
+            "text": "Disappointed."
+          },
+          {
+            "label": "D",
+            "text": "Frustrated."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 4,
+        "explanation": "原文第5句在转折词 but 后明确提到，这条蛇虽是动物园新客，但已经让工作人员倍感挫败（has already been frustrating its staff），对应 D 项 Frustrated。A 项 Squeezed 截取自下句“蛇从缝隙挤出（squeezed himself out）”制造听音干扰；B、C 项原文均未提及。",
+        "paraphrase_note": "has already been frustrating its staff ↔ Frustrated"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s2-a3",
+    "exam_id": "cet4-2024-06-s2",
+    "exam_label": "2024年6月 第2套",
+    "section": "A",
+    "section_name": "Section A 新闻报道",
+    "unit_order": 3,
+    "unit_code": "News Report 3",
+    "q_range": "Q5–Q7",
+    "audio_url": "./audio/cet4/cet4-2024-06-s2-a3.mp3",
+    "duration_sec": 134.8,
+    "duration_hint": "02:15",
+    "title": "Electric Bike Pilot Sparks Safety Concerns in Jacksonville",
+    "topic": "共享电单车安全隐患",
+    "segments": [
+      {
+        "speaker": "News Anchor",
+        "start": 2.85,
+        "end": 12.5,
+        "en": "Electric bikes have been the craze in downtown Jacksonville since they were first introduced earlier this month as a one-year pilot program.",
+        "cn": "自本月初作为一项为期一年的试点项目首次推出以来，电动自行车在杰克逊维尔市中心掀起了一股热潮。",
+        "signals": [
+          "since"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 13.2,
+        "end": 20.6,
+        "en": "But they're leading to safety concerns, mainly at night when some riders don't follow the rules of the road.",
+        "cn": "但它们正引发安全担忧，尤其是在夜间，一些骑行者不遵守道路交通规则。",
+        "signals": [
+          "But",
+          "leading to",
+          "mainly"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 21.4,
+        "end": 30.4,
+        "en": "As the night goes on, groups of riders are often seen traveling in just about every direction in the streets and on pedestrian paths.",
+        "cn": "随着夜色渐深，人们经常看到成群结队的骑行者在街道和人行道上朝各个方向骑行。",
+        "signals": [
+          "often"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 31.3,
+        "end": 34.7,
+        "en": "That is increasing the probability of dangerous accidents.",
+        "cn": "这正在增加发生危险事故的概率。",
+        "signals": [
+          "increasing"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 35.7,
+        "end": 41.8,
+        "en": "Electric bike riders have to follow all the same rules as you would if you were in an automobile.",
+        "cn": "电动自行车骑行者必须遵守与驾驶汽车时完全相同的全部交通规则。",
+        "signals": [
+          "have to",
+          "same rules"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 42.4,
+        "end": 48.9,
+        "en": "That means no running red lights or traveling in the opposite direction of traffic on one-way streets.",
+        "cn": "这意味着不能闯红灯，也不能在单行道上逆向行驶。",
+        "signals": [
+          "That means"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 49.9,
+        "end": 61.9,
+        "en": "City Council member Anna Cumber was instrumental in introducing the electric bikes to Jacksonville as a way to bring new life into downtown, and she's aware of the concerns.",
+        "cn": "市议员安娜·坎伯在将电动自行车引入杰克逊维尔方面发挥了重要作用，此举旨在为市中心注入新活力，她也意识到了这些安全担忧。",
+        "signals": [
+          "instrumental",
+          "as a way to"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 62.8,
+        "end": 74.8,
+        "en": "Cumber said people can have fun, but both drivers and riders are responsible for paying attention while on the road, and never assume the driver is going to stop or see you.",
+        "cn": "坎伯表示，人们可以享受乐趣，但司机和骑行者都有责任在路上集中注意力，切勿想当然地认为司机会停车或看到你。",
+        "signals": [
+          "but",
+          "responsible for",
+          "never"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 5,
+        "question": "What do we learn from the news report about the introduction of electric bikes into Jacksonville?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It is condemned as a crazy idea."
+          },
+          {
+            "label": "B",
+            "text": "It is enriching the city's night life."
+          },
+          {
+            "label": "C",
+            "text": "It is questioned by local residents."
+          },
+          {
+            "label": "D",
+            "text": "It is giving rise to safety concerns."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 1,
+        "explanation": "原文第2句在转折信号词 But 后明确指出，电动自行车虽然备受欢迎，但正引发安全担忧（leading to safety concerns），直接对应 D 项。A 项将原文 the craze（热潮）偷换为“疯狂的想法（crazy idea）”；B 项错拼了 at night；C 项“遭到当地居民质疑”原文未提及。",
+        "paraphrase_note": "leading to safety concerns ↔ giving rise to safety concerns"
+      },
+      {
+        "number": 6,
+        "question": "What are electric bike riders supposed to do?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Avoid entering one-way streets."
+          },
+          {
+            "label": "B",
+            "text": "Ensure the safety of pedestrians."
+          },
+          {
+            "label": "C",
+            "text": "Follow all the traffic rules drivers do."
+          },
+          {
+            "label": "D",
+            "text": "Give way to automobiles at all times."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 4,
+        "explanation": "原文第5句用情态词 have to 强调，电动自行车骑行者必须遵守与驾驶汽车时完全相同的交通规则（follow all the same rules as you would if you were in an automobile），对应 C 项。A 项把“不能在单行道逆行”曲解为“禁止进入单行道”；B、D 项均利用原文 pedestrian、automobile 过度引申。",
+        "paraphrase_note": "follow all the same rules as you would if you were in an automobile ↔ Follow all the traffic rules drivers do"
+      },
+      {
+        "number": 7,
+        "question": "Why did City Council member Anna Cumber advocate the introduction of electric bikes into Jacksonville?",
+        "options": [
+          {
+            "label": "A",
+            "text": "To ease the city's busy traffic."
+          },
+          {
+            "label": "B",
+            "text": "To bring new life into the city."
+          },
+          {
+            "label": "C",
+            "text": "To add a new means of transport."
+          },
+          {
+            "label": "D",
+            "text": "To reduce the city's air pollution."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 6,
+        "explanation": "原文第7句用目的表达 as a way to 直接说明，市议员安娜·坎伯推动引入电动自行车是为了给市中心带来新活力（bring new life into downtown），与 B 项高度视听一致。其余三项关于缓解交通、增加交通工具、减少空气污染均未在报道中提及。",
+        "paraphrase_note": "as a way to bring new life into downtown ↔ To bring new life into the city"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s2-b1",
+    "exam_id": "cet4-2024-06-s2",
+    "exam_label": "2024年6月 第2套",
+    "section": "B",
+    "section_name": "Section B 长对话",
+    "unit_order": 4,
+    "unit_code": "Conversation 1",
+    "q_range": "Q8–Q11",
+    "audio_url": "./audio/cet4/cet4-2024-06-s2-b1.mp3",
+    "duration_sec": 179.4,
+    "duration_hint": "02:59",
+    "title": "Teaching Children Smart Saving and Spending Habits",
+    "topic": "培养儿童理财与储蓄观",
+    "segments": [
+      {
+        "speaker": "Man",
+        "start": 2.9,
+        "end": 7.3,
+        "en": "What's the best way to teach children how to save and spend their money?",
+        "cn": "教孩子们如何存钱和花钱的最佳方法是什么？",
+        "signals": [
+          "best way"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 8.1,
+        "end": 17.3,
+        "en": "You should make money a regular topic of discussion. It's best to start young so it's instinctive rather than a scary subject.",
+        "cn": "你应该把钱作为一个经常讨论的话题。最好从小就开始谈论，这样它就会成为一种本能认知，而不是一个令人畏惧的话题。",
+        "signals": [
+          "should",
+          "rather than"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 18.0,
+        "end": 27.1,
+        "en": "In our family, we talk openly about things like the budget for holidays, how taxes reduce your income, and how to shop around for the best deals.",
+        "cn": "在我们家，我们会公开谈论假期预算、税收如何减少收入以及如何货比三家以获得最优惠价格等话题。",
+        "signals": [
+          "openly"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 27.4,
+        "end": 33.8,
+        "en": "Indeed. It's also essential to make money real for children through practical examples.",
+        "cn": "确实如此。通过实际例子让孩子们真正理解金钱也至关重要。",
+        "signals": [
+          "Indeed",
+          "essential"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 34.3,
+        "end": 42.5,
+        "en": "Working out how much we save using discount pizza coupons, for example, is much more relevant than abstract sums.",
+        "cn": "例如，算出我们使用披萨折扣券能省下多少钱，比抽象的算术题更贴近生活、更有意义。",
+        "signals": [
+          "for example",
+          "more relevant than"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 43.0,
+        "end": 50.8,
+        "en": "We also give our kids pocket money, and the amount they get is linked to chores, such as putting the bins out and emptying the dishwasher.",
+        "cn": "我们也会给孩子零花钱，而且零花钱的数额与家务劳动挂钩，比如倒垃圾桶和清空洗碗机。",
+        "signals": [
+          "also",
+          "linked to"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 51.1,
+        "end": 58.3,
+        "en": "We do that too, and it's paid according to their age—two pounds for each year, so they can see some progression.",
+        "cn": "我们家也是这样做的，而且是按年龄发放——每长一岁给两英镑，这样他们就能看到零花钱的增长。",
+        "signals": [
+          "too",
+          "according to"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 58.9,
+        "end": 68.9,
+        "en": "Teaching them to save is important. We opened a savings account when they were young. After birthdays and Christmas, they would go to the branch and deposit their gift money.",
+        "cn": "教他们存钱很重要。我们在他们很小的时候就开设了储蓄账户。每次过完生日和圣诞节，他们都会去银行网点把礼金存进去。",
+        "signals": [
+          "important"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 69.2,
+        "end": 78.7,
+        "en": "Oh, I hadn't considered doing that. In our house, we have transparent money boxes for them to put small change in, so they can see their savings grow.",
+        "cn": "哦，我还没考虑过这样做。我们家里有透明的存钱罐，让他们把零钱投进去，这样就能亲眼看到自己的存款越积越多。",
+        "signals": [
+          "so"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 79.3,
+        "end": 87.5,
+        "en": "When the time is right, I'll start talking to our children about investing and show them how the money saved for their further education has grown.",
+        "cn": "等时机成熟，我会开始和孩子们谈论投资，向他们展示为他们继续深造存下的钱是如何增值的。",
+        "signals": [
+          "When"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 88.1,
+        "end": 93.1,
+        "en": "I am always talking to my elder daughter about the importance of saving into a pension.",
+        "cn": "我总是跟我的大女儿谈论往养老金账户存钱的重要性。",
+        "signals": [
+          "always",
+          "importance"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 93.5,
+        "end": 102.0,
+        "en": "She's just started a part-time job and was thinking of not contributing to her pension. Luckily, I managed to persuade her otherwise.",
+        "cn": "她刚找到一份兼职工作，本来打算不缴纳养老金。幸运的是，我设法说服了她改变主意。",
+        "signals": [
+          "Luckily"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 102.5,
+        "end": 105.7,
+        "en": "Yes, it's such an important lesson to learn.",
+        "cn": "是的，这是非常重要的一课。",
+        "signals": []
+      }
+    ],
+    "questions": [
+      {
+        "number": 8,
+        "question": "What should we do with the topic of money, according to the woman?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Take it seriously."
+          },
+          {
+            "label": "B",
+            "text": "Discuss it regularly."
+          },
+          {
+            "label": "C",
+            "text": "Make it sound scary."
+          },
+          {
+            "label": "D",
+            "text": "Talk about it openly."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 1,
+        "explanation": "女士在回应开篇提问时明确建议：“你应该把钱作为一个经常讨论的话题（make money a regular topic of discussion）”，直接对应 B 项。D 项 talk openly 是男士在下一轮中描述自己家庭的做法，属于说话人张冠李戴干扰；C 项与原文“而非一个令人畏惧的话题（rather than a scary subject）”正相反。",
+        "paraphrase_note": "make money a regular topic of discussion ↔ Discuss it regularly"
+      },
+      {
+        "number": 9,
+        "question": "How does the woman say money can be made real for children?",
+        "options": [
+          {
+            "label": "A",
+            "text": "By shopping around for the best deals."
+          },
+          {
+            "label": "B",
+            "text": "By making abstract sums relevant."
+          },
+          {
+            "label": "C",
+            "text": "By citing concrete examples."
+          },
+          {
+            "label": "D",
+            "text": "By visiting discount stores."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 3,
+        "explanation": "女士在表示赞同后用强调词 essential 指出，通过实际例子让孩子们真正理解金钱至关重要（make money real for children through practical examples），随后以披萨折扣券为例加以说明，对应 C 项。A 项是男士提到的讨论话题；B 项歪曲了原文“比抽象算术更有意义（more relevant than abstract sums）”；D 项把“使用折扣券”错改成了“逛折扣店”。",
+        "paraphrase_note": "through practical examples ↔ By citing concrete examples"
+      },
+      {
+        "number": 10,
+        "question": "What is the common practice between the man and the woman?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Paying their kids to help with housework."
+          },
+          {
+            "label": "B",
+            "text": "Setting kids a good example by sharing chores."
+          },
+          {
+            "label": "C",
+            "text": "Giving kids pocket money according to their needs."
+          },
+          {
+            "label": "D",
+            "text": "Urging kids to deposit some of their gift money."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 5,
+        "explanation": "男士提到自己给孩子发零花钱且数额与家务劳动挂钩（give our kids pocket money, and the amount they get is linked to chores），女士紧接着在第7句回应“我们也是这样做的（We do that too）”，可见两人的共同做法是给帮忙做家务的孩子发钱，对应 A 项。C 项将女士说的“按年龄（according to their age）”篡改为“按需求”；D 项仅是男士家的做法，女士明确表示未曾考虑过。",
+        "paraphrase_note": "give our kids pocket money ... linked to chores + We do that too ↔ Paying their kids to help with housework"
+      },
+      {
+        "number": 11,
+        "question": "What is the woman always talking about to her elder daughter?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The importance of cutting down family expenses."
+          },
+          {
+            "label": "B",
+            "text": "The need to learn important lessons from her elders."
+          },
+          {
+            "label": "C",
+            "text": "The delight in seeing their savings grow."
+          },
+          {
+            "label": "D",
+            "text": "The necessity of saving into a pension."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 10,
+        "explanation": "对话尾声女士明确提到：“我总是跟大女儿谈论往养老金账户存钱的重要性（the importance of saving into a pension）”，精准对应 D 项。B 项利用原文 elder 和结尾男士说的 important lesson 拼凑干扰；C 项张冠李戴了前文透明存钱罐的细节；A 项原文未提。",
+        "paraphrase_note": "the importance of saving into a pension ↔ The necessity of saving into a pension"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s2-b2",
+    "exam_id": "cet4-2024-06-s2",
+    "exam_label": "2024年6月 第2套",
+    "section": "B",
+    "section_name": "Section B 长对话",
+    "unit_order": 5,
+    "unit_code": "Conversation 2",
+    "q_range": "Q12–Q15",
+    "audio_url": "./audio/cet4/cet4-2024-06-s2-b2.mp3",
+    "duration_sec": 189.9,
+    "duration_hint": "03:10",
+    "title": "Book Interview: Cash Rewards for Student Achievement",
+    "topic": "畅销书与学生现金奖励",
+    "segments": [
+      {
+        "speaker": "Woman",
+        "start": 2.6,
+        "end": 10.9,
+        "en": "Welcome to Books in Review. Our guest today is John Banks, the author of the best-selling new book, Rewarding Success.",
+        "cn": "欢迎来到《书评》节目。我们今天的嘉宾是约翰·班克斯，他是畅销新书《奖励成功》的作者。",
+        "signals": [
+          "best-selling"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 11.3,
+        "end": 12.7,
+        "en": "Glad to be here, Jane.",
+        "cn": "很高兴来到这里，简。",
+        "signals": []
+      },
+      {
+        "speaker": "Woman",
+        "start": 13.2,
+        "end": 21.4,
+        "en": "Your book has sold two million copies, but before we discuss why it's getting so much attention, let's talk about your background.",
+        "cn": "您的书已经售出了两百万册，但在我们探讨它为何受到如此多关注之前，先来聊聊您的背景吧。",
+        "signals": [
+          "but",
+          "before"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 22.0,
+        "end": 26.0,
+        "en": "You're an economist and spent two decades teaching at universities.",
+        "cn": "您是一位经济学家，曾在大学执教了二十年。",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 26.5,
+        "end": 38.9,
+        "en": "I spent 25 years as a professor, actually, and then for the last 10 years, I've worked as a political consultant advising politicians at the national level about problems in our country.",
+        "cn": "实际上，我当了25年教授，而在过去的10年里，我一直担任政治顾问，就我们国家面临的问题向国家层面的政治家建言献策。",
+        "signals": [
+          "actually",
+          "and then"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 39.3,
+        "end": 49.4,
+        "en": "You discussed three of those problems in the book: improving public education, reducing our nation's health care burden, and increasing personal savings.",
+        "cn": "您在书中探讨了其中的三个问题：改善公共教育、减轻国家医疗负担以及提高个人储蓄。",
+        "signals": []
+      },
+      {
+        "speaker": "Woman",
+        "start": 50.0,
+        "end": 53.7,
+        "en": "But your ideas about education are the most controversial.",
+        "cn": "但您关于教育的观点最具争议。",
+        "signals": [
+          "But",
+          "most controversial"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 54.1,
+        "end": 64.4,
+        "en": "Absolutely. A lot of people think I'm trying to punish students who aren't doing well, when actually my goal is to give all students more incentive to succeed.",
+        "cn": "确实如此。很多人认为我在试图惩罚成绩不好的学生，而实际上我的目标是给所有学生更多追求成功的动力。",
+        "signals": [
+          "Absolutely",
+          "actually"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 64.7,
+        "end": 72.8,
+        "en": "I'm not sure I agree with you. Your proposal to pay cash rewards to students who get good grades is a particular problem.",
+        "cn": "我不太同意您的看法。您提出向取得好成绩的学生发放现金奖励的建议尤其成问题。",
+        "signals": [
+          "not sure"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 73.3,
+        "end": 83.0,
+        "en": "What about students who don't get good grades? It seems like you're blaming them for not succeeding, when poor performance in school isn't a child's fault.",
+        "cn": "那成绩不好的学生怎么办？您似乎在责怪他们没有取得成功，可学业表现不佳并不是孩子的错。",
+        "signals": [
+          "What about"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 83.4,
+        "end": 91.1,
+        "en": "But my proposal is not just to reward students with good grades, but also students who show improvement.",
+        "cn": "但我的提议不仅仅是奖励成绩优异的学生，还包括那些表现出进步的学生。",
+        "signals": [
+          "not just",
+          "but also"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 91.4,
+        "end": 98.0,
+        "en": "Okay. Another criticism of the plan is the cash rewards themselves. Where will the money come from?",
+        "cn": "好吧。对该方案的另一项批评针对现金奖励本身。这笔钱从哪里来呢？",
+        "signals": [
+          "Another"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 98.5,
+        "end": 105.3,
+        "en": "If students do better, we'll spend less on schooling, so in the end, the rewards will pay for themselves.",
+        "cn": "如果学生表现得更好，我们在学校教育上的开支就会减少，所以最终这些奖励会自行抵消成本。",
+        "signals": [
+          "If",
+          "so",
+          "in the end"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 105.9,
+        "end": 109.7,
+        "en": "What about now? How will we fund the rewards in the meantime?",
+        "cn": "那眼下怎么办？在此期间我们如何为这些奖励提供资金？",
+        "signals": [
+          "in the meantime"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 110.0,
+        "end": 116.6,
+        "en": "Well, by increasing taxes or moving money from other areas of the budget into education.",
+        "cn": "嗯，可以通过提高税收，或者将预算中其他领域的资金调拨到教育领域。",
+        "signals": [
+          "Well"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 12,
+        "question": "What do we learn about the man?",
+        "options": [
+          {
+            "label": "A",
+            "text": "He is a successful businessman."
+          },
+          {
+            "label": "B",
+            "text": "He reviews books on political affairs."
+          },
+          {
+            "label": "C",
+            "text": "He has published a new bestseller."
+          },
+          {
+            "label": "D",
+            "text": "He has worked in several banks."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 0,
+        "explanation": "女主持人开场即介绍嘉宾约翰·班克斯是畅销新书《奖励成功》的作者（the author of the best-selling new book），随后又补充该书销量已达200万册，直接对应 C 项。A 项利用书名 Success 混淆职业；B 项将节目名 Books in Review 与“政治顾问”杂糅；D 项拿嘉宾姓氏 Banks 制造谐音陷阱。",
+        "paraphrase_note": "the author of the best-selling new book ↔ published a new bestseller"
+      },
+      {
+        "number": 13,
+        "question": "What does the woman say is the most controversial?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The man's ideas about education."
+          },
+          {
+            "label": "B",
+            "text": "The man's academic background."
+          },
+          {
+            "label": "C",
+            "text": "The man's attempts at drawing public attention."
+          },
+          {
+            "label": "D",
+            "text": "The man's proposals to solve economic problems."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 6,
+        "explanation": "女士列举了书中讨论的三大社会问题后，用转折词 But 直接指出：“但您关于教育的观点最具争议（your ideas about education are the most controversial）”，与 A 项几乎原词重现。B、C、D 项均是对话前文零碎词汇（background、attention、economist）的拼凑干扰。",
+        "paraphrase_note": "your ideas about education are the most controversial ↔ The man's ideas about education"
+      },
+      {
+        "number": 14,
+        "question": "What does the man say is his real goal?",
+        "options": [
+          {
+            "label": "A",
+            "text": "To reduce students' financial burden."
+          },
+          {
+            "label": "B",
+            "text": "To motivate all students to be successful."
+          },
+          {
+            "label": "C",
+            "text": "To give students incentive to excel in economics."
+          },
+          {
+            "label": "D",
+            "text": "To provide remedies for students' poor performance."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 7,
+        "explanation": "男士用强调转折词 actually 澄清道：很多人误以为他要惩罚差生，其实他的真正目标是给所有学生更多追求成功的动力（give all students more incentive to succeed），同义改写为 B 项。A 项错用前文 health care burden；C 项将“取得成功”擅自限定为“擅长经济学”；D 项曲解了后文女士提到的 poor performance。",
+        "paraphrase_note": "give all students more incentive to succeed ↔ motivate all students to be successful"
+      },
+      {
+        "number": 15,
+        "question": "What will be one option for funding the proposed rewards, according to the man?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Improving school budgeting."
+          },
+          {
+            "label": "B",
+            "text": "Increasing tuition fees."
+          },
+          {
+            "label": "C",
+            "text": "Seeking donations."
+          },
+          {
+            "label": "D",
+            "text": "Raising taxes."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 14,
+        "explanation": "面对女士关于短期资金来源的追问，男士在结尾给出两个方案：提高税收（increasing taxes）或从预算的其他领域调拨资金至教育，其中第一个方案精准对应 D 项 Raising taxes。A 项偷换了“调拨其他预算资金”的概念；B、C 项原文均未提及。",
+        "paraphrase_note": "by increasing taxes ↔ Raising taxes"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s2-c1",
+    "exam_id": "cet4-2024-06-s2",
+    "exam_label": "2024年6月 第2套",
+    "section": "C",
+    "section_name": "Section C 听力短文",
+    "unit_order": 6,
+    "unit_code": "Passage 1",
+    "q_range": "Q16–Q18",
+    "audio_url": "./audio/cet4/cet4-2024-06-s2-c1.mp3",
+    "duration_sec": 153.6,
+    "duration_hint": "02:34",
+    "title": "Stop Complaining About Always Being Too Busy",
+    "topic": "拒绝抱怨“我很忙”",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "start": 2.0,
+        "end": 10.0,
+        "en": "I met three different people today, and each time, when I asked, \"How are you?\", the reply was exactly the same: \"I'm busy.\"",
+        "cn": "今天我见了三个不同的人，每次我问“你好吗？”时，得到的回答都一模一样：“我很忙。”",
+        "signals": [
+          "exactly the same"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 10.5,
+        "end": 15.2,
+        "en": "Honestly, I hear the same answer from the vast majority of people I meet.",
+        "cn": "说实话，我从遇到的大多数人那里听到的都是同样的回答。",
+        "signals": [
+          "Honestly",
+          "vast majority"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 15.7,
+        "end": 23.6,
+        "en": "So I started to think: guess what? Everybody's busy. I'm busy, you're busy, everybody's busy.",
+        "cn": "于是我开始想：你猜怎么着？每个人都很忙。我很忙，你很忙，大家都很忙。",
+        "signals": [
+          "So"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 24.2,
+        "end": 30.8,
+        "en": "So you being busy doesn't make me sympathetic at all, because busy is the state of the world.",
+        "cn": "所以你很忙并不会让我产生丝毫同情，因为“忙碌”本就是这个世界的常态。",
+        "signals": [
+          "So",
+          "because"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 31.5,
+        "end": 36.3,
+        "en": "So I'm launching a campaign to stop people complaining about being busy.",
+        "cn": "因此，我发起了一项运动，号召人们停止抱怨自己很忙。",
+        "signals": [
+          "So",
+          "launching a campaign"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 36.7,
+        "end": 40.4,
+        "en": "It may sound harsh, but the truth is, nobody cares.",
+        "cn": "这话听起来可能有些刺耳，但事实是根本没人在乎。",
+        "signals": [
+          "but",
+          "the truth is"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 40.7,
+        "end": 49.3,
+        "en": "In a busy world, being busy doesn't stand out, nor does it mean productive, creative, accomplished, or professional.",
+        "cn": "在一个忙碌的世界里，忙碌并不会让你脱颖而出，也不意味着高效、有创造力、有成就或专业。",
+        "signals": [
+          "nor"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 50.0,
+        "end": 60.3,
+        "en": "Steve Maraboli once said, \"When someone tells you they are too busy, it's not a reflection of their schedule; it's a reflection of your spot on their schedule.\"",
+        "cn": "史蒂夫·马拉波利曾说过：“当有人告诉你他们太忙时，这反映的并不是他们的日程安排，而是你在他们日程中的位置。”",
+        "signals": [
+          "not a reflection"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 60.9,
+        "end": 65.2,
+        "en": "Donna Lynn Hope has also remarked, \"Busy doesn't mean better.\"",
+        "cn": "唐娜·林恩·霍普也曾评论道：“忙碌并不意味着更好。”",
+        "signals": [
+          "also"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 65.6,
+        "end": 71.6,
+        "en": "I have never envied a busy person, the one who likes to point out their busy lives to others.",
+        "cn": "我从未羡慕过忙碌的人——就是那种喜欢向别人炫耀自己生活有多忙的人。",
+        "signals": [
+          "never"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 72.1,
+        "end": 77.0,
+        "en": "The reality is, nobody's too busy; it's just about priorities.",
+        "cn": "事实是，没有谁真的太忙，这仅仅关乎事情的轻重缓急。",
+        "signals": [
+          "The reality is",
+          "priorities"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 77.5,
+        "end": 82.2,
+        "en": "So the next time someone asks you how you are, maybe respond differently.",
+        "cn": "所以，下次有人问你过得怎么样时，或许可以换一种方式回答。",
+        "signals": [
+          "So",
+          "next time"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 82.5,
+        "end": 96.6,
+        "en": "In my experience, the \"I'm busy\" response is really covering up the fact that they're not actually accomplishing their real purpose, and being busy is the lie they tell themselves about why they can't achieve it.",
+        "cn": "根据我的经验，“我很忙”这个回答实际上是在掩盖一个事实，即他们并没有真正实现自己真正的目标；而“忙碌”则是他们用来解释自己为何无法达成目标的自我欺骗。",
+        "signals": [
+          "In my experience",
+          "covering up"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 16,
+        "question": "Why is the speaker launching a campaign?",
+        "options": [
+          {
+            "label": "A",
+            "text": "To show his sympathy towards people always being busy."
+          },
+          {
+            "label": "B",
+            "text": "To prevent people from complaining about being \"busy\"."
+          },
+          {
+            "label": "C",
+            "text": "To call on busy people to take care of themselves."
+          },
+          {
+            "label": "D",
+            "text": "To help busy people to sort out their priorities."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 4,
+        "explanation": "原文第5句用因果信号词 So 直接给出目的：作者发起这项运动是为了阻止人们抱怨自己很忙（to stop people complaining about being busy），与 B 项精准同义替换。A 项与前句“不会产生丝毫同情（doesn't make me sympathetic at all）”正相反；C 项将后文 nobody cares 曲解为“照顾自己”；D 项张冠李戴了后文 priorities 一词。",
+        "paraphrase_note": "to stop people complaining about being busy ↔ To prevent people from complaining about being \"busy\""
+      },
+      {
+        "number": 17,
+        "question": "What does the speaker advise us to do next time someone asks us how we are?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Avoid saying we are busy."
+          },
+          {
+            "label": "B",
+            "text": "Reflect on their true purpose."
+          },
+          {
+            "label": "C",
+            "text": "Describe our schedule in detail."
+          },
+          {
+            "label": "D",
+            "text": "Respond as most busy people do."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 11,
+        "explanation": "作者通篇反对用“我很忙”敷衍回应，并在倒数第2句用 So 明确建议：下次有人问你近况如何时，或许可以换一种方式回答（maybe respond differently），也就是避免再说“我很忙”，对应 A 项。D 项与作者建议完全相反；B、C 项分别错用了原文 reflection、purpose 和 schedule。",
+        "paraphrase_note": "maybe respond differently (instead of \"I'm busy\") ↔ Avoid saying we are busy"
+      },
+      {
+        "number": 18,
+        "question": "Why do many people make the \"I'm busy\" response according to the speaker?",
+        "options": [
+          {
+            "label": "A",
+            "text": "To show their achievements resulted from great efforts."
+          },
+          {
+            "label": "B",
+            "text": "To prove they stand out as accomplished professionals."
+          },
+          {
+            "label": "C",
+            "text": "To cover up their failure to achieve some purpose."
+          },
+          {
+            "label": "D",
+            "text": "To tell others a complete lie about their inability."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 12,
+        "explanation": "短文尾句明确点出原因：“我很忙”的回答实际上是在掩盖他们并没有真正实现目标的事实（covering up the fact that they're not actually accomplishing their real purpose），直接对应 C 项。D 项将原文“对自己说的谎（the lie they tell themselves）”篡改成了“对别人撒谎（tell others）”；A、B 项均违背作者对忙碌并不能代表成就与专业的否定态度。",
+        "paraphrase_note": "covering up the fact that they're not actually accomplishing their real purpose ↔ To cover up their failure to achieve some purpose"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s2-c2",
+    "exam_id": "cet4-2024-06-s2",
+    "exam_label": "2024年6月 第2套",
+    "section": "C",
+    "section_name": "Section C 听力短文",
+    "unit_order": 7,
+    "unit_code": "Passage 2",
+    "q_range": "Q19–Q21",
+    "audio_url": "./audio/cet4/cet4-2024-06-s2-c2.mp3",
+    "duration_sec": 165.0,
+    "duration_hint": "02:45",
+    "title": "Why Extreme Sports Boost Focus and Confidence",
+    "topic": "极限运动的身心益处",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "start": 2.3,
+        "end": 10.2,
+        "en": "More and more people are taking up extreme sports like snowboarding, skateboarding, mountain biking, and many more.",
+        "cn": "越来越多的人开始参与极限运动，如单板滑雪、滑板、山地自行车等众多项目。",
+        "signals": [
+          "More and more"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 10.8,
+        "end": 13.6,
+        "en": "Why are these sports becoming so popular?",
+        "cn": "为什么这些运动会变得如此受欢迎呢？",
+        "signals": [
+          "Why"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 14.4,
+        "end": 21.1,
+        "en": "One thing that extreme sports do better than perhaps anything else is to help you stop being afraid.",
+        "cn": "极限运动有一点或许比其他任何运动都更胜一筹，那就是帮助你不再感到恐惧。",
+        "signals": [
+          "better than"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 21.7,
+        "end": 32.7,
+        "en": "It may sound strange to say that their main function is to reduce fear, but after a time, your fear response to other things in life will be dramatically reduced.",
+        "cn": "说它们的主要功能是减少恐惧，听起来可能有些奇怪，但过一段时间后，你对生活中其他事物的恐惧反应将会大幅降低。",
+        "signals": [
+          "sound strange",
+          "but"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 33.5,
+        "end": 39.8,
+        "en": "After all, if you can jump out of a plane or off a bridge, then you can face anything else easily.",
+        "cn": "毕竟，如果你敢从飞机上或桥上纵身跃下，那么生活中其他任何事情你都能轻松面对。",
+        "signals": [
+          "After all"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 40.6,
+        "end": 44.6,
+        "en": "When doing extreme sports, you have to become more focused.",
+        "cn": "在进行极限运动时，你必须变得更加专注。",
+        "signals": [
+          "have to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 45.1,
+        "end": 50.0,
+        "en": "You'll be pushed to your limits, and if you aren't focused, you'll make dangerous mistakes.",
+        "cn": "你会被推向自身极限，如果不保持专注，就会犯下危险的错误。",
+        "signals": [
+          "if"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 50.7,
+        "end": 60.5,
+        "en": "Learning to be this focused when enjoying extreme sports will help you to be focused at work, keeping you more productive and ultimately more successful.",
+        "cn": "在享受极限运动的过程中学会高度专注，有助于你在工作中也保持专注，从而让你效率更高，最终取得更大的成功。",
+        "signals": [
+          "ultimately"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 61.5,
+        "end": 69.5,
+        "en": "It's great to stay fit and healthy, but standard exercise routines and sports only work the same muscles repeatedly.",
+        "cn": "保持健康健美固然很好，但常规的锻炼和体育运动只会反复锻炼同一组肌肉。",
+        "signals": [
+          "but",
+          "only"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 70.0,
+        "end": 77.2,
+        "en": "With extreme sports, you'll be working entirely different muscles, and that means you get an all-over workout.",
+        "cn": "而在极限运动中，你会锻炼到截然不同的肌肉群，这意味着你能够获得全身性的锻炼。",
+        "signals": [
+          "entirely different",
+          "that means"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 77.8,
+        "end": 82.3,
+        "en": "Extreme sports also burn a lot more calories than other sports.",
+        "cn": "极限运动消耗的热量也比其他运动多得多。",
+        "signals": [
+          "also",
+          "a lot more"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 83.2,
+        "end": 92.8,
+        "en": "Skateboarding, for example, can burn as many as 500 calories per hour. Basketball burns around 300 in the same time.",
+        "cn": "例如，滑板每小时可消耗多达500卡路里的热量，而篮球在同样时间内大约只消耗300卡路里。",
+        "signals": [
+          "for example"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 93.7,
+        "end": 105.6,
+        "en": "When you find that you can overcome the physical or mental challenges involved in extreme sports, you'll feel superhuman, and your self-confidence will be at an all-time high.",
+        "cn": "当你发现自己能够克服极限运动所带来的身体或心理挑战时，你会觉得自己宛如超人，自信心也会达到前所未有的高度。",
+        "signals": [
+          "all-time high"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 19,
+        "question": "What may sound strange to say about extreme sports?",
+        "options": [
+          {
+            "label": "A",
+            "text": "They will help one reduce fear."
+          },
+          {
+            "label": "B",
+            "text": "They should become so popular."
+          },
+          {
+            "label": "C",
+            "text": "They will be less challenging after a time."
+          },
+          {
+            "label": "D",
+            "text": "They should cover so many different types."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 3,
+        "explanation": "原文第4句直接给出答案：“说它们的主要功能是减少恐惧，听起来可能有些奇怪（It may sound strange to say that their main function is to reduce fear）”，与 A 项高度对应。B、C、D 项均是将前文 popular、after a time、different 等词拼凑成的干扰项。",
+        "paraphrase_note": "their main function is to reduce fear ↔ They will help one reduce fear"
+      },
+      {
+        "number": 20,
+        "question": "Why should one be highly focused when doing extreme sports?",
+        "options": [
+          {
+            "label": "A",
+            "text": "To break one's ultimate limits."
+          },
+          {
+            "label": "B",
+            "text": "To stop being extremely afraid."
+          },
+          {
+            "label": "C",
+            "text": "To avoid dangerous mistakes."
+          },
+          {
+            "label": "D",
+            "text": "To enjoy the sports to the full."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 6,
+        "explanation": "原文第7句用条件句明确说明原因：“你会被推向极限，如果不专注，就会犯下危险的错误（if you aren't focused, you'll make dangerous mistakes）”，即保持高度专注是为了避免危险错误，对应 C 项。A 项把 pushed to your limits 与下句 ultimately 混搭成“打破极限”；B 项是前一段内容；D 项曲解了下句 enjoying extreme sports。",
+        "paraphrase_note": "if you aren't focused, you'll make dangerous mistakes ↔ To avoid dangerous mistakes"
+      },
+      {
+        "number": 21,
+        "question": "How can extreme sports benefit us more than standard exercise routines and sports?",
+        "options": [
+          {
+            "label": "A",
+            "text": "By allowing our motivation to be at an all-time high."
+          },
+          {
+            "label": "B",
+            "text": "By stopping us hurting the same muscles repeatedly."
+          },
+          {
+            "label": "C",
+            "text": "By burning as many as 300 calories per hour."
+          },
+          {
+            "label": "D",
+            "text": "By enabling us to get an all-over workout."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 9,
+        "explanation": "原文先对比指出常规运动只会反复锻炼同一组肌肉，紧接着在第10句用 that means 点出极限运动的优势：你会锻炼到截然不同的肌肉群，从而获得全身锻炼（get an all-over workout），直接对应 D 项。A 项将结尾的 self-confidence 偷换为 motivation；B 项将“反复锻炼同一肌肉（work）”歪曲为“伤害肌肉（hurting）”；C 项将滑板的500卡路里错安成了篮球的300卡路里。",
+        "paraphrase_note": "that means you get an all-over workout ↔ By enabling us to get an all-over workout"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2024-06-s2-c3",
+    "exam_id": "cet4-2024-06-s2",
+    "exam_label": "2024年6月 第2套",
+    "section": "C",
+    "section_name": "Section C 听力短文",
+    "unit_order": 8,
+    "unit_code": "Passage 3",
+    "q_range": "Q22–Q25",
+    "audio_url": "./audio/cet4/cet4-2024-06-s2-c3.mp3",
+    "duration_sec": 173.4,
+    "duration_hint": "02:53",
+    "title": "Embracing Productive Conflict in Teams and Organizations",
+    "topic": "职场建设性冲突的价值",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "start": 2.35,
+        "end": 11.9,
+        "en": "Most of us have been in teams or organizations where we've had conflict with the people that we're working with around the ideas or decisions that we're discussing.",
+        "cn": "我们大多数人都曾在团队或组织中，围绕正在讨论的想法或决策与共事的人产生过冲突。",
+        "signals": [
+          "Most of us"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 12.4,
+        "end": 14.1,
+        "en": "Conflict is natural.",
+        "cn": "冲突是很自然的。",
+        "signals": [
+          "natural"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 14.6,
+        "end": 22.9,
+        "en": "We all bring different life and work experiences to the table. We all have different personality preferences and tendencies.",
+        "cn": "我们每个人都带着不同的人生与工作经历参与其中，也都有着不同的性格偏好与倾向。",
+        "signals": [
+          "different"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 23.4,
+        "end": 30.1,
+        "en": "We're not all going to have the same ideas on how to approach policies, programs, or problems.",
+        "cn": "在处理政策、项目或问题的方式上，我们不可能都抱有相同的想法。",
+        "signals": []
+      },
+      {
+        "speaker": "Narrator",
+        "start": 30.9,
+        "end": 41.4,
+        "en": "But too often we get caught in this place where conflict is perceived to be negative, something we want to avoid so that we can maintain the harmony of our workplace.",
+        "cn": "但我们常常陷入这样一种境地：将冲突视为负面的东西，想要极力避免，以便维持工作场所的和谐。",
+        "signals": [
+          "But",
+          "so that"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 41.8,
+        "end": 48.8,
+        "en": "This could be because some people want to avoid conflict at all costs. After all, they still have to work together.",
+        "cn": "这可能是因为有些人想不惜一切代价避免冲突——毕竟大家之后还得继续共事。",
+        "signals": [
+          "because",
+          "at all costs",
+          "After all"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 49.4,
+        "end": 52.8,
+        "en": "But this kind of artificial harmony isn't the answer.",
+        "cn": "然而，这种人为营造的表面和谐并非解决之道。",
+        "signals": [
+          "But",
+          "artificial harmony"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 53.4,
+        "end": 60.3,
+        "en": "Productive conflict is a vital part of teams and organizations that want to push forward and do more.",
+        "cn": "对于想要不断前进、成就更多的团队和组织而言，富有成效的冲突是至关重要的一部分。",
+        "signals": [
+          "vital part"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 60.6,
+        "end": 72.2,
+        "en": "Without conflict, we're often stuck in this artificial harmony where people don't express potentially innovative ideas for fear that they may start conflict with others.",
+        "cn": "没有冲突，我们往往会陷入这种虚假的和谐中，人们因为害怕引发与他人的冲突而不敢表达潜在的创新想法。",
+        "signals": [
+          "Without",
+          "for fear that"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 72.9,
+        "end": 79.0,
+        "en": "But if you're in a place where you have a basis of trust, conflict can be extremely productive.",
+        "cn": "但如果你身处一个以信任为基础的环境中，冲突就会极具建设性。",
+        "signals": [
+          "But",
+          "basis of trust"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 79.5,
+        "end": 84.5,
+        "en": "It can lead to increased innovation and greater trust on teams.",
+        "cn": "它能够带来更多的创新，并在团队中建立更深厚的信任。",
+        "signals": [
+          "lead to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 84.9,
+        "end": 96.7,
+        "en": "It may be an uncomfortable process, but good leaders and healthy teams recognize that productive and healthy conflict is an important part of how they function.",
+        "cn": "这或许是一个令人不太自在的过程，但优秀的领导者和健康的团队都明白，富有成效且良性的冲突是团队运作的重要组成部分。",
+        "signals": [
+          "but",
+          "important part"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 22,
+        "question": "What does the passage say about conflict in organizations?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It is natural."
+          },
+          {
+            "label": "B",
+            "text": "It is instrumental."
+          },
+          {
+            "label": "C",
+            "text": "It is personal."
+          },
+          {
+            "label": "D",
+            "text": "It is vital."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 1,
+        "explanation": "短文开头指出人们在团队或组织中围绕想法和决策产生分歧后，第2句紧接着定性：“冲突是很自然的（Conflict is natural）”，对应 A 项。D 项是强干扰项：后文第8句说的是“富有成效的冲突（Productive conflict）”才至关重要，而非泛指一切组织冲突；B、C 项原文均未提及。",
+        "paraphrase_note": "Conflict is natural ↔ It is natural"
+      },
+      {
+        "number": 23,
+        "question": "Why do some people want to avoid conflict at all costs?",
+        "options": [
+          {
+            "label": "A",
+            "text": "To guard against being perceived negatively."
+          },
+          {
+            "label": "B",
+            "text": "To prevent themselves from being isolated."
+          },
+          {
+            "label": "C",
+            "text": "To conceal personality preferences."
+          },
+          {
+            "label": "D",
+            "text": "To maintain workplace harmony."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 4,
+        "explanation": "原文第5句用目的状语 so that 直接交代了避免冲突的动机：为了维持工作场所的和谐（maintain the harmony of our workplace），紧接着补充有些人不惜一切代价避免冲突因为还要共事，精准对应 D 项。A 项偷换了主语（被视为负面的是“冲突”而非“人”）；C 项错用前文 personality preferences；B 项原文未提及。",
+        "paraphrase_note": "so that we can maintain the harmony of our workplace ↔ To maintain workplace harmony"
+      },
+      {
+        "number": 24,
+        "question": "Why is productive conflict important for teams and organizations?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It helps to enhance team spirit."
+          },
+          {
+            "label": "B",
+            "text": "It stimulates innovative ideas."
+          },
+          {
+            "label": "C",
+            "text": "It helps to resolve problems."
+          },
+          {
+            "label": "D",
+            "text": "It facilitates policy-making."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 8,
+        "explanation": "原文先指出富有成效的冲突是团队前进的关键，随后第9句反面论证：没有冲突，人们会因害怕引发矛盾而不敢表达潜在的创新想法（don't express potentially innovative ideas），第11句亦正面强调建设性冲突能带来更多创新（lead to increased innovation），对应 B 项。A 项“增强团队精神”原文未提（只提到了更深厚的信任）；C、D 项均是把前文 policies, programs or problems 拿来张冠李戴。",
+        "paraphrase_note": "express potentially innovative ideas / lead to increased innovation ↔ stimulates innovative ideas"
+      },
+      {
+        "number": 25,
+        "question": "What does productive conflict need as a basis?",
+        "options": [
+          {
+            "label": "A",
+            "text": "An innovative mind."
+          },
+          {
+            "label": "B",
+            "text": "Corporate culture."
+          },
+          {
+            "label": "C",
+            "text": "Mutual trust."
+          },
+          {
+            "label": "D",
+            "text": "A healthy mentality."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 9,
+        "explanation": "原文第10句在转折条件句中明确指出：“如果你身处一个有信任基础的环境中（where you have a basis of trust），冲突就会极具建设性”，精准对应 C 项 Mutual trust。其余三项均利用前后的 innovative、healthy 等词制造干扰。",
+        "paraphrase_note": "a basis of trust ↔ Mutual trust"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2023-12-s1-a1",
+    "exam_id": "cet4-2023-12-s1",
+    "exam_label": "2023年12月 第1套",
+    "section": "A",
+    "section_name": "Section A 新闻报道",
+    "unit_order": 1,
+    "unit_code": "News Report 1",
+    "q_range": "Q1–Q2",
+    "audio_url": "./audio/cet4/cet4-2023-12-s1-a1.mp3",
+    "duration_sec": 112.6,
+    "duration_hint": "01:53",
+    "title": "Why Friends' Brains Operate in Harmony",
+    "topic": "好友大脑同步机制",
+    "segments": [
+      {
+        "speaker": "News Anchor",
+        "start": 2.2,
+        "end": 5.2,
+        "en": "Have you noticed how similar you are to your friends?",
+        "cn": "你有没有注意到，你和你的朋友们有多相似？",
+        "signals": []
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 5.5,
+        "end": 9.8,
+        "en": "It may be because your brains operate in harmony with each other.",
+        "cn": "这可能是因为你们的大脑彼此协调一致地运转。",
+        "signals": [
+          "because",
+          "in harmony"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 10.3,
+        "end": 17.3,
+        "en": "We know that friends are more likely to be the same age, gender and ethnic background as each other.",
+        "cn": "我们知道，朋友之间更有可能年龄相仿、性别相同且拥有相同的种族背景。",
+        "signals": [
+          "more likely"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 17.7,
+        "end": 21.0,
+        "en": "Now it seems their brains are alike too.",
+        "cn": "如今看来，他们的大脑也很相似。",
+        "signals": [
+          "Now"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 21.8,
+        "end": 31.8,
+        "en": "Researchers at the University of California scanned the brains of 42 classmates while they watched videos intended to provoke varying responses.",
+        "cn": "加利福尼亚大学的研究人员扫描了42名同学在观看旨在引发不同反应的视频时的大脑活动。",
+        "signals": [
+          "while"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 32.4,
+        "end": 39.1,
+        "en": "Some people might find a romantic scene touching, for instance, while others would feel it was embarrassing.",
+        "cn": "例如，有些人可能会觉得一个浪漫场景很感人，而另一些人则会觉得它令人尴尬。",
+        "signals": [
+          "for instance",
+          "while"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 39.7,
+        "end": 51.8,
+        "en": "The activity of friends' brains was more similar than that of people who didn't know each other, particularly in regions involved in attention, emotion and language.",
+        "cn": "与互不相识的人相比，朋友之间的大脑活动更为相似，尤其是在涉及注意力、情绪和语言的脑区。",
+        "signals": [
+          "more similar",
+          "particularly"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 52.3,
+        "end": 59.8,
+        "en": "This similarity was strong enough that it could be used to predict whether two people were already friends or not.",
+        "cn": "这种相似性强烈到足以用来预测两个人是否已经是朋友。",
+        "signals": [
+          "predict"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 60.4,
+        "end": 63.3,
+        "en": "The relationship probably goes two ways.",
+        "cn": "这种关系很可能是双向的。",
+        "signals": [
+          "two ways"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 63.7,
+        "end": 66.6,
+        "en": "We are drawn to people who think like us.",
+        "cn": "我们会被与自己思维方式相近的人所吸引。",
+        "signals": []
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 67.0,
+        "end": 75.5,
+        "en": "We then influence their thoughts over time, which may push their brain activity into more closely resembling our own.",
+        "cn": "随后我们会随着时间推移影响他们的想法，这可能会促使他们的大脑活动与我们自己的更加相似。",
+        "signals": [
+          "then",
+          "over time"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 1,
+        "question": "What may be the reason that friends are similar to each other, according to the recent research?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Their brains work in harmony."
+          },
+          {
+            "label": "B",
+            "text": "They are generally the same age."
+          },
+          {
+            "label": "C",
+            "text": "Their interests are quite similar."
+          },
+          {
+            "label": "D",
+            "text": "They have the same ethnic background."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 1,
+        "explanation": "新闻开头第2句直接点明原因：你和朋友如此相似，可能是因为你们的大脑彼此协调运转（your brains operate in harmony with each other），与 A 项完全吻合。B、D 项是人们已知的朋友间常见共同特征，并非最新研究指出的大脑原因；C 项原文未提及。",
+        "paraphrase_note": "your brains operate in harmony ↔ Their brains work in harmony"
+      },
+      {
+        "number": 2,
+        "question": "What does the news report say about the relationship between friends?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It can be touching."
+          },
+          {
+            "label": "B",
+            "text": "It is hard to predict."
+          },
+          {
+            "label": "C",
+            "text": "It can work both ways."
+          },
+          {
+            "label": "D",
+            "text": "It resembles family ties."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 8,
+        "explanation": "原文第9句明确指出：这种关系很可能是双向的（The relationship probably goes two ways），随后解释我们既会被想法相近的人吸引，也会随时间推移互相影响，对应 C 项。A 项 touching 来自浪漫场景的举例；B 项将“可用于预测”反说成“难以预测”；D 项未提及。",
+        "paraphrase_note": "The relationship probably goes two ways ↔ It can work both ways"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2023-12-s1-a2",
+    "exam_id": "cet4-2023-12-s1",
+    "exam_label": "2023年12月 第1套",
+    "section": "A",
+    "section_name": "Section A 新闻报道",
+    "unit_order": 2,
+    "unit_code": "News Report 2",
+    "q_range": "Q3–Q4",
+    "audio_url": "./audio/cet4/cet4-2023-12-s1-a2.mp3",
+    "duration_sec": 95.9,
+    "duration_hint": "01:36",
+    "title": "Sixty-Year Best Friends Discover They Are Brothers",
+    "topic": "六旬挚友竟是亲兄弟",
+    "segments": [
+      {
+        "speaker": "News Anchor",
+        "start": 2.9,
+        "end": 10.0,
+        "en": "Two men who have been best friends for 60 years have just realized they are actually brothers.",
+        "cn": "两位做了60年挚友的男子刚刚发现，他们竟然是亲兄弟。",
+        "signals": [
+          "actually"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 10.6,
+        "end": 18.1,
+        "en": "It's reported that Alan Robinson and Walter McDonald met in the sixth grade at a school in Hawaii.",
+        "cn": "据报道，艾伦·罗宾逊和沃尔特·麦克唐纳在夏威夷一所学校的六年级相识。",
+        "signals": [
+          "reported"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 18.4,
+        "end": 21.1,
+        "en": "They have been best friends ever since.",
+        "cn": "从那以后他们一直是形影不离的好朋友。",
+        "signals": [
+          "ever since"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 21.7,
+        "end": 28.7,
+        "en": "Alan was given away for adoption soon after he was born, and Walter never knew his father.",
+        "cn": "艾伦出生后不久就被送去领养，而沃尔特从未见过自己的父亲。",
+        "signals": [
+          "soon after"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 29.2,
+        "end": 36.6,
+        "en": "So recently, they made separate attempts on DNA matching websites to discover more about their ancestry.",
+        "cn": "因此最近，他们各自在DNA匹配网站上进行尝试，以了解自己更多的家族血统信息。",
+        "signals": [
+          "So",
+          "recently"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 36.9,
+        "end": 43.1,
+        "en": "Walter was astonished to find that he matched with website user Robbie737.",
+        "cn": "沃尔特惊讶地发现，自己与网站用户“Robbie737”匹配上了。",
+        "signals": [
+          "astonished"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 43.4,
+        "end": 52.8,
+        "en": "He knew immediately that this was his best friend Alan, whose friends call him Robbie and flew 737 airplanes when he was a pilot.",
+        "cn": "他立刻认出这就是挚友艾伦——朋友们都叫他罗比，而且他当飞行员时曾驾驶过737客机。",
+        "signals": [
+          "immediately"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 53.2,
+        "end": 57.6,
+        "en": "The pair were born to the same mother 15 months apart.",
+        "cn": "这两人是同一个母亲所生，出生时间相差15个月。",
+        "signals": [
+          "same mother"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 3,
+        "question": "What did both Alan Robinson and Walter McDonald attempt to do on DNA matching websites?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Search for their half-brothers."
+          },
+          {
+            "label": "B",
+            "text": "Identify their biological fathers."
+          },
+          {
+            "label": "C",
+            "text": "Find out more about their ancestry."
+          },
+          {
+            "label": "D",
+            "text": "See whether they are actually related."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 4,
+        "explanation": "原文第5句指出，两人在DNA匹配网站上各自尝试是为了了解更多关于自己血统/身世的信息（discover more about their ancestry），对应 C 项。A、D 项都是匹配成功后才意外得知的结果而非原本目的；B 项以偏概全（仅沃尔特不认识父亲）。",
+        "paraphrase_note": "discover more about their ancestry ↔ Find out more about their ancestry"
+      },
+      {
+        "number": 4,
+        "question": "What did the news report say about Alan Robinson and Walter McDonald?",
+        "options": [
+          {
+            "label": "A",
+            "text": "They were both given up for adoption."
+          },
+          {
+            "label": "B",
+            "text": "They were born to the same mother."
+          },
+          {
+            "label": "C",
+            "text": "They flew 737 airplanes as pilots."
+          },
+          {
+            "label": "D",
+            "text": "They were both 60 years of age."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 7,
+        "explanation": "原文末句直接给出事实：两人是同一位母亲所生（The pair were born to the same mother 15 months apart），与 B 项一致。A 项和 C 项均仅适用于艾伦一人，并非两人；D 项偷换概念，原文是“做了60年挚友”而非“两人都是60岁”。",
+        "paraphrase_note": "The pair were born to the same mother ↔ They were born to the same mother"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2023-12-s1-a3",
+    "exam_id": "cet4-2023-12-s1",
+    "exam_label": "2023年12月 第1套",
+    "section": "A",
+    "section_name": "Section A 新闻报道",
+    "unit_order": 3,
+    "unit_code": "News Report 3",
+    "q_range": "Q5–Q7",
+    "audio_url": "./audio/cet4/cet4-2023-12-s1-a3.mp3",
+    "duration_sec": 117.0,
+    "duration_hint": "01:57",
+    "title": "Five Tourists Praised Online for Beach Cleanup",
+    "topic": "游客海滩捡垃圾获赞",
+    "segments": [
+      {
+        "speaker": "News Anchor",
+        "start": 2.3,
+        "end": 10.9,
+        "en": "Amid all the election drama, air pollution problems and disease outbreaks, five tourists' good work is being spread online.",
+        "cn": "在选举风波、空气污染问题和疾病暴发等纷杂新闻之中，五名游客的善举正在网络上广为流传。",
+        "signals": [
+          "Amid"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 11.4,
+        "end": 19.0,
+        "en": "Yesterday, two male and three female tourists were spotted walking the kilometer-long beach picking up trash.",
+        "cn": "昨天，有人看到两男三女共五名游客沿着一公里长的海滩边走边捡垃圾。",
+        "signals": [
+          "Yesterday"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 19.5,
+        "end": 26.3,
+        "en": "One of the male tourists from Australia commented that although there was a lot of trash, nobody was doing anything.",
+        "cn": "其中一名来自澳大利亚的男游客评论说，尽管海滩上有很多垃圾，但没人采取任何行动。",
+        "signals": [
+          "although"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 26.9,
+        "end": 30.1,
+        "en": "The beach was not as nice or beautiful as it should be.",
+        "cn": "这片海滩并没有它本应有的那样整洁美丽。",
+        "signals": []
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 30.5,
+        "end": 35.0,
+        "en": "He felt so sad to see such a gorgeous place littered with so much trash.",
+        "cn": "看到如此迷人的地方遍布这么多垃圾，他感到非常难过。",
+        "signals": [
+          "so sad"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 35.6,
+        "end": 40.9,
+        "en": "Thus, he and his friends decided to grab a few trash bags and clean it all up.",
+        "cn": "于是，他和朋友们决定拿上几个垃圾袋，把海滩彻底清理干净。",
+        "signals": [
+          "Thus"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 41.5,
+        "end": 46.5,
+        "en": "A man passing by decided to video their good deed and put it on the internet.",
+        "cn": "一名路过的男子决定拍下他们的善举并发布到网上。",
+        "signals": [
+          "passing by"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 47.0,
+        "end": 52.4,
+        "en": "It was unclear where the rest of the group was from, but they were most likely traveling together.",
+        "cn": "目前尚不清楚团队中其他人来自哪里，但他们很可能是一同出游的伙伴。",
+        "signals": [
+          "but",
+          "most likely"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 53.1,
+        "end": 58.2,
+        "en": "One local woman commented on being embarrassed that tourists were cleaning up their beach.",
+        "cn": "一位当地女子评论称，看到竟是游客在帮忙清理自家海滩，她感到很不好意思。",
+        "signals": [
+          "embarrassed"
+        ]
+      },
+      {
+        "speaker": "News Anchor",
+        "start": 58.5,
+        "end": 65.4,
+        "en": "Another mentioned that it was actually the natives who brought fruit and drinks, then left trash all along the island.",
+        "cn": "另一位当地人提到，实际上正是本地人带着水果和饮料来，随后把垃圾丢得满岛都是。",
+        "signals": [
+          "actually",
+          "then"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 5,
+        "question": "Why did one of the male tourists feel sad?",
+        "options": [
+          {
+            "label": "A",
+            "text": "One of his friends was caught littering."
+          },
+          {
+            "label": "B",
+            "text": "Other tourists refused to join in the cleanup."
+          },
+          {
+            "label": "C",
+            "text": "The beautiful beach was spoiled with lots of trash."
+          },
+          {
+            "label": "D",
+            "text": "The kilometer-long beach was practically deserted."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 4,
+        "explanation": "原文第5句明确交代他难过的原因：看到如此美丽的地方堆满这么多垃圾（to see such a gorgeous place littered with so much trash），与 C 项同义改写。A、B、D 项均与原文内容不符。",
+        "paraphrase_note": "such a gorgeous place littered with so much trash ↔ The beautiful beach was spoiled with lots of trash"
+      },
+      {
+        "number": 6,
+        "question": "Who put the good deed video on the internet?",
+        "options": [
+          {
+            "label": "A",
+            "text": "A passerby."
+          },
+          {
+            "label": "B",
+            "text": "A local woman."
+          },
+          {
+            "label": "C",
+            "text": "The beach authorities."
+          },
+          {
+            "label": "D",
+            "text": "One of the five tourists."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 6,
+        "explanation": "原文第7句说明，是一名路过的男子（A man passing by）决定拍下他们的善举并上传至网络，对应 A 项 A passerby。B、C、D 项均张冠李戴。",
+        "paraphrase_note": "A man passing by ↔ A passerby"
+      },
+      {
+        "number": 7,
+        "question": "Why did one local woman say she was embarrassed?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The tourists' good deed was not noticed by the locals."
+          },
+          {
+            "label": "B",
+            "text": "Some natives were selling poor-quality food to tourists."
+          },
+          {
+            "label": "C",
+            "text": "The number of tourists to the beach is on a steady decline."
+          },
+          {
+            "label": "D",
+            "text": "It was tourists not natives who were cleaning up the beach."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 8,
+        "explanation": "原文第9句指出，一位当地女子评论说她感到尴尬，是因为居然是游客在清理他们自己的海滩（being embarrassed that tourists were cleaning up their beach），且后文补充垃圾实际上是当地人留下的，对应 D 项。A 项与事实相反，B、C 项无中生有。",
+        "paraphrase_note": "tourists were cleaning up their beach ↔ It was tourists not natives who were cleaning up the beach"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2023-12-s1-b1",
+    "exam_id": "cet4-2023-12-s1",
+    "exam_label": "2023年12月 第1套",
+    "section": "B",
+    "section_name": "Section B 长对话",
+    "unit_order": 4,
+    "unit_code": "Conversation 1",
+    "q_range": "Q8–Q11",
+    "audio_url": "./audio/cet4/cet4-2023-12-s1-b1.mp3",
+    "duration_sec": 159.3,
+    "duration_hint": "02:39",
+    "title": "Canal Run, Ankle Injury, and Weekend Plans",
+    "topic": "扭伤脚踝与周末计划",
+    "segments": [
+      {
+        "speaker": "Woman",
+        "start": 2.2,
+        "end": 9.4,
+        "en": "Hello, Benjamin. Dan and I will be going for a run along the canal Saturday morning. Would you like to join us?",
+        "cn": "你好，本杰明。丹和我周六早上打算沿着运河去跑步，你想和我们一起去吗？",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 9.7,
+        "end": 14.6,
+        "en": "I'd love to, but I hurt my ankle last weekend playing football with work colleagues.",
+        "cn": "我很想去，但我上周末和同事踢足球时伤到了脚踝。",
+        "signals": [
+          "but",
+          "last weekend"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 14.8,
+        "end": 17.0,
+        "en": "Oh dear, is it serious?",
+        "cn": "哎呀，严重吗？",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 17.1,
+        "end": 23.1,
+        "en": "No, not at all. I landed badly during a fall and twisted it a little, but it's no big deal.",
+        "cn": "不，一点也不严重。摔倒时落地没稳住，稍微扭了一下，但没什么大碍。",
+        "signals": [
+          "not at all",
+          "but"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 23.2,
+        "end": 28.8,
+        "en": "It's just a little swollen, and I should be fine for next Saturday if you still want to go for a jog then.",
+        "cn": "只是有点肿，到下周六应该就好了，如果那时你还想去慢跑的话可以约。",
+        "signals": [
+          "just",
+          "if"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 29.1,
+        "end": 32.2,
+        "en": "I won't be here next Saturday. I'm going to the zoo.",
+        "cn": "下周六我不在这儿，我要去动物园。",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 32.4,
+        "end": 33.9,
+        "en": "The zoo?",
+        "cn": "动物园？",
+        "signals": []
+      },
+      {
+        "speaker": "Woman",
+        "start": 34.0,
+        "end": 39.3,
+        "en": "Yeah, my little nephew turns six, and he loves the zoo, so the whole family is going.",
+        "cn": "对，我小侄子要满六岁了，他特别喜欢动物园，所以全家人一起去。",
+        "signals": [
+          "so"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 39.5,
+        "end": 43.3,
+        "en": "Oh, okay then. I haven't been to a zoo since I was a kid.",
+        "cn": "哦，好吧。我从小时候之后就再也没去过动物园了。",
+        "signals": [
+          "since"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 43.6,
+        "end": 47.8,
+        "en": "They are nowhere near as popular as they used to be when we were children.",
+        "cn": "动物园现在远不如我们小时候那么受欢迎了。",
+        "signals": [
+          "nowhere near"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 48.1,
+        "end": 57.0,
+        "en": "I personally feel sorry for the poor animals stuck in cages, but there's no denying they are fun and educational for children.",
+        "cn": "我个人挺同情那些被关在笼子里的可怜动物的，但不可否认，动物园对孩子们来说既有趣又有教育意义。",
+        "signals": [
+          "personally",
+          "but"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 57.4,
+        "end": 59.9,
+        "en": "Do you know if Dan will be around next Saturday?",
+        "cn": "你知道丹下周六在不在附近吗？",
+        "signals": []
+      },
+      {
+        "speaker": "Woman",
+        "start": 60.2,
+        "end": 66.3,
+        "en": "Yeah, I think he will. Just send him a text message. He's always keen on physical activities.",
+        "cn": "嗯，我想他在的。给他发条短信就行，他一向热衷于体育活动。",
+        "signals": [
+          "always"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 66.7,
+        "end": 74.4,
+        "en": "That's true. Dan is extremely fit and healthy. He goes to the gym most days, plus tennis two or three times a week.",
+        "cn": "确实。丹身体特别强健硬朗。他大多数日子都去健身房，每周还要打两三次网球。",
+        "signals": [
+          "extremely",
+          "plus"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 75.0,
+        "end": 79.4,
+        "en": "So what have you been doing to stay busy while you've had that swollen ankle?",
+        "cn": "那你脚踝肿着这段时间，都在忙些什么打发时间呢？",
+        "signals": [
+          "So",
+          "while"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 79.7,
+        "end": 86.4,
+        "en": "I've been catching up on some reading. I was given three books over Christmas, and I'm only now getting round to reading them.",
+        "cn": "我一直在补看一些书。圣诞节时别人送了我三本书，我到现在才抽出空来读。",
+        "signals": [
+          "only now"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 8,
+        "question": "Why can't the man go for a run Saturday morning?",
+        "options": [
+          {
+            "label": "A",
+            "text": "He has to play football with workmates."
+          },
+          {
+            "label": "B",
+            "text": "He has got some books to read."
+          },
+          {
+            "label": "C",
+            "text": "He is going to visit a friend."
+          },
+          {
+            "label": "D",
+            "text": "He is physically unfit for it."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 1,
+        "explanation": "男士回应女士的跑步邀请时说“我很想去，但我上周末和同事踢足球时伤到了脚踝（hurt my ankle）”，后文也提到脚踝还肿着，因此身体状况不适合跑步，对应 D 项。A 项混淆了时态（踢球是上周末已发生的事，并非本周六要踢球）；B 项是养伤期间在做的事，非不能跑步的原因；C 项未提及。",
+        "paraphrase_note": "hurt my ankle / a little swollen ↔ physically unfit for it"
+      },
+      {
+        "number": 9,
+        "question": "Why is the woman's whole family going to the zoo next Saturday?",
+        "options": [
+          {
+            "label": "A",
+            "text": "To teach kids about animal protection."
+          },
+          {
+            "label": "B",
+            "text": "To learn how popular zoos could be."
+          },
+          {
+            "label": "C",
+            "text": "To see some rare animals in cages."
+          },
+          {
+            "label": "D",
+            "text": "To give her little nephew a treat."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 7,
+        "explanation": "女士在第8句明确解释原因：她的小侄子要满六岁了，而且他非常喜欢动物园，所以全家人一起去（my little nephew turns six, and he loves the zoo, so the whole family is going），即带小侄子去开心游玩、作为生日款待，对应 D 项。A、B、C 项均偏离主因。",
+        "paraphrase_note": "my little nephew turns six, and he loves the zoo, so the whole family is going ↔ To give her little nephew a treat"
+      },
+      {
+        "number": 10,
+        "question": "What do we learn about Dan from the man's description?",
+        "options": [
+          {
+            "label": "A",
+            "text": "He enjoys excellent health."
+          },
+          {
+            "label": "B",
+            "text": "He is keen on extreme sports."
+          },
+          {
+            "label": "C",
+            "text": "He coaches tennis players every week."
+          },
+          {
+            "label": "D",
+            "text": "He spends most of his time in the gym."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 13,
+        "explanation": "男士在第14句直接评价丹“身体非常强健健康（Dan is extremely fit and healthy）”，与 A 项完美对应。B 项把 extremely fit 与 physical activities 曲解为“极限运动”；C 项将“每周打两三次网球”歪曲为“教网球”；D 项将“大多数日子去健身房（goes to the gym most days）”夸大为“把大部分时间花在健身房”。",
+        "paraphrase_note": "Dan is extremely fit and healthy ↔ He enjoys excellent health"
+      },
+      {
+        "number": 11,
+        "question": "What has the man been doing since last weekend?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Tending to his swollen ankle."
+          },
+          {
+            "label": "B",
+            "text": "Concentrating on reading."
+          },
+          {
+            "label": "C",
+            "text": "Writing three book reports."
+          },
+          {
+            "label": "D",
+            "text": "Planning Christmas celebrations."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 15,
+        "explanation": "当女士问他脚踝肿着期间在做什么时，男士在末句回答自己一直在补看书（catching up on some reading），读圣诞节收到的三本书，对应 B 项。A 项未提及专门护理脚踝；C 项把“读三本书”偷换为“写三篇读书报告”；D 项混淆了时间，圣诞节已经过去。",
+        "paraphrase_note": "catching up on some reading ↔ Concentrating on reading"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2023-12-s1-b2",
+    "exam_id": "cet4-2023-12-s1",
+    "exam_label": "2023年12月 第1套",
+    "section": "B",
+    "section_name": "Section B 长对话",
+    "unit_order": 5,
+    "unit_code": "Conversation 2",
+    "q_range": "Q12–Q15",
+    "audio_url": "./audio/cet4/cet4-2023-12-s1-b2.mp3",
+    "duration_sec": 189.9,
+    "duration_hint": "03:10",
+    "title": "Book Talk: Retiring Early Through Financial Independence",
+    "topic": "提前退休与财务自由",
+    "segments": [
+      {
+        "speaker": "Woman",
+        "start": 2.7,
+        "end": 10.3,
+        "en": "Our guest on today's Book Talk is John Black, the author of the new bestseller, Retire Early.",
+        "cn": "今天《读书访谈》节目的嘉宾是新晋畅销书《提早退休》的作者约翰·布莱克。",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 10.5,
+        "end": 12.6,
+        "en": "Thanks for having me on the show, Lisa.",
+        "cn": "谢谢你邀请我上节目，丽莎。",
+        "signals": []
+      },
+      {
+        "speaker": "Woman",
+        "start": 13.1,
+        "end": 22.1,
+        "en": "John, your book is getting a lot of attention, partly because you write that most people can retire by 40. Is that realistic?",
+        "cn": "约翰，你的书引起了广泛关注，部分原因是你在书中写道大多数人都能在40岁前退休。这现实吗？",
+        "signals": [
+          "partly because"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 22.3,
+        "end": 28.3,
+        "en": "Definitely. When researching this book, I interviewed hundreds of people who retired by 40.",
+        "cn": "当然现实。在为这本书做调研时，我采访了数百位在40岁前退休的人。",
+        "signals": [
+          "Definitely"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 28.8,
+        "end": 38.4,
+        "en": "Okay, but how much money does a person need to retire? I've read articles recommending $1 million as a good figure for retirement.",
+        "cn": "好吧，但一个人需要多少钱才能退休呢？我读过一些文章，建议把100万美元作为退休的理想数字。",
+        "signals": [
+          "but",
+          "recommending"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 38.8,
+        "end": 53.3,
+        "en": "While most financial planners do give numbers, I don't think that's useful, as people are living in different areas with different costs of living, and have different needs and wants, which is why I suggest that people aim for financial independence.",
+        "cn": "尽管大多数理财规划师确实会给出具体数字，但我觉得那并没有用，因为人们生活在不同地区，生活成本各异，需求和欲望也不尽相同，所以我建议人们把目标定在实现财务自由上。",
+        "signals": [
+          "While",
+          "suggest"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 53.6,
+        "end": 56.5,
+        "en": "What do you mean by financial independence?",
+        "cn": "你所说的“财务自由”是什么意思？",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 56.6,
+        "end": 60.5,
+        "en": "Having investment income that's greater than monthly expenses.",
+        "cn": "就是让投资收益大于每月的日常开支。",
+        "signals": [
+          "greater than"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 61.0,
+        "end": 71.5,
+        "en": "That sounds risky to me. What if an accident happens? Or you get ill and need medical treatment? Shouldn't people have extra cash for emergencies?",
+        "cn": "我听起来觉得这挺有风险的。万一发生意外怎么办？或者生病需要治疗呢？人们难道不应该留出额外现金以备不时之需吗？",
+        "signals": [
+          "risky",
+          "What if"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 72.1,
+        "end": 79.3,
+        "en": "Too many people spend their lives working on jobs they hate because they're afraid, so I counsel people to take risks.",
+        "cn": "太多人因为心存恐惧而一辈子干着自己讨厌的工作，所以我建议人们勇于冒险。",
+        "signals": [
+          "because",
+          "so"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 79.6,
+        "end": 85.1,
+        "en": "Retirement doesn't have to be permanent, and if people need to, they can go back to work.",
+        "cn": "退休不必是永久性的，如果人们有需要，随时可以重返职场。",
+        "signals": [
+          "if"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 85.6,
+        "end": 90.7,
+        "en": "But it's not always easy to get back into the workforce after an extended absence.",
+        "cn": "但长期离开职场后，想再回去并不总是那么容易。",
+        "signals": [
+          "But",
+          "not always"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 91.2,
+        "end": 96.1,
+        "en": "True, but if you keep current with your skills, you will be attractive to employers.",
+        "cn": "确实如此，但只要你让自己的技能与时俱进，对雇主依然会很有吸引力。",
+        "signals": [
+          "True",
+          "but"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 96.4,
+        "end": 102.9,
+        "en": "Maybe, but how can anyone save enough to retire by 40 when most people can't retire at 60?",
+        "cn": "也许吧，可大多数人60岁都退不了休，怎么可能有人攒够钱在40岁退休呢？",
+        "signals": [
+          "but",
+          "when"
+        ]
+      },
+      {
+        "speaker": "Man",
+        "start": 103.4,
+        "end": 109.6,
+        "en": "Simple. By cutting housing, food, and transport expenses and investing half your monthly income.",
+        "cn": "很简单。削减住房、饮食和交通开支，并将每月收入的一半用于投资。",
+        "signals": [
+          "Simple",
+          "By cutting"
+        ]
+      },
+      {
+        "speaker": "Woman",
+        "start": 109.9,
+        "end": 111.7,
+        "en": "That sounds impossible.",
+        "cn": "那听起来简直不可能。",
+        "signals": []
+      },
+      {
+        "speaker": "Man",
+        "start": 111.9,
+        "end": 115.3,
+        "en": "I admit it's difficult, but it has worked for thousands.",
+        "cn": "我承认这很难，但已经有成千上万人靠这个方法成功了。",
+        "signals": [
+          "admit",
+          "but"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 12,
+        "question": "What do we learn about the man's book published recently?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It is being debated by hundreds of retirees."
+          },
+          {
+            "label": "B",
+            "text": "It is attracting many people's attention."
+          },
+          {
+            "label": "C",
+            "text": "It partly records his own experience."
+          },
+          {
+            "label": "D",
+            "text": "It argues for postponing retirement."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 2,
+        "explanation": "女主持人在第3句直接指出，男士的新书正受到广泛关注（your book is getting a lot of attention），与 B 项完全一致。A 项偷换概念，原文是作者采访了数百位40岁前退休者，并非被数百位退休者争论；C 项未提及记录个人经历；D 项与书名 Retire Early（提早退休）意思相反。",
+        "paraphrase_note": "getting a lot of attention ↔ attracting many people's attention"
+      },
+      {
+        "number": 13,
+        "question": "What do the articles the woman read recommend?",
+        "options": [
+          {
+            "label": "A",
+            "text": "One should foresee a financial crisis."
+          },
+          {
+            "label": "B",
+            "text": "One should trust financial planners' figures."
+          },
+          {
+            "label": "C",
+            "text": "One should have one million dollars to retire."
+          },
+          {
+            "label": "D",
+            "text": "One should start saving as early as possible."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 4,
+        "explanation": "女士在第5句明确提到，她读过的文章建议将100万美元作为退休的理想金额（articles recommending $1 million as a good figure for retirement），直接对应 C 项。A、D 项未提及；B 项是男士随后提及理财规划师给出的数字，且他认为没用。",
+        "paraphrase_note": "recommending $1 million as a good figure for retirement ↔ One should have one million dollars to retire"
+      },
+      {
+        "number": 14,
+        "question": "What does the man say about retirement?",
+        "options": [
+          {
+            "label": "A",
+            "text": "It doesn't need to be permanent."
+          },
+          {
+            "label": "B",
+            "text": "It shouldn't be considered risky."
+          },
+          {
+            "label": "C",
+            "text": "It helps to reduce travel expenses."
+          },
+          {
+            "label": "D",
+            "text": "It is the way to quit a job one hates."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 10,
+        "explanation": "男士在第11句明确表示：退休不必是永久性的（Retirement doesn't have to be permanent），有需要可以再回去工作，与 A 项同义替换。B 项与男士观点相反（他恰恰建议大家勇于承担风险）；C、D 项均曲解了原文。",
+        "paraphrase_note": "doesn't have to be permanent ↔ doesn't need to be permanent"
+      },
+      {
+        "number": 15,
+        "question": "How does the man say his proposal about retirement can be carried out?",
+        "options": [
+          {
+            "label": "A",
+            "text": "By keeping close contact with one's employers."
+          },
+          {
+            "label": "B",
+            "text": "By retiring when one reaches sixty years old."
+          },
+          {
+            "label": "C",
+            "text": "By investing half of one's monthly income."
+          },
+          {
+            "label": "D",
+            "text": "By following the counsel of financial planners."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 14,
+        "explanation": "面对女士“如何攒够钱在40岁退休”的质疑，男士在第15句干脆地给出做法：削减住、食、行开支，并把每月收入的一半用来投资（investing half your monthly income），直接对应 C 项。A、B、D 项均与男士的方案不符。",
+        "paraphrase_note": "investing half your monthly income ↔ By investing half of one's monthly income"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2023-12-s1-c1",
+    "exam_id": "cet4-2023-12-s1",
+    "exam_label": "2023年12月 第1套",
+    "section": "C",
+    "section_name": "Section C 听力短文",
+    "unit_order": 6,
+    "unit_code": "Passage 1",
+    "q_range": "Q16–Q18",
+    "audio_url": "./audio/cet4/cet4-2023-12-s1-c1.mp3",
+    "duration_sec": 165.5,
+    "duration_hint": "02:45",
+    "title": "How Outsider Presence Influences Healthy Food Choices",
+    "topic": "群体观察与健康饮食",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "start": 2.2,
+        "end": 13.1,
+        "en": "New research from America studies the role that the presence of individuals from different social or racial groups has in influencing consumers' food choices.",
+        "cn": "美国的一项新研究探讨了不同社会或种族群体成员在场对消费者食物选择所起的影响作用。",
+        "signals": [
+          "influencing"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 13.6,
+        "end": 25.1,
+        "en": "This research found college students were more likely to choose healthy food in the presence of an observer of a different race, as opposed to an observer from their own race.",
+        "cn": "该研究发现，与本种族观察者在场相比，当有不同种族的观察者在场时，大学生更有可能选择健康食物。",
+        "signals": [
+          "more likely",
+          "as opposed to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 25.6,
+        "end": 31.5,
+        "en": "The same was true when they were with someone from a different university, compared to someone from their own.",
+        "cn": "当他们与来自不同大学的人而非本校同学在一起时，情况也是如此。",
+        "signals": [
+          "compared to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 31.9,
+        "end": 39.0,
+        "en": "Researchers say this was because participants anticipated more negative judgment from an outsider group.",
+        "cn": "研究人员表示，这是因为受试者预期外群体成员会对自己做出更多负面评判。",
+        "signals": [
+          "because"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 39.5,
+        "end": 44.0,
+        "en": "In contrast, they felt less judged by members of their own group.",
+        "cn": "相比之下，他们觉得来自自身群体成员的评判感较少。",
+        "signals": [
+          "In contrast"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 44.6,
+        "end": 50.6,
+        "en": "In one experiment, participants were offered the choice between candy and fruit as a snack.",
+        "cn": "在一项实验中，受试者可以在糖果和水果之间挑选一种作为零食。",
+        "signals": [
+          "In one experiment"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 51.1,
+        "end": 59.1,
+        "en": "When in the presence of an unknown student from their own university, only 12% of students selected the healthier option.",
+        "cn": "当身旁是一名不认识的本校学生时，只有12%的学生选择了更健康的选项。",
+        "signals": [
+          "only"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 59.5,
+        "end": 66.3,
+        "en": "However, this number was 31% when in the presence of an unknown student from another university.",
+        "cn": "然而，当身旁是一名不认识的外校学生时，这一比例上升到了31%。",
+        "signals": [
+          "However"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 66.8,
+        "end": 70.9,
+        "en": "Other experiments showed similar results based on racial group.",
+        "cn": "其他基于种族群体的实验也得出了相似的结果。",
+        "signals": [
+          "similar results"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 71.4,
+        "end": 73.5,
+        "en": "What's the reason for this pattern?",
+        "cn": "出现这种模式的原因是什么呢？",
+        "signals": [
+          "reason"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 74.1,
+        "end": 79.7,
+        "en": "The study found that people feel judged to a larger extent by members of other groups.",
+        "cn": "研究发现，人们在更大程度上会感到自己正受到其他群体成员的评判。",
+        "signals": [
+          "found"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 80.4,
+        "end": 86.2,
+        "en": "Because of this, they strategically use healthy food choices to make a positive impression.",
+        "cn": "正因如此，他们会策略性地借由健康饮食选择来给对方留下好印象。",
+        "signals": [
+          "Because of this"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 87.1,
+        "end": 95.8,
+        "en": "There have been many attempts to help consumers make healthier choices, but consumers often struggle to maintain a healthy diet.",
+        "cn": "此前已有许多尝试旨在帮助消费者做出更健康的选择，但消费者往往难以坚持健康饮食。",
+        "signals": [
+          "but",
+          "struggle"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 96.2,
+        "end": 105.0,
+        "en": "This research finds that one way to promote a healthy diet could be to advertise the social benefits of healthy choices.",
+        "cn": "这项研究发现，推广健康饮食的一种方式或许是宣传健康选择所带来的社交益处。",
+        "signals": [
+          "one way"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 16,
+        "question": "What was the finding of the new research from America about consumers' food choices?",
+        "options": [
+          {
+            "label": "A",
+            "text": "They tended to be easily anticipated by those belonging to their own race."
+          },
+          {
+            "label": "B",
+            "text": "They tended to be arbitrarily judged by individuals of opposing groups."
+          },
+          {
+            "label": "C",
+            "text": "They were readily shared among members of the same social or racial group."
+          },
+          {
+            "label": "D",
+            "text": "They were influenced by the presence of someone from an outsider group."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 1,
+        "explanation": "短文第1至4句核心阐述了研究发现：当有来自不同种族或不同大学的外群体成员（outsider group）在场时，受试者更倾向于选择健康食物，说明消费者的食物选择会受到外群体成员在场的影响，对应 D 项。A、C 项将外群体与本群体张冠李戴；B 项 arbitrarily judged 与 opposing groups 均过度曲解。",
+        "paraphrase_note": "in the presence of an observer of a different race / outsider group ↔ influenced by the presence of someone from an outsider group"
+      },
+      {
+        "number": 17,
+        "question": "When did 31% of students in the experiment select the healthier option?",
+        "options": [
+          {
+            "label": "A",
+            "text": "When they tried to make a positive impression on the researchers."
+          },
+          {
+            "label": "B",
+            "text": "When an unknown student from another university was present."
+          },
+          {
+            "label": "C",
+            "text": "When an experimenter from the research team took notice."
+          },
+          {
+            "label": "D",
+            "text": "When they were offered both candy and fruit as a snack."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 7,
+        "explanation": "原文第8句通过转折词 However 明确给出31%这一数据出现的条件：当有一名不认识的外校学生在场时（when in the presence of an unknown student from another university），与 B 项几乎原词对应。A、C 项把“陌生外校学生”错换成“研究人员”；D 项只是整个实验的前提条件。",
+        "paraphrase_note": "in the presence of an unknown student from another university ↔ When an unknown student from another university was present"
+      },
+      {
+        "number": 18,
+        "question": "How could a healthy diet be promoted according to the findings of the new research?",
+        "options": [
+          {
+            "label": "A",
+            "text": "By advertising its social benefits."
+          },
+          {
+            "label": "B",
+            "text": "By teaching consumers diet strategies."
+          },
+          {
+            "label": "C",
+            "text": "By supporting struggling consumers."
+          },
+          {
+            "label": "D",
+            "text": "By maintaining its positive image."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 13,
+        "explanation": "短文末句直接给出结论：推广健康饮食的一种可行方式是宣传健康选择的社交益处（advertise the social benefits of healthy choices），与 A 项高度对应。B、C、D 项均是利用文中 strategies、struggle、positive 等词拼凑的干扰项。",
+        "paraphrase_note": "advertise the social benefits of healthy choices ↔ By advertising its social benefits"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2023-12-s1-c2",
+    "exam_id": "cet4-2023-12-s1",
+    "exam_label": "2023年12月 第1套",
+    "section": "C",
+    "section_name": "Section C 听力短文",
+    "unit_order": 7,
+    "unit_code": "Passage 2",
+    "q_range": "Q19–Q21",
+    "audio_url": "./audio/cet4/cet4-2023-12-s1-c2.mp3",
+    "duration_sec": 169.6,
+    "duration_hint": "02:50",
+    "title": "Therapy Dogs Help Stressed College Students Thrive",
+    "topic": "治疗犬缓解学生压力",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "start": 2.2,
+        "end": 10.1,
+        "en": "For college students under pressure, a dog may be the best stress fighter around, according to the finding of a recent study.",
+        "cn": "根据近期一项研究的发现，对于承受压力的大学生来说，狗狗可能是身边最得力的减压帮手。",
+        "signals": [
+          "according to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 10.7,
+        "end": 15.4,
+        "en": "It's a really powerful finding, said Patricia Pendry, who led the study.",
+        "cn": "“这是一个非常强有力的发现，”领导该研究的帕特里夏·彭德里说道。",
+        "signals": [
+          "powerful"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 15.8,
+        "end": 29.3,
+        "en": "Universities are doing a lot of great work trying to help students succeed academically, especially those who may be at risk due to a history of mental health issues or academic and learning issues.",
+        "cn": "各高校正在开展大量卓有成效的工作来帮助学生在学业上取得成功，尤其是那些因心理健康病史或学业与学习问题而面临风险的学生。",
+        "signals": [
+          "especially",
+          "due to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 29.9,
+        "end": 42.6,
+        "en": "This study shows that traditional stress management approaches aren't as effective for this population compared with programs that focus on providing opportunities to interact with therapy dogs.",
+        "cn": "这项研究表明，与侧重于提供和治疗犬互动机会的项目相比，传统的压力管理方法对这一群体并没有那么有效。",
+        "signals": [
+          "shows",
+          "compared with"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 43.3,
+        "end": 48.4,
+        "en": "The researchers measured executive functioning in the students involved in the study.",
+        "cn": "研究人员测量了参与该研究学生的执行功能。",
+        "signals": [
+          "measured"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 48.8,
+        "end": 57.0,
+        "en": "Executive function is a term for the skills one needs to plan, organize, motivate, concentrate and memorize.",
+        "cn": "执行功能是指人们用于规划、组织、自我激励、集中注意力和记忆的一系列技能。",
+        "signals": []
+      },
+      {
+        "speaker": "Narrator",
+        "start": 57.3,
+        "end": 61.3,
+        "en": "These are skills students need to succeed in college.",
+        "cn": "这些都是学生在大学取得成功所必需的能力。",
+        "signals": []
+      },
+      {
+        "speaker": "Narrator",
+        "start": 62.3,
+        "end": 71.9,
+        "en": "The researchers found that students who were most at risk had the most improvements in executive functioning after interacting with therapy dogs.",
+        "cn": "研究人员发现，风险最高的学生在与治疗犬互动后，其执行功能获得的改善最为显著。",
+        "signals": [
+          "found",
+          "most improvements"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 72.4,
+        "end": 77.2,
+        "en": "These results remained when researchers followed up six weeks later.",
+        "cn": "六周后研究人员进行随访时，这些成效依然保持着。",
+        "signals": [
+          "remained"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 78.0,
+        "end": 83.1,
+        "en": "Many universities provide academic stress management programs and workshops.",
+        "cn": "许多大学都提供学业压力管理项目和专题研讨班。",
+        "signals": []
+      },
+      {
+        "speaker": "Narrator",
+        "start": 83.5,
+        "end": 86.8,
+        "en": "These are traditionally very similar to college classes.",
+        "cn": "这些项目在传统形式上与大学课堂非常相似。",
+        "signals": [
+          "traditionally"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 87.1,
+        "end": 93.6,
+        "en": "They often talk about ways to get more sleep, set goals or manage stress or anxiety.",
+        "cn": "它们通常讲授如何获得更多睡眠、设定目标或管理压力与焦虑的方法。",
+        "signals": [
+          "often"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 94.4,
+        "end": 101.5,
+        "en": "Pendry acknowledges that these are really important topics and these workshops help typical students succeed.",
+        "cn": "彭德里承认这些都是非常重要的主题，而且这些研讨班确实有助于普通学生取得成功。",
+        "signals": [
+          "acknowledges"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 101.9,
+        "end": 104.7,
+        "en": "But they're less helpful for struggling students.",
+        "cn": "但它们对陷入困境的学生帮助不大。",
+        "signals": [
+          "But",
+          "less helpful"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 104.9,
+        "end": 112.0,
+        "en": "Pendry believes those students may experience the programs as another lecture and feel even more stressed.",
+        "cn": "彭德里认为，那些学生可能会把这类项目当成又一场说教课程，从而感到更加焦虑和有压力。",
+        "signals": [
+          "even more stressed"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 19,
+        "question": "What does the recent study led by Patricia Pendry aim to examine?",
+        "options": [
+          {
+            "label": "A",
+            "text": "The academic and learning issues struggling students encounter."
+          },
+          {
+            "label": "B",
+            "text": "The risk students face due to a history of mental health problems."
+          },
+          {
+            "label": "C",
+            "text": "The effect of interacting with therapy dogs on students under pressure."
+          },
+          {
+            "label": "D",
+            "text": "The work universities are doing to help students succeed academically."
+          }
+        ],
+        "answer": "C",
+        "segment_index": 3,
+        "explanation": "短文第1句与第4句围绕核心主题展开：针对承受压力的大学生，狗狗可能是最佳减压帮手；该研究对比了传统压力管理方式与提供治疗犬互动机会的项目（programs that focus on providing opportunities to interact with therapy dogs）的效果，对应 C 项。A、B、D 项均是第3句中用来引出研究对象背景的细节，并非研究核心目的。",
+        "paraphrase_note": "For college students under pressure, a dog may be the best stress fighter / interact with therapy dogs ↔ The effect of interacting with therapy dogs on students under pressure"
+      },
+      {
+        "number": 20,
+        "question": "What did the new study measure in the participants?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Their communicative skills."
+          },
+          {
+            "label": "B",
+            "text": "Their executive functioning."
+          },
+          {
+            "label": "C",
+            "text": "Their academic networking."
+          },
+          {
+            "label": "D",
+            "text": "Their leadership capacities."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 4,
+        "explanation": "原文第5句直接点明测量指标：研究人员测量了参与研究学生的执行功能（measured executive functioning in the students），与 B 项原词重现。A、C、D 项均未提及。",
+        "paraphrase_note": "measured executive functioning in the students ↔ Their executive functioning"
+      },
+      {
+        "number": 21,
+        "question": "What does Patricia Pendry think traditional stress management programs may do?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Rid students of their anxiety."
+          },
+          {
+            "label": "B",
+            "text": "Add to some students' stress."
+          },
+          {
+            "label": "C",
+            "text": "Contribute little to typical students' success."
+          },
+          {
+            "label": "D",
+            "text": "Help students with mental issues pull through."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 14,
+        "explanation": "原文末句指出，彭德里认为陷入学业或心理困境的学生可能会把传统减压项目当成另一场讲座，反而感到压力更大（feel even more stressed），对应 B 项。C 项与第13句“帮助普通学生成功”相反；D 项与第14句“对困境学生帮助较小”相反；A 项过于绝对。",
+        "paraphrase_note": "feel even more stressed ↔ Add to some students' stress"
+      }
+    ]
+  },
+  {
+    "id": "cet4-2023-12-s1-c3",
+    "exam_id": "cet4-2023-12-s1",
+    "exam_label": "2023年12月 第1套",
+    "section": "C",
+    "section_name": "Section C 听力短文",
+    "unit_order": 8,
+    "unit_code": "Passage 3",
+    "q_range": "Q22–Q25",
+    "audio_url": "./audio/cet4/cet4-2023-12-s1-c3.mp3",
+    "duration_sec": 185.8,
+    "duration_hint": "03:06",
+    "title": "Why Calculated Risk-Taking Drives Business Growth",
+    "topic": "创业冒险与商业成长",
+    "segments": [
+      {
+        "speaker": "Narrator",
+        "start": 2.4,
+        "end": 9.5,
+        "en": "Taking risks in business does not mean going into business blindly and then expecting great results.",
+        "cn": "在商界冒风险并不意味着盲目涉足商业，然后指望获得丰厚回报。",
+        "signals": [
+          "does not mean"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 10.3,
+        "end": 17.2,
+        "en": "On the contrary, taking risks in entrepreneurship involves careful planning and hard work.",
+        "cn": "相反，创业中的冒险需要周密的规划和辛勤的努力。",
+        "signals": [
+          "On the contrary"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 18.0,
+        "end": 24.9,
+        "en": "Nobody can really be sure if risks will be met with success, no matter how calculated they may be.",
+        "cn": "无论风险经过多么周密的计算，谁都无法真正确定冒险是否一定会换来成功。",
+        "signals": [
+          "no matter how"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 25.6,
+        "end": 32.5,
+        "en": "But this should not stop you from taking risks, as risks are necessary if you want your business to succeed.",
+        "cn": "但这不应阻止你去冒风险，因为如果你想让事业成功，冒风险是必不可少的。",
+        "signals": [
+          "But",
+          "necessary"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 33.4,
+        "end": 41.8,
+        "en": "Some risks may not work out, but an optimistic risk taker will always look at failure as an opportunity to learn.",
+        "cn": "有些冒险可能不会成功，但乐观的冒险者总会把失败视作学习的机会。",
+        "signals": [
+          "but",
+          "always"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 42.7,
+        "end": 47.5,
+        "en": "The willingness to experiment with new ideas is key to business growth.",
+        "cn": "愿意尝试新想法是企业成长的关键。",
+        "signals": [
+          "key to"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 48.4,
+        "end": 52.9,
+        "en": "As the old saying goes, nothing ventured, nothing gained.",
+        "cn": "正如古话所说，不入虎穴，焉得虎子。",
+        "signals": [
+          "old saying"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 54.0,
+        "end": 58.2,
+        "en": "Failure will teach you how to think and plan strategically.",
+        "cn": "失败会教会你如何进行战略性思考和规划。",
+        "signals": []
+      },
+      {
+        "speaker": "Narrator",
+        "start": 58.8,
+        "end": 66.6,
+        "en": "But just remember that not all risks are good ones, and when you fail, learn from it and move forward.",
+        "cn": "但只需记住，并非所有风险都是好风险；当你失败时，要从中汲取教训并继续前行。",
+        "signals": [
+          "But",
+          "remember"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 67.4,
+        "end": 75.5,
+        "en": "Since most people tend to avoid risk, businesses that are brave enough to take risks already have a competitive advantage.",
+        "cn": "由于大多数人倾向于规避风险，那些勇于冒险的企业便已经拥有了竞争优势。",
+        "signals": [
+          "Since",
+          "competitive advantage"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 76.2,
+        "end": 82.2,
+        "en": "They are the ones setting the standard with new ideas, fresh offers, and bold inventions.",
+        "cn": "正是他们用新创意、新产品方案和大胆发明树立起行业标杆。",
+        "signals": []
+      },
+      {
+        "speaker": "Narrator",
+        "start": 82.8,
+        "end": 86.8,
+        "en": "Risk takers are best at adapting in difficult times.",
+        "cn": "敢于冒险的人最擅长在困难时期做出调整与适应。",
+        "signals": [
+          "best at"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 87.8,
+        "end": 94.9,
+        "en": "Simply put, when most individuals stay away from risk, it means less competition for risk takers.",
+        "cn": "简而言之，当大多数人都远离风险时，对敢于冒险者而言就意味着更少的竞争。",
+        "signals": [
+          "Simply put"
+        ]
+      },
+      {
+        "speaker": "Narrator",
+        "start": 95.8,
+        "end": 107.9,
+        "en": "We don't know if you'll achieve what these risk takers have achieved, but for as long as you want to stay safe and for as long as you're content with where your business is right now, you will never find out.",
+        "cn": "我们不知道你能否取得这些冒险者所获得的成就，但只要你一味求稳、满足于企业现状，你就永远不会知道答案。",
+        "signals": [
+          "but",
+          "never"
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "number": 22,
+        "question": "What do entrepreneurs have to do when taking risks according to the passage?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Work hard and plan carefully."
+          },
+          {
+            "label": "B",
+            "text": "Attempt to succeed at any cost."
+          },
+          {
+            "label": "C",
+            "text": "Aim high and expect great results."
+          },
+          {
+            "label": "D",
+            "text": "Remain optimistic even in difficulty."
+          }
+        ],
+        "answer": "A",
+        "segment_index": 1,
+        "explanation": "短文第2句以转折短语 On the contrary 引出重点：创业冒险需要周密规划和辛勤努力（involves careful planning and hard work），对应 A 项。C 项将第1句否定掉的“盲目期待好结果”误当成正面要求；B 项“不惜一切代价”无依据；D 项与题干所问的创业冒险要求不符。",
+        "paraphrase_note": "careful planning and hard work ↔ Work hard and plan carefully"
+      },
+      {
+        "number": 23,
+        "question": "What does the passage say is key to business growth?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Regarding failure as something inevitable."
+          },
+          {
+            "label": "B",
+            "text": "Trying out innovative marketing strategies."
+          },
+          {
+            "label": "C",
+            "text": "Venturing into sectors never explored before."
+          },
+          {
+            "label": "D",
+            "text": "Being willing to experiment with novel ideas."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 5,
+        "explanation": "原文第6句直接给出答案：愿意尝试新想法是企业成长的关键（The willingness to experiment with new ideas is key to business growth），D 项用 novel ideas 替换了 new ideas。A、B、C 项均偏离原句。",
+        "paraphrase_note": "The willingness to experiment with new ideas ↔ Being willing to experiment with novel ideas"
+      },
+      {
+        "number": 24,
+        "question": "What are we advised to do when we fail?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Expect future success so as to move forward."
+          },
+          {
+            "label": "B",
+            "text": "Learn from our failure and forge ahead."
+          },
+          {
+            "label": "C",
+            "text": "Distinguish between good and bad risks."
+          },
+          {
+            "label": "D",
+            "text": "Examine our strategies and find out weaknesses."
+          }
+        ],
+        "answer": "B",
+        "segment_index": 8,
+        "explanation": "原文第9句直接给出建议：当你失败时，从中汲取教训并继续前行（when you fail, learn from it and move forward），B 项用 forge ahead 精准同义改写 move forward。A、C、D 项均未直接对应失败时的行动建议。",
+        "paraphrase_note": "learn from it and move forward ↔ Learn from our failure and forge ahead"
+      },
+      {
+        "number": 25,
+        "question": "What does it mean to risk-taking businesses when most people tend to avoid risk?",
+        "options": [
+          {
+            "label": "A",
+            "text": "Fresher offers."
+          },
+          {
+            "label": "B",
+            "text": "Safer operation."
+          },
+          {
+            "label": "C",
+            "text": "More challenges."
+          },
+          {
+            "label": "D",
+            "text": "Less competition."
+          }
+        ],
+        "answer": "D",
+        "segment_index": 12,
+        "explanation": "原文第13句用 Simply put 总结点题：当大多数人远离风险时，对冒险者来说就意味着更少的竞争（it means less competition for risk takers），直接对应 D 项。A 项 fresh offers 是第11句所述冒险者自身推出的产品方案；B、C 项与文意不符。",
+        "paraphrase_note": "when most individuals stay away from risk, it means less competition ↔ Less competition"
+      }
+    ]
+  }
+]

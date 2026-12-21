@@ -1,22 +1,18 @@
 /**
- * Module 5: CET-6 Original-Voice Listening Studio
- * Supports:
- * 1. Dual study modes:
- *    - "整套真题连刷 (A→B→C)": Complete exam flow across all 7 units (A1, A2, B1, B2, C1, C2, C3 = 25 questions)
- *    - "专项突破 (单刷 A / B / C)": Focus exclusively on all Section A (6), Section B (6), or Section C (9) units
- * 2. Real Original Human Voice MP3 Playback (HTML5 <audio>) with:
- *    - Custom scrub bar, -5s/+5s quick skip, playback speed (0.75x / 1.0x / 1.25x / 1.5x)
- *    - Millisecond-synced live transcript highlighting & click-any-sentence seek
- *    - True original-voice single-sentence loop (单句复读) via start/end timestamps
- *    - 3 subtitle modes (盲听模式 / 仅英文原文 / 中英双语字幕) + signal-word highlighting
- *    - Exam-simulation blind-stem toggle (仿真考场仅看选项)
- *    - Graceful Web Speech API fallback if a future custom entry has no audio_url
+ * Module 5: CET-4 / CET-6 Original-Voice Listening Studio
+ * Dynamically adapts to both exam formats:
+ * - CET-4: 8 units per set (Section A News Reports x3, Section B Conversations x2, Section C Passages x3 = 25 qs)
+ * - CET-6: 7 units per set (Section A Conversations x2, Section B Passages x2, Section C Recordings x3 = 25 qs)
+ * Supports Full-Exam sequential flow (A->B->C) + Dedicated Section Drills (All A / All B / All C),
+ * real HTML5 <audio> playback with millisecond-synced transcript highlighting, true original-voice
+ * single-sentence looping, blind-stem simulation, and seamless in-place answering without audio drops.
  */
 
 import { store } from '../store.js';
 import { escapeHtml, formatClock, showToast, speakText, stopSpeech, SUPPORTS_SPEECH } from '../utils.js';
 
 const viewState = {
+  lastTrack: null,
   studyMode: 'exam', // 'exam' | 'section'
   activeExamId: null,
   activeSection: 'A', // 'A' | 'B' | 'C'
@@ -69,14 +65,44 @@ function normalizeSection(sec) {
   return 'C';
 }
 
-export function renderListening(container, ctx) {
+function getShortUnitCode(u) {
+  const sec = normalizeSection(u.section);
+  const m = String(u.unit_code || '').match(/(\d+)/);
+  return m ? `${sec}${m[1]}` : `${sec}${u.unit_order || ''}`;
+}
+
+export function renderListening(container, ctx, params = {}) {
+  const meta = store.trackMeta;
   const units = ctx.datasets.listening || [];
+
+  // Reset active exam/unit cleanly when switching between CET-4 and CET-6
+  if (viewState.lastTrack !== store.track) {
+    viewState.lastTrack = store.track;
+    viewState.activeExamId = null;
+    viewState.activeUnitId = null;
+    viewState.activeSection = 'A';
+    viewState.activeSeg = 0;
+    viewState.playing = false;
+  }
+
   if (!units.length) {
-    container.innerHTML = `<div class="empty-state"><h3>暂无听力训练数据</h3><p>请在 ./data/listening.json 中配置听力材料。</p></div>`;
+    container.innerHTML = `<div class="empty-state"><h3>暂无 ${escapeHtml(meta.short)} 听力训练数据</h3><p>请在 ${escapeHtml(meta.dataBase)}/listening.json 中配置听力材料。</p></div>`;
     return;
   }
 
   const exams = getExamsList(units);
+
+  // Support direct jump from Command Palette ({ unitId })
+  if (params.unitId) {
+    const targetUnit = units.find((u) => u.id === params.unitId);
+    if (targetUnit) {
+      viewState.studyMode = 'exam';
+      viewState.activeExamId = targetUnit.exam_id || exams[0].id;
+      viewState.activeUnitId = targetUnit.id;
+      viewState.activeSeg = 0;
+    }
+  }
+
   if (!viewState.activeExamId || !exams.some((e) => e.id === viewState.activeExamId)) {
     viewState.activeExamId = exams[0].id;
   }
@@ -87,7 +113,12 @@ export function renderListening(container, ctx) {
     C: units.filter((u) => normalizeSection(u.section) === 'C')
   };
 
-  // Determine the active ordered playlist based on studyMode
+  const sectionLabels = {
+    A: sectionGroups.A[0]?.section_name || (store.track === 'cet4' ? 'Section A 新闻报道' : 'Section A 长对话'),
+    B: sectionGroups.B[0]?.section_name || (store.track === 'cet4' ? 'Section B 长对话' : 'Section B 听力短文'),
+    C: sectionGroups.C[0]?.section_name || (store.track === 'cet4' ? 'Section C 听力短文' : 'Section C 讲座报告')
+  };
+
   const activePlaylist =
     viewState.studyMode === 'exam'
       ? (exams.find((e) => e.id === viewState.activeExamId)?.units || exams[0].units)
@@ -107,11 +138,11 @@ export function renderListening(container, ctx) {
   const nextUnit = activeIdx >= 0 && activeIdx + 1 < activePlaylist.length ? activePlaylist[activeIdx + 1] : null;
   const prevUnit = activeIdx > 0 ? activePlaylist[activeIdx - 1] : null;
 
-  // Compute full-exam score summary when in exam mode
+  const listenProg = store.current.listeningProgress || {};
   const activeExamObj = exams.find((e) => e.id === viewState.activeExamId) || exams[0];
   const examTotalQs = activeExamObj.units.reduce((acc, u) => acc + (u.questions?.length || 0), 0);
-  const examCompletedUnits = activeExamObj.units.filter((u) => store.state.listeningProgress[u.id]?.completed).length;
-  const examBestScore = activeExamObj.units.reduce((acc, u) => acc + (store.state.listeningProgress[u.id]?.bestScore || 0), 0);
+  const examCompletedUnits = activeExamObj.units.filter((u) => listenProg[u.id]?.completed).length;
+  const examBestScore = activeExamObj.units.reduce((acc, u) => acc + (listenProg[u.id]?.bestScore || 0), 0);
 
   let ttsToken = 0;
 
@@ -139,7 +170,7 @@ export function renderListening(container, ctx) {
     if (blindLive) {
       blindLive.textContent = viewState.playing
         ? `原版人声播放中 · 当前第 ${viewState.activeSeg + 1} / ${segments.length} 句`
-        : '点击「开始播放」收听原版六级考试人声录音';
+        : `点击「开始播放」收听原版${meta.cn}考试人声录音`;
     }
     container.querySelectorAll('.transcript-seg').forEach((el) => {
       const idx = Number(el.getAttribute('data-seg-idx'));
@@ -229,13 +260,13 @@ export function renderListening(container, ctx) {
 
   ctx.registerCleanup(() => stopPlayback(false));
 
-  const sectionSummaryText = `共 ${units.length} 篇原版真题录音（Section A ${sectionGroups.A.length} 篇 · Section B ${sectionGroups.B.length} 篇 · Section C ${sectionGroups.C.length} 篇）`;
+  const sectionSummaryText = `共 ${units.length} 篇${meta.cn}原版真题录音（${sectionLabels.A} ${sectionGroups.A.length} 篇 · ${sectionLabels.B} ${sectionGroups.B.length} 篇 · ${sectionLabels.C} ${sectionGroups.C.length} 篇）`;
 
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <h2 class="section-title">原版人声听力精听训练</h2>
-        <p class="section-desc">${sectionSummaryText} · 支持整套 A→B→C 连刷或单刷任意专项</p>
+        <h2 class="section-title">${escapeHtml(meta.short)} 原版人声听力精听训练</h2>
+        <p class="section-desc">${escapeHtml(sectionSummaryText)} · 支持整套 A→B→C 连刷或单刷任意专项</p>
       </div>
 
       <div class="segmented" role="group" aria-label="听力刷题模式切换">
@@ -244,7 +275,6 @@ export function renderListening(container, ctx) {
       </div>
     </div>
 
-    <!-- Structured Navigation Card (Zero Clutter, Impossible to Mix Up) -->
     <section class="card listening-nav-card" aria-label="听力选卷与分节导航">
       ${
         viewState.studyMode === 'exam'
@@ -253,7 +283,7 @@ export function renderListening(container, ctx) {
               <div class="filter-row" role="group" aria-label="选择真题套卷">
                 ${exams
                   .map((ex) => {
-                    const done = ex.units.filter((u) => store.state.listeningProgress[u.id]?.completed).length;
+                    const done = ex.units.filter((u) => listenProg[u.id]?.completed).length;
                     return `<button type="button" class="pill" data-select-exam="${escapeHtml(ex.id)}" aria-pressed="${ex.id === viewState.activeExamId}">
                       <span>${escapeHtml(ex.label)}</span>
                       <span class="pill-count">${done}/${ex.units.length}</span>
@@ -264,12 +294,12 @@ export function renderListening(container, ctx) {
               <span class="badge badge--accent">整套进度：已完成 ${examCompletedUnits}/${activeExamObj.units.length} 篇 · 累计最高分 ${examBestScore}/${examTotalQs}</span>
             </div>
 
-            <div class="exam-stepper" role="group" aria-label="套卷 7 单元进度条">
+            <div class="exam-stepper" style="--stepper-cols:${activeExamObj.units.length};" role="group" aria-label="套卷单元进度条">
               ${activeExamObj.units
                 .map((u) => {
-                  const prog = store.state.listeningProgress[u.id];
+                  const prog = listenProg[u.id];
                   const active = u.id === current.id;
-                  const shortCode = (u.unit_code || '').replace('Conversation ', 'A').replace('Passage ', 'B').replace('Recording ', 'C');
+                  const shortCode = getShortUnitCode(u);
                   return `
                     <button type="button" class="stepper-unit ${active ? 'is-active' : ''}" data-select-unit="${escapeHtml(u.id)}">
                       <div class="stepper-unit-top">
@@ -291,13 +321,13 @@ export function renderListening(container, ctx) {
             <div class="listening-nav-top">
               <div class="segmented" role="group" aria-label="选择听力专项">
                 <button type="button" class="segmented-btn" data-select-section="A" aria-pressed="${viewState.activeSection === 'A'}">
-                  Section A 长对话 (${sectionGroups.A.length} 篇)
+                  ${escapeHtml(sectionLabels.A)} (${sectionGroups.A.length} 篇)
                 </button>
                 <button type="button" class="segmented-btn" data-select-section="B" aria-pressed="${viewState.activeSection === 'B'}">
-                  Section B 听力短文 (${sectionGroups.B.length} 篇)
+                  ${escapeHtml(sectionLabels.B)} (${sectionGroups.B.length} 篇)
                 </button>
                 <button type="button" class="segmented-btn" data-select-section="C" aria-pressed="${viewState.activeSection === 'C'}">
-                  Section C 讲座报告 (${sectionGroups.C.length} 篇)
+                  ${escapeHtml(sectionLabels.C)} (${sectionGroups.C.length} 篇)
                 </button>
               </div>
               <span class="badge">专项共 ${activePlaylist.length} 篇 · ${activePlaylist.reduce((a, u) => a + (u.questions?.length || 0), 0)} 题</span>
@@ -306,7 +336,7 @@ export function renderListening(container, ctx) {
             <div class="section-unit-grid" role="group" aria-label="专项篇目列表">
               ${activePlaylist
                 .map((u, i) => {
-                  const prog = store.state.listeningProgress[u.id];
+                  const prog = listenProg[u.id];
                   const active = u.id === current.id;
                   return `
                     <button type="button" class="stepper-unit ${active ? 'is-active' : ''}" data-select-unit="${escapeHtml(u.id)}">
@@ -397,7 +427,7 @@ export function renderListening(container, ctx) {
         ${
           viewState.subtitleMode === 'blind'
             ? `<div class="blind-placeholder">
-                <div style="font-weight:620;color:var(--text-primary);margin-bottom:6px;" id="blind-live-status">点击「开始播放」收听原版六级考试人声录音</div>
+                <div style="font-weight:620;color:var(--text-primary);margin-bottom:6px;" id="blind-live-status">点击「开始播放」收听原版${escapeHtml(meta.cn)}考试人声录音</div>
                 <div>仿真考场先盲听做右侧 ${escapeHtml(current.q_range || '')} 题，交卷后自动展开双语原文并支持点击原声复听证据句。</div>
               </div>`
             : `<div class="transcript-list">
@@ -430,7 +460,7 @@ export function renderListening(container, ctx) {
           <div style="display:flex;align-items:center;gap:6px;">
             ${
               !subResult
-                ? `<button type="button" class="btn btn-sm ${viewState.hideStems ? 'btn-primary' : 'btn-subtle'}" id="btn-toggle-stems" title="真实六级试卷不印题干，只印选项，开启后高度仿真考场">
+                ? `<button type="button" class="btn btn-sm ${viewState.hideStems ? 'btn-primary' : 'btn-subtle'}" id="btn-toggle-stems" title="真实${escapeHtml(meta.cn)}试卷不印题干，只印选项，开启后高度仿真考场">
                     ${viewState.hideStems ? '仿真仅看选项：开' : '隐藏题干'}
                   </button>`
                 : `<button type="button" class="btn btn-sm" id="btn-listen-retake">重做本篇</button>`
@@ -532,7 +562,6 @@ export function renderListening(container, ctx) {
     </div>
   `;
 
-  // Wire real HTML5 <audio> events
   const audioEl = getAudioEl();
   const scrubEl = container.querySelector('#audio-scrub-range');
   const curTimeEl = container.querySelector('#audio-cur-time');
@@ -553,7 +582,6 @@ export function renderListening(container, ctx) {
       if (scrubEl) scrubEl.value = String(t);
       if (curTimeEl) curTimeEl.textContent = formatClock(t);
 
-      // Single-sentence repeat loop directly on real human voice
       if (viewState.loopSingle && segments[viewState.activeSeg]) {
         const curSeg = segments[viewState.activeSeg];
         if (typeof curSeg.end === 'number' && t >= curSeg.end) {
@@ -562,7 +590,6 @@ export function renderListening(container, ctx) {
         }
       }
 
-      // Sync active transcript sentence with current playback time (unless locked in single-sentence loop)
       if (!viewState.loopSingle) {
         const matchedIdx = segments.findIndex(
           (s, idx) =>
@@ -609,7 +636,6 @@ export function renderListening(container, ctx) {
     if (curTimeEl) curTimeEl.textContent = formatClock(val);
   });
 
-  // Switch studyMode (Exam vs Section)
   container.querySelectorAll('[data-listen-mode]').forEach((btn) => {
     btn.addEventListener('click', () => {
       stopPlayback(false);
@@ -666,7 +692,6 @@ export function renderListening(container, ctx) {
     renderListening(container, ctx);
   });
 
-  // Player button handlers
   container.querySelector('#btn-listen-play')?.addEventListener('click', () => {
     if (viewState.playing) {
       stopPlayback();
@@ -725,7 +750,7 @@ export function renderListening(container, ctx) {
         <div style="font-weight:620;color:var(--text-primary);margin-bottom:6px;" id="blind-live-status">${
           viewState.playing
             ? `原版人声播放中 · 当前第 ${viewState.activeSeg + 1} / ${segments.length} 句`
-            : '点击「开始播放」收听原版六级考试人声录音'
+            : `点击「开始播放」收听原版${escapeHtml(meta.cn)}考试人声录音`
         }</div>
         <div>仿真考场先盲听做右侧 ${escapeHtml(current.q_range || '')} 题，交卷后自动展开双语原文并支持点击原声复听证据句。</div>
       </div>`;
@@ -835,8 +860,8 @@ export function renderListening(container, ctx) {
     });
   });
 
-  // Keyboard Space to play/pause original audio smoothly
   ctx.setKeyHandler((e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === ' ') {
       if (e.target?.tagName === 'BUTTON' || e.target?.tagName === 'INPUT') return;
       e.preventDefault();

@@ -1,57 +1,41 @@
 /**
- * Module 1: Learning Overview Dashboard
- * Exam countdown with SVG readiness ring, daily & cumulative statistics, streak tracking,
- * module completion bars (including 20 Readings & 140 Translation Sight-Drill phrases),
- * and quick review entries.
+ * Module 1: Dual-Track Learning Overview Dashboard (CET-4 & CET-6)
+ * Features:
+ * - Side-by-side CET-4 / CET-6 Dual-Zone Portal cards with live per-track readiness
+ * - Exam countdown with SVG readiness ring & custom target date
+ * - One-click Shareable Study Check-in Poster (3:4 Xiaohongshu / Moments Canvas PNG)
+ * - 12-Week (84-Day) Study Activity Heatmap (GitHub/Anki-style)
+ * - Quick Review Entries, Daily Stats, and 5-Module Progress Bars
  */
 
-import { store } from '../store.js';
+import { store, TRACK_META } from '../store.js';
 import { daysUntil, escapeHtml, showToast } from '../utils.js';
 
 export function renderDashboard(container, ctx) {
-  const { datasets, navigate } = ctx;
+  const { datasets, allTrackDatasets, navigate, switchTrack, openPoster } = ctx;
+  const meta = store.trackMeta;
+  const trackId = store.track;
+  const curState = store.current;
+
   const words = datasets.words || [];
   const readings = datasets.readings || [];
-  const wt = datasets.writingTranslation || { writing_tasks: [], translation_tasks: [] };
   const phrases = datasets.translationPhrases || [];
   const listenings = datasets.listening || [];
 
-  const today = store.getTodayStats();
-  const streak = store.getStreakDays();
+  const summary = store.computeTrackSummary(trackId, datasets);
+  const today = store.getTodayStats(trackId);
+  const streak = store.getStreakDays(true);
   const remainingDays = daysUntil(store.state.examDate);
 
-  const masteredCount = words.filter((w) => store.getWordSrs(w.word)?.level === 'mastered').length;
   const { dueWords, newWords } = store.getDueReviewQueue(words);
   const dueCount = dueWords.length;
-  const notebookCount = store.getNotebookList().length;
-  const mistakeCount = store.state.readingMistakes.length;
+  const notebookCount = store.getNotebookList(trackId).length;
+  const mistakeCount = (curState.readingMistakes || []).length;
+  const writingHistCount = (curState.writingHistory || []).length;
 
-  const vocabPct = words.length ? Math.round((masteredCount / words.length) * 100) : 0;
-
-  const completedReadings = readings.filter((r) => store.state.readingProgress[r.id]?.completed).length;
-  const readingPct = readings.length ? Math.round((completedReadings / readings.length) * 100) : 0;
-
-  const familiarPhrases = phrases.filter((p) => {
-    const st = store.getTranslationPhraseStatus(p.id);
-    return st === 'familiar' || st === 'fluent';
-  }).length;
-  const phrasePct = phrases.length ? Math.round((familiarPhrases / phrases.length) * 100) : 0;
-
-  const allWtIds = [
-    ...(wt.writing_tasks || []).map((t) => t.id),
-    ...(wt.translation_tasks || []).map((t) => t.id)
-  ];
-  const practicedWtIds = new Set(store.state.writingHistory.map((h) => h.taskId));
-  const completedWt = allWtIds.filter((id) => practicedWtIds.has(id)).length;
-  const wtPct = allWtIds.length ? Math.round((completedWt / allWtIds.length) * 100) : 0;
-
-  const completedListenings = listenings.filter((l) => store.state.listeningProgress[l.id]?.completed).length;
-  const listeningPct = listenings.length ? Math.round((completedListenings / listenings.length) * 100) : 0;
-
-  const overallPct = Math.round((vocabPct + readingPct + phrasePct + wtPct + listeningPct) / 5);
   const ringR = 34;
   const ringCircumference = 2 * Math.PI * ringR;
-  const ringOffset = ringCircumference * (1 - overallPct / 100);
+  const ringOffset = ringCircumference * (1 - summary.overallPct / 100);
 
   const countdownHeadline =
     remainingDays > 0
@@ -60,19 +44,96 @@ export function renderDashboard(container, ctx) {
         ? `<span class="countdown-days">就在今天</span>`
         : `<span class="countdown-days">已结束</span><span class="countdown-unit">可重设下次考期</span>`;
 
+  // Compute both CET-4 & CET-6 cards for the Dual-Zone Portal
+  const zoneSpecs = [
+    {
+      id: 'cet4',
+      title: 'CET-4 四级全真专区',
+      tagline: '2023–2025 四级真题 · 新闻/对话/短文原声 · 传统文化与民生热词',
+      fallbackStats: '180 核心词 · 20 篇真题精读 · 140 翻译热词 · 24 篇原声听力'
+    },
+    {
+      id: 'cet6',
+      title: 'CET-6 六级全真专区',
+      tagline: '2022–2024 六级真题 · 长对话/短文/讲座原声 · 当代中国热词',
+      fallbackStats: '177 核心词 · 20 篇真题精读 · 140 翻译热词 · 21 篇原声听力'
+    }
+  ];
+
+  // 12-week heatmap (84 days -> 12 columns of 7 rows)
+  const heatDays = store.getHeatmapDays(84);
+  const activeHeatDays = heatDays.filter((d) => d.level > 0).length;
+  const totalActions84 = heatDays.reduce(
+    (sum, d) => sum + (d.rec.words || 0) + (d.rec.phrases || 0) + (d.rec.readings || 0) + (d.rec.listenings || 0) + (d.rec.writings || 0),
+    0
+  );
+
+  const sightSubExample =
+    trackId === 'cet4'
+      ? `城市漫步 / 杂交水稻 / 四合院 / 农历 / 冰雪经济等 ${phrases.length} 词速刷`
+      : `低空经济 / 银发经济 / 消除贫困 / 伟大复兴等 ${phrases.length} 词速刷`;
+
+  const readingSubRange =
+    trackId === 'cet4'
+      ? `覆盖 2023.06–2025.12 最新全套真题 · 含逐段译文与长难句拆解`
+      : `覆盖 2022.12–2024.06 全套真题 · 含逐段译文与长难句拆解`;
+
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <h2 class="section-title">CET-6 学习总览</h2>
-        <p class="section-desc">收录 ${words.length} 个实证高频词 · ${readings.length} 篇历年真题精读 · ${phrases.length} 个当代中国翻译热词 · ${listenings.length} 篇原版听力精听。</p>
+        <h2 class="section-title">${escapeHtml(meta.short)} ${escapeHtml(meta.cn)}学习总览</h2>
+        <p class="section-desc">当前专区收录 ${words.length} 个实证高频词 · ${readings.length} 篇历年真题精读 · ${phrases.length} 个翻译热词 · ${listenings.length} 篇原版考场人声听力。</p>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-primary" id="btn-open-poster">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+          </svg>
+          <span>生成今日打卡海报</span>
+        </button>
       </div>
     </div>
 
+    <!-- Dual-Zone Partition Portal (Instant CET-4 / CET-6 Switching) -->
+    <section class="dual-zone-grid" aria-label="四六级双轨专区切换">
+      ${zoneSpecs
+        .map((z) => {
+          const isCurrent = z.id === trackId;
+          const zDs = allTrackDatasets?.[z.id];
+          const zSum = zDs ? store.computeTrackSummary(z.id, zDs) : null;
+          const statText = zDs
+            ? `${zDs.words.length} 核心词 · ${zDs.readings.length} 篇阅读 · ${zDs.translationPhrases.length} 翻译热词 · ${zDs.listening.length} 篇原声听力`
+            : z.fallbackStats;
+          return `
+            <button type="button" class="zone-card zone-card--${z.id} ${isCurrent ? 'is-active' : ''}" data-portal-track="${z.id}">
+              <div class="zone-card-top">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="zone-code zone-code--${z.id}">${TRACK_META[z.id].code}</span>
+                  <span class="zone-title">${escapeHtml(z.title)}</span>
+                </div>
+                <span class="badge ${isCurrent ? 'badge--accent' : ''}">${isCurrent ? '当前学习专区' : '一键切换 →'}</span>
+              </div>
+              <div class="zone-tagline">${escapeHtml(z.tagline)}</div>
+              <div class="zone-foot">
+                <span class="zone-stats">${escapeHtml(statText)}</span>
+                ${
+                  zSum
+                    ? `<span class="tabular zone-pct">${zSum.overallPct}%</span>`
+                    : ''
+                }
+              </div>
+            </button>
+          `;
+        })
+        .join('')}
+    </section>
+
     <div class="dash-hero">
-      <section class="card countdown-card" aria-label="六级考试倒计时与综合进度">
+      <section class="card countdown-card" aria-label="${escapeHtml(meta.cn)}考试倒计时与综合进度">
         <div class="countdown-top">
           <div>
-            <div class="countdown-label">距目标六级考试</div>
+            <div class="countdown-label">距目标 ${escapeHtml(meta.short)} ${escapeHtml(meta.cn)}考试</div>
             <div class="countdown-number-row">${countdownHeadline}</div>
           </div>
 
@@ -84,7 +145,7 @@ export function renderDashboard(container, ctx) {
                 stroke-dashoffset="${ringOffset.toFixed(1)}"></circle>
             </svg>
             <div class="readiness-ring-label">
-              <span class="readiness-ring-pct">${overallPct}%</span>
+              <span class="readiness-ring-pct">${summary.overallPct}%</span>
               <span class="readiness-ring-sub">备考进度</span>
             </div>
           </div>
@@ -100,11 +161,11 @@ export function renderDashboard(container, ctx) {
       </section>
 
       <section class="card quick-actions-card" aria-label="快捷复习入口">
-        <div class="countdown-label">快捷复习入口</div>
+        <div class="countdown-label">今日高效复习入口</div>
 
         <button type="button" class="quick-entry" id="quick-go-srs">
           <div>
-            <div class="quick-entry-title">今日待复习词汇（艾宾浩斯队列）</div>
+            <div class="quick-entry-title">今日待复习${escapeHtml(meta.cn)}词汇（艾宾浩斯队列）</div>
             <div class="quick-entry-sub">${
               dueCount > 0
                 ? `${dueCount} 个到期词汇待巩固 · 另有 ${newWords.length} 个新词可学`
@@ -116,18 +177,18 @@ export function renderDashboard(container, ctx) {
 
         <button type="button" class="quick-entry" id="quick-go-sight-drill">
           <div>
-            <div class="quick-entry-title">翻译热词「眼熟训练」</div>
-            <div class="quick-entry-sub">低空经济 / 银发经济 / 消除贫困 / 伟大复兴等 ${phrases.length} 词速刷</div>
+            <div class="quick-entry-title">${escapeHtml(meta.cn)}翻译热词「眼熟训练」</div>
+            <div class="quick-entry-sub">${escapeHtml(sightSubExample)}</div>
           </div>
-          <span class="badge badge--accent">${familiarPhrases}/${phrases.length}</span>
+          <span class="badge badge--accent">${summary.familiarPhrases}/${summary.totalPhrases}</span>
         </button>
 
-        <button type="button" class="quick-entry" id="quick-go-reading">
+        <button type="button" class="quick-entry" id="quick-go-listening">
           <div>
-            <div class="quick-entry-title">20 篇历年真题双栏精读</div>
-            <div class="quick-entry-sub">覆盖 2022.12–2024.06 全套真题 · 含逐段译文与长难句拆解</div>
+            <div class="quick-entry-title">${listenings.length} 篇原版考场人声听力</div>
+            <div class="quick-entry-sub">支持整套 A→B→C 连刷与单刷任意专项 · 点击任意句子跳播复读</div>
           </div>
-          <span class="badge">${completedReadings}/${readings.length}</span>
+          <span class="badge">${summary.completedListenings}/${summary.totalListenings}</span>
         </button>
       </section>
     </div>
@@ -140,70 +201,111 @@ export function renderDashboard(container, ctx) {
       </article>
 
       <article class="card stat-card">
-        <div class="stat-card-label">累计掌握核心词</div>
-        <div class="stat-card-value">${masteredCount} <span style="font-size:15px;font-weight:500;color:var(--text-tertiary)">/ ${words.length}</span></div>
-        <div class="stat-card-foot">另有 ${familiarPhrases} 个翻译热词已眼熟</div>
+        <div class="stat-card-label">累计掌握${escapeHtml(meta.cn)}核心词</div>
+        <div class="stat-card-value">${summary.masteredWords} <span style="font-size:15px;font-weight:500;color:var(--text-tertiary)">/ ${summary.totalWords}</span></div>
+        <div class="stat-card-foot">另有 ${summary.familiarPhrases} 个翻译热词已眼熟</div>
       </article>
 
       <article class="card stat-card">
-        <div class="stat-card-label">连续打卡天数</div>
+        <div class="stat-card-label">四六级连续打卡</div>
         <div class="stat-card-value">${streak} <span style="font-size:15px;font-weight:500;color:var(--text-tertiary)">天</span></div>
         <div class="stat-card-foot">${streak > 0 ? '保持节奏，每天 15 分钟即可稳固记忆曲线' : '完成任意一项练习即开启今日打卡'}</div>
       </article>
 
       <article class="card stat-card" style="cursor:pointer;" id="stat-go-notebook">
-        <div class="stat-card-label">生词与错题沉淀</div>
+        <div class="stat-card-label">${escapeHtml(meta.short)} 生词与错题沉淀</div>
         <div class="stat-card-value">${notebookCount} <span style="font-size:15px;font-weight:500;color:var(--text-tertiary)">生词</span></div>
-        <div class="stat-card-foot">阅读错题 ${mistakeCount} 题 · 写作记录 ${store.state.writingHistory.length} 篇</div>
+        <div class="stat-card-foot">阅读错题 ${mistakeCount} 题 · 写作记录 ${writingHistCount} 篇</div>
       </article>
     </section>
 
+    <!-- 12-Week Study Activity Heatmap -->
+    <section class="card heatmap-card" aria-label="近 12 周学习热力图">
+      <div class="heatmap-head">
+        <div>
+          <h3 style="margin:0;font-size:14.5px;font-weight:650;">近 12 周学习热力图</h3>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">四级与六级每日学习足迹合并记录 · 累计活跃 <strong>${activeHeatDays}</strong> 天 · 推进 <strong>${totalActions84}</strong> 次练习</div>
+        </div>
+        <div class="heatmap-legend" aria-hidden="true">
+          <span>少</span>
+          <span class="hm-cell hm-l0"></span>
+          <span class="hm-cell hm-l1"></span>
+          <span class="hm-cell hm-l2"></span>
+          <span class="hm-cell hm-l3"></span>
+          <span class="hm-cell hm-l4"></span>
+          <span>多</span>
+        </div>
+      </div>
+
+      <div class="heatmap-scroll">
+        <div class="heatmap-grid" role="img" aria-label="过去 84 天每日学习活跃热力图">
+          ${heatDays
+            .map((d) => {
+              const tip = `${d.date}：词汇 ${d.rec.words || 0} · 眼熟 ${d.rec.phrases || 0} · 阅读 ${d.rec.readings || 0} · 听力 ${d.rec.listenings || 0} · 写译 ${d.rec.writings || 0}`;
+              return `<span class="hm-cell hm-l${d.level}" title="${escapeHtml(tip)}"></span>`;
+            })
+            .join('')}
+        </div>
+      </div>
+    </section>
+
     <div class="section-header" style="margin-top:8px;margin-bottom:12px;">
-      <h3 style="margin:0;font-size:15.5px;font-weight:650;">各题型完成率</h3>
+      <h3 style="margin:0;font-size:15.5px;font-weight:650;">${escapeHtml(meta.short)} 各题型完成率</h3>
     </div>
 
     <section class="module-progress-grid" aria-label="各题型进度">
       <article class="card module-prog-item" data-jump="vocabulary">
         <div class="module-prog-head">
-          <span class="module-prog-title">核心词汇（艾宾浩斯掌握率）</span>
-          <span class="module-prog-meta">${masteredCount} / ${words.length} · ${vocabPct}%</span>
+          <span class="module-prog-title">${escapeHtml(meta.cn)}核心词汇（艾宾浩斯掌握率）</span>
+          <span class="module-prog-meta">${summary.masteredWords} / ${summary.totalWords} · ${summary.vocabPct}%</span>
         </div>
-        <div class="progress-track"><div class="progress-fill progress-fill--success" style="width:${vocabPct}%"></div></div>
+        <div class="progress-track"><div class="progress-fill progress-fill--success" style="width:${summary.vocabPct}%"></div></div>
       </article>
 
       <article class="card module-prog-item" data-jump="reading">
         <div class="module-prog-head">
-          <span class="module-prog-title">真题阅读精读（20 篇全真题）</span>
-          <span class="module-prog-meta">${completedReadings} / ${readings.length} 篇 · ${readingPct}%</span>
+          <span class="module-prog-title">真题阅读精读（${escapeHtml(readingSubRange.split(' · ')[0])}）</span>
+          <span class="module-prog-meta">${summary.completedReadings} / ${summary.totalReadings} 篇 · ${summary.readingPct}%</span>
         </div>
-        <div class="progress-track"><div class="progress-fill progress-fill--accent" style="width:${readingPct}%"></div></div>
+        <div class="progress-track"><div class="progress-fill progress-fill--accent" style="width:${summary.readingPct}%"></div></div>
       </article>
 
       <article class="card module-prog-item" data-jump="writing-drill">
         <div class="module-prog-head">
-          <span class="module-prog-title">翻译热词「眼熟训练」</span>
-          <span class="module-prog-meta">${familiarPhrases} / ${phrases.length} 词 · ${phrasePct}%</span>
+          <span class="module-prog-title">${escapeHtml(meta.cn)}翻译热词「眼熟训练」</span>
+          <span class="module-prog-meta">${summary.familiarPhrases} / ${summary.totalPhrases} 词 · ${summary.phrasePct}%</span>
         </div>
-        <div class="progress-track"><div class="progress-fill progress-fill--warning" style="width:${phrasePct}%"></div></div>
+        <div class="progress-track"><div class="progress-fill progress-fill--warning" style="width:${summary.phrasePct}%"></div></div>
       </article>
 
       <article class="card module-prog-item" data-jump="writing">
         <div class="module-prog-head">
           <span class="module-prog-title">写作与段落翻译实战</span>
-          <span class="module-prog-meta">${completedWt} / ${allWtIds.length} 题 · ${wtPct}%</span>
+          <span class="module-prog-meta">${summary.completedWt} / ${summary.totalWt} 题 · ${summary.wtPct}%</span>
         </div>
-        <div class="progress-track"><div class="progress-fill" style="width:${wtPct}%"></div></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${summary.wtPct}%"></div></div>
       </article>
 
       <article class="card module-prog-item" data-jump="listening" style="grid-column: 1 / -1;">
         <div class="module-prog-head">
-          <span class="module-prog-title">原版人声听力精听（整套连刷 + A/B/C 专项）</span>
-          <span class="module-prog-meta">${completedListenings} / ${listenings.length} 篇 · ${listeningPct}%</span>
+          <span class="module-prog-title">${escapeHtml(meta.cn)}原版人声听力精听（整套连刷 + A/B/C 专项）</span>
+          <span class="module-prog-meta">${summary.completedListenings} / ${summary.totalListenings} 篇 · ${summary.listeningPct}%</span>
         </div>
-        <div class="progress-track"><div class="progress-fill progress-fill--accent" style="width:${listeningPct}%"></div></div>
+        <div class="progress-track"><div class="progress-fill progress-fill--accent" style="width:${summary.listeningPct}%"></div></div>
       </article>
     </section>
   `;
+
+  container.querySelectorAll('[data-portal-track]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-portal-track');
+      if (target !== trackId) switchTrack(target, 'dashboard');
+    });
+  });
+
+  container.querySelector('#btn-open-poster')?.addEventListener('click', () => {
+    if (openPoster) openPoster();
+  });
 
   container.querySelector('#dash-exam-date')?.addEventListener('change', (e) => {
     const val = e.target.value;
@@ -222,8 +324,8 @@ export function renderDashboard(container, ctx) {
     navigate('writing', { mode: 'drill' });
   });
 
-  container.querySelector('#quick-go-reading')?.addEventListener('click', () => {
-    navigate('reading');
+  container.querySelector('#quick-go-listening')?.addEventListener('click', () => {
+    navigate('listening');
   });
 
   container.querySelector('#stat-go-notebook')?.addEventListener('click', () => {

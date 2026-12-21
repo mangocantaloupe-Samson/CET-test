@@ -10,6 +10,7 @@ import { store } from '../store.js';
 import { escapeHtml, showToast, speakText, stopSpeech, wordKey } from '../utils.js';
 
 const viewState = {
+  lastTrack: null,
   queue: 'review', // 'review' | 'all'
   mode: 'flashcard', // 'flashcard' | 'list'
   tag: '全部',
@@ -77,8 +78,25 @@ function getAllTags(words) {
 }
 
 export function renderVocabulary(container, ctx, params = {}) {
+  const meta = store.trackMeta;
+  if (viewState.lastTrack !== store.track) {
+    viewState.lastTrack = store.track;
+    viewState.tag = '全部';
+    viewState.status = 'all';
+    viewState.search = '';
+    viewState.fcIndex = 0;
+    viewState.fcFlipped = false;
+    viewState.revealedKeys.clear();
+    viewState.expandedDetailKeys.clear();
+  }
   if (params.queue) viewState.queue = params.queue;
   if (params.mode) viewState.mode = params.mode;
+  if (typeof params.search === 'string') {
+    viewState.search = params.search;
+    viewState.tag = '全部';
+    viewState.status = 'all';
+    viewState.fcIndex = 0;
+  }
 
   const words = ctx.datasets.words || [];
   const wordMap = new Map(words.map((w) => [wordKey(w.word), w]));
@@ -101,7 +119,7 @@ export function renderVocabulary(container, ctx, params = {}) {
   container.innerHTML = `
     <div class="section-header">
       <div>
-        <h2 class="section-title">六级核心词汇与艾宾浩斯记忆</h2>
+        <h2 class="section-title">${escapeHtml(meta.cn)}核心词汇与艾宾浩斯记忆</h2>
         <p class="section-desc">收录 ${words.length} 个实证高频词 · 今日到期复习 <strong>${dueWords.length}</strong> 词 · 尚余新词 ${newWords.length} 词</p>
       </div>
 

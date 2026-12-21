@@ -1,0 +1,662 @@
+{
+  "writing_tasks": [
+    {
+      "id": "cet4-w1",
+      "title": "学生会如何更好丰富校园生活（建议提案）",
+      "source": "2025年12月四级真题（第1套）",
+      "category": "校园提案与建议",
+      "time_minutes": 30,
+      "word_range": "120-180",
+      "directions": "For this part, you are allowed 30 minutes to write an essay based on the prompt below. Suppose the student union of your university is collecting opinions on improving its work for the coming year. You are now to write a response by suggesting how it can better enrich student life. You should write at least 120 words but no more than 180 words.",
+      "given_opening": "",
+      "keywords": [
+        {
+          "en": "enrich campus life",
+          "cn": "丰富校园生活"
+        },
+        {
+          "en": "extracurricular activities",
+          "cn": "课外活动"
+        },
+        {
+          "en": "practical workshops",
+          "cn": "实用工作坊"
+        },
+        {
+          "en": "feedback channels",
+          "cn": "反馈渠道"
+        },
+        {
+          "en": "sense of belonging",
+          "cn": "归属感"
+        }
+      ],
+      "outline": [
+        "首段（约 35 词）：礼貌回应学生会征集意见，肯定其过往贡献，点明未来一年可从活动多元化和沟通机制两方面进一步丰富校园生活。",
+        "中段（约 90 词）：分两条具体建议展开——（1）打造兼具趣味与实用性的跨学科活动与户外运动；（2）建立便捷的线上反馈渠道并鼓励普通同学参与策划。",
+        "尾段（约 35 词）：表达对学生会新一年工作的期待，相信切实的改进将提升全体同学的校园归属感。"
+      ],
+      "model_essay": "As a sophomore who actively participates in campus events, I welcome the student union's initiative to collect opinions for the coming year. To better enrich student life, I would like to offer two practical suggestions.\n\nFirst, the student union could organize more diverse and interactive activities that balance relaxation with personal growth. Beyond traditional singing contests, practical workshops on career planning, public speaking, or stress management would attract wider participation. Regular outdoor sports events and cultural nights could also help students step away from screens and build genuine friendships across different majors. Second, it is advisable to establish a transparent online feedback channel. By conducting brief surveys before planning major events, the union can identify students' actual interests and invite volunteers to co-design programs, ensuring higher enthusiasm and attendance.\n\nIn short, listening closely to students' voices and diversifying campus programs will make university life far more rewarding. I sincerely hope these suggestions prove helpful in building a more vibrant campus community.",
+      "model_cn": "作为一名积极参与校园活动的大二学生，我很欢迎学生会为新一年工作征集意见。为了更好地丰富同学们的校园生活，我提出两条切实可行的建议。\n\n首先，学生会可以组织更加多元、互动性更强的活动，兼顾放松身心与个人成长。除了传统的歌唱比赛外，开展职业规划、公众演讲或压力管理等实用工作坊将吸引更多同学参与。定期举办户外体育活动和文化之夜，也有助于大家暂别电子屏幕，结识不同专业的真挚朋友。其次，建议建立透明便捷的线上反馈渠道。在策划大型活动前开展简短调研，既能精准把握同学们的真实兴趣，也能邀请志愿者共同参与策划，从而提高大家的参与热情和到场率。\n\n简而言之，认真倾听学生心声、丰富校园活动形式，将使大学生活更加充实有意义。衷心希望这些建议能助力打造更具活力的校园社区。",
+      "highlights": [
+        "balance relaxation with personal growth",
+        "step away from screens and build genuine friendships across different majors",
+        "listening closely to students' voices and diversifying campus programs will make university life far more rewarding"
+      ]
+    },
+    {
+      "id": "cet4-w2",
+      "title": "高校应将学术写作设为全体必修课（观点论证）",
+      "source": "2025年12月四级真题（第2套）",
+      "category": "学术教育与课程设置",
+      "time_minutes": 30,
+      "word_range": "120-180",
+      "directions": "For this part, you are allowed 30 minutes to write an essay based on the prompt below. Suppose it is proposed that all university students should be required to learn academic writing. You are now to write a response by stating what you think of the proposal. You should write at least 120 words but no more than 180 words.",
+      "given_opening": "",
+      "keywords": [
+        {
+          "en": "compulsory course",
+          "cn": "必修课"
+        },
+        {
+          "en": "logical thinking",
+          "cn": "逻辑思维"
+        },
+        {
+          "en": "academic integrity",
+          "cn": "学术诚信"
+        },
+        {
+          "en": "evidence-based arguments",
+          "cn": "基于证据的论证"
+        },
+        {
+          "en": "professional communication",
+          "cn": "专业沟通能力"
+        }
+      ],
+      "outline": [
+        "首段（约 35 词）：引出“全体大学生必修学术写作”的提案，明确表达坚定支持的立场。",
+        "中段（约 95 词）：分两层论证——（1）在校内能帮助各专业学生规范引用、坚守学术诚信、写出严谨的实验报告与毕业论文；（2）放眼未来，结构化写作训练能锤炼逻辑思维与职场专业沟通能力。",
+        "尾段（约 35 词）：总结呼应，补充建议课程按学科特点分层教学，使所有学生真正受益。"
+      ],
+      "model_essay": "Recently, it has been proposed that academic writing be made a compulsory course for all university students. Personally, I strongly endorse this proposal, as formal writing skills are indispensable across every discipline.\n\nFirst and foremost, systematic training in academic writing lays a solid foundation for university study. Regardless of whether students major in literature or engineering, they must compose lab reports, term papers, and graduation theses. Learning how to structure evidence-based arguments and cite sources properly not only improves academic performance, but also upholds academic integrity by preventing unintentional plagiarism. Moreover, the benefits extend far beyond the campus. Clear, logical, and concise writing reflects clear thinking—a core competence highly valued in the modern workplace when drafting proposals, emails, or analytical reports.\n\nIn conclusion, requiring all undergraduates to study academic writing is a far-sighted educational measure. If universities tailor the coursework to different majors, every student will gain lifelong tools for clear thinking and effective communication.",
+      "model_cn": "近来有人提议将学术写作设为全体大学生的必修课。就我个人而言，我非常赞成这一提案，因为规范的写作能力在任何学科中都不可或缺。\n\n首先，系统的学术写作训练为大学学习奠定了坚实基础。无论学生主修文学还是工科，都需要撰写实验报告、课程论文和毕业论文。学会构建有据可依的论证并规范引用文献，不仅能提升学业表现，还能通过避免无意抄袭来维护学术诚信。此外，这项训练的益处远不止于校园之内。清晰、严谨、简明的书面表达折射出清晰的逻辑思维，而这正是现代职场在起草方案、邮件或分析报告时极为看重的核心能力。\n\n总之，要求全体本科生学习学术写作是一项富有远见的教学举措。如果高校能结合不同专业特点量身设计课程内容，每位学生都将收获受益终身的思维与沟通工具。",
+      "highlights": [
+        "I strongly endorse this proposal, as formal writing skills are indispensable across every discipline",
+        "upholds academic integrity by preventing unintentional plagiarism",
+        "tailor the coursework to different majors"
+      ]
+    },
+    {
+      "id": "cet4-w3",
+      "title": "合理使用人工智能辅助学习（科技与学习）",
+      "source": "2025年06月四级真题（第2套）",
+      "category": "科技应用与理性学习",
+      "time_minutes": 30,
+      "word_range": "120-180",
+      "directions": "For this part, you are allowed 30 minutes to write an essay based on the prompt below. Suppose your university is conducting a survey to collect students' opinions on the appropriate use of AI technology in assisting learning. You are now to write an essay to express your view. You should write at least 120 words but no more than 180 words.",
+      "given_opening": "",
+      "keywords": [
+        {
+          "en": "AI-assisted learning",
+          "cn": "人工智能辅助学习"
+        },
+        {
+          "en": "double-edged sword",
+          "cn": "双刃剑"
+        },
+        {
+          "en": "independent thinking",
+          "cn": "独立思考"
+        },
+        {
+          "en": "verify information",
+          "cn": "核查信息"
+        },
+        {
+          "en": "learning assistant",
+          "cn": "学习助手"
+        }
+      ],
+      "outline": [
+        "首段（约 35 词）：点明 AI 工具已深入大学学习日常，指出其是一把双刃剑，关键在于合理边界与正确使用方法。",
+        "中段（约 95 词）：先说明合理使用场景（答疑解惑、语言润色、梳理复习提纲，提升效率）；再指出必须守住底线（杜绝代写作业、对 AI 输出保持批判性核查，避免削弱独立思考）。",
+        "尾段（约 35 词）：总结呼吁学生将 AI 定位为“学习助手”而非“替代品”，在高校规范引导下实现高效自主成长。"
+      ],
+      "model_essay": "With the rapid rise of artificial intelligence, AI tools have become increasingly common in university learning. In my view, AI is a double-edged sword, and using it appropriately requires both enthusiasm and self-discipline.\n\nOn the positive side, AI serves as an efficient personal tutor when used properly. Students can turn to AI to clarify difficult concepts, brainstorm essay outlines, practice foreign languages, and check grammar mistakes, thereby saving time for deeper exploration. However, clear boundaries must be respected. Relying on AI to complete entire assignments not only violates academic honesty, but also weakens our independent thinking and problem-solving abilities. Furthermore, since AI systems occasionally produce inaccurate facts, learners should always verify information against textbooks and authoritative sources rather than accepting answers blindly.\n\nIn conclusion, college students should treat AI as a learning assistant rather than a substitute for genuine effort. Guided by clear university policies and personal responsibility, AI technology can truly empower our academic growth.",
+      "model_cn": "随着人工智能的迅速崛起，AI 工具在大学学习中变得日益普及。在我看来，人工智能是一把双刃剑，合理使用它既需要积极探索，更需要严格自律。\n\n从积极方面看，只要运用得当，人工智能就是一位高效的私人导师。学生可以借助 AI 厘清晦涩概念、拓展作文思路、练习外语表达并检查语法错误，从而省下时间进行更深入的钻研。然而，我们必须守住明确的使用边界。依赖 AI 代写整份作业不仅违背学术诚信，还会削弱我们的独立思考与解决问题能力。此外，由于 AI 系统偶尔会生成不准确的信息，学习者应当始终对照教材和权威资料加以核实，而不能盲目照搬答案。\n\n总之，大学生应将人工智能视作学习助手，而非替代自身努力的捷径。在高校明确规范与个人自律的共同引导下，AI 技术定能真正赋能我们的学业成长。",
+      "highlights": [
+        "using it appropriately requires both enthusiasm and self-discipline",
+        "verify information against textbooks and authoritative sources rather than accepting answers blindly",
+        "treat AI as a learning assistant rather than a substitute for genuine effort"
+      ]
+    },
+    {
+      "id": "cet4-w4",
+      "title": "大学图书馆是否应对公众开放（正反立场）",
+      "source": "2024年06月四级真题（第1套）",
+      "category": "公共资源与正反辩论",
+      "time_minutes": 30,
+      "word_range": "120-180",
+      "directions": "For this part, you are allowed 30 minutes to write an essay based on the prompt below. Suppose your university is seeking students' opinions on whether university libraries should be open to the public. You are now to write an essay to express your view. You should write at least 120 words but no more than 180 words.",
+      "given_opening": "",
+      "keywords": [
+        {
+          "en": "public access",
+          "cn": "公众开放/准入"
+        },
+        {
+          "en": "academic resources",
+          "cn": "学术资源"
+        },
+        {
+          "en": "limited seating",
+          "cn": "有限的座位"
+        },
+        {
+          "en": "reservation system",
+          "cn": "预约制度"
+        },
+        {
+          "en": "lifelong learning",
+          "cn": "终身学习"
+        }
+      ],
+      "outline": [
+        "首段（约 35 词）：引出大学图书馆是否向公众开放的争议，提出“有条件、分时段开放”的理性平衡立场。",
+        "中段（约 95 词）：客观对比双方关切——一方面，高校图书馆由公共财政支持，开放共享能促进全民阅读与社区服务；另一方面，考试周座位紧张与安静学习环境也必须优先保障在校师生，因此可通过线上预约、限流和错峰开放化解矛盾。",
+        "尾段（约 35 词）：总结认为精细化管理既能履行高校社会责任，又能守护校园学术秩序，实现双赢。"
+      ],
+      "model_essay": "The question of whether university libraries should be open to the public has sparked lively discussion on campus. From my perspective, university libraries should grant conditional public access rather than remaining completely closed or entirely unrestricted.\n\nOn one hand, sharing rich academic resources with local citizens reflects a university's social responsibility. Many public universities are funded by taxpayers, and allowing residents to read in campus libraries promotes lifelong learning and strengthens ties between universities and society. On the other hand, students' practical concerns cannot be ignored. During exam weeks, limited seating and quiet study spaces are already under heavy pressure, and unmanaged visitor flow could disrupt campus order. Fortunately, this dilemma can be solved through sensible management, such as implementing an online reservation system, setting daily visitor quotas, and prioritizing students during peak periods.\n\nIn short, well-regulated public access strikes a fair balance between serving the community and safeguarding students' core learning needs, creating a win-win outcome for both sides.",
+      "model_cn": "大学图书馆是否应当向公众开放的问题在校园内引发了热烈讨论。在我看来，大学图书馆应当实行有条件的公众开放，既不必完全封闭，也不宜毫无限制。\n\n一方面，与当地市民共享丰富的学术资源体现了高校的社会责任。许多公立大学由纳税人出资建设，允许市民进入高校图书馆阅读能够倡导终身学习，并拉近大学与社会的距离。另一方面，在校学生的现实关切也不容忽视。每逢考试周，有限的座位和安静的自习空间本就十分紧张，若不对访客加以管理，可能会干扰正常的校园秩序。好在这一矛盾可以通过科学管理加以化解，例如实行线上预约制度、设定每日入馆名额，并在高峰期优先保障本校学生使用。\n\n简言之，规范有序的对外开放能够在服务社会与保障学生核心学习需求之间取得平衡，实现双赢。",
+      "highlights": [
+        "grant conditional public access rather than remaining completely closed or entirely unrestricted",
+        "implementing an online reservation system, setting daily visitor quotas",
+        "strikes a fair balance between serving the community and safeguarding students' core learning needs"
+      ]
+    },
+    {
+      "id": "cet4-w5",
+      "title": "校报征文：家乡近年来的发展变化（社会变迁）",
+      "source": "2023年12月四级真题（第2套）",
+      "category": "社会变迁与家乡发展",
+      "time_minutes": 30,
+      "word_range": "120-180",
+      "directions": "For this part, you are allowed 30 minutes to write an essay based on the prompt below. Suppose the university newspaper is inviting submissions from the students for its coming edition on the recent development in their hometown. You are now to write an essay for submission. You should write at least 120 words but no more than 180 words.",
+      "given_opening": "",
+      "keywords": [
+        {
+          "en": "remarkable changes",
+          "cn": "显著变化"
+        },
+        {
+          "en": "public transportation",
+          "cn": "公共交通"
+        },
+        {
+          "en": "green spaces",
+          "cn": "绿地空间"
+        },
+        {
+          "en": "quality of life",
+          "cn": "生活质量"
+        },
+        {
+          "en": "sense of pride",
+          "cn": "自豪感"
+        }
+      ],
+      "outline": [
+        "首段（约 35 词）：以寒暑假返乡见闻切入，总括家乡近年来在基础设施与生态环境上发生的喜人变化。",
+        "中段（约 95 词）：用两个具体维度展开描写——（1）交通与数字服务升级（高铁开通、公交便捷、政务便民）；（2）生态与文化焕新（河岸公园取代旧厂区、社区图书馆与健身步道普及，居民幸福感大增）。",
+        "尾段（约 35 词）：抒发对家乡巨变的自豪之情，并立志学成后为家乡的进一步发展贡献力量。"
+      ],
+      "model_essay": "Every time I return home during college vacations, I am amazed by the remarkable changes taking place in my hometown. Over the past five years, a once quiet small city has transformed into a modern, livable community.\n\nThe most visible progress lies in transportation and urban infrastructure. A newly built high-speed railway station now connects our city to major economic centers within two hours, while clean electric buses and widened roads have made daily commuting faster and more convenient. Equally impressive is the improvement in our living environment. Polluted factories along the river have been replaced by scenic green spaces, jogging paths, and community parks where elderly residents dance and children play every evening. Meanwhile, digital services allow families to handle medical appointments and utility bills online in minutes, dramatically raising the overall quality of life.\n\nWitnessing these vibrant changes fills me with a deep sense of pride. I look forward to applying my knowledge to contribute to my hometown's brighter future.",
+      "model_cn": "每当大学放假回到家乡，我都惊叹于这里发生的显著变化。过去五年间，这座曾经宁静的小城已蜕变为一座现代、宜居的活力之城。\n\n最直观的进步体现在交通与城市基础设施方面。新建的高铁站如今可在两小时内将家乡与周边主要经济中心相连，整洁的电动公交和拓宽的道路让日常通勤更加快捷便利。同样令人赞叹的是人居环境的改善。昔日沿河的污染工厂已被风景如画的绿地、慢跑步道和社区公园取代，每天傍晚都有老人在那里跳舞、孩童在那里嬉戏。与此同时，数字化服务让居民几分钟就能在线完成预约挂号和水电缴费，大大提升了整体生活质量。\n\n目睹这些生机勃勃的变化，我内心充满了深深的自豪感。我期待学成后运用所学知识，为家乡更美好的明天贡献一份力量。",
+      "highlights": [
+        "a once quiet small city has transformed into a modern, livable community",
+        "Equally impressive is the improvement in our living environment",
+        "Witnessing these vibrant changes fills me with a deep sense of pride"
+      ]
+    },
+    {
+      "id": "cet4-w6",
+      "title": "网课的利弊及改进建议（调查反馈）",
+      "source": "2023年06月四级真题（第1套）",
+      "category": "在线教育与利弊分析",
+      "time_minutes": 30,
+      "word_range": "120-180",
+      "directions": "For this part, you are allowed 30 minutes to write an essay based on the prompt below. Suppose your university is conducting a survey to collect students' opinions of online classes. You are to write a response to the survey about their advantages and disadvantages, and what improvements can be made. You should write at least 120 words but no more than 180 words.",
+      "given_opening": "",
+      "keywords": [
+        {
+          "en": "flexibility and convenience",
+          "cn": "灵活性与便利性"
+        },
+        {
+          "en": "recorded lectures",
+          "cn": "课程回放"
+        },
+        {
+          "en": "lack of interaction",
+          "cn": "缺乏互动"
+        },
+        {
+          "en": "digital distractions",
+          "cn": "电子干扰"
+        },
+        {
+          "en": "interactive quizzes",
+          "cn": "互动小测"
+        }
+      ],
+      "outline": [
+        "首段（约 30 词）：回应学校关于网课的问卷调研，指出线上教学优势与短板并存，值得客观评估与持续优化。",
+        "中段（约 95 词）：严格覆盖题干三点要求——先述优点（打破时空限制、支持回放复习）；再指不足（面对面互动少、易受消息弹窗干扰导致走神）；接着提出针对性改进（增加随堂小测、分组讨论并优化平台稳定性）。",
+        "尾段（约 35 词）：总结展望通过技术升级与师生共建，让线上课堂成为线下教学的有力补充。"
+      ],
+      "model_essay": "In response to the university's survey on online classes, I believe virtual learning offers notable convenience while still facing several practical challenges that call for improvement.\n\nUndoubtedly, the greatest advantage of online classes lies in their flexibility. Students can attend lectures from anywhere, save commuting time, and replay recorded videos whenever they need to review complex topics. However, clear disadvantages remain. Without face-to-face supervision, many learners easily get distracted by phone notifications, and the lack of real-time interaction often weakens classroom engagement and motivation. To enhance the quality of online education, universities should take targeted steps. Teachers can incorporate brief interactive quizzes, live polls, and breakout-room discussions to keep students actively involved, while technical teams should ensure stable platforms and upload well-structured study materials in advance.\n\nOverall, online classes are a valuable supplement to traditional classrooms. With richer interaction and stronger technical support, they can deliver a far more effective learning experience.",
+      "model_cn": "针对学校关于网络课程的问卷调查，我认为线上学习带来了显著便利，但仍面临一些亟待改进的现实挑战。\n\n毫无疑问，网课最大的优势在于其灵活性。学生可以随时随地听课，节省通勤时间，并在需要复习难点内容时反复观看课程回放。然而，其明显的短板依然存在。缺乏面对面的课堂监督使许多学习者容易被手机消息分散注意力，而实时互动的不足也往往削弱了课堂参与感与学习动力。为提升网课质量，高校应采取有针对性的举措：教师可融入简短的随堂小测、实时投票和分组讨论以调动学生积极性，技术团队则应保障平台运行稳定并提前上传条理清晰的学习资料。\n\n总体而言，网络课程是传统课堂的有益补充。只要加强课堂互动并完善技术支持，线上教学必将带来更高效的学习体验。",
+      "highlights": [
+        "offers notable convenience while still facing several practical challenges that call for improvement",
+        "replay recorded videos whenever they need to review complex topics",
+        "incorporate brief interactive quizzes, live polls, and breakout-room discussions"
+      ]
+    }
+  ],
+  "translation_tasks": [
+    {
+      "id": "cet4-t1",
+      "title": "城市漫步（City Walk）新潮流",
+      "source": "2025年12月四级真题（第2套）",
+      "category": "生活方式与文旅新潮",
+      "time_minutes": 30,
+      "source_cn": "近年来，“城市漫步”（city walk）在中国的年轻人中悄然兴起，已成为一种旅游新潮流。与传统旅游不同，城市漫步不追求在短时间内游览尽可能多的景点，而是随意行走或按照主题路线漫步在城市的大街小巷。漫步者品尝地道小吃，欣赏特色建筑，了解当地生活方式。他们还用相机或手机记录城市的风景和人物。这种旅游方式能让城市漫步者更深入了解城市的历史与文化。",
+      "keywords": [
+        {
+          "cn": "悄然兴起",
+          "en": "quietly emerged / gained popularity",
+          "tip": "配近年来（In recent years）用现在完成时 has quietly emerged"
+        },
+        {
+          "cn": "旅游新潮流",
+          "en": "a new travel trend",
+          "tip": "trend 前可加 travel 或 tourism"
+        },
+        {
+          "cn": "与……不同",
+          "en": "unlike / different from",
+          "tip": "介词 Unlike 放句首最简洁"
+        },
+        {
+          "cn": "按主题路线漫步",
+          "en": "wander along themed routes",
+          "tip": "wander 精准体现“漫步、闲逛”"
+        },
+        {
+          "cn": "地道小吃",
+          "en": "authentic local snacks",
+          "tip": "authentic 表示“地道的、正宗的”"
+        },
+        {
+          "cn": "特色建筑",
+          "en": "distinctive architecture / unique buildings",
+          "tip": "architecture 不可数，buildings 可数复数"
+        }
+      ],
+      "reference_en": "In recent years, \"city walk\" has quietly emerged among young people in China and has become a new travel trend. Unlike traditional tourism, city walk does not aim to visit as many attractions as possible in a short time; instead, participants stroll casually or wander along themed routes through the city's streets and alleys. Walkers sample authentic local snacks, admire distinctive architecture, and learn about local lifestyles. They also capture urban scenery and people with cameras or smartphones. This form of travel enables city walkers to gain a deeper understanding of a city's history and culture.",
+      "basic_en": "In recent years, \"city walk\" has quietly become popular among young people in China and turned into a new travel trend. Different from traditional tourism, city walk does not try to visit as many tourist spots as possible in a short time. Instead, people walk freely or follow themed routes through city streets and lanes. Walkers taste local snacks, enjoy special buildings, and learn about the local way of life. They also use cameras or mobile phones to record the city's views and people. This way of traveling allows city walkers to better understand a city's history and culture.",
+      "grammar_notes": [
+        "时态搭配：首句有“近年来”，用现在完成时 has quietly emerged ... and become；后文客观介绍城市漫步的特点，统一切换为一般现在时。",
+        "对比句式衔接：“不追求……而是……”可用 not ...; instead, ... 或 rather than 结构，避免两个独立主谓句仅用逗号连接。",
+        "动词连用并行：“品尝……欣赏……了解……”三个并列动作构成 A, B, and C 结构（sample ..., admire ..., and learn about ...），注意保持词性与时态一致。"
+      ]
+    },
+    {
+      "id": "cet4-t2",
+      "title": "袁隆平与超级杂交水稻",
+      "source": "2025年06月四级真题（第1套）",
+      "category": "科技农业与世界贡献",
+      "time_minutes": 30,
+      "source_cn": "被誉为“杂交水稻（hybrid rice）之父”的袁隆平和他的科研团队克服重重困难，研发出了一种超级杂交水稻。这项技术获得了举世公认的巨大成功。通过这项技术的应用，水稻抗旱抗病能力更强，能适应不同的气候和土壤条件，产量可提高20%—30%。超级杂交水稻营养丰富，口感更佳。目前，这项技术已经在许多国家得到广泛应用，为全球粮食安全做出了重大贡献。",
+      "keywords": [
+        {
+          "cn": "被誉为……之父",
+          "en": "hailed as / known as the \"Father of ...\"",
+          "tip": "作后置定语或前置过去分词短语 Hailed as..."
+        },
+        {
+          "cn": "克服重重困难",
+          "en": "overcame numerous difficulties",
+          "tip": "历史研发过程用一般过去时"
+        },
+        {
+          "cn": "举世公认的巨大成功",
+          "en": "world-renowned / globally recognized success",
+          "tip": "连字符复合形容词加分"
+        },
+        {
+          "cn": "抗旱抗病能力更强",
+          "en": "more resistant to drought and disease",
+          "tip": "be resistant to 固定搭配"
+        },
+        {
+          "cn": "产量提高20%—30%",
+          "en": "yields can be increased by 20% to 30%",
+          "tip": "“提高幅度”用介词 by，勿误用 to"
+        },
+        {
+          "cn": "全球粮食安全",
+          "en": "global food security",
+          "tip": "粮食安全固定译为 food security（非 food safety）"
+        }
+      ],
+      "reference_en": "Yuan Longping, hailed as the \"Father of Hybrid Rice,\" and his research team overcame numerous difficulties to develop a super hybrid rice variety. This technology has achieved globally recognized success. Through its application, rice becomes more resistant to drought and disease, adapts to diverse climate and soil conditions, and can boost yields by 20% to 30%. Super hybrid rice is also rich in nutrients and tastes better. Currently, this technology has been widely adopted in many countries, making significant contributions to global food security.",
+      "basic_en": "Known as the \"Father of Hybrid Rice,\" Yuan Longping and his research team overcame many difficulties and developed a kind of super hybrid rice. This technology has won great success recognized around the world. With the use of this technology, rice is stronger against drought and disease, can adapt to different weather and soil conditions, and its yield can increase by 20% to 30%. Super hybrid rice is rich in nutrition and tastes better. At present, this technology has been widely used in many countries and has made great contributions to global food security.",
+      "grammar_notes": [
+        "核心词辨析：“粮食安全”指粮食供应保障，固定译作 food security；food safety 指食品安全（卫生无毒），四级翻译切勿混淆。",
+        "介词精准用法：“产量提高 20%—30%”表示净增幅，必须用介词 by（increase by 20% to 30%），用 to 则变成“增加到”。",
+        "时态层次分明：袁隆平团队研发成功属过去事件，用一般过去时 overcame / developed；介绍杂交水稻特性用一般现在时；末句“目前已经在许多国家得到广泛应用”用现在完成被动语态 has been widely adopted，并接现在分词 making ... 作结果状语。"
+      ]
+    },
+    {
+      "id": "cet4-t3",
+      "title": "东北冰雪资源与冰雪旅游经济",
+      "source": "2025年06月四级真题（第2套）",
+      "category": "区域经济与文旅发展",
+      "time_minutes": 30,
+      "source_cn": "近年来，中国东北地区正在大力开发冰雪资源。例如，哈尔滨利用丰富的冰雪资源打造了极具地方特色的“冰雪大世界”，让游客在欣赏冰雪之美的同时也能体验当地独特的民俗文化。如今，曾令人畏惧的冰天雪地正吸引着四面八方的游客，成为深受欢迎的旅游胜地。冰雪旅游业正为当地的经济发展做出越来越大的贡献。",
+      "keywords": [
+        {
+          "cn": "中国东北地区",
+          "en": "Northeast China",
+          "tip": "专有地理称谓首字母大写，无需加 the"
+        },
+        {
+          "cn": "大力开发",
+          "en": "vigorously developing",
+          "tip": "对应“正在大力开发”用现在进行时或现在完成进行时"
+        },
+        {
+          "cn": "极具地方特色的",
+          "en": "with distinctive local features",
+          "tip": "作后置定语修饰“冰雪大世界”"
+        },
+        {
+          "cn": "民俗文化",
+          "en": "folk culture",
+          "tip": "地道简练，勿直译 people custom culture"
+        },
+        {
+          "cn": "曾令人畏惧的冰天雪地",
+          "en": "the once-feared world of ice and snow",
+          "tip": "once-feared 精准传达“曾令人畏惧的”"
+        },
+        {
+          "cn": "旅游胜地",
+          "en": "a popular tourist destination",
+          "tip": "高频文旅词，destination 优于 place"
+        }
+      ],
+      "reference_en": "In recent years, Northeast China has been vigorously developing its ice and snow resources. For example, Harbin has utilized its abundant ice and snow to create the \"Ice and Snow World\" with distinctive local features, enabling tourists to admire the beauty of ice and snow while experiencing unique local folk culture. Today, the once-feared world of ice and snow is attracting visitors from all directions and has become a hugely popular tourist destination. Ice and snow tourism is making increasingly significant contributions to local economic development.",
+      "basic_en": "In recent years, Northeast China has been actively developing ice and snow resources. For example, Harbin used its rich ice and snow resources to build the \"Ice and Snow World\" with strong local character, allowing tourists to enjoy the beauty of ice and snow and experience local folk culture at the same time. Today, the cold world of ice and snow that people used to fear is attracting tourists from all over the country and has become a popular tourist spot. Ice and snow tourism is making greater and greater contributions to the local economy.",
+      "grammar_notes": [
+        "现在完成进行时亮点：“近年来，中国东北地区正在大力开发……”兼具“从过去持续到现在”与“正在进行”两层含义，用 has been vigorously developing 最地道。",
+        "伴随/结果分词整合：“让游客在欣赏……的同时也能体验……”用 enabling tourists to admire ... while experiencing ...，句式紧凑且避免主语重复。",
+        "四面八方与越来越大：“四面八方”可译为 from all directions 或 from far and wide；“做出越来越大的贡献”译为 making increasingly significant contributions to，注意 contributions 常用复数。"
+      ]
+    },
+    {
+      "id": "cet4-t4",
+      "title": "中国传统住宅建筑——四合院",
+      "source": "2024年06月四级真题（第1套）",
+      "category": "传统建筑与文化遗产",
+      "time_minutes": 30,
+      "source_cn": "四合院（siheyuan）是中国一种传统的住宅建筑，其特点是房屋建造在一个院子的四周，将院子合围在中间。四合院通常冬暖夏凉，环境舒适，尤其适合大家庭居住。四合院在中国各地有多种类型，其中以北京的四合院最为典型。如今，随着现代城市的发展，传统的四合院已逐渐减少，但因其独特的建筑风格，四合院对中国文化的传承和中国历史的研究具有重要意义。",
+      "keywords": [
+        {
+          "cn": "传统住宅建筑",
+          "en": "traditional residential architecture",
+          "tip": "residential 表“住宅的”"
+        },
+        {
+          "cn": "其特点是……",
+          "en": "characterized by / featured by",
+          "tip": "用过去分词短语作后置定语极其凝练"
+        },
+        {
+          "cn": "冬暖夏凉",
+          "en": "warm in winter and cool in summer",
+          "tip": "四级经典短语，无需逐字加主语"
+        },
+        {
+          "cn": "大家庭",
+          "en": "extended families / large families",
+          "tip": "extended families 特指多代同堂的大家庭"
+        },
+        {
+          "cn": "逐渐减少",
+          "en": "gradually decreased / declined in number",
+          "tip": "配合“如今……已逐渐减少”用现在完成时"
+        },
+        {
+          "cn": "对……具有重要意义",
+          "en": "of great significance to",
+          "tip": "be of great significance to 替代 very important"
+        }
+      ],
+      "reference_en": "Siheyuan is a type of traditional Chinese residential architecture characterized by rooms built around a courtyard, enclosing it in the center. Usually warm in winter and cool in summer, siheyuan offers a comfortable living environment and is especially suitable for extended families. There are various styles of siheyuan across China, among which those in Beijing are the most typical. Today, with the development of modern cities, traditional siheyuan has gradually declined in number. Nevertheless, owing to its unique architectural style, it remains of great significance to the inheritance of Chinese culture and the study of Chinese history.",
+      "basic_en": "Siheyuan is a traditional Chinese residential building whose main feature is that houses are built on four sides of a courtyard, surrounding it in the middle. Siheyuan is usually warm in winter and cool in summer, providing a comfortable environment that is especially good for big families. There are many types of siheyuan in different parts of China, and the ones in Beijing are the most typical. Nowadays, as modern cities develop, the number of traditional siheyuan has gradually decreased, but because of its unique architectural style, siheyuan is very important for passing down Chinese culture and studying Chinese history.",
+      "grammar_notes": [
+        "专有名词音译与单复数：题干给出 siheyuan，句中作为一类建筑统称可视作单数（is / has / its），也可用 those in Beijing 指代北京的四合院，避免重复名词。",
+        "介词+关系代词定语从句：“其中以北京的四合院最为典型”译为 , among which those in Beijing are the most typical，是四级翻译极易拿高分的句型。",
+        "原因与转折拆句：末句中文较长，英文可拆成两句并用 Nevertheless 过渡，或用 but 连接，并用 owing to its unique architectural style 表达“因其独特的建筑风格”。"
+      ]
+    },
+    {
+      "id": "cet4-t5",
+      "title": "中国传统历法——农历",
+      "source": "2024年06月四级真题（第2套）",
+      "category": "传统历法与民俗节庆",
+      "time_minutes": 30,
+      "source_cn": "农历（the lunar calendar）起源于数千年前的中国，根据太阳和月亮的运行规律制定。长期以来，农历在农业生产和人们日常生活中发挥着重要作用。古人依据农历记录日期、安排农活，以便最有效地利用自然资源和气候条件，提高农作物的产量和质量。中国的春节、中秋节等传统节日的日期都基于农历。农历是中国传统文化的重要组成部分，当今依然广为使用。",
+      "keywords": [
+        {
+          "cn": "起源于",
+          "en": "originated in / dates back to",
+          "tip": "originated in China thousands of years ago 用过去时"
+        },
+        {
+          "cn": "太阳和月亮的运行规律",
+          "en": "the movement cycles of the sun and the moon",
+          "tip": "movement 或 motion 均地道"
+        },
+        {
+          "cn": "发挥重要作用",
+          "en": "played a vital role in",
+          "tip": "配“长期以来”用现在完成时 has played"
+        },
+        {
+          "cn": "安排农活",
+          "en": "schedule / arrange farming activities",
+          "tip": "farming activities / agricultural work 均可"
+        },
+        {
+          "cn": "农作物的产量和质量",
+          "en": "the yield and quality of crops",
+          "tip": "yield 表示农作物产量，精准高频"
+        },
+        {
+          "cn": "重要组成部分",
+          "en": "an integral / important part of",
+          "tip": "integral part 比 important part 更亮眼"
+        }
+      ],
+      "reference_en": "The lunar calendar originated in China thousands of years ago and was formulated based on the movement cycles of the sun and the moon. For a long time, it has played a vital role in agricultural production and people's daily lives. Ancient Chinese relied on the lunar calendar to record dates and schedule farming activities so as to make the most effective use of natural resources and climate conditions, thereby improving both the yield and quality of crops. The dates of traditional Chinese festivals, such as the Spring Festival and the Mid-Autumn Festival, are all based on the lunar calendar. As an integral part of traditional Chinese culture, it remains widely used today.",
+      "basic_en": "The lunar calendar started in China thousands of years ago and was made according to the movements of the sun and the moon. For a long time, the lunar calendar has played an important role in farming and people's daily lives. Ancient people used it to record dates and arrange farm work so that they could best use natural resources and weather conditions to improve the output and quality of crops. Traditional Chinese festivals like the Spring Festival and the Mid-Autumn Festival are dated according to the lunar calendar. The lunar calendar is an important part of traditional Chinese culture and is still widely used today.",
+      "grammar_notes": [
+        "多时态精准切换：“起源于数千年前”用一般过去时 originated / was formulated；“长期以来……发挥着”用现在完成时 has played；“古人依据……”回归一般过去时 relied on；最后两句陈述客观事实和现状，切换回一般现在时。",
+        "目的状语紧凑表达：“以便最有效地利用……”用 so as to make the most effective use of ...，后接 , thereby improving ... 作结果状语，层次清晰。",
+        "专有节日名称规范：春节 the Spring Festival、中秋节 the Mid-Autumn Festival，首字母必须大写且通常带定冠词 the。"
+      ]
+    },
+    {
+      "id": "cet4-t6",
+      "title": "健康饮食与“健康中国”建设",
+      "source": "2023年12月四级真题（第1套）",
+      "category": "民生健康与国家政策",
+      "time_minutes": 30,
+      "source_cn": "中国政府十分重视人民的健康饮食（diet）。通过大力提倡健康饮食，人们对合理营养增进健康的重要性有了更加深刻的认识。“吃得安全、吃得营养、吃得健康”是人民对美好生活的基本需要，是提升人民幸福感的必然要求，也为食品产业的发展提供了新机遇。目前，各级政府都在采取多种举措确保人民饮食健康，推进健康中国的建设。",
+      "keywords": [
+        {
+          "cn": "十分重视",
+          "en": "attaches great importance to",
+          "tip": "四级翻译万能高频政策短语"
+        },
+        {
+          "cn": "大力提倡",
+          "en": "vigorously promoting / advocating",
+          "tip": "by vigorously promoting a healthy diet"
+        },
+        {
+          "cn": "合理营养",
+          "en": "balanced / proper nutrition",
+          "tip": "nutrition 不可数名词"
+        },
+        {
+          "cn": "提升人民幸福感",
+          "en": "enhancing people's sense of well-being",
+          "tip": "sense of well-being / happiness"
+        },
+        {
+          "cn": "各级政府",
+          "en": "governments at all levels",
+          "tip": "高频政经固定译法，governments 用复数"
+        },
+        {
+          "cn": "推进健康中国建设",
+          "en": "advance the Healthy China initiative",
+          "tip": "或 promote the building of a Healthy China"
+        }
+      ],
+      "reference_en": "The Chinese government attaches great importance to a healthy diet for its people. By vigorously promoting healthy eating, people have gained a deeper understanding of the importance of proper nutrition in improving health. Eating safely, nutritiously, and healthily is not only a basic need for a better life and an essential requirement for enhancing people's sense of well-being, but also provides new opportunities for the development of the food industry. At present, governments at all levels are taking various measures to ensure dietary health and advance the building of a Healthy China.",
+      "basic_en": "The Chinese government pays great attention to people's healthy diet. By strongly encouraging healthy eating, people have got a deeper understanding of how important proper nutrition is for better health. \"Eating safely, nutritiously, and healthily\" is people's basic need for a better life, a necessary requirement for improving people's happiness, and also brings new chances for the food industry to develop. Currently, governments at all levels are taking many measures to make sure people eat healthily and to promote the construction of a Healthy China.",
+      "grammar_notes": [
+        "动名词主语结构：“吃得安全、吃得营养、吃得健康”用动名词短语 Eating safely, nutritiously, and healthily 作主语，视为单数概念，后接单数谓语 is / provides。",
+        "并列分句重组：原句“是……是……也为……”三个分句用 not only A and B, but also C 整合，比连用三个 is 更有逻辑张力。",
+        "避免中式动词误用：“确保人民饮食健康”可用 ensure dietary health 或 ensure that people eat healthily，切勿写成 ensure people diet healthy。"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "cet4-tpl-a",
+      "name": "模板 A【高频】：校园提案 / 建议信 / 活动改进型",
+      "scope": "适用：学生会工作建议、校园设施改善、社团活动优化、网课改进方案（2023–2025 四级最高频题型）",
+      "body": "As a student who cares deeply about campus life, I gladly welcome the initiative to collect opinions on [主题事项]. To address current needs effectively, I would like to offer two practical suggestions.\n\nFirst, [建议主体，如 the university / student union] could [建议一：具体做法]. By doing so, students will not only [积极效果一], but also [积极效果二]. Second, it is advisable to [建议二：机制或管理优化，如 establish a convenient feedback channel]. Taking [具体场景举例] as an example, listening closely to students' voices ensures that limited resources are allocated where they matter most.\n\nIn short, these practical measures will significantly improve [主题目标] and make university life more rewarding. I sincerely hope my suggestions will be taken into consideration."
+    },
+    {
+      "id": "cet4-tpl-b",
+      "name": "模板 B【主力】：现象阐释与观点论证型",
+      "scope": "适用：学术写作必修课、合理使用 AI 学习、传统文化进校园、家乡变化评述等四级核心议论文",
+      "body": "Recently, [主题现象/提案，如 the use of AI in university study] has drawn widespread attention across campus. Personally, I strongly believe that [明确核心观点], as it brings profound benefits when handled wisely.\n\nFirst and foremost, [论点一：学业或个人层面价值]. For instance, [具体贴近校园的例子], which greatly enhances both learning efficiency and personal competence. Moreover, [论点二：长远成长或社会层面价值 / 理性边界]. However, clear guidelines must also be followed so that students avoid [潜在弊端] and maintain independent thinking.\n\nIn conclusion, [总结主题举措/态度] is a wise and necessary choice in our era. Only by combining institutional guidance with individual self-discipline can we maximize its benefits and achieve lasting growth."
+    },
+    {
+      "id": "cet4-tpl-c",
+      "name": "模板 C【高频】：正反对比与立场权衡型",
+      "scope": "适用：大学图书馆/体育场馆是否向公众开放、网课利弊分析、电子阅读 vs 纸质阅读等双面辩论题",
+      "body": "The question of whether [争议议题] has sparked lively discussion among college students. From my perspective, we should adopt a balanced approach rather than going to either extreme.\n\nOn one hand, proponents rightly point out that [正面优势/支持理由]. This not only [正面影响一], but also [正面影响二]. On the other hand, practical concerns cannot be overlooked. For example, [反面弊端或担忧] may disrupt normal campus order if left unmanaged. Fortunately, this dilemma can be resolved through sensible measures such as [具体折中管理方案，如 an online reservation system].\n\nIn short, well-regulated [核心做法] strikes a fair balance between [价值一] and [价值二], ultimately creating a win-win outcome for everyone involved."
+    },
+    {
+      "id": "cet4-tpl-d",
+      "name": "模板 D【经典】：名言哲理与个人成长型",
+      "scope": "适用：名言警句阐释、自律与坚持、终身学习、团队合作、心理健康与抗压成长等四级常青题材",
+      "body": "As the well-known saying goes, \"[引用或转述名言核心含义].\" Simple as this statement may appear, it carries profound lessons for university students navigating both academic study and daily life.\n\nTo begin with, embracing [核心品质，如 perseverance / teamwork] equips us to overcome unexpected setbacks. Take preparing for an important exam or completing a group project as an example: consistent effort and clear goals matter far more than short-lived enthusiasm. Furthermore, cultivating this quality builds strong character that stays with us long after graduation. Conversely, without [核心品质], even talented individuals may easily give up halfway when confronted with real challenges.\n\nAll in all, [核心品质] is a key cornerstone of personal growth. By turning this wisdom into everyday habits, we can unlock our potential and embrace a brighter future."
+    }
+  ],
+  "golden_sentences": [
+    {
+      "label": "提案建议引入",
+      "en": "To better address students' practical needs, I would like to put forward two constructive suggestions.",
+      "cn": "为更好地满足同学们的实际需求，我谨提出两条建设性建议。"
+    },
+    {
+      "label": "双刃剑平衡立场",
+      "en": "[Topic] is a double-edged sword; using it wisely requires both open-mindedness and self-discipline.",
+      "cn": "……是一把双刃剑，明智地运用它既需要开放的心态，也需要自律。"
+    },
+    {
+      "label": "正反过渡转折",
+      "en": "On one hand, it brings undeniable convenience; on the other hand, practical concerns cannot be overlooked.",
+      "cn": "一方面，它带来了不容否认的便利；另一方面，现实中的隐患也不容忽视。"
+    },
+    {
+      "label": "举例论证展开",
+      "en": "Take [Example] as a case in point: not only does it boost efficiency, but it also fosters independent thinking.",
+      "cn": "以……为例：它不仅能提升效率，还能培养独立思考能力。"
+    },
+    {
+      "label": "化解矛盾对策",
+      "en": "Fortunately, this dilemma can be resolved through sensible management and clear guidelines.",
+      "cn": "所幸的是，这一两难困境可以通过科学管理与明确规范加以化解。"
+    },
+    {
+      "label": "倒装结尾升华",
+      "en": "Only by combining institutional support with individual effort can we achieve a truly win-win outcome.",
+      "cn": "唯有将制度支持与个人努力相结合，我们才能实现真正的双赢。"
+    }
+  ],
+  "upgrades": [
+    {
+      "basic": "more and more people ❌（过于平淡）",
+      "upgraded": "an increasing number of / a growing number of people ✅",
+      "note": "四级作文与翻译首句必备升级，注意接可数名词复数"
+    },
+    {
+      "basic": "food safety（表粮食安全）❌",
+      "upgraded": "food security ✅",
+      "note": "2025.06 杂交水稻真题必考点：粮食安全=security，食品安全=safety"
+    },
+    {
+      "basic": "increase to 20%（表提高20%）❌",
+      "upgraded": "increase by 20% ✅",
+      "note": "增减幅度用介词 by，增减后的最终数值才用 to"
+    },
+    {
+      "basic": "pay very attention to ❌",
+      "upgraded": "attach great importance to / pay close attention to ✅",
+      "note": "attention 为名词，不可用副词 very 修饰"
+    },
+    {
+      "basic": "very important ❌（词穷高频）",
+      "upgraded": "vital / indispensable / of great significance ✅",
+      "note": "写作与文化类翻译高分替换词"
+    },
+    {
+      "basic": "With the development of modern cities, it is... ❌",
+      "upgraded": "With the development of modern cities, traditional siheyuan has... ✅",
+      "note": "状语后明确真正主语，避免无指代 it 导致逻辑模糊"
+    },
+    {
+      "basic": "good for our study ❌",
+      "upgraded": "beneficial to / conducive to our academic growth ✅",
+      "note": "写作中用形容词短语精准提升学术感"
+    },
+    {
+      "basic": "there are many people think that ❌",
+      "upgraded": "many people hold the view that / there are many people who think that ✅",
+      "note": "四级阅卷头号语法红线：同一简单句不能出现两个谓语动词"
+    },
+    {
+      "basic": "make big contribution to ❌",
+      "upgraded": "make significant contributions to ✅",
+      "note": "contribution 作可数名词，搭配 significant/great 更地道"
+    },
+    {
+      "basic": "I very like / I very agree ❌",
+      "upgraded": "I strongly endorse / I am firmly in favor of ✅",
+      "note": "very 不能直接修饰普通动词，可用 strongly / firmly / deeply"
+    }
+  ]
+}

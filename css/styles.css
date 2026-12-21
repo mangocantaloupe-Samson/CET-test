@@ -196,6 +196,63 @@
   --shadow-popover: 0 8px 26px rgba(40, 33, 26, 0.14);
 }
 
+/* ---- Dual-Track Micro-Accent Identity (CET-4 Emerald vs CET-6 Cobalt) ---- */
+[data-track="cet4"] {
+  --accent: #059669;
+  --accent-bg: rgba(5, 150, 105, 0.085);
+  --accent-border: rgba(5, 150, 105, 0.24);
+  --signal-bg: rgba(5, 150, 105, 0.11);
+}
+
+[data-theme="dark"][data-track="cet4"] {
+  --accent: #34d399;
+  --accent-bg: rgba(52, 211, 153, 0.12);
+  --accent-border: rgba(52, 211, 153, 0.28);
+  --signal-bg: rgba(52, 211, 153, 0.16);
+}
+
+[data-theme="paper"][data-track="cet4"] {
+  --accent: #047857;
+  --accent-bg: rgba(4, 120, 87, 0.095);
+  --accent-border: rgba(4, 120, 87, 0.25);
+  --signal-bg: rgba(4, 120, 87, 0.12);
+}
+
+/* Heatmap Intensity Scale */
+:root {
+  --hm-0: rgba(17, 17, 20, 0.055);
+  --hm-1: rgba(30, 79, 214, 0.22);
+  --hm-2: rgba(30, 79, 214, 0.44);
+  --hm-3: rgba(30, 79, 214, 0.70);
+  --hm-4: #1e4fd6;
+}
+
+[data-track="cet4"] {
+  --hm-1: rgba(5, 150, 105, 0.22);
+  --hm-2: rgba(5, 150, 105, 0.44);
+  --hm-3: rgba(5, 150, 105, 0.70);
+  --hm-4: #059669;
+}
+
+[data-theme="dark"] {
+  --hm-0: rgba(255, 255, 255, 0.065);
+  --hm-1: rgba(96, 165, 250, 0.22);
+  --hm-2: rgba(96, 165, 250, 0.44);
+  --hm-3: rgba(96, 165, 250, 0.72);
+  --hm-4: #60a5fa;
+}
+
+[data-theme="dark"][data-track="cet4"] {
+  --hm-1: rgba(52, 211, 153, 0.22);
+  --hm-2: rgba(52, 211, 153, 0.45);
+  --hm-3: rgba(52, 211, 153, 0.74);
+  --hm-4: #34d399;
+}
+
+[data-theme="paper"] {
+  --hm-0: rgba(56, 42, 26, 0.08);
+}
+
 /* ==========================================================================
    Base Reset & Native-Style Sleek Scrollbars
    ========================================================================== */
@@ -2458,7 +2515,7 @@ select:focus-visible,
 
 .exam-stepper {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--stepper-cols, 7), minmax(0, 1fr));
   gap: 7px;
 }
 
@@ -2735,6 +2792,443 @@ select:focus-visible,
 }
 
 /* ==========================================================================
+   Dual-Track Switcher, Command Palette, Dual-Zone Portal, Heatmap & Poster
+   ========================================================================== */
+
+.track-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3.5px;
+  margin: 0 2px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.track-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--text-secondary);
+  transition: all var(--duration-fast) var(--ease-spring);
+  white-space: nowrap;
+}
+
+.track-btn:hover {
+  color: var(--text-primary);
+}
+
+.track-btn[aria-pressed="true"] {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 660;
+  box-shadow: var(--shadow-xs);
+}
+
+.track-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.track-dot--cet4 {
+  background-color: #059669;
+}
+
+.track-dot--cet6 {
+  background-color: #1e4fd6;
+}
+
+[data-theme="dark"] .track-dot--cet4 {
+  background-color: #34d399;
+}
+
+[data-theme="dark"] .track-dot--cet6 {
+  background-color: #60a5fa;
+}
+
+[data-track="cet4"] .brand-mark,
+[data-track="cet6"] .brand-mark {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+[data-theme="dark"][data-track="cet4"] .brand-mark,
+[data-theme="dark"][data-track="cet6"] .brand-mark {
+  color: #0b0c0f;
+}
+
+.mobile-track-pill {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 650;
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+}
+
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-xs);
+  transition: all var(--duration-fast) var(--ease-spring);
+}
+
+.cmd-trigger:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.cmd-trigger-kbd {
+  margin-right: 0;
+  font-size: 10.5px;
+  height: 18px;
+}
+
+/* Dashboard Dual-Zone Partition Portal */
+.dual-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.zone-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 19px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  transition: all var(--duration-fast) var(--ease-spring);
+}
+
+.zone-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1.5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.zone-card.is-active {
+  border-color: var(--accent-border);
+  background-image: linear-gradient(135deg, var(--accent-bg), transparent 62%);
+}
+
+.zone-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.zone-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 750;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.zone-code--cet4 {
+  background-color: #059669;
+}
+
+.zone-code--cet6 {
+  background-color: #1e4fd6;
+}
+
+.zone-title {
+  font-size: 15px;
+  font-weight: 660;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.zone-tagline {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.zone-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.zone-stats {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.zone-pct {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* 12-Week Study Activity Heatmap */
+.heatmap-card {
+  margin-top: 16px;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+}
+
+.heatmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.heatmap-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.heatmap-scroll {
+  overflow-x: visible;
+  padding-bottom: 2px;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(21, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+}
+
+.hm-cell {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3.5px;
+  transition: transform var(--duration-fast);
+}
+
+.heatmap-grid .hm-cell {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  max-height: 20px;
+  border-radius: 4.5px;
+}
+
+.heatmap-grid .hm-cell:hover {
+  transform: scale(1.16);
+}
+
+.hm-l0 { background-color: var(--hm-0); }
+.hm-l1 { background-color: var(--hm-1); }
+.hm-l2 { background-color: var(--hm-2); }
+.hm-l3 { background-color: var(--hm-3); }
+.hm-l4 { background-color: var(--hm-4); }
+
+/* Modals (Command Palette & Check-in Poster) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: rgba(11, 12, 15, 0.46);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(10vh, 72px) 16px 24px;
+  overflow-y: auto;
+  animation: fadeUp 160ms var(--ease-out);
+}
+
+.modal-dialog {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+/* Command Palette */
+.palette-dialog {
+  max-width: 580px;
+}
+
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-tertiary);
+}
+
+.palette-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14.5px;
+  outline: none;
+}
+
+.palette-results {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.palette-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition: background-color var(--duration-fast);
+}
+
+.palette-item:hover,
+.palette-item.is-active {
+  background-color: var(--bg-subtle);
+}
+
+.palette-item-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.palette-item-title {
+  font-size: 13.5px;
+  font-weight: 580;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.palette-item-sub {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.palette-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.palette-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+/* Check-in Poster Modal */
+.poster-dialog {
+  max-width: 440px;
+}
+
+.poster-style-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px 6px;
+}
+
+.poster-preview-wrap {
+  padding: 10px 22px 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.poster-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+.poster-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Tablet & Mobile)
    ========================================================================== */
 
@@ -2772,10 +3266,10 @@ select:focus-visible,
   }
 
   .topbar {
-    padding: 0 16px;
+    padding: 0 14px;
   }
 
-  .mobile-brand-mark {
+  .mobile-track-pill {
     display: inline-flex;
   }
 
@@ -2783,6 +3277,7 @@ select:focus-visible,
     padding: 18px 16px 32px;
   }
 
+  .dual-zone-grid,
   .dash-hero,
   .reading-split,
   .wt-split,
@@ -2878,21 +3373,61 @@ select:focus-visible,
 
 @media (max-width: 560px) {
   .topbar {
-    padding: 0 12px;
-    gap: 8px;
+    padding: 0 10px;
+    gap: 6px;
   }
 
-  .mobile-brand-mark {
-    display: none;
+  .topbar-right {
+    gap: 5px;
   }
 
   .page-title {
-    font-size: 14.5px;
+    display: none;
   }
 
+  .mobile-track-pill {
+    height: 30px;
+    padding: 0 7.5px;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+
+  .pomo-pill {
+    height: 30px;
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .accent-btn {
+    height: 30px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+
+  .theme-btn {
+    width: 25px;
+    height: 25px;
+  }
+
+  .heatmap-grid {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .cmd-trigger-label,
+  .cmd-trigger-kbd,
   .pomo-label-text,
   .accent-btn-label {
     display: none;
+  }
+
+  .cmd-trigger {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    justify-content: center;
   }
 
   .passage-grid {

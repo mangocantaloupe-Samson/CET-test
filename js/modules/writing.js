@@ -19,6 +19,7 @@ import {
 } from '../utils.js';
 
 const viewState = {
+  lastTrack: null,
   mode: 'writing', // 'writing' | 'translation' | 'drill'
   writingId: null,
   translationId: null,
@@ -101,12 +102,10 @@ function prepareNextQuizQuestion(pool, allPhrases) {
     viewState.quizPicked = null;
     return;
   }
-  // Prefer phrases not equal to previous question
   const candidates = pool.length > 1 ? pool.filter((p) => p.id !== viewState.quizCurrentId) : pool;
   const target = candidates[Math.floor(Math.random() * candidates.length)];
   const distractors = [];
 
-  // Pull up to 3 authentic Chinglish traps from distractors first, backfill from other phrases if needed
   for (const d of shuffleArray(target.distractors || [])) {
     if (d && d.toLowerCase() !== target.en.toLowerCase() && !distractors.includes(d)) {
       distractors.push(d);
@@ -127,6 +126,23 @@ function prepareNextQuizQuestion(pool, allPhrases) {
 }
 
 export function renderWriting(container, ctx, params = {}) {
+  const meta = store.trackMeta;
+  if (viewState.lastTrack !== store.track) {
+    viewState.lastTrack = store.track;
+    viewState.writingId = null;
+    viewState.translationId = null;
+    viewState.showCompare = false;
+    viewState.drillCategory = '全部';
+    viewState.drillSearch = '';
+    viewState.drillIndex = 0;
+    viewState.drillFlipped = false;
+    viewState.drillShuffledIds = null;
+    viewState.drillRevealedIds.clear();
+    viewState.quizCurrentId = null;
+    viewState.quizPicked = null;
+    viewState.quizCombo = 0;
+  }
+
   if (params.mode && ['writing', 'translation', 'drill'].includes(params.mode)) {
     viewState.mode = params.mode;
   }
@@ -143,12 +159,12 @@ export function renderWriting(container, ctx, params = {}) {
   const headerHtml = `
     <div class="section-header">
       <div>
-        <h2 class="section-title">写作与翻译实战中心</h2>
-        <p class="section-desc">覆盖首句续写作文、六级段落翻译与 <strong>${phrases.length} 个</strong> 当代中国高频词组「眼熟训练」</p>
+        <h2 class="section-title">${escapeHtml(meta.short)} 写作与翻译实战中心</h2>
+        <p class="section-desc">覆盖${escapeHtml(meta.cn)}历年真题写作、段落翻译与 <strong>${phrases.length} 个</strong> 高频翻译词组「眼熟训练」</p>
       </div>
 
       <div class="segmented" role="group" aria-label="写作、翻译或眼熟训练切换">
-        <button type="button" class="segmented-btn" data-wt-mode="writing" aria-pressed="${isWriting}">六级写作 (${writingTasks.length})</button>
+        <button type="button" class="segmented-btn" data-wt-mode="writing" aria-pressed="${isWriting}">${escapeHtml(meta.cn)}写作 (${writingTasks.length})</button>
         <button type="button" class="segmented-btn" data-wt-mode="translation" aria-pressed="${isTranslation}">段落翻译 (${translationTasks.length})</button>
         <button type="button" class="segmented-btn" data-wt-mode="drill" aria-pressed="${isDrill}">翻译眼熟训练 (${phrases.length})</button>
       </div>
@@ -167,8 +183,9 @@ export function renderWriting(container, ctx, params = {}) {
 // =========================================================================
 
 function renderSightDrillView(container, ctx, headerHtml, phrases) {
+  const meta = store.trackMeta;
   if (!phrases.length) {
-    container.innerHTML = `${headerHtml}<div class="empty-state"><h3>暂无翻译高频词组数据</h3><p>请在 ./data/translation_phrases.json 中配置词库。</p></div>`;
+    container.innerHTML = `${headerHtml}<div class="empty-state"><h3>暂无 ${escapeHtml(meta.short)} 翻译高频词组数据</h3><p>请在 ${escapeHtml(meta.dataBase)}/translation_phrases.json 中配置词库。</p></div>`;
     bindTopModeSwitch(container, ctx);
     return;
   }
@@ -205,7 +222,7 @@ function renderSightDrillView(container, ctx, headerHtml, phrases) {
       </div>
 
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span class="badge">速测最高连对 ×${store.state.translationQuizBestCombo || 0}</span>
+        <span class="badge">速测最高连对 ×${store.current.translationQuizBestCombo || 0}</span>
         <div class="segmented" role="group" aria-label="眼熟训练子模式">
           <button type="button" class="segmented-btn" data-drill-sub="flash" aria-pressed="${viewState.drillSubMode === 'flash'}">极速闪刷</button>
           <button type="button" class="segmented-btn" data-drill-sub="quiz" aria-pressed="${viewState.drillSubMode === 'quiz'}">看中选英速测</button>
@@ -816,15 +833,20 @@ function renderEditorView(container, ctx, headerHtml, wt) {
 
   ctx.registerCleanup(() => stopTimer());
 
+  const isCet4 = store.track === 'cet4';
+  const minW = isCet4 ? 120 : 150;
+  const maxW = isCet4 ? 190 : 210;
+  const meta = store.trackMeta;
+
   const wordStatusBadge = isWriting
     ? wordsCount === 0
-      ? '<span class="badge">建议 150–200 词</span>'
-      : wordsCount < 150
-        ? `<span class="badge badge--warning">还差 ${150 - wordsCount} 词达标</span>`
-        : wordsCount <= 210
+      ? `<span class="badge">建议 ${isCet4 ? '120–180' : '150–200'} 词</span>`
+      : wordsCount < minW
+        ? `<span class="badge badge--warning">还差 ${minW - wordsCount} 词达标</span>`
+        : wordsCount <= maxW
           ? '<span class="badge badge--success">字数达标</span>'
           : '<span class="badge badge--warning">字数偏长，注意精炼</span>'
-    : '<span class="badge">六级段落翻译 · 建议 110–150 词</span>';
+    : `<span class="badge">${escapeHtml(meta.cn)}段落翻译 · 建议 ${isCet4 ? '100–140' : '110–150'} 词</span>`;
 
   container.innerHTML = `
     ${headerHtml}
@@ -846,7 +868,7 @@ function renderEditorView(container, ctx, headerHtml, wt) {
       <!-- Left: Prompt, Keywords & Template Drawer -->
       <section class="card wt-prompt-card" aria-label="题目要求与语料抽屉">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <span class="badge badge--accent">${escapeHtml(task.source || '六级真题')}</span>
+          <span class="badge badge--accent">${escapeHtml(task.source || `${meta.cn}真题`)}</span>
           ${task.category ? `<span class="badge">${escapeHtml(task.category)}</span>` : ''}
         </div>
 
@@ -925,7 +947,7 @@ function renderEditorView(container, ctx, headerHtml, wt) {
         <textarea
           id="wt-textarea"
           class="textarea wt-textarea"
-          placeholder="${isWriting ? '在此开始撰写你的六级作文（建议先点击左侧「一键插入首句」）…' : '在此输入你的英文译文，注意时态切换、无主句转被动与避免逗号流水句…'}"
+          placeholder="${isWriting ? `在此开始撰写你的${escapeHtml(meta.cn)}作文（可参考左侧提纲与模板抽屉）…` : '在此输入你的英文译文，注意时态切换、无主句转被动与避免逗号流水句…'}"
           spellcheck="true"
         >${escapeHtml(draftText)}</textarea>
 

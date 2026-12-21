@@ -1,12 +1,14 @@
 /**
- * Main Entrypoint for CET-6 One-Stop Immersive Study Platform.
- * Loads all JSON datasets via relative ./data/ URLs (GitHub Pages compatible),
- * orchestrates navigation, global Pomodoro timer, 3-way theme switcher,
- * US/UK accent selector, live sidebar badges, and keyboard shortcut delegation.
+ * Main Entrypoint for CET-4 / CET-6 One-Stop Immersive Study Platform.
+ * Dynamically loads & caches both CET-4 (./data/cet4/) and CET-6 (./data/) datasets,
+ * orchestrates instant dual-track switching, global Pomodoro timer, 3-way theme switcher,
+ * US/UK accent selector, Cmd/Ctrl+K Command Palette, Check-in Poster modal, and live badges.
  */
 
-import { store } from './store.js';
-import { daysUntil, formatClock, playSoftChime, showToast } from './utils.js';
+import { store, TRACK_META } from './store.js';
+import { daysUntil, formatClock, playSoftChime, showToast, stopSpeech } from './utils.js';
+import { createCommandPalette } from './palette.js';
+import { openCheckinPosterModal } from './poster.js';
 import { renderDashboard } from './modules/dashboard.js';
 import { renderVocabulary } from './modules/vocabulary.js';
 import { renderReading } from './modules/reading.js';
@@ -23,25 +25,32 @@ const ROUTES = {
   notebook: { title: '生词与设置', render: renderNotebook }
 };
 
-const appState = {
-  route: 'dashboard',
-  datasets: {
+function createEmptyDatasets() {
+  return {
     words: [],
     readings: [],
     writingTranslation: { writing_tasks: [], translation_tasks: [], templates: [], golden_sentences: [], upgrades: [] },
     translationPhrases: [],
     listening: []
+  };
+}
+
+const appState = {
+  route: 'dashboard',
+  trackDatasets: {
+    cet4: null,
+    cet6: null
   },
   cleanupFns: [],
   activeKeyHandler: null
 };
 
 // =========================================================================
-// Global Pomodoro Timer (never interrupted across module switches)
+// Global Pomodoro Timer (never interrupted across module or track switches)
 // =========================================================================
 
 const pomo = {
-  phase: 'focus', // 'focus' | 'break'
+  phase: 'focus',
   remaining: (store.state.pomodoro?.focusMin || 25) * 60,
   running: false,
   intervalId: null
@@ -159,15 +168,43 @@ function initPomodoro() {
 }
 
 // =========================================================================
-// Header, Theme, Accent & Sidebar Badges Sync
+// Header, Dual-Track Brand, Theme, Accent & Sidebar Badges Sync
 // =========================================================================
+
+function getActiveDatasets() {
+  return appState.trackDatasets[store.track] || createEmptyDatasets();
+}
 
 function syncHeaderControls() {
   const theme = store.state.theme || 'light';
+  const track = store.track;
+  const meta = store.trackMeta;
+
   document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.setAttribute('data-track', track);
+  document.title = `${meta.short} ${meta.cn}沉浸式备考站 · 四六级一站式学习平台`;
+
   document.querySelectorAll('[data-theme-set]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-set') === theme));
   });
+
+  document.querySelectorAll('[data-track-set]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-track-set') === track));
+  });
+
+  const markEl = document.getElementById('sidebar-brand-mark');
+  const nameEl = document.getElementById('sidebar-brand-name');
+  const cdLabelEl = document.getElementById('sidebar-countdown-label');
+  const mobileTrackLabel = document.getElementById('mobile-track-label');
+  const mobileTrackDot = document.getElementById('mobile-track-dot');
+
+  if (markEl) markEl.textContent = meta.code;
+  if (nameEl) nameEl.textContent = `${meta.short} 备考站`;
+  if (cdLabelEl) cdLabelEl.textContent = `距${meta.cn}考试`;
+  if (mobileTrackLabel) mobileTrackLabel.textContent = meta.short;
+  if (mobileTrackDot) {
+    mobileTrackDot.className = `track-dot track-dot--${track}`;
+  }
 
   const isUk = store.state.accent === 'en-GB';
   const codeEl = document.getElementById('global-accent-code');
@@ -177,18 +214,25 @@ function syncHeaderControls() {
 }
 
 function syncSidebarBadges() {
-  const words = appState.datasets.words || [];
-  const readings = appState.datasets.readings || [];
+  const ds = getActiveDatasets();
+  const words = ds.words || [];
+  const readings = ds.readings || [];
+  const listenings = ds.listening || [];
+  const cur = store.current;
 
   const { dueWords } = store.getDueReviewQueue(words);
   const dueEl = document.getElementById('badge-due-words');
   if (dueEl) dueEl.textContent = String(dueWords.length > 0 ? dueWords.length : words.length);
 
-  const completedReadings = readings.filter((r) => store.state.readingProgress[r.id]?.completed).length;
+  const completedReadings = readings.filter((r) => cur.readingProgress[r.id]?.completed).length;
   const readEl = document.getElementById('badge-readings');
   if (readEl) readEl.textContent = `${completedReadings}/${readings.length}`;
 
-  const nbCount = store.getNotebookList().length + store.state.readingMistakes.length;
+  const completedListenings = listenings.filter((l) => cur.listeningProgress[l.id]?.completed).length;
+  const listenEl = document.getElementById('badge-listening');
+  if (listenEl) listenEl.textContent = `${completedListenings}/${listenings.length}`;
+
+  const nbCount = store.getNotebookList().length + cur.readingMistakes.length;
   const nbEl = document.getElementById('badge-notebook');
   if (nbEl) nbEl.textContent = String(nbCount);
 
@@ -198,10 +242,56 @@ function syncSidebarBadges() {
 }
 
 // =========================================================================
-// Router & View Lifecycle
+// Dual-Track Data Loader (Strict ./data/ Relative Paths for GitHub Pages)
+// =========================================================================
+
+async function safeFetchJson(url, fallback) {
+  try {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.warn(`[CET] Failed to load ${url}:`, err);
+    return fallback;
+  }
+}
+
+async function loadTrackDatasets(trackId) {
+  const tid = trackId === 'cet4' ? 'cet4' : 'cet6';
+  if (appState.trackDatasets[tid]) return appState.trackDatasets[tid];
+
+  const base = TRACK_META[tid].dataBase;
+  const [words, readings, writingTranslation, translationPhrases, listening] = await Promise.all([
+    safeFetchJson(`${base}/words.json`, []),
+    safeFetchJson(`${base}/readings.json`, []),
+    safeFetchJson(`${base}/writing_translation.json`, {
+      writing_tasks: [],
+      translation_tasks: [],
+      templates: [],
+      golden_sentences: [],
+      upgrades: []
+    }),
+    safeFetchJson(`${base}/translation_phrases.json`, []),
+    safeFetchJson(`${base}/listening.json`, [])
+  ]);
+
+  const loaded = {
+    words: Array.isArray(words) ? words : [],
+    readings: Array.isArray(readings) ? readings : [],
+    writingTranslation: writingTranslation && typeof writingTranslation === 'object' ? writingTranslation : {},
+    translationPhrases: Array.isArray(translationPhrases) ? translationPhrases : [],
+    listening: Array.isArray(listening) ? listening : []
+  };
+  appState.trackDatasets[tid] = loaded;
+  return loaded;
+}
+
+// =========================================================================
+// Router & Dual-Track Switching Lifecycle
 // =========================================================================
 
 function runCleanups() {
+  stopSpeech();
   while (appState.cleanupFns.length) {
     const fn = appState.cleanupFns.pop();
     try {
@@ -211,6 +301,25 @@ function runCleanups() {
     }
   }
   appState.activeKeyHandler = null;
+}
+
+async function switchTrack(nextTrack, targetRoute = null) {
+  const tid = nextTrack === 'cet4' ? 'cet4' : 'cet6';
+  const changed = store.setTrack(tid);
+  syncHeaderControls();
+
+  if (!appState.trackDatasets[tid]) {
+    const root = document.getElementById('view-root');
+    if (root) {
+      root.innerHTML = `<div class="empty-state"><h3>正在切换至 ${TRACK_META[tid].badge}…</h3><p>加载 ${TRACK_META[tid].short} 真题与词库数据</p></div>`;
+    }
+    await loadTrackDatasets(tid);
+  }
+
+  if (changed) {
+    showToast(`已切换至 ${TRACK_META[tid].badge}`);
+  }
+  navigate(targetRoute || appState.route, {}, true);
 }
 
 function navigate(routeName, params = {}, updateHash = true) {
@@ -236,8 +345,13 @@ function navigate(routeName, params = {}, updateHash = true) {
   if (!root) return;
 
   const ctx = {
-    datasets: appState.datasets,
+    track: store.track,
+    trackMeta: store.trackMeta,
+    datasets: getActiveDatasets(),
+    allTrackDatasets: appState.trackDatasets,
     navigate: (r, p) => navigate(r, p, true),
+    switchTrack,
+    openPoster: () => openCheckinPosterModal(getActiveDatasets()),
     registerCleanup: (fn) => appState.cleanupFns.push(fn),
     setKeyHandler: (fn) => {
       appState.activeKeyHandler = fn;
@@ -256,51 +370,45 @@ function navigate(routeName, params = {}, updateHash = true) {
 }
 
 // =========================================================================
-// Data Loading (Strict ./data/ Relative Paths for GitHub Pages)
-// =========================================================================
-
-async function safeFetchJson(url, fallback) {
-  try {
-    const res = await fetch(url, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.warn(`[CET-6] Failed to load ${url}:`, err);
-    return fallback;
-  }
-}
-
-async function loadAllDatasets() {
-  const [words, readings, writingTranslation, translationPhrases, listening] = await Promise.all([
-    safeFetchJson('./data/words.json', []),
-    safeFetchJson('./data/readings.json', []),
-    safeFetchJson('./data/writing_translation.json', {
-      writing_tasks: [],
-      translation_tasks: [],
-      templates: [],
-      golden_sentences: [],
-      upgrades: []
-    }),
-    safeFetchJson('./data/translation_phrases.json', []),
-    safeFetchJson('./data/listening.json', [])
-  ]);
-
-  appState.datasets = {
-    words: Array.isArray(words) ? words : [],
-    readings: Array.isArray(readings) ? readings : [],
-    writingTranslation: writingTranslation && typeof writingTranslation === 'object' ? writingTranslation : {},
-    translationPhrases: Array.isArray(translationPhrases) ? translationPhrases : [],
-    listening: Array.isArray(listening) ? listening : []
-  };
-}
-
-// =========================================================================
 // Bootstrap
 // =========================================================================
 
 async function bootstrap() {
   syncHeaderControls();
   initPomodoro();
+
+  const palette = createCommandPalette({
+    getDatasets: getActiveDatasets,
+    navigate: (r, p) => navigate(r, p, true),
+    switchTrack: (t) => switchTrack(t),
+    openPoster: () => openCheckinPosterModal(getActiveDatasets()),
+    toggleTheme: () => {
+      const order = ['light', 'paper', 'dark'];
+      const next = order[(order.indexOf(store.state.theme) + 1) % order.length];
+      store.setTheme(next);
+      syncHeaderControls();
+      const names = { light: '浅色模式', paper: '护眼米黄纸张模式', dark: '深色模式' };
+      showToast(`已切换至${names[next]}`);
+    }
+  });
+
+  document.getElementById('btn-open-palette')?.addEventListener('click', () => {
+    palette.open();
+  });
+
+  // Track switchers (sidebar & mobile topbar)
+  document.querySelectorAll('[data-track-set]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetTrack = btn.getAttribute('data-track-set');
+      if (targetTrack !== store.track) {
+        switchTrack(targetTrack);
+      }
+    });
+  });
+
+  document.getElementById('btn-mobile-track')?.addEventListener('click', () => {
+    switchTrack(store.track === 'cet4' ? 'cet6' : 'cet4');
+  });
 
   // Global navigation clicks (desktop sidebar + mobile bottom nav)
   document.querySelectorAll('[data-route]').forEach((btn) => {
@@ -332,8 +440,9 @@ async function bootstrap() {
     showToast(`默认发音已切换为${next === 'en-GB' ? '英音 (en-GB)' : '美音 (en-US)'}`);
   });
 
-  // Global keyboard handler delegation
+  // Global keyboard handler delegation (disabled while Command Palette is open)
   document.addEventListener('keydown', (e) => {
+    if (palette.isOpen()) return;
     const t = e.target;
     const isTyping = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
     if (isTyping) return;
@@ -342,7 +451,6 @@ async function bootstrap() {
     }
   });
 
-  // Hash navigation support
   window.addEventListener('hashchange', () => {
     const hashRoute = window.location.hash.replace(/^#/, '');
     if (ROUTES[hashRoute] && hashRoute !== appState.route) {
@@ -350,15 +458,23 @@ async function bootstrap() {
     }
   });
 
-  // Keep sidebar badges synced on every store mutation
   store.subscribe(() => {
     syncSidebarBadges();
   });
 
-  await loadAllDatasets();
+  // Load active track immediately, then preload the peer track in background for 0ms switching & dual-zone dashboard stats
+  const activeTrack = store.track;
+  const peerTrack = activeTrack === 'cet4' ? 'cet6' : 'cet4';
+  await loadTrackDatasets(activeTrack);
 
   const initialHash = window.location.hash.replace(/^#/, '');
   navigate(ROUTES[initialHash] ? initialHash : 'dashboard', {}, false);
+
+  loadTrackDatasets(peerTrack).then(() => {
+    if (appState.route === 'dashboard') {
+      navigate('dashboard', {}, false);
+    }
+  });
 }
 
 bootstrap();
