@@ -17,46 +17,55 @@ const QUOTES = [
 
 const POSTER_THEMES = {
   light: {
-    label: '极简白纸',
-    bg: '#FAFAFB',
-    card: '#FFFFFF',
-    subtle: '#F4F4F6',
-    border: '#E4E4E7',
-    ink: '#111113',
-    sub: '#52525B',
-    muted: '#8E8E98',
-    accent4: '#059669',
-    accent6: '#2563EB',
-    heat: ['#EFEFF2', '#D1FAE5', '#6EE7B7', '#10B981', '#047857'],
-    heat6: ['#EFEFF2', '#DBEAFE', '#93C5FD', '#3B82F6', '#1D4ED8']
+    label: '暖奶油纸',
+    bg: '#F5F0E8',
+    card: '#FAF9F5',
+    subtle: '#EFE9DE',
+    border: '#E6DFD8',
+    ink: '#141413',
+    sub: '#3D3D3A',
+    muted: '#6C6A64',
+    quoteBg: '#181715',
+    quoteInk: '#FAF9F5',
+    quoteSub: '#A09D96',
+    accent4: '#398476',
+    accent6: '#CC785C',
+    heat: ['#E8E0D2', '#CBE5DE', '#92CEC1', '#5DB8A6', '#398476'],
+    heat6: ['#E8E0D2', '#ECC7B8', '#DF9F87', '#CC785C', '#A9583E']
   },
   paper: {
-    label: '护眼纸张',
-    bg: '#F4EFE4',
-    card: '#FAF6ED',
-    subtle: '#ECE5D5',
-    border: '#DFD6C2',
-    ink: '#29241D',
-    sub: '#625849',
-    muted: '#8D8270',
-    accent4: '#047857',
-    accent6: '#1D4ED8',
-    heat: ['#E8E0CE', '#CBE8D8', '#7AD1AA', '#109468', '#046C4E'],
-    heat6: ['#E8E0CE', '#D4E1F5', '#8EB4EE', '#2F6BD6', '#1E46A8']
+    label: '古籍羊皮',
+    bg: '#EAE1CF',
+    card: '#F2EBDE',
+    subtle: '#E6DCC9',
+    border: '#DAD0BE',
+    ink: '#1F1D19',
+    sub: '#423C33',
+    muted: '#685F52',
+    quoteBg: '#201D19',
+    quoteInk: '#F8F3E9',
+    quoteSub: '#ADA496',
+    accent4: '#327568',
+    accent6: '#BE6B4F',
+    heat: ['#DFD5C2', '#C2DDD5', '#87C2B6', '#4E9E8F', '#327568'],
+    heat6: ['#DFD5C2', '#E4BDAE', '#D5937A', '#BE6B4F', '#9D5137']
   },
   dark: {
-    label: '暗夜质感',
-    bg: '#0E0E11',
-    card: '#16161B',
-    subtle: '#1F1F26',
-    border: '#2A2A34',
-    ink: '#F4F4F6',
-    sub: '#A1A1AE',
-    muted: '#71717E',
-    accent4: '#34D399',
-    accent6: '#60A5FA',
-    heat: ['#22222A', '#0D3B2E', '#0F6248', '#10B981', '#34D399'],
-    heat6: ['#22222A', '#17284A', '#1E40AF', '#3B82F6', '#60A5FA']
+    label: '暖炭暗夜',
+    bg: '#131210',
+    card: '#181715',
+    subtle: '#252320',
+    border: '#2E2C28',
+    ink: '#FAF9F5',
+    sub: '#DAD6CE',
+    muted: '#A09D96',
+    quoteBg: '#11100E',
+    quoteInk: '#FAF9F5',
+    quoteSub: '#A09D96',
+    accent4: '#5DB8A6',
+    accent6: '#D48266',
+    heat: ['#2B2925', '#233C37', '#2F6057', '#458E80', '#5DB8A6'],
+    heat6: ['#2B2925', '#4C3329', '#7C4938', '#B06249', '#D48266']
   }
 };
 
@@ -111,100 +120,103 @@ function drawCheckinPoster(canvas, styleKey, datasets) {
   const quoteIdx = new Date().getDate() % QUOTES.length;
   const quote = QUOTES[quoteIdx];
 
+  const SERIF = 'Newsreader, "Cormorant Garamond", Georgia, "Songti SC", serif';
+  const SANS = 'Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+
   // Background
   ctx.fillStyle = t.bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Outer editorial frame card
-  roundRect(ctx, 56, 56, W - 112, H - 112, 36);
+  // Outer editorial folio frame
+  roundRect(ctx, 56, 56, W - 112, H - 112, 24);
   ctx.fillStyle = t.card;
   ctx.fill();
   ctx.strokeStyle = t.border;
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Top bar: Brand mark + date
-  roundRect(ctx, 112, 116, 72, 72, 18);
+  // Top bar: Warm monogram mark + editorial serif brand
+  roundRect(ctx, 112, 118, 68, 68, 14);
   ctx.fillStyle = accent;
   ctx.fill();
-  ctx.fillStyle = styleKey === 'dark' ? '#0B0B0D' : '#FFFFFF';
-  ctx.font = '700 32px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillStyle = styleKey === 'dark' ? '#141413' : '#FAF9F5';
+  ctx.font = `500 30px ${SERIF}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(meta.code, 148, 154);
+  ctx.fillText(meta.code, 146, 154);
 
   ctx.textAlign = 'left';
   ctx.fillStyle = t.ink;
-  ctx.font = '700 32px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-  ctx.fillText(`${meta.short} ${meta.cn}沉浸备考站`, 206, 138);
+  ctx.font = `500 33px ${SERIF}`;
+  ctx.fillText(`${meta.short} ${meta.cn}沉浸备考站`, 202, 138);
 
   ctx.fillStyle = t.muted;
-  ctx.font = '500 22px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-  ctx.fillText(`DAILY STUDY CHECK-IN  ·  ${dateStr}`, 206, 174);
+  ctx.font = `500 20px ${SANS}`;
+  ctx.fillText(`DAILY STUDY FOLIO  ·  ${dateStr}`, 202, 174);
 
   // Accent pill on top right
-  roundRect(ctx, W - 306, 126, 194, 48, 24);
+  roundRect(ctx, W - 308, 128, 196, 46, 23);
   ctx.fillStyle = t.subtle;
   ctx.fill();
   ctx.fillStyle = accent;
-  ctx.font = '600 22px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+  ctx.font = `500 22px ${SANS}`;
   ctx.textAlign = 'center';
-  ctx.fillText(`连续打卡 ${streak} 天`, W - 209, 151);
+  ctx.fillText(`连续打卡 ${streak} 天`, W - 210, 152);
 
   // Hairline divider
   ctx.beginPath();
-  ctx.moveTo(112, 226);
-  ctx.lineTo(W - 112, 226);
+  ctx.moveTo(112, 228);
+  ctx.lineTo(W - 112, 228);
   ctx.strokeStyle = t.border;
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  // Hero Countdown & Readiness
+  // Hero Countdown & Readiness (Weight-400 Literary Serif Numerals)
   ctx.textAlign = 'left';
-  ctx.fillStyle = t.sub;
-  ctx.font = '500 26px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-  ctx.fillText(`距离目标 ${meta.short} 考试还有`, 112, 290);
+  ctx.fillStyle = t.muted;
+  ctx.font = `500 24px ${SANS}`;
+  ctx.fillText(`距离目标 ${meta.short} ${meta.cn}考试还有`, 112, 288);
 
   ctx.fillStyle = t.ink;
-  ctx.font = '700 132px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-  ctx.fillText(String(remain), 108, 398);
+  ctx.font = `400 144px ${SERIF}`;
+  ctx.fillText(String(remain), 108, 400);
   const numW = ctx.measureText(String(remain)).width;
   ctx.fillStyle = t.muted;
-  ctx.font = '600 36px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-  ctx.fillText('DAYS', 124 + numW, 418);
+  ctx.font = `400 38px ${SERIF}`;
+  ctx.fillText('days', 128 + numW, 422);
 
   // Readiness progress ring on right
   const cx = W - 216;
-  const cy = 365;
+  const cy = 368;
   const r = 82;
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.strokeStyle = t.subtle;
-  ctx.lineWidth = 14;
+  ctx.lineWidth = 12;
   ctx.stroke();
 
   const pctAngle = (Math.max(2, summary.overallPct) / 100) * Math.PI * 2;
   ctx.beginPath();
   ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + pctAngle);
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 14;
+  ctx.lineWidth = 12;
   ctx.lineCap = 'round';
   ctx.stroke();
 
   ctx.textAlign = 'center';
   ctx.fillStyle = t.ink;
-  ctx.font = '700 40px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.font = `400 44px ${SERIF}`;
   ctx.fillText(`${summary.overallPct}%`, cx, cy - 6);
   ctx.fillStyle = t.muted;
-  ctx.font = '500 20px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-  ctx.fillText('综合备考度', cx, cy + 30);
+  ctx.font = `500 19px ${SANS}`;
+  ctx.fillText('综合备考度', cx, cy + 32);
 
-  // 2x2 Metrics Grid
+  // 2x2 Warm Cream Metrics Grid
   const metrics = [
     { label: '今日学习推进', val: `${todayTotal}`, unit: '项', sub: `词汇 ${today.words || 0} · 翻译热词 ${today.phrases || 0}` },
     { label: '核心高频词掌握', val: `${summary.masteredWords}`, unit: `/ ${summary.totalWords}`, sub: `翻译热词眼熟 ${summary.familiarPhrases}/${summary.totalPhrases}` },
-    { label: '历年真题精读', val: `${summary.completedReadings}`, unit: `/ ${summary.totalReadings} 篇`, sub: '含双语译文与长难句拆解' },
-    { label: '原版真题听力', val: `${summary.completedListenings}`, unit: `/ ${summary.totalListenings} 篇`, sub: '整套连刷 + A/B/C 专项' }
+    { label: '历年真题精读', val: `${summary.completedReadings}`, unit: `/ ${summary.totalReadings} 篇`, sub: '含逐段双语译文与长难句拆解' },
+    { label: '原版真题听力', val: `${summary.completedListenings}`, unit: `/ ${summary.totalListenings} 篇`, sub: '整套 A→B→C 连刷 + 专项精听' }
   ];
 
   const cardW = (W - 224 - 24) / 2;
@@ -215,41 +227,41 @@ function drawCheckinPoster(canvas, styleKey, datasets) {
     const x = 112 + col * (cardW + 24);
     const y = 504 + row * (cardH + 24);
 
-    roundRect(ctx, x, y, cardW, cardH, 24);
+    roundRect(ctx, x, y, cardW, cardH, 18);
     ctx.fillStyle = t.subtle;
     ctx.fill();
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = t.sub;
-    ctx.font = '500 23px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    ctx.fillStyle = t.muted;
+    ctx.font = `500 22px ${SANS}`;
     ctx.fillText(m.label, x + 32, y + 46);
 
     ctx.fillStyle = t.ink;
-    ctx.font = '700 54px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
-    ctx.fillText(m.val, x + 32, y + 102);
+    ctx.font = `400 58px ${SERIF}`;
+    ctx.fillText(m.val, x + 32, y + 104);
     const vw = ctx.measureText(m.val).width;
 
     ctx.fillStyle = t.muted;
-    ctx.font = '500 24px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-    ctx.fillText(m.unit, x + 44 + vw, y + 109);
+    ctx.font = `400 24px ${SANS}`;
+    ctx.fillText(m.unit, x + 44 + vw, y + 112);
 
-    ctx.fillStyle = t.muted;
-    ctx.font = '400 20px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-    ctx.fillText(m.sub, x + 32, y + 146);
+    ctx.fillStyle = t.sub;
+    ctx.font = `400 19px ${SANS}`;
+    ctx.fillText(m.sub, x + 32, y + 148);
   });
 
   // 12-week mini heatmap strip (84 days -> 21 cols x 4 rows)
   const hmY = 918;
   ctx.textAlign = 'left';
   ctx.fillStyle = t.sub;
-  ctx.font = '600 22px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+  ctx.font = `500 22px ${SANS}`;
   ctx.fillText('近 12 周学习足迹', 112, hmY);
 
   const heatDays = store.getHeatmapDays(84);
   const activeDays = heatDays.filter((d) => d.level > 0).length;
   ctx.textAlign = 'right';
   ctx.fillStyle = t.muted;
-  ctx.font = '500 20px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+  ctx.font = `500 20px ${SANS}`;
   ctx.fillText(`累计活跃 ${activeDays} 天`, W - 112, hmY);
 
   const cols = 21;
@@ -262,38 +274,38 @@ function drawCheckinPoster(canvas, styleKey, datasets) {
     const rr = idx % rows;
     const x = 112 + c * (cell + gap);
     const y = hmY + 26 + rr * (cell + gap);
-    roundRect(ctx, x, y, cell, cell, 8);
+    roundRect(ctx, x, y, cell, cell, 6);
     ctx.fillStyle = heatPalette[d.level] || heatPalette[0];
     ctx.fill();
   });
 
-  // Daily Editorial Quote Card
-  const qY = 1144;
-  roundRect(ctx, 112, qY, W - 224, 152, 22);
-  ctx.fillStyle = t.subtle;
+  // Signature Claude Warm-Dark Editorial Quote Block
+  const qY = 1140;
+  roundRect(ctx, 112, qY, W - 224, 156, 18);
+  ctx.fillStyle = t.quoteBg;
   ctx.fill();
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = t.ink;
-  ctx.font = 'italic 500 27px Georgia, "Newsreader", serif';
-  const qLines = wrapText(ctx, `“${quote.en}”`, W - 292);
+  ctx.fillStyle = t.quoteInk;
+  ctx.font = `italic 400 28px ${SERIF}`;
+  const qLines = wrapText(ctx, `“${quote.en}”`, W - 296);
   qLines.slice(0, 2).forEach((ln, i) => {
-    ctx.fillText(ln, 146, qY + 52 + i * 36);
+    ctx.fillText(ln, 148, qY + 54 + i * 36);
   });
 
-  ctx.fillStyle = t.sub;
-  ctx.font = '400 21px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-  ctx.fillText(quote.cn, 146, qY + 124);
+  ctx.fillStyle = t.quoteSub;
+  ctx.font = `400 20px ${SANS}`;
+  ctx.fillText(quote.cn, 148, qY + 126);
 
   // Footer stamp
   ctx.textAlign = 'left';
   ctx.fillStyle = t.muted;
-  ctx.font = '500 20px Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+  ctx.font = `500 20px ${SANS}`;
   ctx.fillText(`目标考期 ${store.state.examDate}  ·  CET-4 / CET-6 一站式沉浸学习`, 112, H - 96);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = accent;
-  ctx.font = '600 20px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.font = `500 20px ${SANS}`;
   ctx.fillText('KEEP GOING ↗', W - 112, H - 96);
 }
 

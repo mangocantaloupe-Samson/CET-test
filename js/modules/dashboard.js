@@ -68,6 +68,15 @@ export function renderDashboard(container, ctx) {
     0
   );
 
+  const DAILY_EPIGRAPHS = [
+    { en: 'Small daily improvements over time lead to quiet mastery.', cn: '每日微小的推进，终将沉淀为从容的掌控感。' },
+    { en: 'Read slowly, listen deeply, and trust the compound curve.', cn: '慢读精思、专注精听，时间会给你复利回报。' },
+    { en: 'Fluency is built one word and one passage at a time.', cn: '真正的流利，由每一个词与每一段精读砌成。' },
+    { en: 'Calm consistency outlasts last-minute intensity.', cn: '松弛而笃定的坚持，胜过考前焦虑的冲刺。' },
+    { en: 'Show up for twenty focused minutes; momentum does the rest.', cn: '先专注开启二十分钟，心流会带你走完剩下的路。' }
+  ];
+  const epigraph = DAILY_EPIGRAPHS[new Date().getDate() % DAILY_EPIGRAPHS.length];
+
   const sightSubExample =
     trackId === 'cet4'
       ? `城市漫步 / 杂交水稻 / 四合院 / 农历 / 冰雪经济等 ${phrases.length} 词速刷`
@@ -86,7 +95,7 @@ export function renderDashboard(container, ctx) {
       </div>
 
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm btn-primary" id="btn-open-poster">
+        <button type="button" class="btn btn-primary" id="btn-open-poster">
           <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
           </svg>
@@ -151,6 +160,11 @@ export function renderDashboard(container, ctx) {
           </div>
         </div>
 
+        <blockquote class="countdown-epigraph">
+          <div class="countdown-epigraph-en">“${escapeHtml(epigraph.en)}”</div>
+          <div class="countdown-epigraph-cn">${escapeHtml(epigraph.cn)}</div>
+        </blockquote>
+
         <div class="countdown-meta">
           <span>目标日期：<strong>${escapeHtml(store.state.examDate)}</strong></span>
           <label style="display:inline-flex;align-items:center;gap:6px;">
@@ -213,9 +227,9 @@ export function renderDashboard(container, ctx) {
       </article>
 
       <article class="card stat-card" style="cursor:pointer;" id="stat-go-notebook">
-        <div class="stat-card-label">${escapeHtml(meta.short)} 生词与错题沉淀</div>
+        <div class="stat-card-label">${escapeHtml(meta.short)} 生词与错题本</div>
         <div class="stat-card-value">${notebookCount} <span style="font-size:15px;font-weight:500;color:var(--text-tertiary)">生词</span></div>
-        <div class="stat-card-foot">阅读错题 ${mistakeCount} 题 · 写作记录 ${writingHistCount} 篇</div>
+        <div class="stat-card-foot">错题 ${mistakeCount} 题 · 写译 ${writingHistCount} 篇</div>
       </article>
     </section>
 
@@ -223,8 +237,8 @@ export function renderDashboard(container, ctx) {
     <section class="card heatmap-card" aria-label="近 12 周学习热力图">
       <div class="heatmap-head">
         <div>
-          <h3 style="margin:0;font-size:14.5px;font-weight:650;">近 12 周学习热力图</h3>
-          <div style="font-size:12px;color:var(--text-tertiary);margin-top:2px;">四级与六级每日学习足迹合并记录 · 累计活跃 <strong>${activeHeatDays}</strong> 天 · 推进 <strong>${totalActions84}</strong> 次练习</div>
+          <h3 style="margin:0;font-family:var(--font-display);font-size:19px;font-weight:400;letter-spacing:-0.015em;">近 12 周学习热力图</h3>
+          <div style="font-size:12.5px;color:var(--text-secondary);margin-top:3px;">四级与六级每日学习足迹合并记录 · 累计活跃 <strong style="color:var(--text-primary);font-weight:500;">${activeHeatDays}</strong> 天 · 推进 <strong style="color:var(--text-primary);font-weight:500;">${totalActions84}</strong> 次练习</div>
         </div>
         <div class="heatmap-legend" aria-hidden="true">
           <span>少</span>
@@ -249,8 +263,8 @@ export function renderDashboard(container, ctx) {
       </div>
     </section>
 
-    <div class="section-header" style="margin-top:8px;margin-bottom:12px;">
-      <h3 style="margin:0;font-size:15.5px;font-weight:650;">${escapeHtml(meta.short)} 各题型完成率</h3>
+    <div class="section-header" style="margin-top:10px;margin-bottom:14px;">
+      <h3 style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:400;letter-spacing:-0.015em;">${escapeHtml(meta.short)} 各题型完成率</h3>
     </div>
 
     <section class="module-progress-grid" aria-label="各题型进度">
