@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>登录 · CET-4 / CET-6 沉浸式备考站</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cc785c'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='400' fill='%23faf9f5'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #faf9f5;
+      --bg-soft: #f5f0e8;
+      --bg-card: #fffdf9;
+      --bg-cream: #efe9de;
+      --bg-dark: #181715;
+      --bg-dark-soft: #22201d;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --muted: #6c6a64;
+      --muted-soft: #8e8b82;
+      --on-dark: #faf9f5;
+      --on-dark-soft: #a09d96;
+      --hairline: #e6dfd8;
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --teal: #398476;
+      --teal-bright: #5db8a6;
+      --danger: #c64545;
+      --danger-bg: rgba(198, 69, 69, 0.09);
+      --danger-border: rgba(198, 69, 69, 0.28);
+      --warn-bg: rgba(232, 165, 90, 0.16);
+      --warn-border: rgba(212, 160, 23, 0.34);
+      --warn-ink: #8a640d;
+      --focus-ring: rgba(204, 120, 92, 0.18);
+      --font-display: "Newsreader", Georgia, "Songti SC", "STSong", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 920px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-card);
+    }
+
+    /* Left Warm Charcoal Editorial Showcase */
+    .auth-aside {
+      background-color: var(--bg-dark);
+      color: var(--on-dark);
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+
+    .aside-headline {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.2vw, 36px);
+      font-weight: 400;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--on-dark);
+    }
+
+    .aside-desc {
+      margin: 0 0 26px;
+      color: var(--on-dark-soft);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .perk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .perk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background-color: var(--bg-dark-soft);
+      border: 1px solid rgba(250, 249, 245, 0.07);
+      font-size: 13px;
+      color: var(--on-dark-soft);
+    }
+
+    .perk-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--teal-bright);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .perk-dot--coral { background-color: var(--primary); }
+
+    .perk-item strong {
+      display: block;
+      color: var(--on-dark);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .aside-foot {
+      font-size: 12px;
+      color: var(--on-dark-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(250, 249, 245, 0.08);
+    }
+
+    /* Right Cream Auth Card */
+    .auth-main {
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .form-title {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .form-sub {
+      margin: 0 0 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
+
+    .alert--error {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .alert--warn {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-ink);
+    }
+
+    .alert--info {
+      background-color: var(--bg-cream);
+      border-color: var(--hairline);
+      color: var(--body);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--body);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      transition: border-color 150ms, box-shadow 150ms;
+    }
+
+    .input--mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+      background-color: #ffffff;
+    }
+
+    .pwd-wrap {
+      position: relative;
+    }
+
+    .pwd-wrap .input {
+      padding-right: 54px;
+    }
+
+    .pwd-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    .pwd-toggle:hover { color: var(--ink); }
+
+    .btn-submit {
+      width: 100%;
+      height: 42px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms;
+    }
+
+    .btn-submit:hover:not(:disabled) { background-color: var(--primary-active); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-link {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 4px 0;
+      text-decoration: none;
+    }
+
+    .btn-link:hover { color: var(--ink); text-decoration: underline; }
+
+    .form-foot {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted-soft);
+    }
+
+    .account-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background-color: var(--bg-cream);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .auth-shell {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+      }
+      .auth-aside {
+        padding: 28px 26px;
+        gap: 20px;
+      }
+      .perk-list, .aside-foot { display: none; }
+      .aside-desc { margin-bottom: 0; font-size: 13px; }
+      .auth-main { padding: 30px 26px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-shell">
+    <!-- Left Showcase -->
+    <aside class="auth-aside">
+      <div>
+        <div class="brand-row">
+          <span class="brand-mark">C6</span>
+          <span class="brand-name">CET Studio 沉浸备考站</span>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="aside-headline">专属授权，<br>静心备战四六级。</h1>
+        <p class="aside-desc">凭学习卡账号密码登录，完整解锁四级与六级双轨词库、40 篇历年真题精读、280 个翻译热词及 45 篇原版考场人声听力。</p>
+
+        <ul class="perk-list">
+          <li class="perk-item">
+            <span class="perk-dot"></span>
+            <div>
+              <strong>首次激活 · 专属密码永久有效</strong>
+              首登须更换学习卡初始密码，原卡密立即失效，防他人重复激活。
+            </div>
+          </li>
+          <li class="perk-item">
+            <span class="perk-dot perk-dot--coral"></span>
+            <div>
+              <strong>支持双设备同步学习</strong>
+              电脑与 iPad/手机可同时在线，超过 2 台设备将自动下线最早登录端。
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="aside-foot">
+        <span>CET-4 / CET-6 Dual-Track</span>
+        <span>Private Access Gateway</span>
+      </div>
+    </aside>
+
+    <!-- Right Forms -->
+    <section class="auth-main">
+      <!-- Step 1: Login Form -->
+      <div id="step-login">
+        <div class="eyebrow">Member Access</div>
+        <h2 class="form-title">账号登录</h2>
+        <p class="form-sub">请输入礼品卡或管理员发放的账号与密码</p>
+
+        <div id="login-alert" class="alert alert--error" hidden role="alert"></div>
+
+        <form id="login-form" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="login-username">账号</label>
+            <input id="login-username" class="input input--mono" type="text" name="username" autocomplete="username" placeholder="例如 CET6-7K4M9P" required autofocus>
+          </div>
+
+          <div class="field">
+            <label for="login-password">密码</label>
+            <div class="pwd-wrap">
+              <input id="login-password" class="input" type="password" name="password" autocomplete="current-password" placeholder="请输入密码（区分大小写）" required>
+              <button type="button" class="pwd-toggle" data-toggle="login-password">显示</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-login-submit">登录进入学习站</button>
+        </form>
+
+        <div class="form-foot">
+          <span>未激活卡密首次登录将引导改密</span>
+          <a href="/admin/login" class="btn-link">管理员入口 →</a>
+        </div>
+      </div>
+
+      <!-- Step 2: Mandatory First-Login Activation / Password Change -->
+      <div id="step-activate" hidden>
+        <div class="eyebrow" style="color:var(--teal);">First-Time Activation</div>
+        <h2 class="form-title">首次激活：设置新密码</h2>
+        <p class="form-sub">为保障你的永久权益，请设置专属登录密码；提交后礼品卡初始密码将立即失效。</p>
+
+        <div class="account-chip">当前账号：<strong id="activate-username"></strong></div>
+
+        <div id="activate-alert" class="alert alert--error" hidden role="alert"></div>
+
+        <form id="activate-form" autocomplete="off" novalidate>
+          <div class="field">
+            <label for="new-password">新密码（至少 6 位，不能与初始密码相同）</label>
+            <div class="pwd-wrap">
+              <input id="new-password" class="input" type="password" placeholder="输入你的专属新密码" minlength="6" required>
+              <button type="button" class="pwd-toggle" data-toggle="new-password">显示</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">确认新密码</label>
+            <div class="pwd-wrap">
+              <input id="confirm-password" class="input" type="password" placeholder="再次输入新密码" minlength="6" required>
+              <button type="button" class="pwd-toggle" data-toggle="confirm-password">显示</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-activate-submit">完成激活并进入学习站</button>
+        </form>
+
+        <div class="form-foot">
+          <button type="button" class="btn-link" id="btn-back-login">← 返回重新输入账号</button>
+          <span>激活后永久有效</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const loginStep = document.getElementById('step-login');
+      const activateStep = document.getElementById('step-activate');
+      const loginForm = document.getElementById('login-form');
+      const activateForm = document.getElementById('activate-form');
+      const loginAlert = document.getElementById('login-alert');
+      const activateAlert = document.getElementById('activate-alert');
+      const loginBtn = document.getElementById('btn-login-submit');
+      const activateBtn = document.getElementById('btn-activate-submit');
+
+      let activationToken = '';
+
+      function showAlert(el, msg, variant) {
+        if (!msg) {
+          el.hidden = true;
+          el.textContent = '';
+          return;
+        }
+        el.className = 'alert ' + (variant === 'warn' ? 'alert--warn' : variant === 'info' ? 'alert--info' : 'alert--error');
+        el.textContent = msg;
+        el.hidden = false;
+      }
+
+      // Check query reason (kicked out / session expired)
+      const params = new URLSearchParams(window.location.search);
+      const reason = params.get('reason');
+      if (reason === 'kicked') {
+        showAlert(loginAlert, '您的账号已在其他设备登录，请重新登录', 'warn');
+      } else if (reason === 'revoked') {
+        showAlert(loginAlert, '该账号访问权限已被撤销', 'error');
+      }
+
+      // Password visibility toggles
+      document.querySelectorAll('[data-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.getAttribute('data-toggle'));
+          if (!input) return;
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          btn.textContent = show ? '隐藏' : '显示';
+        });
+      });
+
+      document.getElementById('btn-back-login')?.addEventListener('click', () => {
+        activationToken = '';
+        activateStep.hidden = true;
+        loginStep.hidden = false;
+        showAlert(activateAlert, '');
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        showAlert(loginAlert, '');
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+
+        if (!username || !password) {
+          showAlert(loginAlert, '请输入账号和密码');
+          return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = '正在验证…';
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showAlert(loginAlert, data.error || '登录失败，请稍后重试');
+            return;
+          }
+
+          if (data.status === 'must_change_password') {
+            activationToken = data.activationToken;
+            document.getElementById('activate-username').textContent = data.username;
+            loginStep.hidden = true;
+            activateStep.hidden = false;
+            document.getElementById('new-password').focus();
+            return;
+          }
+
+          window.location.replace(data.redirect || '/');
+        } catch {
+          showAlert(loginAlert, '网络异常，请检查连接后重试');
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = '登录进入学习站';
+        }
+      });
+
+      activateForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        showAlert(activateAlert, '');
+        const newPassword = document.getElementById('new-password').value;
+        const confirmPassword = document.getElementById('confirm-password').value;
+
+        if (newPassword.length < 6) {
+          showAlert(activateAlert, '新密码长度至少为 6 位');
+          return;
+        }
+        if (newPassword !== confirmPassword) {
+          showAlert(activateAlert, '两次输入的新密码不一致');
+          return;
+        }
+
+        activateBtn.disabled = true;
+        activateBtn.textContent = '正在激活…';
+        try {
+          const res = await fetch('/api/auth/activate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ activationToken, newPassword, confirmPassword })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showAlert(activateAlert, data.error || '激活失败，请重试');
+            return;
+          }
+          window.location.replace(data.redirect || '/');
+        } catch {
+          showAlert(activateAlert, '网络异常，请检查连接后重试');
+        } finally {
+          activateBtn.disabled = false;
+          activateBtn.textContent = '完成激活并进入学习站';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

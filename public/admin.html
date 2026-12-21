@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>授权管理后台 · CET Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181715'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='400' fill='%23faf9f5'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #faf9f5;
+      --bg-soft: #f5f0e8;
+      --bg-surface: #fffdf9;
+      --bg-cream: #efe9de;
+      --bg-hover: #e8e0d2;
+      --bg-dark: #181715;
+      --bg-dark-soft: #252320;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --muted: #6c6a64;
+      --muted-soft: #8e8b82;
+      --on-dark: #faf9f5;
+      --on-dark-soft: #a09d96;
+      --hairline: #e6dfd8;
+      --border-strong: #d3c9bd;
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --teal: #398476;
+      --teal-bg: rgba(93, 184, 166, 0.14);
+      --amber: #9e7410;
+      --amber-bg: rgba(232, 165, 90, 0.18);
+      --danger: #c64545;
+      --danger-bg: rgba(198, 69, 69, 0.10);
+      --danger-border: rgba(198, 69, 69, 0.28);
+      --focus-ring: rgba(204, 120, 92, 0.18);
+      --font-display: "Newsreader", Georgia, "Songti SC", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 60px;
+      background-color: rgba(250, 249, 245, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background-color: var(--bg-dark);
+      color: var(--on-dark);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 28px 64px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .page-sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms, border-color 150ms;
+    }
+
+    .btn:hover:not(:disabled) { background-color: var(--bg-cream); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { background-color: var(--primary-active); border-color: transparent; }
+
+    .btn-dark {
+      background-color: var(--bg-dark);
+      border-color: transparent;
+      color: var(--on-dark);
+    }
+    .btn-dark:hover:not(:disabled) { background-color: var(--bg-dark-soft); border-color: transparent; }
+
+    .btn-danger-soft {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-danger-soft:hover:not(:disabled) { background-color: rgba(198, 69, 69, 0.16); }
+
+    .btn-teal-soft {
+      background-color: var(--teal-bg);
+      border-color: rgba(57, 132, 118, 0.30);
+      color: var(--teal);
+    }
+
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat-card--dark {
+      background-color: var(--bg-dark);
+      color: var(--on-dark);
+      border-color: rgba(250, 249, 245, 0.08);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .stat-card--dark .stat-label { color: var(--on-dark-soft); }
+
+    .stat-val {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-canvas);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pill:hover { color: var(--ink); background-color: var(--bg-surface); }
+    .pill[aria-pressed="true"] {
+      background-color: var(--bg-dark);
+      color: var(--on-dark);
+      border-color: transparent;
+    }
+
+    /* Table */
+    .table-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      padding: 12px 16px;
+      background-color: var(--bg-soft);
+      border-bottom: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #ebe6df;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: #faf7f0; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .note-text {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .badge--active { background-color: var(--teal-bg); color: var(--teal); }
+    .badge--pending { background-color: var(--amber-bg); color: var(--amber); }
+    .badge--revoked { background-color: var(--danger-bg); color: var(--danger); }
+
+    .device-chip {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .empty-row {
+      text-align: center;
+      padding: 46px 16px;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(20, 20, 19, 0.48);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 24px 26px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--body);
+      margin-bottom: 5px;
+    }
+
+    .input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: var(--bg-cream);
+      overflow: hidden;
+      margin: 12px 0 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width 160ms;
+    }
+
+    .cards-preview {
+      max-height: 290px;
+      overflow-y: auto;
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      background-color: var(--bg-canvas);
+      margin-top: 12px;
+    }
+
+    .cards-preview table { min-width: 0; }
+    .cards-preview th, .cards-preview td { padding: 8px 12px; font-size: 12.5px; }
+
+    .modal-foot {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .alert-inline {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    .secret-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background-color: var(--bg-dark);
+      color: var(--on-dark);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-dark);
+      color: var(--on-dark);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-card--dark { grid-column: span 2; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { padding: 0 14px; }
+      .brand-title { font-size: 15px; }
+      .hide-xs { display: none; }
+      .container { padding: 20px 14px 48px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <span class="brand-title">CET Studio 授权后台</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="/" class="btn btn-sm"><span class="hide-xs">前往</span>学习主站</a>
+      <button type="button" class="btn btn-sm" id="btn-admin-refresh">刷新</button>
+      <button type="button" class="btn btn-sm btn-danger-soft" id="btn-admin-logout">退出<span class="hide-xs">管理员</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">礼品卡与永久授权管理</h1>
+        <p class="page-sub">当前管理员：<span class="mono" id="admin-name">--</span> · 普通学员同时最多允许 <strong>2</strong> 台设备在线</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="btn-open-manual">+ 手动创建账号</button>
+        <button type="button" class="btn btn-primary" id="btn-open-batch">批量生成礼品卡</button>
+      </div>
+    </div>
+
+    <section class="stats-grid" aria-label="授权统计">
+      <div class="stat-card stat-card--dark">
+        <div class="stat-label">总发卡 / 账号数</div>
+        <div class="stat-val" id="stat-total">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">已激活（永久有效）</div>
+        <div class="stat-val" id="stat-active" style="color:var(--teal);">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">待激活礼品卡</div>
+        <div class="stat-val" id="stat-pending" style="color:var(--amber);">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">已撤销授权</div>
+        <div class="stat-val" id="stat-revoked" style="color:var(--danger);">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">当前在线设备数</div>
+        <div class="stat-val" id="stat-online">--</div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="筛选与搜索">
+      <input type="search" id="search-users" class="search-input" placeholder="实时搜索账号或备注（如 CET6、批次号、姓名）…">
+      <div class="filter-pills" role="group" aria-label="状态筛选">
+        <button type="button" class="pill" data-status-filter="all" aria-pressed="true">全部</button>
+        <button type="button" class="pill" data-status-filter="pending" aria-pressed="false">未激活</button>
+        <button type="button" class="pill" data-status-filter="active" aria-pressed="false">已激活</button>
+        <button type="button" class="pill" data-status-filter="revoked" aria-pressed="false">已撤销</button>
+      </div>
+    </section>
+
+    <section class="table-card" aria-label="用户授权列表">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>账号 / 备注</th>
+              <th>状态</th>
+              <th>在线设备</th>
+              <th>激活时间</th>
+              <th>最后登录</th>
+              <th style="text-align:right;">操作</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr><td colspan="6" class="empty-row">正在加载授权列表…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal 1: Batch Generate Gift Cards -->
+  <div class="modal-backdrop" id="modal-batch" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="批量生成礼品卡">
+      <div class="modal-head">
+        <h2 class="modal-title">批量生成礼品卡</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-batch">关闭</button>
+      </div>
+
+      <div id="batch-alert" class="alert-inline" hidden></div>
+
+      <div id="batch-form-view">
+        <form id="form-batch">
+          <div class="grid-2">
+            <div class="field">
+              <label for="batch-prefix">账号前缀</label>
+              <input id="batch-prefix" class="input mono" type="text" value="CET6" maxlength="12" placeholder="CET6">
+            </div>
+            <div class="field">
+              <label for="batch-count">生成数量（1–50）</label>
+              <input id="batch-count" class="input mono" type="number" value="10" min="1" max="50" required>
+              <div class="preset-row">
+                <button type="button" class="btn btn-sm" data-preset-count="10">10 张</button>
+                <button type="button" class="btn btn-sm" data-preset-count="20">20 张</button>
+                <button type="button" class="btn btn-sm" data-preset-count="50">50 张</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="batch-note">备注批次（可选，便于印刷与核销追踪）</label>
+            <input id="batch-note" class="input" type="text" maxlength="120" placeholder="例如：2026春季小红书第1批">
+          </div>
+
+          <div id="batch-progress-wrap" hidden>
+            <div class="progress-bar"><div class="progress-fill" id="batch-progress-fill"></div></div>
+            <div style="font-size:12px;color:var(--muted);" id="batch-progress-text">正在安全加密生成…</div>
+          </div>
+
+          <div class="modal-foot">
+            <button type="button" class="btn" data-close-modal="modal-batch">取消</button>
+            <button type="submit" class="btn btn-primary" id="btn-batch-run">立即生成并写入数据库</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="batch-result-view" hidden>
+        <p style="margin:0;font-size:13px;color:var(--body);">
+          已成功生成 <strong id="batch-done-count">0</strong> 张礼品卡。<strong>明文初始密码仅本次弹窗展示</strong>，数据库仅保存 PBKDF2 加密哈希，请立即导出 CSV 留存印刷！
+        </p>
+        <div class="cards-preview">
+          <table>
+            <thead>
+              <tr><th>#</th><th>账号</th><th>初始密码</th><th>备注</th></tr>
+            </thead>
+            <tbody id="batch-result-tbody"></tbody>
+          </table>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btn-batch-copy">复制全部文本</button>
+          <button type="button" class="btn btn-primary" id="btn-batch-csv">一键导出 CSV 表格</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Manual Create Single Account -->
+  <div class="modal-backdrop" id="modal-manual" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="手动创建单个账号">
+      <div class="modal-head">
+        <h2 class="modal-title">手动创建单个账号</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-manual">关闭</button>
+      </div>
+      <div id="manual-alert" class="alert-inline" hidden></div>
+      <form id="form-manual">
+        <div class="field">
+          <label for="manual-username">账号（3–40 位字母 / 数字 / _ / -）</label>
+          <input id="manual-username" class="input mono" type="text" required placeholder="例如 student01 或 CET4-VIP01">
+        </div>
+        <div class="field">
+          <label for="manual-password">初始密码（至少 6 位，首次登录须改密激活）</label>
+          <input id="manual-password" class="input mono" type="text" required minlength="6" placeholder="至少 6 位字符">
+        </div>
+        <div class="field">
+          <label for="manual-note">备注（可选）</label>
+          <input id="manual-note" class="input" type="text" maxlength="120" placeholder="例如：好友赠送 / 内部测试">
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="modal-manual">取消</button>
+          <button type="submit" class="btn btn-primary" id="btn-manual-run">创建账号</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Reset Password Result / Form -->
+  <div class="modal-backdrop" id="modal-reset" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="重置用户临时密码">
+      <div class="modal-head">
+        <h2 class="modal-title">重置临时密码</h2>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-reset">关闭</button>
+      </div>
+      <div id="reset-alert" class="alert-inline" hidden></div>
+
+      <div id="reset-form-view">
+        <p style="margin:0 0 14px;font-size:13.5px;color:var(--body);">
+          正在为账号 <strong class="mono" id="reset-username"></strong> 重置密码。提交后将<strong>强制踢下线该账号当前所有设备</strong>，并要求用户下次登录时重新改密激活。
+        </p>
+        <div class="field">
+          <label for="reset-custom-pwd">自定义临时密码（留空则自动生成 8 位易读密码）</label>
+          <input id="reset-custom-pwd" class="input mono" type="text" placeholder="留空自动随机生成">
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" data-close-modal="modal-reset">取消</button>
+          <button type="button" class="btn btn-dark" id="btn-reset-confirm">确认重置并踢下线</button>
+        </div>
+      </div>
+
+      <div id="reset-result-view" hidden>
+        <p style="margin:0 0 8px;font-size:13.5px;color:var(--body);">
+          已重置账号 <strong class="mono" id="reset-done-user"></strong> 的临时密码，请复制发给用户（首次登录需修改）：
+        </p>
+        <div class="secret-box">
+          <span id="reset-temp-pwd"></span>
+          <button type="button" class="btn btn-sm" id="btn-copy-temp-pwd">复制密码</button>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-primary" data-close-modal="modal-reset">完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const state = {
+        statusFilter: 'all',
+        query: '',
+        users: [],
+        lastBatchCards: [],
+        resetTarget: null
+      };
+
+      const tbody = document.getElementById('users-tbody');
+      const searchInput = document.getElementById('search-users');
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toast(msg) {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+
+      function fmtTime(iso) {
+        if (!iso) return '—';
+        try {
+          const d = new Date(iso);
+          const pad = (n) => String(n).padStart(2, '0');
+          return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        } catch {
+          return iso;
+        }
+      }
+
+      async function apiFetch(path, options = {}) {
+        const res = await fetch(path, {
+          cache: 'no-store',
+          ...options,
+          headers: {
+            ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+            ...(options.headers || {})
+          }
+        });
+        if (res.status === 401) {
+          window.location.replace('/admin/login');
+          throw new Error('需要重新登录');
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `请求失败 (${res.status})`);
+        return data;
+      }
+
+      function openModal(id) {
+        document.getElementById(id).hidden = false;
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).hidden = true;
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) bd.hidden = true;
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop').forEach((bd) => { bd.hidden = true; });
+        }
+      });
+
+      // Load users & stats
+      async function loadUsers() {
+        const params = new URLSearchParams({ status: state.statusFilter });
+        if (state.query.trim()) params.set('q', state.query.trim());
+        try {
+          const data = await apiFetch('/api/admin/users?' + params.toString());
+          document.getElementById('admin-name').textContent = data.admin || 'admin';
+          document.getElementById('stat-total').textContent = data.stats.total;
+          document.getElementById('stat-active').textContent = data.stats.active;
+          document.getElementById('stat-pending').textContent = data.stats.pending;
+          document.getElementById('stat-revoked').textContent = data.stats.revoked;
+          document.getElementById('stat-online').textContent = data.stats.onlineDevices;
+          state.users = data.users || [];
+          renderTable();
+        } catch (err) {
+          tbody.innerHTML = `<tr><td colspan="6" class="empty-row" style="color:var(--danger);">${esc(err.message)}</td></tr>`;
+        }
+      }
+
+      function renderTable() {
+        if (!state.users.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="empty-row">暂无匹配的账号记录</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = state.users
+          .map((u) => {
+            const badge =
+              u.state === 'revoked'
+                ? '<span class="badge badge--revoked">已撤销</span>'
+                : u.state === 'pending'
+                  ? '<span class="badge badge--pending">未激活</span>'
+                  : '<span class="badge badge--active">已激活</span>';
+            const deviceText =
+              u.active_sessions > 0
+                ? u.devices.map((d) => esc(d.device_info)).join(' · ')
+                : '离线';
+            const toggleBtn =
+              u.status === 'revoked'
+                ? `<button type="button" class="btn btn-sm btn-teal-soft" data-action="restore" data-id="${u.id}" data-user="${esc(u.username)}">恢复授权</button>`
+                : `<button type="button" class="btn btn-sm btn-danger-soft" data-action="revoke" data-id="${u.id}" data-user="${esc(u.username)}">撤销授权</button>`;
+
+            return `
+              <tr>
+                <td>
+                  <div class="mono" style="font-weight:500;">${esc(u.username)}</div>
+                  ${u.note ? `<div class="note-text">${esc(u.note)}</div>` : ''}
+                </td>
+                <td>${badge}</td>
+                <td>
+                  <div class="mono">${u.active_sessions} / 2 台</div>
+                  <div class="device-chip">${deviceText}</div>
+                </td>
+                <td class="mono" style="font-size:12px;color:var(--muted);">${esc(fmtTime(u.activated_at))}</td>
+                <td class="mono" style="font-size:12px;color:var(--muted);">${esc(fmtTime(u.last_login_at))}</td>
+                <td style="text-align:right;">
+                  <div class="row-actions" style="justify-content:flex-end;">
+                    <button type="button" class="btn btn-sm" data-action="reset" data-id="${u.id}" data-user="${esc(u.username)}">重置密码</button>
+                    ${toggleBtn}
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      tbody.addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = Number(btn.getAttribute('data-id'));
+        const username = btn.getAttribute('data-user');
+
+        if (action === 'revoke') {
+          if (!confirm(`确定撤销「${username}」的访问权限吗？撤销后将立即踢下线该用户所有设备。`)) return;
+          try {
+            await apiFetch(`/api/admin/users/${id}/status`, {
+              method: 'PATCH',
+              body: JSON.stringify({ status: 'revoked' })
+            });
+            toast(`已撤销「${username}」并踢下线`);
+            loadUsers();
+          } catch (err) {
+            toast(err.message);
+          }
+        } else if (action === 'restore') {
+          try {
+            await apiFetch(`/api/admin/users/${id}/status`, {
+              method: 'PATCH',
+              body: JSON.stringify({ status: 'active' })
+            });
+            toast(`已恢复「${username}」访问权限`);
+            loadUsers();
+          } catch (err) {
+            toast(err.message);
+          }
+        } else if (action === 'reset') {
+          state.resetTarget = { id, username };
+          document.getElementById('reset-username').textContent = username;
+          document.getElementById('reset-custom-pwd').value = '';
+          document.getElementById('reset-alert').hidden = true;
+          document.getElementById('reset-form-view').hidden = false;
+          document.getElementById('reset-result-view').hidden = true;
+          openModal('modal-reset');
+        }
+      });
+
+      // Reset password confirm
+      document.getElementById('btn-reset-confirm').addEventListener('click', async () => {
+        if (!state.resetTarget) return;
+        const alertEl = document.getElementById('reset-alert');
+        const btn = document.getElementById('btn-reset-confirm');
+        const pwd = document.getElementById('reset-custom-pwd').value.trim();
+        alertEl.hidden = true;
+        btn.disabled = true;
+        try {
+          const data = await apiFetch(`/api/admin/users/${state.resetTarget.id}/reset-password`, {
+            method: 'POST',
+            body: JSON.stringify({ password: pwd })
+          });
+          document.getElementById('reset-done-user').textContent = data.username;
+          document.getElementById('reset-temp-pwd').textContent = data.tempPassword;
+          document.getElementById('reset-form-view').hidden = true;
+          document.getElementById('reset-result-view').hidden = false;
+          loadUsers();
+        } catch (err) {
+          alertEl.textContent = err.message;
+          alertEl.hidden = false;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btn-copy-temp-pwd').addEventListener('click', async () => {
+        const txt = document.getElementById('reset-temp-pwd').textContent;
+        try {
+          await navigator.clipboard.writeText(txt);
+          toast('临时密码已复制');
+        } catch {
+          toast('复制失败，请手动选中复制');
+        }
+      });
+
+      // Filter pills & debounced search
+      document.querySelectorAll('[data-status-filter]').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.statusFilter = pill.getAttribute('data-status-filter');
+          document.querySelectorAll('[data-status-filter]').forEach((p) => {
+            p.setAttribute('aria-pressed', String(p.getAttribute('data-status-filter') === state.statusFilter));
+          });
+          loadUsers();
+        });
+      });
+
+      let searchTimer = null;
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(loadUsers, 180);
+      });
+
+      // Batch Generate Gift Cards (chunked at 3/request to stay comfortably within Worker CPU budgets)
+      document.getElementById('btn-open-batch').addEventListener('click', () => {
+        document.getElementById('batch-alert').hidden = true;
+        document.getElementById('batch-form-view').hidden = false;
+        document.getElementById('batch-result-view').hidden = true;
+        document.getElementById('batch-progress-wrap').hidden = true;
+        openModal('modal-batch');
+      });
+
+      document.querySelectorAll('[data-preset-count]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('batch-count').value = btn.getAttribute('data-preset-count');
+        });
+      });
+
+      document.getElementById('form-batch').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const alertEl = document.getElementById('batch-alert');
+        const runBtn = document.getElementById('btn-batch-run');
+        const progWrap = document.getElementById('batch-progress-wrap');
+        const progFill = document.getElementById('batch-progress-fill');
+        const progText = document.getElementById('batch-progress-text');
+
+        const prefix = document.getElementById('batch-prefix').value.trim() || 'CET6';
+        const totalCount = Math.floor(Number(document.getElementById('batch-count').value));
+        const note = document.getElementById('batch-note').value.trim();
+
+        alertEl.hidden = true;
+        if (!Number.isFinite(totalCount) || totalCount < 1 || totalCount > 50) {
+          alertEl.textContent = '生成数量需在 1–50 张之间';
+          alertEl.hidden = false;
+          return;
+        }
+
+        runBtn.disabled = true;
+        progWrap.hidden = false;
+        progFill.style.width = '0%';
+        const created = [];
+        const CHUNK = 3;
+
+        try {
+          let remaining = totalCount;
+          while (remaining > 0) {
+            const batchSize = Math.min(CHUNK, remaining);
+            const data = await apiFetch('/api/admin/cards/generate', {
+              method: 'POST',
+              body: JSON.stringify({ prefix, count: batchSize, note })
+            });
+            created.push(...(data.cards || []));
+            remaining -= batchSize;
+            const pct = Math.round((created.length / totalCount) * 100);
+            progFill.style.width = `${pct}%`;
+            progText.textContent = `正在加密生成礼品卡：${created.length} / ${totalCount} 张…`;
+          }
+
+          state.lastBatchCards = created;
+          document.getElementById('batch-done-count').textContent = String(created.length);
+          document.getElementById('batch-result-tbody').innerHTML = created
+            .map(
+              (c, idx) => `
+                <tr>
+                  <td class="mono" style="color:var(--muted);">${idx + 1}</td>
+                  <td class="mono" style="font-weight:500;">${esc(c.username)}</td>
+                  <td class="mono">${esc(c.password)}</td>
+                  <td style="color:var(--muted);">${esc(c.note || '—')}</td>
+                </tr>
+              `
+            )
+            .join('');
+          document.getElementById('batch-form-view').hidden = true;
+          document.getElementById('batch-result-view').hidden = false;
+          toast(`成功生成 ${created.length} 张礼品卡`);
+          loadUsers();
+        } catch (err) {
+          alertEl.textContent = err.message + (created.length ? `（已成功写入 ${created.length} 张）` : '');
+          alertEl.hidden = false;
+          if (created.length) loadUsers();
+        } finally {
+          runBtn.disabled = false;
+        }
+      });
+
+      function csvCell(val) {
+        let s = String(val ?? '');
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return `"${s.replace(/"/g, '""')}"`;
+      }
+
+      document.getElementById('btn-batch-csv').addEventListener('click', () => {
+        if (!state.lastBatchCards.length) return;
+        const header = ['账号', '初始密码', '状态', '备注', '创建时间'];
+        const lines = [header.map(csvCell).join(',')];
+        for (const c of state.lastBatchCards) {
+          lines.push([c.username, c.password, '未激活', c.note || '', fmtTime(c.created_at)].map(csvCell).join(','));
+        }
+        const csv = '\uFEFF' + lines.join('\r\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cet-giftcards-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast('已导出 CSV 表格（含 UTF-8 BOM）');
+      });
+
+      document.getElementById('btn-batch-copy').addEventListener('click', async () => {
+        if (!state.lastBatchCards.length) return;
+        const text = state.lastBatchCards
+          .map((c) => `账号: ${c.username}  密码: ${c.password}${c.note ? `  (${c.note})` : ''}`)
+          .join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          toast('已复制全部卡密文本');
+        } catch {
+          toast('复制失败，请使用导出 CSV');
+        }
+      });
+
+      // Manual Create Single Account
+      document.getElementById('btn-open-manual').addEventListener('click', () => {
+        document.getElementById('manual-alert').hidden = true;
+        document.getElementById('form-manual').reset();
+        openModal('modal-manual');
+      });
+
+      document.getElementById('form-manual').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const alertEl = document.getElementById('manual-alert');
+        const btn = document.getElementById('btn-manual-run');
+        alertEl.hidden = true;
+        const username = document.getElementById('manual-username').value.trim();
+        const password = document.getElementById('manual-password').value;
+        const note = document.getElementById('manual-note').value.trim();
+
+        btn.disabled = true;
+        try {
+          await apiFetch('/api/admin/users', {
+            method: 'POST',
+            body: JSON.stringify({ username, password, note })
+          });
+          closeModal('modal-manual');
+          toast(`已创建账号「${username}」`);
+          loadUsers();
+        } catch (err) {
+          alertEl.textContent = err.message;
+          alertEl.hidden = false;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btn-admin-refresh').addEventListener('click', loadUsers);
+
+      document.getElementById('btn-admin-logout').addEventListener('click', async () => {
+        try {
+          await fetch('/api/auth/admin/logout', { method: 'POST' });
+        } finally {
+          window.location.replace('/admin/login');
+        }
+      });
+
+      loadUsers();
+    })();
+  </script>
+</body>
+</html>

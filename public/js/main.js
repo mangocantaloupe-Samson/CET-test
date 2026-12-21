@@ -37,6 +37,7 @@ function createEmptyDatasets() {
 
 const appState = {
   route: 'dashboard',
+  account: null,
   trackDatasets: {
     cet4: null,
     cet6: null
@@ -245,9 +246,63 @@ function syncSidebarBadges() {
 // Dual-Track Data Loader (Strict ./data/ Relative Paths for GitHub Pages)
 // =========================================================================
 
+function handleUnauthorized(code) {
+  const reason = code === 'SESSION_INVALIDATED' ? '?reason=kicked' : '';
+  window.location.replace(`/login${reason}`);
+}
+
+function syncAccountUi() {
+  const acc = appState.account;
+  const sideRow = document.getElementById('sidebar-account-row');
+  const sideName = document.getElementById('sidebar-account-name');
+  const topChip = document.getElementById('topbar-account-chip');
+  const topName = document.getElementById('topbar-account-name');
+  if (!acc) {
+    if (sideRow) sideRow.hidden = true;
+    if (topChip) topChip.hidden = true;
+    return;
+  }
+  if (sideName) sideName.textContent = acc.username;
+  if (sideRow) sideRow.hidden = false;
+  if (topName) topName.textContent = acc.username;
+  if (topChip) topChip.hidden = false;
+}
+
+async function loadAccountInfo() {
+  try {
+    const res = await fetch('/api/auth/me', { cache: 'no-store' });
+    if (res.status === 401) {
+      const errData = await res.json().catch(() => ({}));
+      handleUnauthorized(errData.code);
+      return false;
+    }
+    if (!res.ok) return true;
+    appState.account = await res.json();
+    syncAccountUi();
+    return true;
+  } catch {
+    return true;
+  }
+}
+
+async function logoutAccount() {
+  const isAdmin = appState.account?.role === 'admin';
+  const endpoint = isAdmin ? '/api/auth/admin/logout' : '/api/auth/logout';
+  try {
+    await fetch(endpoint, { method: 'POST' });
+  } finally {
+    window.location.replace(isAdmin ? '/admin/login' : '/login');
+  }
+}
+
 async function safeFetchJson(url, fallback) {
   try {
     const res = await fetch(url, { cache: 'no-cache' });
+    if (res.status === 401) {
+      const errData = await res.json().catch(() => ({}));
+      handleUnauthorized(errData.code);
+      return fallback;
+    }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
@@ -357,7 +412,9 @@ function navigate(routeName, params = {}, updateHash = true) {
       appState.activeKeyHandler = fn;
     },
     syncHeaderControls,
-    applyPomodoroPreset
+    applyPomodoroPreset,
+    getAccount: () => appState.account,
+    logoutAccount
   };
 
   root.classList.remove('is-entering');
@@ -421,6 +478,9 @@ async function bootstrap() {
     navigate('dashboard');
   });
 
+  document.getElementById('btn-sidebar-logout')?.addEventListener('click', logoutAccount);
+  document.getElementById('btn-topbar-logout')?.addEventListener('click', logoutAccount);
+
   // 3-way Theme switcher
   document.querySelectorAll('[data-theme-set]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -461,6 +521,10 @@ async function bootstrap() {
   store.subscribe(() => {
     syncSidebarBadges();
   });
+
+  // Verify authenticated session & populate account UI before fetching protected datasets
+  const authed = await loadAccountInfo();
+  if (!authed) return;
 
   // Load active track immediately, then preload the peer track in background for 0ms switching & dual-zone dashboard stats
   const activeTrack = store.track;

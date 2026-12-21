@@ -1,9 +1,13 @@
 # CET Studio — 大学英语四六级（CET-4 / CET-6）一站式沉浸学习站
 
-纯静态 HTML5 + CSS3 + 原生 ES Modules 构建的现代四六级备考工作台，开箱即用部署于 GitHub Pages，零编译依赖，代码与真题数据彻底分离。
+纯静态 HTML5 + CSS3 + 原生 ES Modules 前端（位于 `public/`），配合 **Cloudflare Workers + D1** 鉴权网关（`src/index.js`），提供礼品卡账号密码登录、永久授权、防多人共用（最多 2 台设备同时在线）与独立管理员后台，零编译依赖，代码与真题数据彻底分离。
 
 ## 核心亮点
 
+- **Cloudflare Workers + D1 鉴权与礼品卡系统**：
+  - 静态资源与 `/data/*`、`/audio/*` 全量置于 Worker 网关保护之下（`run_worker_first: true`），未登录页面重定向至 `/login`，数据与 API 返回 `401`。
+  - 礼品卡首登强制改密激活（原子失效初始密码），激活后永久有效；支持最多 **2 台设备**同时在线，超限自动顶掉最早会话。
+  - 独立管理员后台（`/admin`）：使用环境变量 `ADMIN_USERNAME` / `ADMIN_PASSWORD` 隔离登录，支持批量生成礼品卡（导出 UTF-8 CSV）、手动建号、实时检索、一键撤销/恢复授权与重置临时密码。
 - **CET-4 / CET-6 双轨独立分区**：侧边栏、移动端顶栏、首页双分区门户卡片与全局命令面板均可一键切换四级（鼠尾草青视觉标识）与六级（焦糖珊瑚视觉标识）；学习进度、艾宾浩斯复习队列、生词本、错题本与写作记录完全隔离，互不干扰。
 - **全套原版真题资源**：
   - **大学英语四级（CET-4）**：`180` 高频真题核心词 · `20` 篇 `2023.06–2025.12` 阅读精读（`100` 题）· `6` 套写作 + `6` 套翻译真题 · `140` 翻译眼熟热词 · `24` 篇原版真题人声听力（3 整套：A 新闻报道 9 篇 + B 长对话 6 篇 + C 听力短文 9 篇，共 `75` 题）。
@@ -20,13 +24,15 @@
   - **一键生成学习打卡海报**：纯前端 Canvas 生成 `1080×1440`（3:4）小红书/朋友圈编辑感打卡战报（支持暖奶油纸 / 古籍羊皮 / 暖炭暗夜三款配色，支持下载 PNG 与一键复制文字战报）。
   - **三款护眼主题 + 跨端同步**：暖奶油浅色 / 古籍羊皮纸 / 暖炭暗夜三态一键切换；支持全量双轨 JSON 导出备份与导入恢复。
 
-## 本地预览
+## 部署与环境变量
 
-```bash
-python3 -m http.server 8080
-# 浏览器访问 http://localhost:8080/
-```
+仓库推送至 `main` 后由 Cloudflare 自动执行 `npx wrangler deploy`。配置文件见 [wrangler.jsonc](./wrangler.jsonc)，请在 Cloudflare Dashboard 中确保绑定以下资源（切勿写入源码）：
+
+- D1 数据库绑定：`DB`（首次请求自动初始化 `users` 与 `sessions` 表）
+- 环境变量 / Secret：`ADMIN_USERNAME`、`ADMIN_PASSWORD`
+
+常用路由：`/`（受保护主站）、`/login`（礼品卡登录与首登改密）、`/admin/login`（管理员登录）、`/admin`（管理后台）。
 
 ## 数据更新规范
 
-参见 [DATA_SCHEMA.md](./DATA_SCHEMA.md)，支持通过 Python / Google Colab 批量更新 `data/` 与 `data/cet4/` 中的 JSON 数据文件。
+参见 [DATA_SCHEMA.md](./DATA_SCHEMA.md)，支持通过 Python / Google Colab 批量更新 `public/data/` 与 `public/data/cet4/` 中的 JSON 数据文件。

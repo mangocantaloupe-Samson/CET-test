@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>管理员登录 · CET Studio 授权后台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181715'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='400' fill='%23faf9f5'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #faf9f5;
+      --bg-card: #fffdf9;
+      --bg-dark: #181715;
+      --ink: #141413;
+      --body: #3d3d3a;
+      --muted: #6c6a64;
+      --hairline: #e6dfd8;
+      --primary: #cc785c;
+      --primary-active: #a9583e;
+      --danger: #c64545;
+      --danger-bg: rgba(198, 69, 69, 0.09);
+      --danger-border: rgba(198, 69, 69, 0.28);
+      --focus-ring: rgba(204, 120, 92, 0.18);
+      --font-display: "Newsreader", Georgia, "Songti SC", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 36px 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--bg-dark);
+      color: #faf9f5;
+      font-family: var(--font-display);
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 0 0 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 8px;
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .field { margin-bottom: 15px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--body);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+      background-color: #ffffff;
+    }
+
+    .btn {
+      width: 100%;
+      height: 42px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--bg-dark);
+      color: #faf9f5;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms;
+    }
+
+    .btn:hover:not(:disabled) { background-color: #2b2926; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .foot {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    a:hover { color: var(--ink); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <span class="brand-text">CET Studio · 授权管理后台</span>
+    </div>
+
+    <h1>管理员登录</h1>
+    <p class="sub">使用 Cloudflare 控制台配置的管理员凭据进入礼品卡与授权控制台</p>
+
+    <div id="admin-alert" class="alert" hidden role="alert"></div>
+
+    <form id="admin-login-form" novalidate>
+      <div class="field">
+        <label for="admin-username">管理员账号</label>
+        <input id="admin-username" class="input" type="text" autocomplete="username" placeholder="ADMIN_USERNAME" required autofocus>
+      </div>
+
+      <div class="field">
+        <label for="admin-password">管理员密码</label>
+        <input id="admin-password" class="input" type="password" autocomplete="current-password" placeholder="ADMIN_PASSWORD" required>
+      </div>
+
+      <button type="submit" class="btn" id="btn-submit">进入管理后台</button>
+    </form>
+
+    <div class="foot">
+      <a href="/login">← 返回学员登录</a>
+      <span>Admin Only</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('admin-login-form');
+      const alertEl = document.getElementById('admin-alert');
+      const btn = document.getElementById('btn-submit');
+
+      function showError(msg) {
+        if (!msg) { alertEl.hidden = true; return; }
+        alertEl.textContent = msg;
+        alertEl.hidden = false;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        showError('');
+        const username = document.getElementById('admin-username').value.trim();
+        const password = document.getElementById('admin-password').value;
+        if (!username || !password) {
+          showError('请输入管理员账号与密码');
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = '正在验证…';
+        try {
+          const res = await fetch('/api/auth/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showError(data.error || '登录失败');
+            return;
+          }
+          window.location.replace(data.redirect || '/admin');
+        } catch {
+          showError('网络异常，请稍后重试');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '进入管理后台';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -299,8 +299,37 @@ function renderWritingHistoryTab(stage, history, container, ctx) {
 function renderSettingsTab(stage, container, ctx) {
   const { theme, accent, examDate, pomodoro } = store.state;
   const meta = store.trackMeta;
+  const account = ctx.getAccount ? ctx.getAccount() : null;
+
+  const accountBannerHtml = account
+    ? `
+      <section class="card account-settings-card" style="margin-bottom:16px;">
+        <div class="account-settings-row">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:12px;color:var(--text-tertiary);">当前登录账号</span>
+              <strong style="font-family:var(--font-mono);font-size:14.5px;">${escapeHtml(account.username)}</strong>
+              <span class="badge badge--accent">${escapeHtml(account.licenseLabel || '永久授权')}</span>
+            </div>
+            <div style="margin-top:4px;font-size:12.5px;color:var(--text-secondary);">
+              ${
+                account.role === 'admin'
+                  ? '管理员通行权限 · 可访问授权后台管理礼品卡与学员账号'
+                  : `当前在线设备 ${account.activeDevices || 1} / ${account.maxDevices || 2} 台（超过上限将自动下线最早设备）`
+              }
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            ${account.role === 'admin' ? `<a href="/admin" class="btn btn-sm">进入管理后台</a>` : ''}
+            <button type="button" class="btn btn-sm btn-danger-soft" id="btn-settings-logout">退出登录</button>
+          </div>
+        </div>
+      </section>
+    `
+    : '';
 
   stage.innerHTML = `
+    ${accountBannerHtml}
     <div class="settings-grid">
       <section class="card">
         <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:650;">学习偏好设置</h3>
@@ -401,6 +430,10 @@ function renderSettingsTab(stage, container, ctx) {
       </section>
     </div>
   `;
+
+  stage.querySelector('#btn-settings-logout')?.addEventListener('click', () => {
+    if (ctx.logoutAccount) ctx.logoutAccount();
+  });
 
   stage.querySelectorAll('[data-set-track]').forEach((btn) => {
     btn.addEventListener('click', () => {
