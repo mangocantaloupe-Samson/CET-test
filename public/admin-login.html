@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="same-origin">
   <title>管理员登录 · CET Studio 授权后台</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181715'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='400' fill='%23faf9f5'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,7 +100,9 @@
       border: 1px solid var(--danger-border);
       color: var(--danger);
       font-size: 13px;
-      margin-bottom: 16px;
+      line-height: 1.5;
+      margin-top: 14px;
+      word-break: break-word;
     }
 
     .field { margin-bottom: 15px; }
@@ -122,7 +124,7 @@
       background-color: var(--bg-canvas);
       color: var(--ink);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 16px;
     }
 
     .input:focus {
@@ -224,21 +226,21 @@
     <h1>管理员登录</h1>
     <p class="sub">使用 Cloudflare 控制台配置的管理员凭据进入礼品卡与授权控制台</p>
 
-    <div id="admin-alert" class="alert" hidden role="alert"></div>
-
-    <form id="admin-login-form" novalidate>
+    <form id="admin-login-form" action="javascript:void(0)" novalidate>
       <div class="field">
         <label for="admin-username">管理员账号</label>
-        <input id="admin-username" class="input" type="text" autocomplete="username" placeholder="ADMIN_USERNAME" required autofocus>
+        <input id="admin-username" class="input" type="text" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ADMIN_USERNAME" required>
       </div>
 
       <div class="field">
         <label for="admin-password">管理员密码</label>
-        <input id="admin-password" class="input" type="password" autocomplete="current-password" placeholder="ADMIN_PASSWORD" required>
+        <input id="admin-password" class="input" type="password" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ADMIN_PASSWORD" required>
       </div>
 
       <button type="submit" class="btn" id="btn-submit">进入管理后台</button>
     </form>
+
+    <div id="admin-alert" class="alert" hidden role="alert" aria-live="polite"></div>
 
     <div class="foot">
       <a href="/login">← 返回学员登录</a>
@@ -248,77 +250,166 @@
 
   <script>
     (function () {
-      const form = document.getElementById('admin-login-form');
-      const alertEl = document.getElementById('admin-alert');
-      const btn = document.getElementById('btn-submit');
+      var form = document.getElementById('admin-login-form');
+      var usernameInput = document.getElementById('admin-username');
+      var passwordInput = document.getElementById('admin-password');
+      var alertEl = document.getElementById('admin-alert');
+      var btn = document.getElementById('btn-submit');
+      var submitting = false;
 
       function showError(msg) {
-        if (!msg) { alertEl.hidden = true; return; }
+        if (!msg) {
+          alertEl.hidden = true;
+          alertEl.textContent = '';
+          return;
+        }
         alertEl.textContent = msg;
         alertEl.hidden = false;
       }
 
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('reason') === 'expired') {
+          showError('登录状态已失效或浏览器未保存登录 Cookie，请重新登录。');
+        }
+      } catch (e) {
+        // Ignore URLSearchParams errors on legacy browsers
+      }
+
+      function handleLogin(e) {
+        if (e && typeof e.preventDefault === 'function') {
+          e.preventDefault();
+        }
+        if (submitting) return false;
         showError('');
-        const username = document.getElementById('admin-username').value.trim();
-        const password = document.getElementById('admin-password').value;
+
+        var username = String(usernameInput.value || '').trim();
+        var password = String(passwordInput.value || '');
         if (!username || !password) {
           showError('请输入管理员账号与密码');
-          return;
+          return false;
         }
+
+        submitting = true;
         btn.disabled = true;
         btn.textContent = '正在验证…';
-        try {
-          const res = await fetch('/api/auth/admin/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username, password })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            showError(data.error || '登录失败');
-            return;
-          }
-          window.location.replace(data.redirect || '/admin');
-        } catch {
-          showError('网络异常，请稍后重试');
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '进入管理后台';
-        }
-      });
 
-      // Gentle ambient snowfall
-      const c = document.getElementById('xmas-snow');
-      const ctx = c && c.getContext ? c.getContext('2d') : null;
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let enabled = !reduced;
-      try { if (localStorage.getItem('cet_xmas_snow') === 'off') enabled = false; } catch {}
-      if (ctx && enabled) {
-        let w = 0, h = 0, t = 0, flakes = [];
-        const mk = (ry) => ({ x: Math.random() * w, y: ry ? Math.random() * h : -10, r: 1.2 + Math.random() * 2.4, v: 14 + Math.random() * 20, a: 0.25 + Math.random() * 0.34, p: Math.random() * 6.28, g: Math.random() < 0.2 });
-        const sz = () => {
-          w = window.innerWidth; h = window.innerHeight;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          flakes = Array.from({ length: w < 640 ? 14 : 26 }, () => mk(true));
-        };
-        sz();
-        window.addEventListener('resize', sz);
-        const loop = () => {
-          if (document.hidden) return setTimeout(loop, 400);
-          t += 0.016; ctx.clearRect(0, 0, w, h);
-          for (let i = 0; i < flakes.length; i++) {
-            const f = flakes[i]; f.y += f.v * 0.016;
-            if (f.y > h + 10) { flakes[i] = mk(false); continue; }
-            ctx.fillStyle = f.g ? `rgba(184,146,74,${f.a})` : `rgba(150,168,182,${f.a})`;
-            ctx.beginPath(); ctx.arc(f.x + Math.sin(t + f.p) * 14, f.y, f.r, 0, Math.PI * 2); ctx.fill();
-          }
-          requestAnimationFrame(loop);
-        };
-        requestAnimationFrame(loop);
+        fetch('/api/auth/admin/login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: username, password: password })
+        })
+          .then(function (res) {
+            return res
+              .json()
+              .catch(function () { return {}; })
+              .then(function (data) { return { res: res, data: data }; });
+          })
+          .then(function (result) {
+            var res = result.res;
+            var data = result.data || {};
+            if (!res.ok) {
+              showError(data.error || ('登录失败（HTTP ' + res.status + '），请核对账号密码后重试'));
+              return null;
+            }
+            // Confirm Cookie actually persisted in this browser before navigating away
+            return fetch('/api/auth/admin/me', {
+              method: 'GET',
+              credentials: 'same-origin',
+              cache: 'no-store'
+            })
+              .then(function (meRes) {
+                return meRes
+                  .json()
+                  .catch(function () { return {}; })
+                  .then(function (meData) { return { meRes: meRes, meData: meData, redirect: data.redirect }; });
+              })
+              .then(function (verify) {
+                if (!verify.meRes.ok || !verify.meData || !verify.meData.authenticated) {
+                  showError(
+                    '账号密码验证通过，但当前浏览器未保存登录 Cookie（HTTP ' +
+                    verify.meRes.status +
+                    '）。请确认已允许本站 Cookie、使用 HTTPS 访问，或尝试关闭无痕/强隐私拦截后重试。'
+                  );
+                  return;
+                }
+                window.location.replace(verify.redirect || '/admin');
+              });
+          })
+          .catch(function () {
+            showError('网络异常或请求被浏览器拦截，请检查网络后重试');
+          })
+          .then(function () {
+            submitting = false;
+            btn.disabled = false;
+            btn.textContent = '进入管理后台';
+          });
+
+        return false;
       }
+
+      if (form) {
+        form.addEventListener('submit', handleLogin);
+      }
+
+      // Gentle ambient snowfall (isolated so any canvas issue never blocks login)
+      try {
+        var c = document.getElementById('xmas-snow');
+        var ctx = c && c.getContext ? c.getContext('2d') : null;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var enabled = !reduced;
+        try {
+          if (localStorage.getItem('cet_xmas_snow') === 'off') enabled = false;
+        } catch (e) {}
+        if (ctx && enabled) {
+          var w = 0, h = 0, t = 0, flakes = [];
+          var mk = function (ry) {
+            return {
+              x: Math.random() * w,
+              y: ry ? Math.random() * h : -10,
+              r: 1.2 + Math.random() * 2.4,
+              v: 14 + Math.random() * 20,
+              a: 0.25 + Math.random() * 0.34,
+              p: Math.random() * 6.28,
+              g: Math.random() < 0.2
+            };
+          };
+          var sz = function () {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            c.width = w * dpr;
+            c.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            flakes = [];
+            var count = w < 640 ? 14 : 26;
+            for (var i = 0; i < count; i += 1) flakes.push(mk(true));
+          };
+          sz();
+          window.addEventListener('resize', sz);
+          var loop = function () {
+            if (document.hidden) return setTimeout(loop, 400);
+            t += 0.016;
+            ctx.clearRect(0, 0, w, h);
+            for (var i = 0; i < flakes.length; i += 1) {
+              var f = flakes[i];
+              f.y += f.v * 0.016;
+              if (f.y > h + 10) {
+                flakes[i] = mk(false);
+                continue;
+              }
+              ctx.fillStyle = f.g ? 'rgba(184,146,74,' + f.a + ')' : 'rgba(150,168,182,' + f.a + ')';
+              ctx.beginPath();
+              ctx.arc(f.x + Math.sin(t + f.p) * 14, f.y, f.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            window.requestAnimationFrame(loop);
+          };
+          window.requestAnimationFrame(loop);
+        }
+      } catch (e) {}
     })();
   </script>
 </body>

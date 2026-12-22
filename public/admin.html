@@ -903,6 +903,7 @@
 
       async function apiFetch(path, options = {}) {
         const res = await fetch(path, {
+          credentials: 'same-origin',
           cache: 'no-store',
           ...options,
           headers: {
@@ -911,8 +912,8 @@
           }
         });
         if (res.status === 401) {
-          window.location.replace('/admin/login');
-          throw new Error('需要重新登录');
+          window.location.replace('/admin/login?reason=expired');
+          throw new Error('登录状态已失效，请重新登录');
         }
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || `请求失败 (${res.status})`);
@@ -1293,7 +1294,7 @@
 
       document.getElementById('btn-admin-logout').addEventListener('click', async () => {
         try {
-          await fetch('/api/auth/admin/logout', { method: 'POST' });
+          await fetch('/api/auth/admin/logout', { method: 'POST', credentials: 'same-origin' });
         } finally {
           window.location.replace('/admin/login');
         }

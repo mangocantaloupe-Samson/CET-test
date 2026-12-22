@@ -240,11 +240,21 @@ function parseCookies(request) {
 }
 
 function shouldUseSecureCookie(request, url) {
-  const proto = request.headers.get('x-forwarded-proto') || url.protocol.replace(':', '');
-  const host = url.hostname;
-  if (proto === 'https') return true;
-  if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]') return false;
-  return true;
+  const forwardedProto = (request.headers.get('x-forwarded-proto') || '').split(',')[0].trim().toLowerCase();
+  if (forwardedProto) return forwardedProto === 'https';
+
+  const cfVisitor = request.headers.get('cf-visitor') || '';
+  if (cfVisitor) {
+    try {
+      const scheme = String(JSON.parse(cfVisitor).scheme || '').toLowerCase();
+      if (scheme === 'https') return true;
+      if (scheme === 'http') return false;
+    } catch {
+      // Fall through to url.protocol check
+    }
+  }
+
+  return url.protocol === 'https:';
 }
 
 function buildCookieHeader(name, value, maxAgeSec, request, url) {
@@ -543,6 +553,27 @@ async function handleAuthApi(request, env, url) {
       maxDevices: MAX_USER_DEVICES,
       activatedAt: s.activated_at || null,
       lastLoginAt: s.last_login_at || null
+    });
+  }
+
+  if (method === 'GET' && path === '/api/auth/admin/me') {
+    const auth = await getValidAdminSession(db, request);
+    if (!auth.session) {
+      const headers = auth.hadStaleCookie ? { 'Set-Cookie': clearCookieHeader(ADMIN_COOKIE, request, url) } : {};
+      return jsonResponse(
+        {
+          authenticated: false,
+          code: auth.hadStaleCookie ? 'SESSION_INVALIDATED' : 'UNAUTHORIZED',
+          error: '未检测到有效的管理员登录态'
+        },
+        401,
+        headers
+      );
+    }
+    return jsonResponse({
+      authenticated: true,
+      role: 'admin',
+      username: auth.session.username
     });
   }
 
