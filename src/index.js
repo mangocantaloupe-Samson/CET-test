@@ -44,13 +44,30 @@ let schemaInitPromise = null;
 // Database Auto-Initialization (idempotent CREATE TABLE IF NOT EXISTS)
 // =========================================================================
 
+async function ensureColumns(db, tableName, requiredCols) {
+  const info = await db.prepare(`PRAGMA table_info(${tableName})`).all();
+  const existing = new Set((info.results || []).map((col) => String(col.name || '').toLowerCase()));
+  for (const [colName, colDef] of requiredCols) {
+    if (existing.has(colName.toLowerCase())) continue;
+    try {
+      await db.prepare(`ALTER TABLE ${tableName} ADD COLUMN ${colName} ${colDef}`).run();
+    } catch (err) {
+      // Ignore concurrent cold-start duplicate column races safely
+      const msg = String(err?.message || err || '').toLowerCase();
+      if (!msg.includes('duplicate column')) {
+        throw err;
+      }
+    }
+  }
+}
+
 async function ensureSchema(db) {
   if (!db) {
     throw new Error('D1 binding `DB` is missing. Please bind your D1 database as `DB` in Cloudflare Dashboard.');
   }
   if (!schemaInitPromise) {
-    schemaInitPromise = db
-      .batch([
+    schemaInitPromise = (async () => {
+      await db.batch([
         db.prepare(`
           CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -62,7 +79,10 @@ async function ensureSchema(db) {
             note TEXT DEFAULT '',
             created_at TEXT NOT NULL,
             activated_at TEXT,
-            last_login_at TEXT
+            last_login_at TEXT,
+            last_ip TEXT DEFAULT '',
+            last_location TEXT DEFAULT '',
+            last_device TEXT DEFAULT ''
           )
         `),
         db.prepare(`
@@ -71,6 +91,8 @@ async function ensureSchema(db) {
             username TEXT NOT NULL,
             role TEXT NOT NULL DEFAULT 'user',
             device_info TEXT DEFAULT '',
+            ip_address TEXT DEFAULT '',
+            location TEXT DEFAULT '',
             created_at TEXT NOT NULL,
             expires_at TEXT NOT NULL
           )
@@ -79,11 +101,22 @@ async function ensureSchema(db) {
           CREATE INDEX IF NOT EXISTS idx_sessions_username_role_expires
           ON sessions (username, role, expires_at)
         `)
-      ])
-      .catch((err) => {
-        schemaInitPromise = null;
-        throw err;
-      });
+      ]);
+
+      // Auto-upgrade existing live D1 databases created before IP/location/device tracking
+      await ensureColumns(db, 'users', [
+        ['last_ip', "TEXT DEFAULT ''"],
+        ['last_location', "TEXT DEFAULT ''"],
+        ['last_device', "TEXT DEFAULT ''"]
+      ]);
+      await ensureColumns(db, 'sessions', [
+        ['ip_address', "TEXT DEFAULT ''"],
+        ['location', "TEXT DEFAULT ''"]
+      ]);
+    })().catch((err) => {
+      schemaInitPromise = null;
+      throw err;
+    });
   }
   return schemaInitPromise;
 }
@@ -255,6 +288,29 @@ function parseDeviceInfo(request) {
   return `${os} · ${browser}`.slice(0, 60);
 }
 
+function extractClientMeta(request) {
+  const rawIp =
+    request.headers.get('CF-Connecting-IP') ||
+    (request.headers.get('X-Forwarded-For') || '').split(',')[0] ||
+    '';
+  const ipAddress = String(rawIp).trim().slice(0, 64);
+
+  const cf = request.cf && typeof request.cf === 'object' ? request.cf : null;
+  const parts = [];
+  if (cf) {
+    for (const key of ['country', 'region', 'city']) {
+      const val = String(cf[key] || '').trim();
+      if (val && parts[parts.length - 1] !== val) {
+        parts.push(val);
+      }
+    }
+  }
+  const location = parts.join(' · ').slice(0, 80);
+  const deviceInfo = parseDeviceInfo(request);
+
+  return { ipAddress, location, deviceInfo };
+}
+
 function jsonResponse(payload, status = 200, extraHeaders = {}) {
   const headers = new Headers({
     'Content-Type': 'application/json; charset=utf-8',
@@ -332,7 +388,7 @@ async function cleanupExpiredSessions(db) {
   await db.prepare('DELETE FROM sessions WHERE expires_at <= ?').bind(new Date().toISOString()).run();
 }
 
-async function createSession(db, { username, role, deviceInfo, ttlMs, maxConcurrent }) {
+async function createSession(db, { username, role, deviceInfo, ipAddress, location, ttlMs, maxConcurrent }) {
   const now = Date.now();
   const nowIso = new Date(now).toISOString();
   const expiresIso = new Date(now + ttlMs).toISOString();
@@ -340,10 +396,10 @@ async function createSession(db, { username, role, deviceInfo, ttlMs, maxConcurr
 
   await db
     .prepare(
-      `INSERT INTO sessions (token, username, role, device_info, created_at, expires_at)
-       VALUES (?, ?, ?, ?, ?, ?)`
+      `INSERT INTO sessions (token, username, role, device_info, ip_address, location, created_at, expires_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
     )
-    .bind(token, username, role, deviceInfo || '', nowIso, expiresIso)
+    .bind(token, username, role, deviceInfo || '', ipAddress || '', location || '', nowIso, expiresIso)
     .run();
 
   // Enforce concurrent session limit (kick oldest session(s) first)
@@ -529,7 +585,7 @@ async function handleAuthApi(request, env, url) {
       return jsonResponse({ error: '该账号访问权限已被撤销', code: 'REVOKED' }, 403);
     }
 
-    const deviceInfo = parseDeviceInfo(request);
+    const { ipAddress, location, deviceInfo } = extractClientMeta(request);
 
     // Mandatory first-login password change (anti-reuse of printed card password)
     if (Number(user.must_change_password) === 1) {
@@ -537,6 +593,8 @@ async function handleAuthApi(request, env, url) {
         username: user.username,
         role: 'activation',
         deviceInfo,
+        ipAddress,
+        location,
         ttlMs: ACTIVATION_TOKEN_MINUTES * 60 * 1000,
         maxConcurrent: 3
       });
@@ -554,10 +612,19 @@ async function handleAuthApi(request, env, url) {
       username: user.username,
       role: 'user',
       deviceInfo,
+      ipAddress,
+      location,
       ttlMs: USER_SESSION_DAYS * 24 * 60 * 60 * 1000,
       maxConcurrent: MAX_USER_DEVICES
     });
-    await db.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(nowIso, user.id).run();
+    await db
+      .prepare(
+        `UPDATE users
+         SET last_login_at = ?, last_ip = ?, last_location = ?, last_device = ?
+         WHERE id = ?`
+      )
+      .bind(nowIso, ipAddress, location, deviceInfo, user.id)
+      .run();
 
     const cookie = buildCookieHeader(USER_COOKIE, sess.token, USER_SESSION_DAYS * 24 * 60 * 60, request, url);
     return jsonResponse(
@@ -621,15 +688,18 @@ async function handleAuthApi(request, env, url) {
     }
 
     const { hash, salt } = await hashPassword(newPassword);
+    const { ipAddress, location, deviceInfo } = extractClientMeta(request);
 
     // Atomic activation guard prevents concurrent double-activation on the same card
     const updateRes = await db
       .prepare(
         `UPDATE users
-         SET password_hash = ?, password_salt = ?, must_change_password = 0, activated_at = ?, last_login_at = ?
+         SET password_hash = ?, password_salt = ?, must_change_password = 0,
+             activated_at = ?, last_login_at = ?,
+             last_ip = ?, last_location = ?, last_device = ?
          WHERE id = ? AND must_change_password = 1 AND status = 'active'`
       )
-      .bind(hash, salt, nowIso, nowIso, user.id)
+      .bind(hash, salt, nowIso, nowIso, ipAddress, location, deviceInfo, user.id)
       .run();
 
     if (!updateRes.meta || updateRes.meta.changes !== 1) {
@@ -642,7 +712,9 @@ async function handleAuthApi(request, env, url) {
     const sess = await createSession(db, {
       username: user.username,
       role: 'user',
-      deviceInfo: parseDeviceInfo(request),
+      deviceInfo,
+      ipAddress,
+      location,
       ttlMs: USER_SESSION_DAYS * 24 * 60 * 60 * 1000,
       maxConcurrent: MAX_USER_DEVICES
     });
@@ -692,10 +764,13 @@ async function handleAuthApi(request, env, url) {
     }
 
     await cleanupExpiredSessions(db);
+    const { ipAddress, location, deviceInfo } = extractClientMeta(request);
     const sess = await createSession(db, {
       username: expectedUser,
       role: 'admin',
-      deviceInfo: parseDeviceInfo(request),
+      deviceInfo,
+      ipAddress,
+      location,
       ttlMs: ADMIN_SESSION_HOURS * 60 * 60 * 1000,
       maxConcurrent: MAX_ADMIN_SESSIONS
     });
@@ -753,14 +828,15 @@ async function handleAdminApi(request, env, url) {
     const [usersRes, sessionsRes] = await Promise.all([
       db
         .prepare(
-          `SELECT id, username, status, must_change_password, note, created_at, activated_at, last_login_at
+          `SELECT id, username, status, must_change_password, note,
+                  created_at, activated_at, last_login_at, last_ip, last_location, last_device
            FROM users
            ORDER BY id DESC`
         )
         .all(),
       db
         .prepare(
-          `SELECT username, device_info, created_at, expires_at
+          `SELECT username, device_info, ip_address, location, created_at, expires_at
            FROM sessions
            WHERE role = 'user' AND expires_at > ?
            ORDER BY created_at DESC`
@@ -774,6 +850,8 @@ async function handleAdminApi(request, env, url) {
       if (!sessionsByUser.has(s.username)) sessionsByUser.set(s.username, []);
       sessionsByUser.get(s.username).push({
         device_info: s.device_info || '未知设备',
+        ip_address: s.ip_address || '',
+        location: s.location || '',
         created_at: s.created_at
       });
     }
@@ -809,6 +887,9 @@ async function handleAdminApi(request, env, url) {
         created_at: u.created_at,
         activated_at: u.activated_at,
         last_login_at: u.last_login_at,
+        last_ip: u.last_ip || '',
+        last_location: u.last_location || '',
+        last_device: u.last_device || '',
         active_sessions: devices.length,
         devices
       };
@@ -817,7 +898,13 @@ async function handleAdminApi(request, env, url) {
     const filtered = enriched.filter((u) => {
       if (statusFilter !== 'all' && u.state !== statusFilter) return false;
       if (!q) return true;
-      return u.username.toLowerCase().includes(q) || u.note.toLowerCase().includes(q);
+      return (
+        u.username.toLowerCase().includes(q) ||
+        u.note.toLowerCase().includes(q) ||
+        u.last_ip.toLowerCase().includes(q) ||
+        u.last_location.toLowerCase().includes(q) ||
+        u.last_device.toLowerCase().includes(q)
+      );
     });
 
     return jsonResponse({
@@ -997,6 +1084,21 @@ async function handleAdminApi(request, env, url) {
     ]);
 
     return jsonResponse({ ok: true, id: userId, username: user.username, tempPassword });
+  }
+
+  // ---- Permanently Delete User Account & All Sessions ----
+  const deleteMatch = path.match(/^\/api\/admin\/users\/(\d+)$/);
+  if (method === 'DELETE' && deleteMatch) {
+    const userId = Number(deleteMatch[1]);
+    const user = await db.prepare('SELECT id, username FROM users WHERE id = ? LIMIT 1').bind(userId).first();
+    if (!user) return jsonResponse({ error: '未找到该账号' }, 404);
+
+    await db.batch([
+      db.prepare(`DELETE FROM sessions WHERE LOWER(username) = LOWER(?) AND role != 'admin'`).bind(user.username),
+      db.prepare('DELETE FROM users WHERE id = ?').bind(userId)
+    ]);
+
+    return jsonResponse({ ok: true, id: userId, username: user.username, deleted: true });
   }
 
   return jsonResponse({ error: 'Not Found' }, 404);
