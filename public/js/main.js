@@ -51,12 +51,34 @@ const appState = {
 // Global Pomodoro Timer (never interrupted across module or track switches)
 // =========================================================================
 
+const POMO_FAB_POS_KEY = 'cet_pomo_fab_pos_v1';
+const POMO_RING_R = 26;
+const POMO_RING_CIRC = 2 * Math.PI * POMO_RING_R;
+
 const pomo = {
   phase: 'focus',
   remaining: (store.state.pomodoro?.focusMin || 25) * 60,
   running: false,
+  minimized: false,
   intervalId: null
 };
+
+function getPomoTotalSeconds() {
+  const mins = pomo.phase === 'focus' ? store.state.pomodoro?.focusMin || 25 : store.state.pomodoro?.breakMin || 5;
+  return Math.max(60, mins * 60);
+}
+
+function triggerPuling(el) {
+  if (!el) return;
+  el.classList.remove('is-puling');
+  void el.offsetWidth;
+  el.classList.add('is-puling');
+}
+
+function formatFabRemaining(sec) {
+  if (sec >= 60) return `${Math.ceil(sec / 60)}m`;
+  return `${Math.max(0, sec)}s`;
+}
 
 function updatePomodoroUi() {
   const pill = document.getElementById('btn-pomo-pill');
@@ -66,6 +88,9 @@ function updatePomodoroUi() {
   const popStatus = document.getElementById('pomo-pop-status');
   const toggleBtn = document.getElementById('btn-pomo-toggle');
   const phaseBtn = document.getElementById('btn-pomo-switch-phase');
+  const fab = document.getElementById('pomo-fab');
+  const fabTime = document.getElementById('pomo-fab-time');
+  const fabRing = document.getElementById('pomo-fab-ring');
 
   const formatted = formatClock(pomo.remaining);
   if (display) display.textContent = formatted;
@@ -78,6 +103,22 @@ function updatePomodoroUi() {
   if (pill) {
     pill.classList.toggle('is-running', pomo.running && pomo.phase === 'focus');
     pill.classList.toggle('is-break', pomo.running && pomo.phase === 'break');
+  }
+
+  if (fabTime) fabTime.textContent = formatFabRemaining(pomo.remaining);
+  if (fabRing) {
+    const total = getPomoTotalSeconds();
+    const ratio = Math.min(1, Math.max(0, pomo.remaining / total));
+    fabRing.style.strokeDasharray = POMO_RING_CIRC.toFixed(2);
+    fabRing.style.strokeDashoffset = (POMO_RING_CIRC * (1 - ratio)).toFixed(2);
+  }
+  if (fab) {
+    fab.classList.toggle('is-running', pomo.running && pomo.phase === 'focus');
+    fab.classList.toggle('is-break', pomo.running && pomo.phase === 'break');
+    fab.setAttribute(
+      'aria-label',
+      `${pomo.phase === 'focus' ? '专注番茄钟' : '休息倒计时'} ${formatted}${pomo.running ? '（运行中）' : ''}，点击展开或拖动停靠`
+    );
   }
 }
 
@@ -101,6 +142,8 @@ function startPomo() {
       pomo.phase = finishedPhase === 'focus' ? 'break' : 'focus';
       pomo.remaining = (pomo.phase === 'focus' ? store.state.pomodoro.focusMin : store.state.pomodoro.breakMin) * 60;
       stopPomo();
+      const fab = document.getElementById('pomo-fab');
+      if (fab && !fab.hidden) triggerPuling(fab);
       showToast(finishedPhase === 'focus' ? '本轮专注完成！建议短暂休息 5 分钟。' : '休息结束，继续下一轮专注吧！', 4000);
     } else {
       pomo.remaining -= 1;
@@ -116,28 +159,242 @@ function applyPomodoroPreset(focusMin, breakMin) {
   updatePomodoroUi();
 }
 
+function loadFabPos() {
+  try {
+    const raw = localStorage.getItem(POMO_FAB_POS_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && (parsed.side === 'left' || parsed.side === 'right') && Number.isFinite(parsed.yPct)) {
+      return { side: parsed.side, yPct: Math.min(0.95, Math.max(0.08, parsed.yPct)) };
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return null;
+}
+
+function saveFabPos(pos) {
+  try {
+    localStorage.setItem(POMO_FAB_POS_KEY, JSON.stringify(pos));
+  } catch {
+    // ignore storage errors
+  }
+}
+
 function initPomodoro() {
   const pill = document.getElementById('btn-pomo-pill');
   const popover = document.getElementById('pomo-popover');
+  const minBtn = document.getElementById('btn-pomo-minimize');
+  const fab = document.getElementById('pomo-fab');
   const toggleBtn = document.getElementById('btn-pomo-toggle');
   const resetBtn = document.getElementById('btn-pomo-reset');
   const switchPhaseBtn = document.getElementById('btn-pomo-switch-phase');
+
+  const FAB_SIZE = 58;
+  const EDGE_GAP = 14;
+  let fabPos = loadFabPos();
+
+  function getSafeBottomPx() {
+    if (document.body.classList.contains('is-reading-fs')) return 20;
+    return window.innerWidth <= 920 ? 80 : 24;
+  }
+
+  function applyFabDockPosition(animate = false) {
+    if (!fab) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const minTop = 70;
+    const maxTop = Math.max(minTop, vh - FAB_SIZE - getSafeBottomPx());
+    const side = fabPos ? fabPos.side : 'right';
+    const top = fabPos ? Math.min(maxTop, Math.max(minTop, Math.round(vh * fabPos.yPct))) : maxTop;
+    const left = side === 'left' ? EDGE_GAP : Math.max(EDGE_GAP, vw - FAB_SIZE - EDGE_GAP);
+
+    fab.classList.toggle('is-snapping', animate);
+    fab.style.left = `${left}px`;
+    fab.style.top = `${top}px`;
+    fab.style.right = 'auto';
+    fab.style.bottom = 'auto';
+  }
+
+  function positionPopover() {
+    if (!popover || !pill || window.innerWidth <= 640) {
+      if (popover) {
+        popover.style.top = '';
+        popover.style.right = '';
+        popover.style.left = '';
+      }
+      return;
+    }
+    const rect = pill.getBoundingClientRect();
+    popover.style.top = `${Math.round(rect.bottom + 9)}px`;
+    popover.style.right = `${Math.max(12, Math.round(window.innerWidth - rect.right))}px`;
+    popover.style.left = 'auto';
+  }
+
+  function openPopover() {
+    if (!popover) return;
+    pomo.minimized = false;
+    if (fab) fab.hidden = true;
+    popover.classList.remove('is-closing');
+    positionPopover();
+    popover.hidden = false;
+    pill?.setAttribute('aria-expanded', 'true');
+  }
+
+  function closePopover(minimizeToFab = false) {
+    if (!popover || popover.hidden) {
+      if (minimizeToFab && fab) {
+        pomo.minimized = true;
+        fab.hidden = false;
+        applyFabDockPosition(false);
+        triggerPuling(fab);
+      }
+      return;
+    }
+    pill?.setAttribute('aria-expanded', 'false');
+    if (minimizeToFab) {
+      popover.classList.add('is-closing');
+      window.setTimeout(() => {
+        popover.hidden = true;
+        popover.classList.remove('is-closing');
+        pomo.minimized = true;
+        if (fab) {
+          fab.hidden = false;
+          applyFabDockPosition(false);
+          triggerPuling(fab);
+        }
+      }, 140);
+    } else {
+      popover.hidden = true;
+      popover.classList.remove('is-closing');
+    }
+  }
 
   updatePomodoroUi();
 
   pill?.addEventListener('click', (e) => {
     e.stopPropagation();
-    const opening = popover.hidden;
-    popover.hidden = !opening;
-    pill.setAttribute('aria-expanded', String(opening));
+    if (popover.hidden) openPopover();
+    else closePopover(false);
+  });
+
+  minBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closePopover(true);
   });
 
   document.addEventListener('click', (e) => {
-    if (popover && !popover.hidden && !popover.contains(e.target) && !pill?.contains(e.target)) {
-      popover.hidden = true;
-      pill?.setAttribute('aria-expanded', 'false');
+    if (
+      popover &&
+      !popover.hidden &&
+      !popover.contains(e.target) &&
+      !pill?.contains(e.target) &&
+      !fab?.contains(e.target)
+    ) {
+      closePopover(false);
     }
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && popover && !popover.hidden) {
+      closePopover(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (popover && !popover.hidden) positionPopover();
+    if (fab && !fab.hidden) applyFabDockPosition(false);
+  });
+
+  // Floating Tomato Drag + Magnetic Left/Right Edge Snap + Tap to Expand
+  if (fab) {
+    let dragging = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+    let originLeft = 0;
+    let originTop = 0;
+
+    fab.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      const rect = fab.getBoundingClientRect();
+      originLeft = rect.left;
+      originTop = rect.top;
+      fab.classList.remove('is-snapping');
+      fab.classList.add('is-dragging');
+      if (typeof fab.setPointerCapture === 'function') {
+        try {
+          fab.setPointerCapture(e.pointerId);
+        } catch {
+          // ignore
+        }
+      }
+    });
+
+    fab.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) >= 6) {
+        moved = true;
+      }
+      if (!moved) return;
+      e.preventDefault();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const nextLeft = Math.min(vw - FAB_SIZE - 4, Math.max(4, originLeft + dx));
+      const nextTop = Math.min(vh - FAB_SIZE - 12, Math.max(12, originTop + dy));
+      fab.style.left = `${nextLeft}px`;
+      fab.style.top = `${nextTop}px`;
+    });
+
+    const finishFabDrag = (cancelled = false) => {
+      if (!dragging) return;
+      dragging = false;
+      fab.classList.remove('is-dragging');
+
+      if (!moved && !cancelled) {
+        triggerPuling(fab);
+        window.setTimeout(() => {
+          openPopover();
+        }, 90);
+        return;
+      }
+
+      const rect = fab.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const side = rect.left + rect.width / 2 < vw / 2 ? 'left' : 'right';
+      const minTop = 70;
+      const maxTop = Math.max(minTop, vh - FAB_SIZE - getSafeBottomPx());
+      const clampedTop = Math.min(maxTop, Math.max(minTop, rect.top));
+      fabPos = { side, yPct: clampedTop / vh };
+      saveFabPos(fabPos);
+      applyFabDockPosition(true);
+      triggerPuling(fab);
+    };
+
+    fab.addEventListener('pointerup', () => finishFabDrag(false));
+    fab.addEventListener('pointercancel', () => finishFabDrag(true));
+
+    // Prevent native ghost drag or duplicate click action
+    fab.addEventListener('dragstart', (e) => e.preventDefault());
+    fab.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+
+    // Keyboard activation support for accessibility
+    fab.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPopover();
+      }
+    });
+  }
 
   toggleBtn?.addEventListener('click', () => {
     if (pomo.running) stopPomo();
