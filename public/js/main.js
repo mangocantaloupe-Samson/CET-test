@@ -11,7 +11,7 @@ import { createCommandPalette } from './palette.js';
 import { openCheckinPosterModal } from './poster.js';
 import { initChristmasTheme } from './christmas.js';
 import { renderDashboard } from './modules/dashboard.js';
-import { renderVocabulary } from './modules/vocabulary.js';
+import { renderVocabulary } from './modules/vocabulary.js?v=20261222touch';
 import { renderReading } from './modules/reading.js';
 import { renderWriting } from './modules/writing.js';
 import { renderListening } from './modules/listening.js';

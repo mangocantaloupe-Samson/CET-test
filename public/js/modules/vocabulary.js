@@ -471,33 +471,48 @@ function renderFlashcardStage(stage, filtered, ctx, container) {
 
   const cardEl = stage.querySelector('#fc-card');
   let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartScrollY = 0;
+  let hasTouchStart = false;
+  let touchMoved = false;
+
+  cardEl?.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0] || e.changedTouches[0];
+    touchStartX = touch?.clientX || 0;
+    touchStartY = touch?.clientY || 0;
+    touchStartScrollY = window.scrollY;
+    hasTouchStart = true;
+    touchMoved = false;
+  }, { passive: true });
+
+  cardEl?.addEventListener('touchmove', (e) => {
+    if (!hasTouchStart || touchMoved) return;
+    const touch = e.touches[0] || e.changedTouches[0];
+    if (!touch) return;
+    const dy = Math.abs(touch.clientY - touchStartY);
+    const dx = Math.abs(touch.clientX - touchStartX);
+    if (dy > 8 || dx > 8) {
+      touchMoved = true;
+    }
+  }, { passive: true });
+
+  cardEl?.addEventListener('touchcancel', () => {
+    hasTouchStart = false;
+    touchMoved = false;
+  }, { passive: true });
 
   cardEl?.addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
+    const scrolled = hasTouchStart && (touchMoved || Math.abs(window.scrollY - touchStartScrollY) > 8);
+    hasTouchStart = false;
+    touchMoved = false;
+    if (scrolled) return;
     cardEl.classList.add('is-flipping');
     window.setTimeout(() => {
       viewState.fcFlipped = !viewState.fcFlipped;
       renderVocabulary(container, ctx);
     }, 90);
   });
-
-  cardEl?.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0]?.clientX || 0;
-  }, { passive: true });
-
-  cardEl?.addEventListener('touchend', (e) => {
-    const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
-    if (Math.abs(dx) < 55) return;
-    if (dx < 0 && viewState.fcIndex < filtered.length - 1) {
-      viewState.fcIndex += 1;
-      viewState.fcFlipped = false;
-      renderVocabulary(container, ctx);
-    } else if (dx > 0 && viewState.fcIndex > 0) {
-      viewState.fcIndex -= 1;
-      viewState.fcFlipped = false;
-      renderVocabulary(container, ctx);
-    }
-  }, { passive: true });
 
   stage.querySelector('#btn-fc-speak-word')?.addEventListener('click', (e) => {
     e.stopPropagation();
