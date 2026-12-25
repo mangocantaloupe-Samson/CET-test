@@ -17,6 +17,7 @@ import {
   showToast,
   speakText
 } from '../utils.js';
+import { playExamEntryRitual } from '../effects.js?v=20261225studio8';
 
 const viewState = {
   lastTrack: null,
@@ -40,6 +41,10 @@ const viewState = {
   drillShuffledIds: null,
   drillRevealAll: false,
   drillRevealedIds: new Set(),
+  drillUndoStack: [],
+  drillRewindDir: null,
+  drillPromote: false,
+  drillAnimating: false,
 
   // Speed Quiz state
   quizCombo: 0,
@@ -138,6 +143,9 @@ export function renderWriting(container, ctx, params = {}) {
     viewState.drillFlipped = false;
     viewState.drillShuffledIds = null;
     viewState.drillRevealedIds.clear();
+    viewState.drillUndoStack = [];
+    viewState.drillRewindDir = null;
+    viewState.drillPromote = false;
     viewState.quizCurrentId = null;
     viewState.quizPicked = null;
     viewState.quizCombo = 0;
@@ -360,74 +368,88 @@ function renderDrillFlash(stage, filtered, container, ctx) {
   const badge = drillLevelBadge(st);
   const inNb = store.isInNotebook(item.en);
   const hotStars = '★'.repeat(item.hot_level || 2);
+  const remainingAhead = Math.max(0, filtered.length - 1 - viewState.drillIndex);
+  const canUndo = viewState.drillUndoStack.length > 0;
+
+  const rewindCls = viewState.drillRewindDir ? `is-rewinding-${viewState.drillRewindDir}` : '';
+  const promoteCls = !rewindCls && viewState.drillPromote ? 'is-promoting' : '';
+  viewState.drillRewindDir = null;
+  viewState.drillPromote = false;
 
   stage.innerHTML = `
     <div class="sight-stage">
       <div class="flashcard-topbar">
         <span class="tabular" style="font-weight:620;color:var(--text-primary);">${viewState.drillIndex + 1} / ${filtered.length}</span>
         <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="btn btn-sm btn-subtle" id="btn-sight-undo" ${canUndo ? '' : 'disabled'} title="撤销上一张打分，卡片倒流飞回 (快捷键 Z)">
+            ↶ 时光倒流
+          </button>
           <button type="button" class="btn btn-sm ${inNb ? 'btn-warning-soft' : ''}" id="btn-sight-notebook">
             ${inNb ? '已在生词本' : '+ 加入生词本'}
           </button>
         </div>
       </div>
 
-      <article class="sight-card" id="sight-flash-card" tabindex="0" role="button" aria-expanded="${viewState.drillFlipped}">
-        <div class="fc-top">
-          <div class="fc-badges">
-            <span class="badge badge--accent">${escapeHtml(item.category)}</span>
-            <span class="badge badge--warning" title="六级命题热度">${hotStars} ${item.hot_level >= 3 ? '必考热词' : '高频词组'}</span>
+      <div class="fc-deck-scene sight-deck-scene">
+        ${remainingAhead >= 2 ? '<div class="fc-stack-back fc-stack-back--2" aria-hidden="true"></div>' : ''}
+        ${remainingAhead >= 1 ? '<div class="fc-stack-back fc-stack-back--1" aria-hidden="true"></div>' : ''}
+        <article class="sight-card has-sheen ${rewindCls} ${promoteCls}" id="sight-flash-card" tabindex="0" role="button" aria-expanded="${viewState.drillFlipped}">
+          <div class="fc-top">
+            <div class="fc-badges">
+              <span class="badge badge--accent">${escapeHtml(item.category)}</span>
+              <span class="badge badge--warning" title="六级命题热度">${hotStars} ${item.hot_level >= 3 ? '必考热词' : '高频词组'}</span>
+            </div>
+            <span class="badge ${badge.cls}">${escapeHtml(badge.text)}</span>
           </div>
-          <span class="badge ${badge.cls}">${escapeHtml(badge.text)}</span>
-        </div>
 
-        <div class="fc-center">
-          <div style="font-size:12px;color:var(--text-tertiary);margin-bottom:8px;">看到中文词组，能否 2 秒内反应出地道英文？</div>
-          <h3 class="sight-cn-main">${escapeHtml(item.cn)}</h3>
+          <div class="fc-center">
+            <div style="font-size:12px;color:var(--text-tertiary);margin-bottom:8px;">看到中文词组，能否 2 秒内反应出地道英文？</div>
+            <h3 class="sight-cn-main">${escapeHtml(item.cn)}</h3>
 
-          ${
-            viewState.drillFlipped
-              ? `<div class="fc-back">
-                  <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;">
-                    <div class="sight-en-main">${escapeHtml(item.en)}</div>
-                    <button type="button" class="btn btn-sm btn-icon btn-subtle" id="btn-sight-speak" title="朗读译法 (快捷键 R)" aria-label="朗读英文词组">
-                      <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                    </button>
-                  </div>
+            ${
+              viewState.drillFlipped
+                ? `<div class="fc-back">
+                    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;">
+                      <div class="sight-en-main">${escapeHtml(item.en)}</div>
+                      <button type="button" class="btn btn-sm btn-icon btn-subtle" id="btn-sight-speak" title="朗读译法 (快捷键 R)" aria-label="朗读英文词组">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      </button>
+                    </div>
 
-                  ${
-                    item.alt?.length
-                      ? `<div class="fc-chip-row" style="justify-content:center;margin-bottom:14px;">
-                          <span style="font-size:12px;color:var(--text-tertiary);">高分替代表达：</span>
-                          ${item.alt.map((a) => `<span class="fc-chip">${escapeHtml(a)}</span>`).join('')}
-                        </div>`
-                      : ''
-                  }
+                    ${
+                      item.alt?.length
+                        ? `<div class="fc-chip-row" style="justify-content:center;margin-bottom:14px;">
+                            <span style="font-size:12px;color:var(--text-tertiary);">高分替代表达：</span>
+                            ${item.alt.map((a) => `<span class="fc-chip">${escapeHtml(a)}</span>`).join('')}
+                          </div>`
+                        : ''
+                    }
 
-                  ${
-                    item.example_en
-                      ? `<div class="fc-example">
-                          <div class="fc-example-en">
-                            <span>${escapeHtml(item.example_en)}</span>
-                            <button type="button" class="btn btn-sm btn-icon btn-subtle" id="btn-sight-speak-ex" title="朗读例句" aria-label="朗读例句">
-                              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                            </button>
-                          </div>
-                          ${item.example_cn ? `<div class="fc-example-cn">${escapeHtml(item.example_cn)}</div>` : ''}
-                        </div>`
-                      : ''
-                  }
+                    ${
+                      item.example_en
+                        ? `<div class="fc-example">
+                            <div class="fc-example-en">
+                              <span>${escapeHtml(item.example_en)}</span>
+                              <button type="button" class="btn btn-sm btn-icon btn-subtle" id="btn-sight-speak-ex" title="朗读例句" aria-label="朗读例句">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                              </button>
+                            </div>
+                            ${item.example_cn ? `<div class="fc-example-cn">${escapeHtml(item.example_cn)}</div>` : ''}
+                          </div>`
+                        : ''
+                    }
 
-                  ${item.pitfall ? `<div class="fc-tip fc-tip--warning"><strong>避坑提醒：</strong>${escapeHtml(item.pitfall)}</div>` : ''}
-                </div>`
-              : `<div class="fc-hint">点击卡片或按空格键核对官方高分英文与避坑提示</div>`
-          }
-        </div>
+                    ${item.pitfall ? `<div class="fc-tip fc-tip--warning"><strong>避坑提醒：</strong>${escapeHtml(item.pitfall)}</div>` : ''}
+                  </div>`
+                : `<div class="fc-hint">点击卡片或按空格键核对官方高分英文与避坑提示</div>`
+            }
+          </div>
 
-        <div style="text-align:center;font-size:12px;color:var(--text-tertiary);">
-          ${viewState.drillFlipped ? '标记熟练度后自动进入下一词，反复眼熟直至脱口而出' : '先在脑中默译一遍，再翻面校准措辞与介词'}
-        </div>
-      </article>
+          <div style="text-align:center;font-size:12px;color:var(--text-tertiary);">
+            ${viewState.drillFlipped ? '标记熟练度后自动进入下一词，反复眼熟直至脱口而出' : '先在脑中默译一遍，再翻面校准措辞与介词'}
+          </div>
+        </article>
+      </div>
 
       <div class="srs-bar" role="group" aria-label="翻译眼熟熟练度打分">
         <button type="button" class="srs-btn srs-btn--unknown ${st === 'unfamiliar' ? 'is-selected' : ''}" data-sight-rate="unfamiliar">
@@ -453,36 +475,113 @@ function renderDrillFlash(stage, filtered, container, ctx) {
       <div class="kbd-bar" aria-hidden="true">
         <span><kbd class="kbd">Space</kbd>查看译法</span>
         <span><kbd class="kbd">1</kbd><kbd class="kbd">2</kbd><kbd class="kbd">3</kbd>标记熟练度</span>
+        <span><kbd class="kbd">Z</kbd>时光倒流</span>
         <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd>切换</span>
         <span><kbd class="kbd">R</kbd>朗读</span>
       </div>
     </div>
   `;
 
-  function rateAndAdvance(level) {
-    store.rateTranslationPhrase(item.id, level);
-    const labelMap = { unfamiliar: '待强化', familiar: '已眼熟', fluent: '脱口而出' };
-    showToast(`「${item.cn}」已标记为${labelMap[level]}`);
-    if (viewState.drillOnlyUnmastered && level === 'fluent') {
-      viewState.drillFlipped = false;
-    } else if (viewState.drillIndex < filtered.length - 1) {
-      viewState.drillIndex += 1;
-      viewState.drillFlipped = false;
-    } else {
-      viewState.drillFlipped = false;
-    }
+  function undoLastSightRating() {
+    if (viewState.drillAnimating || !viewState.drillUndoStack.length) return;
+    const last = viewState.drillUndoStack.pop();
+    store.restoreTranslationPhraseStatus(last.id, last.prevRec);
+    const nextFiltered = getFilteredPhrases(ctx.datasets.translationPhrases || []);
+    const idx = nextFiltered.findIndex((p) => p.id === last.id);
+    viewState.drillIndex = idx !== -1 ? idx : Math.min(last.prevIndex, Math.max(0, nextFiltered.length - 1));
+    viewState.drillFlipped = false;
+    viewState.drillRewindDir = last.dir || 'right';
+    viewState.drillPromote = false;
+    showToast(`时光倒流：已恢复「${last.cn}」标记`);
     renderWriting(container, ctx);
   }
 
+  function rateAndAdvance(level) {
+    if (viewState.drillAnimating) return;
+    const dir = level === 'unfamiliar' ? 'left' : level === 'familiar' ? 'up' : 'right';
+    const prevRaw = store.current.translationDrill?.[item.id] || null;
+    viewState.drillUndoStack.push({
+      id: item.id,
+      cn: item.cn,
+      prevRec: prevRaw ? { ...prevRaw } : null,
+      prevIndex: viewState.drillIndex,
+      dir
+    });
+    if (viewState.drillUndoStack.length > 20) viewState.drillUndoStack.shift();
+
+    const commit = () => {
+      viewState.drillAnimating = false;
+      store.rateTranslationPhrase(item.id, level);
+      const labelMap = { unfamiliar: '待强化', familiar: '已眼熟', fluent: '脱口而出' };
+      showToast(`「${item.cn}」已标记为${labelMap[level]}`);
+      if (viewState.drillOnlyUnmastered && level === 'fluent') {
+        viewState.drillFlipped = false;
+      } else if (viewState.drillIndex < filtered.length - 1) {
+        viewState.drillIndex += 1;
+        viewState.drillFlipped = false;
+      } else {
+        viewState.drillFlipped = false;
+      }
+      viewState.drillPromote = true;
+      renderWriting(container, ctx);
+    };
+
+    const card = stage.querySelector('#sight-flash-card');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (card && !reduced) {
+      viewState.drillAnimating = true;
+      card.classList.add(`is-leaving-${dir}`);
+      stage.querySelector('.fc-stack-back--1')?.classList.add('is-rising');
+      window.setTimeout(commit, 215);
+    } else {
+      commit();
+    }
+  }
+
   const cardEl = stage.querySelector('#sight-flash-card');
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartScrollY = 0;
+  let hasTouchStart = false;
+  let touchMoved = false;
+
+  cardEl?.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0] || e.changedTouches[0];
+    touchStartX = touch?.clientX || 0;
+    touchStartY = touch?.clientY || 0;
+    touchStartScrollY = window.scrollY;
+    hasTouchStart = true;
+    touchMoved = false;
+  }, { passive: true });
+
+  cardEl?.addEventListener('touchmove', (e) => {
+    if (!hasTouchStart || touchMoved) return;
+    const touch = e.touches[0] || e.changedTouches[0];
+    if (!touch) return;
+    if (Math.abs(touch.clientY - touchStartY) > 8 || Math.abs(touch.clientX - touchStartX) > 8) {
+      touchMoved = true;
+    }
+  }, { passive: true });
+
+  cardEl?.addEventListener('touchcancel', () => {
+    hasTouchStart = false;
+    touchMoved = false;
+  }, { passive: true });
+
   cardEl?.addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
+    const scrolled = hasTouchStart && (touchMoved || Math.abs(window.scrollY - touchStartScrollY) > 8);
+    hasTouchStart = false;
+    touchMoved = false;
+    if (scrolled) return;
     cardEl.classList.add('is-flipping');
     window.setTimeout(() => {
       viewState.drillFlipped = !viewState.drillFlipped;
       renderWriting(container, ctx);
     }, 90);
   });
+
+  stage.querySelector('#btn-sight-undo')?.addEventListener('click', undoLastSightRating);
 
   stage.querySelector('#btn-sight-speak')?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -563,6 +662,11 @@ function renderDrillFlash(stage, filtered, container, ctx) {
     } else if (e.key === '3') {
       e.preventDefault();
       rateAndAdvance('fluent');
+    } else if (e.key === 'z' || e.key === 'Z' || e.code === 'KeyZ') {
+      if (viewState.drillUndoStack.length > 0) {
+        e.preventDefault();
+        undoLastSightRating();
+      }
     }
   });
 }
@@ -1054,10 +1158,26 @@ function renderEditorView(container, ctx, headerHtml, wt) {
   });
 
   container.querySelector('#btn-wt-timer-toggle')?.addEventListener('click', () => {
-    if (viewState.timerRunning) stopTimer();
-    else startTimer();
     const btn = container.querySelector('#btn-wt-timer-toggle');
-    if (btn) btn.textContent = viewState.timerRunning ? '暂停' : '继续倒计时';
+    const fullSec = (task.time_minutes || 30) * 60;
+    if (viewState.timerRunning) {
+      stopTimer();
+      if (btn) btn.textContent = '继续倒计时';
+    } else if (viewState.timerRemaining >= fullSec) {
+      playExamEntryRitual({
+        title: '静心入座 · 模考开始',
+        subtitle: `${meta.short} ${isWriting ? `${task.time_minutes || 30} 分钟写作` : '段落翻译'}实战模拟`,
+        onComplete: () => {
+          startTimer();
+          const curBtn = container.querySelector('#btn-wt-timer-toggle');
+          if (curBtn) curBtn.textContent = '暂停';
+          textarea?.focus();
+        }
+      });
+    } else {
+      startTimer();
+      if (btn) btn.textContent = '暂停';
+    }
   });
 
   container.querySelector('#btn-wt-timer-reset')?.addEventListener('click', () => {

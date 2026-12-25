@@ -377,10 +377,17 @@ export function renderListening(container, ctx, params = {}) {
           hasRealAudio
             ? `
               <audio id="listening-audio-el" preload="auto" src="${escapeHtml(current.audio_url)}"></audio>
-              <div class="audio-scrub-wrap">
+              <div class="audio-scrub-wrap" id="audio-scrub-wrap">
+                <div class="audio-wave-stage">
+                  <canvas id="listening-wave-canvas" class="audio-wave-canvas" height="36" aria-hidden="true"></canvas>
+                </div>
                 <div class="audio-scrub-row">
                   <span class="audio-time-label" id="audio-cur-time">00:00</span>
-                  <input type="range" id="audio-scrub-range" class="audio-range" min="0" max="${Math.max(1, Math.round(current.duration_sec || 100))}" step="0.2" value="0" aria-label="音频播放进度">
+                  <div class="audio-range-box" id="audio-range-box">
+                    <div class="audio-anchor-tip" id="audio-anchor-tip" hidden></div>
+                    <input type="range" id="audio-scrub-range" class="audio-range" min="0" max="${Math.max(1, Math.round(current.duration_sec || 100))}" step="0.1" value="0" aria-label="音频播放进度">
+                    <div class="audio-anchors-layer" id="audio-anchors-layer" aria-label="题干记忆锚点"></div>
+                  </div>
                   <span class="audio-time-label" id="audio-dur-time">${escapeHtml(current.duration_hint || formatClock(current.duration_sec || 0))}</span>
                 </div>
               </div>
@@ -566,14 +573,233 @@ export function renderListening(container, ctx, params = {}) {
   const scrubEl = container.querySelector('#audio-scrub-range');
   const curTimeEl = container.querySelector('#audio-cur-time');
   const durTimeEl = container.querySelector('#audio-dur-time');
+  const waveCanvas = container.querySelector('#listening-wave-canvas');
+  const anchorsLayer = container.querySelector('#audio-anchors-layer');
+  const anchorTip = container.querySelector('#audio-anchor-tip');
+
+  // Build exact cue-point anchors mapped from each question's evidence segment
+  const cueAnchors = (current.questions || [])
+    .map((q) => {
+      if (typeof q.segment_index !== 'number' || !segments[q.segment_index]) return null;
+      const seg = segments[q.segment_index];
+      if (typeof seg.start !== 'number') return null;
+      return {
+        qNum: q.number,
+        segIndex: q.segment_index,
+        time: Math.max(0, seg.start)
+      };
+    })
+    .filter(Boolean);
+
+  let effectiveDuration = Math.max(1, Number(current.duration_sec) || 100);
+  let waveCtx = null;
+  let waveAnalyser = null;
+  let waveData = null;
+  let waveAudioCtx = null;
+  let waveRafId = 0;
+  let tipHideTimer = null;
+
+  function showAnchorTip(text, pct) {
+    if (!anchorTip) return;
+    anchorTip.textContent = text;
+    anchorTip.style.left = `${Math.min(92, Math.max(8, pct))}%`;
+    anchorTip.hidden = false;
+    if (tipHideTimer) window.clearTimeout(tipHideTimer);
+    tipHideTimer = window.setTimeout(() => {
+      if (anchorTip) anchorTip.hidden = true;
+    }, 1700);
+  }
+
+  function renderAnchors() {
+    if (!anchorsLayer || !cueAnchors.length) return;
+    anchorsLayer.innerHTML = cueAnchors
+      .map((a) => {
+        const pct = Math.min(98, Math.max(2, (a.time / effectiveDuration) * 100));
+        return `<button type="button" class="audio-anchor-pin" data-anchor-q="${a.qNum}" data-anchor-seg="${a.segIndex}" data-anchor-time="${a.time.toFixed(2)}" style="left:${pct.toFixed(2)}%;" title="Q${a.qNum} 线索锚点 (${formatClock(a.time)})" aria-label="跳转至 Q${a.qNum} 线索句 ${formatClock(a.time)}"><span>Q${a.qNum}</span></button>`;
+      })
+      .join('');
+
+    anchorsLayer.querySelectorAll('.audio-anchor-pin').forEach((pin) => {
+      pin.addEventListener('mouseenter', () => {
+        const qn = pin.getAttribute('data-anchor-q');
+        const t = Number(pin.getAttribute('data-anchor-time'));
+        const pct = (t / effectiveDuration) * 100;
+        showAnchorTip(`Q${qn} 记忆锚点 · ${formatClock(t)}`, pct);
+      });
+      pin.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const segIdx = Number(pin.getAttribute('data-anchor-seg'));
+        const qn = pin.getAttribute('data-anchor-q');
+        const t = Number(pin.getAttribute('data-anchor-time'));
+        showAnchorTip(`已跳至 Q${qn} · ${formatClock(t)}`, (t / effectiveDuration) * 100);
+        playSegment(segIdx);
+      });
+    });
+  }
+
+  function initWaveAnalyser() {
+    if (!audioEl || waveAudioCtx) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      const ac = new AudioCtx();
+      const src = ac.createMediaElementSource(audioEl);
+      const analyser = ac.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = 0.78;
+      src.connect(analyser);
+      analyser.connect(ac.destination);
+      waveAudioCtx = ac;
+      waveAnalyser = analyser;
+      waveData = new Uint8Array(analyser.frequencyBinCount);
+    } catch {
+      // Fallback to smooth procedural envelope animation without blocking audio
+      waveAnalyser = null;
+    }
+  }
+
+  function updateKaraokeProgress(curTime) {
+    const seg = segments[viewState.activeSeg];
+    const activeEl = container.querySelector(`.transcript-seg[data-seg-idx="${viewState.activeSeg}"]`);
+    if (!seg || !activeEl) return;
+    const start = typeof seg.start === 'number' ? seg.start : 0;
+    const nextSeg = segments[viewState.activeSeg + 1];
+    const end =
+      typeof seg.end === 'number' && seg.end > start
+        ? seg.end
+        : nextSeg && typeof nextSeg.start === 'number' && nextSeg.start > start
+          ? nextSeg.start
+          : start + 5;
+    const pct = Math.min(100, Math.max(0, ((curTime - start) / Math.max(0.4, end - start)) * 100));
+    activeEl.style.setProperty('--seg-progress', `${pct.toFixed(1)}%`);
+  }
+
+  function drawWaveformFrame(ts = 0) {
+    if (!waveCanvas) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cssW = waveCanvas.clientWidth || 320;
+    const cssH = 36;
+    if (waveCanvas.width !== Math.round(cssW * dpr) || waveCanvas.height !== Math.round(cssH * dpr)) {
+      waveCanvas.width = Math.round(cssW * dpr);
+      waveCanvas.height = Math.round(cssH * dpr);
+    }
+    if (!waveCtx) waveCtx = waveCanvas.getContext('2d');
+    if (!waveCtx) return;
+
+    const c = waveCtx;
+    c.save();
+    c.scale(dpr, dpr);
+    c.clearRect(0, 0, cssW, cssH);
+
+    const isCet4 = store.track === 'cet4';
+    const activeColor = isCet4 ? '#63c4b2' : '#df8f73';
+    const goldColor = '#e6c57a';
+    const idleColor = 'rgba(250, 249, 245, 0.2)';
+
+    const curT = audioEl ? audioEl.currentTime || 0 : 0;
+    const progress = Math.min(1, Math.max(0, curT / Math.max(1, effectiveDuration)));
+    const barCount = Math.max(36, Math.min(68, Math.floor(cssW / 7)));
+    const step = cssW / barCount;
+    const barW = Math.max(2, step * 0.48);
+    const midY = cssH / 2;
+
+    if (waveAnalyser && waveData && viewState.playing) {
+      waveAnalyser.getByteFrequencyData(waveData);
+    }
+
+    // Subtle baseline track on dark studio slab
+    c.fillStyle = 'rgba(250, 249, 245, 0.09)';
+    c.fillRect(0, midY - 0.5, cssW, 1);
+
+    for (let i = 0; i < barCount; i += 1) {
+      const ratio = i / (barCount - 1);
+      // Deterministic organic editorial waveform contour
+      const baseShape =
+        0.22 +
+        0.24 * Math.abs(Math.sin(i * 0.52 + 0.8)) +
+        0.18 * Math.abs(Math.cos(i * 1.13 - 0.4));
+
+      let energy = 0;
+      if (viewState.playing) {
+        if (waveAnalyser && waveData) {
+          const bin = Math.min(waveData.length - 1, Math.floor((i / barCount) * (waveData.length * 0.72)));
+          energy = (waveData[bin] || 0) / 255;
+        } else {
+          energy = 0.25 + 0.5 * Math.abs(Math.sin(ts * 0.0045 + i * 0.45));
+        }
+      }
+
+      const amp = viewState.playing ? Math.max(0.16, baseShape * 0.55 + energy * 0.75) : baseShape * 0.52;
+      const h = Math.max(3, Math.min(cssH - 6, amp * (cssH - 6)));
+      const x = i * step + (step - barW) / 2;
+      const y = midY - h / 2;
+
+      const isPlayed = ratio <= progress;
+      const nearHead = Math.abs(ratio - progress) < 0.03;
+      c.fillStyle = nearHead && viewState.playing ? goldColor : isPlayed ? activeColor : idleColor;
+      c.beginPath();
+      c.roundRect ? c.roundRect(x, y, barW, h, barW / 2) : c.rect(x, y, barW, h);
+      c.fill();
+    }
+
+    // Glowing Sheikah-style cue ticks on waveform
+    for (const a of cueAnchors) {
+      const ax = Math.min(cssW - 3, Math.max(3, (a.time / effectiveDuration) * cssW));
+      c.fillStyle = goldColor;
+      c.beginPath();
+      c.arc(ax, midY, 2.2, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    c.restore();
+
+    if (viewState.playing && audioEl && !audioEl.paused) {
+      updateKaraokeProgress(audioEl.currentTime || 0);
+      waveRafId = window.requestAnimationFrame(drawWaveformFrame);
+    } else {
+      waveRafId = 0;
+    }
+  }
+
+  function startWaveLoop() {
+    if (!waveCanvas) return;
+    if (!waveRafId) {
+      waveRafId = window.requestAnimationFrame(drawWaveformFrame);
+    }
+  }
+
+  function stopWaveLoop() {
+    if (waveRafId) {
+      window.cancelAnimationFrame(waveRafId);
+      waveRafId = 0;
+    }
+    drawWaveformFrame();
+  }
+
+  ctx.registerCleanup(() => {
+    stopWaveLoop();
+    if (tipHideTimer) window.clearTimeout(tipHideTimer);
+    if (waveAudioCtx && typeof waveAudioCtx.close === 'function') {
+      waveAudioCtx.close().catch(() => {});
+      waveAudioCtx = null;
+    }
+  });
+
+  if (hasRealAudio) {
+    renderAnchors();
+    window.requestAnimationFrame(() => drawWaveformFrame());
+  }
 
   if (audioEl) {
     audioEl.playbackRate = viewState.speed;
 
     audioEl.addEventListener('loadedmetadata', () => {
       if (audioEl.duration && !Number.isNaN(audioEl.duration)) {
+        effectiveDuration = audioEl.duration;
         if (scrubEl) scrubEl.max = String(audioEl.duration);
         if (durTimeEl) durTimeEl.textContent = formatClock(audioEl.duration);
+        renderAnchors();
+        drawWaveformFrame();
       }
     });
 
@@ -581,6 +807,8 @@ export function renderListening(container, ctx, params = {}) {
       const t = audioEl.currentTime || 0;
       if (scrubEl) scrubEl.value = String(t);
       if (curTimeEl) curTimeEl.textContent = formatClock(t);
+      updateKaraokeProgress(t);
+      if (!waveRafId) drawWaveformFrame();
 
       if (viewState.loopSingle && segments[viewState.activeSeg]) {
         const curSeg = segments[viewState.activeSeg];
@@ -616,24 +844,49 @@ export function renderListening(container, ctx, params = {}) {
       }
       viewState.playing = false;
       syncUi();
+      stopWaveLoop();
       showToast('本篇原版录音播放完毕');
     });
 
     audioEl.addEventListener('pause', () => {
       viewState.playing = false;
       syncUi();
+      stopWaveLoop();
     });
 
     audioEl.addEventListener('play', () => {
+      initWaveAnalyser();
+      if (waveAudioCtx && waveAudioCtx.state === 'suspended') {
+        waveAudioCtx.resume().catch(() => {});
+      }
       viewState.playing = true;
       syncUi();
+      startWaveLoop();
     });
   }
 
   scrubEl?.addEventListener('input', (e) => {
-    const val = Number(e.target.value);
+    let val = Number(e.target.value);
+    const snapWindow = Math.max(1.8, effectiveDuration * 0.024);
+    let snapped = null;
+    for (const a of cueAnchors) {
+      if (Math.abs(val - a.time) <= snapWindow) {
+        snapped = a;
+        break;
+      }
+    }
+    if (snapped) {
+      val = snapped.time;
+      scrubEl.value = String(val);
+      showAnchorTip(`已磁吸 · Q${snapped.qNum} 线索 (${formatClock(snapped.time)})`, (snapped.time / effectiveDuration) * 100);
+    }
+    anchorsLayer?.querySelectorAll('.audio-anchor-pin').forEach((pin) => {
+      pin.classList.toggle('is-snapped', Boolean(snapped && Number(pin.getAttribute('data-anchor-q')) === snapped.qNum));
+    });
+
     if (audioEl) audioEl.currentTime = val;
     if (curTimeEl) curTimeEl.textContent = formatClock(val);
+    drawWaveformFrame();
   });
 
   container.querySelectorAll('[data-listen-mode]').forEach((btn) => {

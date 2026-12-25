@@ -11,9 +11,11 @@
 import { store, TRACK_META } from '../store.js';
 import { daysUntil, escapeHtml, showToast } from '../utils.js';
 import { getChristmasGreeting } from '../christmas.js';
+import { getSealRecord, getUnlockedSeals, openSealsModal, renderWaxSealSvg, SEALS_CATALOG } from '../seals.js?v=20261225studio8';
 
 export function renderDashboard(container, ctx) {
   const { datasets, allTrackDatasets, navigate, switchTrack, openPoster } = ctx;
+  const unlockedSeals = getUnlockedSeals();
   const meta = store.trackMeta;
   const trackId = store.track;
   const curState = store.current;
@@ -298,6 +300,28 @@ export function renderDashboard(container, ctx) {
       </div>
     </section>
 
+    <!-- Embossed Wax Seal Achievement Shelf (#10) -->
+    <section class="card seals-shelf" aria-label="压花火漆印章图鉴">
+      <div class="seals-shelf-head">
+        <div>
+          <h3 style="margin:0;font-family:var(--font-display);font-size:19px;font-weight:400;letter-spacing:-0.015em;">压花火漆印章图鉴</h3>
+          <div style="font-size:12.5px;color:var(--text-secondary);margin-top:3px;">已点亮 <strong style="color:var(--text-primary);font-weight:500;">${unlockedSeals.length} / ${SEALS_CATALOG.length}</strong> 枚荣誉印章 · 可自由压印在今日打卡海报右下角</div>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-open-seals">查看全部图鉴 →</button>
+      </div>
+      <div class="seals-strip">
+        ${SEALS_CATALOG.map((seal) => {
+          const unlocked = Boolean(getSealRecord(seal.id));
+          return `
+            <button type="button" class="seal-mini-tile ${unlocked ? 'is-unlocked' : 'is-locked'}" data-open-seals="1" title="${escapeHtml(unlocked ? `${seal.name}：${seal.desc}` : `未解锁 · ${seal.hint}`)}">
+              ${renderWaxSealSvg(seal, { unlocked, size: 42 })}
+              <span class="seal-mini-name">${escapeHtml(seal.name)}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </section>
+
     <div class="section-header" style="margin-top:10px;margin-bottom:14px;">
       <h3 style="margin:0;font-family:var(--font-display);font-size:21px;font-weight:400;letter-spacing:-0.015em;">${escapeHtml(meta.short)} 各题型完成率</h3>
     </div>
@@ -346,14 +370,21 @@ export function renderDashboard(container, ctx) {
   `;
 
   container.querySelectorAll('[data-portal-track]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const target = btn.getAttribute('data-portal-track');
-      if (target !== trackId) switchTrack(target, 'dashboard');
+      if (target !== trackId) switchTrack(target, 'dashboard', e);
     });
   });
 
   container.querySelector('#btn-open-poster')?.addEventListener('click', () => {
     if (openPoster) openPoster();
+  });
+
+  container.querySelector('#btn-open-seals')?.addEventListener('click', () => {
+    openSealsModal();
+  });
+  container.querySelectorAll('[data-open-seals]').forEach((btn) => {
+    btn.addEventListener('click', () => openSealsModal());
   });
 
   container.querySelector('#dash-exam-date')?.addEventListener('change', (e) => {

@@ -413,6 +413,17 @@ class StudyStore {
     return next;
   }
 
+  restoreWordSrs(word, prevSnapshot) {
+    const key = wordKey(word);
+    if (!key) return;
+    if (prevSnapshot && typeof prevSnapshot === 'object') {
+      this.current.srs[key] = { ...prevSnapshot };
+    } else {
+      delete this.current.srs[key];
+    }
+    this._save();
+  }
+
   getDueReviewQueue(wordsList, now = Date.now(), trackId = this.track) {
     const due = [];
     const fresh = [];
@@ -583,6 +594,16 @@ class StudyStore {
       updatedAt: Date.now()
     };
     this._bumpToday('phrases', 1);
+    this._save();
+  }
+
+  restoreTranslationPhraseStatus(phraseId, prevSnapshot) {
+    if (!phraseId || !this.current.translationDrill) return;
+    if (prevSnapshot && typeof prevSnapshot === 'object') {
+      this.current.translationDrill[phraseId] = { ...prevSnapshot };
+    } else {
+      delete this.current.translationDrill[phraseId];
+    }
     this._save();
   }
 

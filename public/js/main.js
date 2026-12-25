@@ -8,14 +8,22 @@
 import { store, TRACK_META } from './store.js';
 import { daysUntil, formatClock, playSoftChime, showToast, stopSpeech } from './utils.js';
 import { createCommandPalette } from './palette.js';
-import { openCheckinPosterModal } from './poster.js';
+import { openCheckinPosterModal } from './poster.js?v=20261225studio8';
 import { initChristmasTheme } from './christmas.js';
-import { renderDashboard } from './modules/dashboard.js';
-import { renderVocabulary } from './modules/vocabulary.js?v=20261222touch';
-import { renderReading } from './modules/reading.js?v=20261222readfs';
-import { renderWriting } from './modules/writing.js';
-import { renderListening } from './modules/listening.js';
-import { renderNotebook } from './modules/notebook.js';
+import {
+  initCircadianLighting,
+  initSpecularSheen,
+  runViewTransition,
+  triggerTrackRipple
+} from './effects.js?v=20261225studio8';
+import { ambience } from './ambience.js?v=20261225studio8';
+import { evaluateSeals, openSealsModal, recordPomodoroCompletion } from './seals.js?v=20261225studio8';
+import { renderDashboard } from './modules/dashboard.js?v=20261225studio8';
+import { renderVocabulary } from './modules/vocabulary.js?v=20261225studio8';
+import { renderReading } from './modules/reading.js?v=20261225studio8';
+import { renderWriting } from './modules/writing.js?v=20261225studio8';
+import { renderListening } from './modules/listening.js?v=20261225studio8';
+import { renderNotebook } from './modules/notebook.js?v=20261225studio8';
 
 const ROUTES = {
   dashboard: { title: '总览看板', render: renderDashboard },
@@ -66,8 +74,16 @@ const pomo = {
   fabHidden: loadFabHidden(),
   intervalId: null,
   tuckTimerId: null,
-  bubbleTimerId: null
+  bubbleTimerId: null,
+  breathTick: 0
 };
+
+function getBreathStepCopy(tick) {
+  const sec = ((tick % 14) + 14) % 14;
+  if (sec < 4) return `吸气 ${4 - sec}s · 跟着光环眨眼放松`;
+  if (sec < 8) return `屏息 ${8 - sec}s · 轻舒肩颈`;
+  return `缓呼 ${14 - sec}s · 远眺片刻`;
+}
 
 function loadFabHidden() {
   try {
@@ -178,6 +194,8 @@ function updatePomodoroUi() {
   const phaseBtn = document.getElementById('btn-pomo-switch-phase');
   const stage = document.getElementById('pomo-stage');
   const stageBadge = document.getElementById('pomo-stage-badge');
+  const breathHint = document.getElementById('pomo-breath-hint');
+  const breathText = document.getElementById('pomo-breath-text');
   const fab = document.getElementById('pomo-fab');
   const fabTime = document.getElementById('pomo-fab-time');
   const fabRing = document.getElementById('pomo-fab-ring');
@@ -185,6 +203,7 @@ function updatePomodoroUi() {
 
   const formatted = formatClock(pomo.remaining);
   const isStudying = pomo.running && pomo.phase === 'focus';
+  const isBreathing = pomo.running && pomo.phase === 'break';
   const gifMode = isStudying ? 'study' : 'idle';
 
   if (display) display.textContent = formatted;
@@ -195,13 +214,22 @@ function updatePomodoroUi() {
   if (phaseBtn) phaseBtn.textContent = pomo.phase === 'focus' ? '切至休息' : '切至专注';
   if (hideChk) hideChk.checked = pomo.fabHidden;
 
-  if (stage) stage.setAttribute('data-mode', gifMode);
+  if (stage) {
+    stage.setAttribute('data-mode', gifMode);
+    stage.classList.toggle('is-breathing', isBreathing);
+  }
+  if (breathHint) {
+    breathHint.hidden = !isBreathing;
+    if (isBreathing && breathText) {
+      breathText.textContent = getBreathStepCopy(pomo.breathTick);
+    }
+  }
   if (stageBadge) {
     stageBadge.textContent = isStudying
       ? '专注学习中'
       : pomo.phase === 'break'
         ? pomo.running
-          ? '休息挥手中'
+          ? '呼吸放松中'
           : '准备休息'
         : pomo.remaining < getPomoTotalSeconds()
           ? '已暂停'
@@ -210,7 +238,7 @@ function updatePomodoroUi() {
 
   if (pill) {
     pill.classList.toggle('is-running', isStudying);
-    pill.classList.toggle('is-break', pomo.running && pomo.phase === 'break');
+    pill.classList.toggle('is-break', isBreathing);
   }
 
   if (fabTime) fabTime.textContent = formatted;
@@ -223,7 +251,8 @@ function updatePomodoroUi() {
   if (fab) {
     fab.setAttribute('data-mode', gifMode);
     fab.classList.toggle('is-running', isStudying);
-    fab.classList.toggle('is-break', pomo.running && pomo.phase === 'break');
+    fab.classList.toggle('is-break', isBreathing);
+    fab.classList.toggle('is-breathing', isBreathing);
     fab.setAttribute(
       'aria-label',
       `${pomo.phase === 'focus' ? '专注番茄钟' : '休息倒计时'} ${formatted}${pomo.running ? '（运行中）' : ''}，点击展开或拖动停靠`
@@ -238,12 +267,15 @@ function stopPomo() {
   }
   pomo.running = false;
   clearTuckState();
+  ambience.syncWithPomodoro({ running: false, phase: pomo.phase });
   updatePomodoroUi();
 }
 
 function startPomo() {
   if (pomo.intervalId) return;
   pomo.running = true;
+  if (pomo.phase === 'break') pomo.breathTick = 0;
+  ambience.syncWithPomodoro({ running: true, phase: pomo.phase });
   updatePomodoroUi();
   scheduleFocusAutoTuck();
   pomo.intervalId = window.setInterval(() => {
@@ -253,6 +285,9 @@ function startPomo() {
       pomo.phase = finishedPhase === 'focus' ? 'break' : 'focus';
       pomo.remaining = (pomo.phase === 'focus' ? store.state.pomodoro.focusMin : store.state.pomodoro.breakMin) * 60;
       stopPomo();
+      if (finishedPhase === 'focus') {
+        recordPomodoroCompletion();
+      }
       const msg =
         finishedPhase === 'focus' ? '番茄拿下！休息一下吧～' : '休息充好电啦，继续出发！';
       const wrap = document.getElementById('pomo-fab-wrap');
@@ -263,6 +298,7 @@ function startPomo() {
       }
     } else {
       pomo.remaining -= 1;
+      if (pomo.phase === 'break') pomo.breathTick += 1;
       updatePomodoroUi();
     }
   }, 1000);
@@ -375,12 +411,35 @@ function initPomodoro() {
 
   function openPopover() {
     if (!popover) return;
-    pomo.minimized = false;
-    hideFab();
-    popover.classList.remove('is-closing');
-    positionPopover();
-    popover.hidden = false;
-    pill?.setAttribute('aria-expanded', 'true');
+    const fromFab = Boolean(wrap && !wrap.hidden);
+    const stageEl = document.getElementById('pomo-stage');
+    const avatarEl = fab?.querySelector('.pomo-fab-avatar');
+
+    const applyOpen = () => {
+      pomo.minimized = false;
+      hideFab();
+      popover.classList.remove('is-closing');
+      positionPopover();
+      popover.hidden = false;
+      pill?.setAttribute('aria-expanded', 'true');
+    };
+
+    if (fromFab && stageEl && avatarEl && typeof document.startViewTransition === 'function') {
+      avatarEl.style.viewTransitionName = 'pomo-mascot';
+      runViewTransition(
+        () => {
+          avatarEl.style.viewTransitionName = '';
+          applyOpen();
+          stageEl.style.viewTransitionName = 'pomo-mascot';
+        },
+        { kind: 'morph' }
+      ).finally(() => {
+        stageEl.style.viewTransitionName = '';
+        avatarEl.style.viewTransitionName = '';
+      });
+    } else {
+      applyOpen();
+    }
   }
 
   function closePopover(minimizeToFab = false) {
@@ -390,17 +449,89 @@ function initPomodoro() {
     }
     pill?.setAttribute('aria-expanded', 'false');
     if (minimizeToFab && !pomo.fabHidden) {
-      popover.classList.add('is-closing');
-      window.setTimeout(() => {
-        popover.hidden = true;
-        popover.classList.remove('is-closing');
-        showFab(true);
-      }, 140);
+      const stageEl = document.getElementById('pomo-stage');
+      const avatarEl = fab?.querySelector('.pomo-fab-avatar');
+      if (stageEl && avatarEl && typeof document.startViewTransition === 'function') {
+        stageEl.style.viewTransitionName = 'pomo-mascot';
+        runViewTransition(
+          () => {
+            stageEl.style.viewTransitionName = '';
+            popover.hidden = true;
+            popover.classList.remove('is-closing');
+            showFab(false);
+            avatarEl.style.viewTransitionName = 'pomo-mascot';
+          },
+          { kind: 'morph' }
+        ).finally(() => {
+          stageEl.style.viewTransitionName = '';
+          avatarEl.style.viewTransitionName = '';
+          triggerPuling(fab);
+        });
+      } else {
+        popover.classList.add('is-closing');
+        window.setTimeout(() => {
+          popover.hidden = true;
+          popover.classList.remove('is-closing');
+          showFab(true);
+        }, 140);
+      }
     } else {
       popover.hidden = true;
       popover.classList.remove('is-closing');
     }
   }
+
+  // Zero-KB Study Ambience Mixer UI sync
+  function syncAmbienceUi() {
+    const st = ambience.getState();
+    const stateBadge = document.getElementById('pomo-ambience-state');
+    for (const ch of ['rain', 'fire', 'brown']) {
+      const slider = document.getElementById(`amb-${ch}`);
+      const valEl = document.getElementById(`amb-val-${ch}`);
+      if (slider) slider.value = String(st[ch]);
+      if (valEl) valEl.textContent = `${st[ch]}%`;
+    }
+    if (stateBadge) {
+      if (st.isAudible) {
+        stateBadge.textContent = pomo.running && pomo.phase === 'break' ? '休息柔化中' : '轻播中';
+        stateBadge.classList.add('is-live');
+      } else if (st.hasActiveLevel && !st.muted) {
+        stateBadge.textContent = '就绪';
+        stateBadge.classList.remove('is-live');
+      } else {
+        stateBadge.textContent = '静音';
+        stateBadge.classList.remove('is-live');
+      }
+    }
+  }
+
+  syncAmbienceUi();
+  ambience.subscribe(syncAmbienceUi);
+
+  document.querySelectorAll('[data-amb-channel]').forEach((slider) => {
+    slider.addEventListener('input', (e) => {
+      const ch = slider.getAttribute('data-amb-channel');
+      ambience.setChannel(ch, Number(e.target.value));
+    });
+  });
+
+  document.querySelectorAll('[data-amb-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = btn.getAttribute('data-amb-preset');
+      ambience.applyPreset(preset);
+      const label = preset === 'rain-study' ? '雨夜书房' : preset === 'winter-hearth' ? '冬日壁炉' : '已静音';
+      showToast(`书房白噪音：${label}`);
+    });
+  });
+
+  // Tomato-chan cameo cheer when a new Wax Seal achievement is unlocked
+  window.addEventListener('cet:tomato-cheer', (e) => {
+    const text = e?.detail?.text;
+    if (!text) return;
+    if (wrap && !wrap.hidden && !pomo.fabHidden) {
+      showCheerBubble(text);
+    }
+  });
 
   updatePomodoroUi();
 
@@ -569,6 +700,7 @@ function initPomodoro() {
   switchPhaseBtn?.addEventListener('click', () => {
     stopPomo();
     pomo.phase = pomo.phase === 'focus' ? 'break' : 'focus';
+    pomo.breathTick = 0;
     const mins = pomo.phase === 'focus' ? store.state.pomodoro.focusMin : store.state.pomodoro.breakMin;
     pomo.remaining = mins * 60;
     updatePomodoroUi();
@@ -774,10 +906,9 @@ function runCleanups() {
   appState.activeKeyHandler = null;
 }
 
-async function switchTrack(nextTrack, targetRoute = null) {
+async function switchTrack(nextTrack, targetRoute = null, originEvent = null) {
   const tid = nextTrack === 'cet4' ? 'cet4' : 'cet6';
-  const changed = store.setTrack(tid);
-  syncHeaderControls();
+  const willChange = store.track !== tid;
 
   if (!appState.trackDatasets[tid]) {
     const root = document.getElementById('view-root');
@@ -787,10 +918,19 @@ async function switchTrack(nextTrack, targetRoute = null) {
     await loadTrackDatasets(tid);
   }
 
-  if (changed) {
+  const applySwitch = () => {
+    store.setTrack(tid);
+    syncHeaderControls();
+    navigate(targetRoute || appState.route, {}, true);
+  };
+
+  if (willChange) {
+    triggerTrackRipple(tid, originEvent?.currentTarget || null);
+    await runViewTransition(applySwitch, { originEvent, kind: 'track-ripple' });
     showToast(`已切换至 ${TRACK_META[tid].badge}`);
+  } else {
+    applySwitch();
   }
-  navigate(targetRoute || appState.route, {}, true);
 }
 
 function navigate(routeName, params = {}, updateHash = true) {
@@ -823,6 +963,7 @@ function navigate(routeName, params = {}, updateHash = true) {
     navigate: (r, p) => navigate(r, p, true),
     switchTrack,
     openPoster: () => openCheckinPosterModal(getActiveDatasets()),
+    openSeals: () => openSealsModal(),
     registerCleanup: (fn) => appState.cleanupFns.push(fn),
     setKeyHandler: (fn) => {
       appState.activeKeyHandler = fn;
@@ -848,7 +989,11 @@ function navigate(routeName, params = {}, updateHash = true) {
 
 async function bootstrap() {
   syncHeaderControls();
+  initCircadianLighting();
+  initSpecularSheen();
   initPomodoro();
+  // Quietly initialize baseline / seasonal Wax Seals without spamming banners on first load
+  evaluateSeals({ silent: true });
 
   const palette = createCommandPalette({
     getDatasets: getActiveDatasets,
@@ -858,8 +1003,10 @@ async function bootstrap() {
     toggleTheme: () => {
       const order = ['light', 'paper', 'dark'];
       const next = order[(order.indexOf(store.state.theme) + 1) % order.length];
-      store.setTheme(next);
-      syncHeaderControls();
+      runViewTransition(() => {
+        store.setTheme(next);
+        syncHeaderControls();
+      });
       const names = { light: '浅色模式', paper: '护眼米黄纸张模式', dark: '深色模式' };
       showToast(`已切换至${names[next]}`);
     }
@@ -871,27 +1018,29 @@ async function bootstrap() {
 
   // Track switchers (sidebar & mobile topbar)
   document.querySelectorAll('[data-track-set]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const targetTrack = btn.getAttribute('data-track-set');
       if (targetTrack !== store.track) {
-        switchTrack(targetTrack);
+        switchTrack(targetTrack, null, e);
       }
     });
   });
 
-  document.getElementById('btn-mobile-track')?.addEventListener('click', () => {
-    switchTrack(store.track === 'cet4' ? 'cet6' : 'cet4');
+  document.getElementById('btn-mobile-track')?.addEventListener('click', (e) => {
+    switchTrack(store.track === 'cet4' ? 'cet6' : 'cet4', null, e);
   });
 
   // Global navigation clicks (desktop sidebar + mobile bottom nav)
   document.querySelectorAll('[data-route]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      navigate(btn.getAttribute('data-route'));
+      const target = btn.getAttribute('data-route');
+      if (target === appState.route) return;
+      runViewTransition(() => navigate(target), { kind: 'fade' });
     });
   });
 
   document.getElementById('sidebar-countdown-btn')?.addEventListener('click', () => {
-    navigate('dashboard');
+    runViewTransition(() => navigate('dashboard'), { kind: 'fade' });
   });
 
   document.getElementById('btn-sidebar-logout')?.addEventListener('click', logoutAccount);
@@ -899,10 +1048,15 @@ async function bootstrap() {
 
   // 3-way Theme switcher
   document.querySelectorAll('[data-theme-set]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const next = btn.getAttribute('data-theme-set');
-      store.setTheme(next);
-      syncHeaderControls();
+      runViewTransition(
+        () => {
+          store.setTheme(next);
+          syncHeaderControls();
+        },
+        { originEvent: e, kind: 'track-ripple' }
+      );
       const names = { light: '浅色模式', paper: '护眼米黄纸张模式', dark: '深色模式' };
       showToast(`已切换至${names[next] || next}`);
     });
@@ -936,6 +1090,7 @@ async function bootstrap() {
 
   store.subscribe(() => {
     syncSidebarBadges();
+    evaluateSeals({ silent: false });
   });
 
   initChristmasTheme();

@@ -14,6 +14,8 @@ import {
   speakText,
   wordKey
 } from '../utils.js';
+import { getDayPhase, isCircadianEnabled, setCircadianEnabled } from '../effects.js?v=20261225studio8';
+import { getUnlockedSeals, openSealsModal, SEALS_CATALOG } from '../seals.js?v=20261225studio8';
 
 const viewState = {
   tab: 'vocab' // 'vocab' | 'mistakes' | 'writing' | 'settings'
@@ -388,6 +390,22 @@ function renderSettingsTab(stage, container, ctx) {
             <button type="button" class="btn btn-sm" id="btn-save-pomo">应用</button>
           </div>
         </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">昼夜书桌光影（自动色温氛围）</div>
+            <div class="setting-sub">当前时段：${escapeHtml(getDayPhase().label)} · 保留你的手动主题不变，仅轻柔和缓氛围光</div>
+          </div>
+          <input type="checkbox" id="chk-set-circadian" class="pomo-hide-switch" ${isCircadianEnabled() ? 'checked' : ''} aria-label="开启或关闭昼夜书桌光影">
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">压花火漆印章图鉴</div>
+            <div class="setting-sub">已点亮 ${getUnlockedSeals().length} / ${SEALS_CATALOG.length} 枚荣誉印章，可盖在打卡海报右下角</div>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-settings-seals">打开图鉴</button>
+        </div>
       </section>
 
       <section class="card">
@@ -473,6 +491,16 @@ function renderSettingsTab(stage, container, ctx) {
     store.setPomodoroPreset(f, b);
     ctx.applyPomodoroPreset(f, b);
     showToast(`番茄钟已更新为 ${f} 分钟专注 / ${b} 分钟休息`);
+  });
+
+  stage.querySelector('#chk-set-circadian')?.addEventListener('change', (e) => {
+    const enabled = Boolean(e.target.checked);
+    setCircadianEnabled(enabled);
+    showToast(enabled ? `已开启昼夜书桌光影（${getDayPhase().label}）` : '已关闭昼夜书桌光影');
+  });
+
+  stage.querySelector('#btn-settings-seals')?.addEventListener('click', () => {
+    openSealsModal();
   });
 
   stage.querySelector('#btn-settings-export')?.addEventListener('click', () => {

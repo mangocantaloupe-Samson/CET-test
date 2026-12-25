@@ -21,7 +21,11 @@ const viewState = {
   expandedDetailKeys: new Set(),
   fcIndex: 0,
   fcFlipped: false,
-  sessionDeckKeys: []
+  sessionDeckKeys: [],
+  undoStack: [],
+  pendingRewindDir: null,
+  pendingPromote: false,
+  isAnimatingCard: false
 };
 
 function levelLabel(rec) {
@@ -88,6 +92,9 @@ export function renderVocabulary(container, ctx, params = {}) {
     viewState.fcFlipped = false;
     viewState.revealedKeys.clear();
     viewState.expandedDetailKeys.clear();
+    viewState.undoStack = [];
+    viewState.pendingRewindDir = null;
+    viewState.pendingPromote = false;
   }
   if (params.queue) viewState.queue = params.queue;
   if (params.mode) viewState.mode = params.mode;
@@ -324,30 +331,79 @@ export function renderVocabulary(container, ctx, params = {}) {
       e.preventDefault();
       const rating = e.key === '1' ? 'unknown' : e.key === '2' ? 'fuzzy' : 'mastered';
       handleSrsRating(item, rating, filtered, container, ctx);
+    } else if (e.key === 'z' || e.key === 'Z' || e.code === 'KeyZ') {
+      if (viewState.undoStack.length > 0) {
+        e.preventDefault();
+        handleUndoLastRating(container, ctx);
+      }
     }
   });
 }
 
-function handleSrsRating(item, rating, filtered, container, ctx) {
-  const nextRec = store.rateWord(item.word, rating);
-  const msg =
-    rating === 'unknown'
-      ? `「${item.word}」已记为不认识，稍后优先复现`
-      : rating === 'fuzzy'
-        ? `「${item.word}」已记为模糊，${nextRec.intervalDays} 天后复习`
-        : `「${item.word}」已掌握，${nextRec.intervalDays} 天后巩固`;
-  showToast(msg);
+function handleUndoLastRating(container, ctx) {
+  if (viewState.isAnimatingCard || !viewState.undoStack.length) return;
+  const last = viewState.undoStack.pop();
+  store.restoreWordSrs(last.word, last.prevSrs);
 
-  if (viewState.queue === 'review' && rating !== 'unknown') {
-    // Card leaves review queue; keep same index (which points to next card)
-    viewState.fcFlipped = false;
-  } else if (viewState.fcIndex < filtered.length - 1) {
-    viewState.fcIndex += 1;
-    viewState.fcFlipped = false;
-  } else {
-    viewState.fcFlipped = false;
-  }
+  const words = ctx.datasets.words || [];
+  const nextFiltered = getFilteredWords(words);
+  const restoredIdx = nextFiltered.findIndex((w) => wordKey(w.word) === wordKey(last.word));
+  viewState.fcIndex = restoredIdx !== -1 ? restoredIdx : Math.min(last.prevIndex, Math.max(0, nextFiltered.length - 1));
+  viewState.fcFlipped = false;
+  viewState.pendingRewindDir = last.dir || 'right';
+  viewState.pendingPromote = false;
+  showToast(`时光倒流：已恢复「${last.word}」评分`);
   renderVocabulary(container, ctx);
+}
+
+function handleSrsRating(item, rating, filtered, container, ctx) {
+  if (viewState.isAnimatingCard) return;
+  const dir = rating === 'unknown' ? 'left' : rating === 'fuzzy' ? 'up' : 'right';
+  const prevRaw = store.getWordSrs(item.word);
+  const prevSrs = prevRaw ? { ...prevRaw } : null;
+
+  viewState.undoStack.push({
+    word: item.word,
+    prevSrs,
+    prevIndex: viewState.fcIndex,
+    rating,
+    dir
+  });
+  if (viewState.undoStack.length > 20) viewState.undoStack.shift();
+
+  const commit = () => {
+    viewState.isAnimatingCard = false;
+    const nextRec = store.rateWord(item.word, rating);
+    const msg =
+      rating === 'unknown'
+        ? `「${item.word}」已记为不认识，稍后优先复现`
+        : rating === 'fuzzy'
+          ? `「${item.word}」已记为模糊，${nextRec.intervalDays} 天后复习`
+          : `「${item.word}」已掌握，${nextRec.intervalDays} 天后巩固`;
+    showToast(msg);
+
+    if (viewState.queue === 'review' && rating !== 'unknown') {
+      viewState.fcFlipped = false;
+    } else if (viewState.fcIndex < filtered.length - 1) {
+      viewState.fcIndex += 1;
+      viewState.fcFlipped = false;
+    } else {
+      viewState.fcFlipped = false;
+    }
+    viewState.pendingPromote = true;
+    renderVocabulary(container, ctx);
+  };
+
+  const cardEl = container.querySelector('#fc-card');
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (cardEl && !reduced) {
+    viewState.isAnimatingCard = true;
+    cardEl.classList.add(`is-leaving-${dir}`);
+    container.querySelector('.fc-stack-back--1')?.classList.add('is-rising');
+    window.setTimeout(commit, 215);
+  } else {
+    commit();
+  }
 }
 
 function renderFlashcardStage(stage, filtered, ctx, container) {
@@ -355,6 +411,13 @@ function renderFlashcardStage(stage, filtered, ctx, container) {
   const rec = store.getWordSrs(item.word);
   const lvl = levelLabel(rec);
   const inNb = store.isInNotebook(item.word);
+  const remainingAhead = Math.max(0, filtered.length - 1 - viewState.fcIndex);
+  const canUndo = viewState.undoStack.length > 0;
+
+  const rewindCls = viewState.pendingRewindDir ? `is-rewinding-${viewState.pendingRewindDir}` : '';
+  const promoteCls = !rewindCls && viewState.pendingPromote ? 'is-promoting' : '';
+  viewState.pendingRewindDir = null;
+  viewState.pendingPromote = false;
 
   const collocationsHtml =
     Array.isArray(item.collocations) && item.collocations.length
@@ -391,14 +454,19 @@ function renderFlashcardStage(stage, filtered, ctx, container) {
       <div class="flashcard-topbar">
         <span class="tabular" style="font-weight:600;color:var(--text-primary);">${viewState.fcIndex + 1} / ${filtered.length}</span>
         <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn btn-sm btn-subtle" id="btn-fc-undo" ${canUndo ? '' : 'disabled'} title="撤销上一张打分，卡片倒流飞回 (快捷键 Z)">
+            ↶ 时光倒流
+          </button>
           <button type="button" class="btn btn-sm ${inNb ? 'btn-warning-soft' : ''}" id="btn-fc-notebook">
             ${inNb ? '已在生词本' : '加入生词本'}
           </button>
         </div>
       </div>
 
-      <div class="flashcard-scene">
-        <article class="flashcard-card" id="fc-card" tabindex="0" role="button" aria-expanded="${viewState.fcFlipped}">
+      <div class="flashcard-scene fc-deck-scene">
+        ${remainingAhead >= 2 ? '<div class="fc-stack-back fc-stack-back--2" aria-hidden="true"></div>' : ''}
+        ${remainingAhead >= 1 ? '<div class="fc-stack-back fc-stack-back--1" aria-hidden="true"></div>' : ''}
+        <article class="flashcard-card has-sheen ${rewindCls} ${promoteCls}" id="fc-card" tabindex="0" role="button" aria-expanded="${viewState.fcFlipped}">
           <div class="fc-top">
             <span class="badge badge--accent">${escapeHtml(item.tag || '六级词库')}</span>
             <div class="fc-badges">
@@ -462,6 +530,7 @@ function renderFlashcardStage(stage, filtered, ctx, container) {
       <div class="kbd-bar" aria-hidden="true">
         <span><kbd class="kbd">Space</kbd>翻面</span>
         <span><kbd class="kbd">1</kbd><kbd class="kbd">2</kbd><kbd class="kbd">3</kbd>标记熟练度</span>
+        <span><kbd class="kbd">Z</kbd>时光倒流</span>
         <span><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd>切换</span>
         <span><kbd class="kbd">R</kbd>朗读</span>
         <span><kbd class="kbd">B</kbd>生词本</span>
@@ -512,6 +581,10 @@ function renderFlashcardStage(stage, filtered, ctx, container) {
       viewState.fcFlipped = !viewState.fcFlipped;
       renderVocabulary(container, ctx);
     }, 90);
+  });
+
+  stage.querySelector('#btn-fc-undo')?.addEventListener('click', () => {
+    handleUndoLastRating(container, ctx);
   });
 
   stage.querySelector('#btn-fc-speak-word')?.addEventListener('click', (e) => {

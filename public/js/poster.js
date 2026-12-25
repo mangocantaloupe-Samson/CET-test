@@ -5,7 +5,8 @@
  */
 
 import { store } from './store.js';
-import { copyToClipboard, daysUntil, getTodayKey, showToast } from './utils.js';
+import { copyToClipboard, daysUntil, escapeHtml, getTodayKey, showToast } from './utils.js';
+import { drawWaxSealOnCanvas, getSelectedPosterSeal, getUnlockedSeals, setSelectedPosterSeal } from './seals.js?v=20261225studio8';
 
 const QUOTES = [
   { en: 'Small daily improvements over time lead to stunning results.', cn: '每日微小的积累，终将汇聚成惊艳的结果。' },
@@ -113,7 +114,7 @@ function wrapText(ctx, text, maxWidth) {
   return lines;
 }
 
-function drawCheckinPoster(canvas, styleKey, datasets) {
+function drawCheckinPoster(canvas, styleKey, datasets, sealOverride = null) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
@@ -339,10 +340,13 @@ function drawCheckinPoster(canvas, styleKey, datasets) {
   ctx.fillStyle = t.quoteBg;
   ctx.fill();
 
+  const sealToStamp = sealOverride === false ? null : sealOverride || getSelectedPosterSeal();
+  const quoteMaxW = sealToStamp ? W - 404 : W - 296;
+
   ctx.textAlign = 'left';
   ctx.fillStyle = t.quoteInk;
   ctx.font = `italic 400 28px ${SERIF}`;
-  const qLines = wrapText(ctx, `“${quote.en}”`, W - 296);
+  const qLines = wrapText(ctx, `“${quote.en}”`, quoteMaxW);
   qLines.slice(0, 2).forEach((ln, i) => {
     ctx.fillText(ln, 148, qY + 54 + i * 36);
   });
@@ -350,6 +354,11 @@ function drawCheckinPoster(canvas, styleKey, datasets) {
   ctx.fillStyle = t.quoteSub;
   ctx.font = `400 20px ${SANS}`;
   ctx.fillText(quote.cn, 148, qY + 126);
+
+  // Embossed Wax Seal Stamp on bottom-right corner of quote block (#10)
+  if (sealToStamp) {
+    drawWaxSealOnCanvas(ctx, W - 188, qY + 96, 62, sealToStamp);
+  }
 
   // Footer stamp
   ctx.textAlign = 'left';
@@ -371,13 +380,28 @@ export function openCheckinPosterModal(datasets) {
   const isXmasWeek = now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 26;
   let styleKey = isXmasWeek ? 'xmas' : store.state.theme || 'light';
   const meta = store.trackMeta;
+  const unlockedSeals = getUnlockedSeals();
+  let activeSeal = getSelectedPosterSeal();
+
+  const sealRowHtml = unlockedSeals.length
+    ? `<div class="poster-seal-row" role="group" aria-label="选择海报火漆印章">
+         <span class="poster-seal-label">火漆印章</span>
+         ${unlockedSeals
+           .map(
+             (s) =>
+               `<button type="button" class="pill" data-poster-seal="${escapeHtml(s.id)}" aria-pressed="${Boolean(activeSeal && activeSeal.id === s.id)}">${escapeHtml(s.name)}</button>`
+           )
+           .join('')}
+         <button type="button" class="pill" data-poster-seal="none" aria-pressed="${!activeSeal}">不盖章</button>
+       </div>`
+    : '';
 
   modal.innerHTML = `
     <div class="modal-dialog poster-dialog" role="dialog" aria-modal="true" aria-label="生成今日备考打卡海报">
       <div class="modal-head">
         <div>
           <h3 style="margin:0;font-size:16px;font-weight:660;">生成今日备考打卡海报</h3>
-          <div style="font-size:12px;color:var(--text-tertiary);">3:4 极简排版 · 适合发小红书 / 朋友圈留存进度</div>
+          <div style="font-size:12px;color:var(--text-tertiary);">3:4 极简排版 · 含压花火漆印章 · 适合发小红书 / 朋友圈</div>
         </div>
         <button type="button" class="btn btn-sm btn-subtle" id="btn-poster-close">关闭</button>
       </div>
@@ -391,7 +415,9 @@ export function openCheckinPosterModal(datasets) {
           .join('')}
       </div>
 
-      <div class="poster-preview-wrap">
+      ${sealRowHtml}
+
+      <div class="poster-preview-wrap has-sheen">
         <canvas id="checkin-poster-canvas" class="poster-canvas"></canvas>
       </div>
 
@@ -404,7 +430,7 @@ export function openCheckinPosterModal(datasets) {
 
   modal.hidden = false;
   const canvas = modal.querySelector('#checkin-poster-canvas');
-  drawCheckinPoster(canvas, styleKey, datasets);
+  drawCheckinPoster(canvas, styleKey, datasets, activeSeal || false);
 
   const onKeyDown = (e) => {
     if (e.key === 'Escape') {
@@ -432,7 +458,24 @@ export function openCheckinPosterModal(datasets) {
       modal.querySelectorAll('[data-poster-style]').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-poster-style') === styleKey));
       });
-      drawCheckinPoster(canvas, styleKey, datasets);
+      drawCheckinPoster(canvas, styleKey, datasets, activeSeal || false);
+    });
+  });
+
+  modal.querySelectorAll('[data-poster-seal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sid = btn.getAttribute('data-poster-seal');
+      if (sid === 'none') {
+        activeSeal = null;
+      } else {
+        activeSeal = unlockedSeals.find((s) => s.id === sid) || null;
+        if (activeSeal) setSelectedPosterSeal(activeSeal.id);
+      }
+      modal.querySelectorAll('[data-poster-seal]').forEach((b) => {
+        const cur = b.getAttribute('data-poster-seal');
+        b.setAttribute('aria-pressed', String(activeSeal ? cur === activeSeal.id : cur === 'none'));
+      });
+      drawCheckinPoster(canvas, styleKey, datasets, activeSeal || false);
     });
   });
 
@@ -461,8 +504,11 @@ export function openCheckinPosterModal(datasets) {
       `⏳ 距目标考试 ${remain} 天 ｜ 连续打卡第 ${streak} 天`,
       `✅ 今日学习：核心词 ${today.words || 0} · 翻译眼熟 ${today.phrases || 0} · 阅读 ${today.readings || 0} · 听力 ${today.listenings || 0}`,
       `📊 累计进度：核心词 ${s.masteredWords}/${s.totalWords} · 真题阅读 ${s.completedReadings}/${s.totalReadings} 篇 · 原版听力 ${s.completedListenings}/${s.totalListenings} 篇（综合 ${s.overallPct}%）`,
+      activeSeal ? `🕯️ 压花火漆印章：「${activeSeal.name}」` : '',
       `#${meta.short}备考 #大学英语${meta.cn} #学习打卡`
-    ].join('\n');
+    ]
+      .filter(Boolean)
+      .join('\n');
     const ok = await copyToClipboard(txt);
     showToast(ok ? '已复制打卡战报，去分享吧！' : '复制失败');
   });

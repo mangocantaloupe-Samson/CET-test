@@ -11,9 +11,44 @@
 
 import { store } from '../store.js';
 import { escapeHtml, formatClock, showToast, speakText, wordKey } from '../utils.js';
+import { playExamEntryRitual, runViewTransition } from '../effects.js?v=20261225studio8';
 
 const HL_STORAGE_KEY = 'cet_reading_highlights_v1';
 const FS_PREFS_KEY = 'cet_reading_fs_prefs_v1';
+
+function extractEvidenceQuote(explanation) {
+  const txt = String(explanation || '');
+  const matches = [...txt.matchAll(/[“"]([^”"]{10,160})[”"]/g)];
+  for (const m of matches) {
+    const candidate = (m[1] || '').trim();
+    if (/[A-Za-z]{3,}\s+[A-Za-z]{2,}/.test(candidate)) {
+      return candidate;
+    }
+  }
+  return '';
+}
+
+function findEvidenceSpan(rawText, quote) {
+  if (!rawText || !quote) return null;
+  const hay = rawText.toLowerCase();
+  const needle = quote.toLowerCase().replace(/\s+/g, ' ').trim();
+  let idx = hay.indexOf(needle);
+  let len = needle.length;
+  if (idx === -1 && needle.length > 26) {
+    // Try matching first 4–5 words if explanation slightly truncated or paraphrased punctuation
+    const prefix = needle.split(' ').slice(0, 5).join(' ');
+    if (prefix.length >= 12) {
+      idx = hay.indexOf(prefix);
+      if (idx !== -1) {
+        // Extend to sentence boundary
+        const endDot = rawText.indexOf('.', idx + prefix.length);
+        len = endDot !== -1 && endDot - idx < 220 ? endDot - idx + 1 : Math.min(rawText.length - idx, needle.length);
+      }
+    }
+  }
+  if (idx === -1) return null;
+  return { start: idx, end: Math.min(rawText.length, idx + len) };
+}
 
 function getDefaultFsLayout() {
   return window.innerWidth > window.innerHeight && window.innerWidth >= 768 ? 'row' : 'col';
@@ -153,15 +188,19 @@ function findKeywordSpans(text, keyWords) {
  * Renders plain text with both vocabulary dashed highlights (.kw-highlight)
  * and persisted user yellow/red marks (mark.user-hl) cleanly without broken nesting.
  */
-function renderAnnotatedText(rawText, keyWords, userMarks, zoneKey) {
+function renderAnnotatedText(rawText, keyWords, userMarks, zoneKey, evidenceSpan = null) {
   const text = String(rawText || '');
   const len = text.length;
   if (!len) return '';
 
   const kwSpans = findKeywordSpans(text, keyWords);
   const marks = normalizeMarks(userMarks, len);
+  const ev =
+    evidenceSpan && evidenceSpan.end > evidenceSpan.start
+      ? { start: Math.max(0, evidenceSpan.start), end: Math.min(len, evidenceSpan.end) }
+      : null;
 
-  if (!kwSpans.length && !marks.length) {
+  if (!kwSpans.length && !marks.length && !ev) {
     return escapeHtml(text);
   }
 
@@ -174,6 +213,10 @@ function renderAnnotatedText(rawText, keyWords, userMarks, zoneKey) {
     pts.add(m.start);
     pts.add(m.end);
   }
+  if (ev) {
+    pts.add(ev.start);
+    pts.add(ev.end);
+  }
   const sortedPts = Array.from(pts).sort((a, b) => a - b);
 
   let html = '';
@@ -184,6 +227,7 @@ function renderAnnotatedText(rawText, keyWords, userMarks, zoneKey) {
     const slice = escapeHtml(text.slice(a, b));
     const kw = kwSpans.find((k) => k.start <= a && k.end >= b);
     const mark = marks.find((m) => m.start <= a && m.end >= b);
+    const inEv = Boolean(ev && ev.start <= a && ev.end >= b);
 
     let chunk = slice;
     if (kw) {
@@ -191,6 +235,9 @@ function renderAnnotatedText(rawText, keyWords, userMarks, zoneKey) {
     }
     if (mark) {
       chunk = `<mark class="user-hl user-hl--${mark.color}" data-hl-zone="${escapeHtml(zoneKey)}" data-hl-start="${mark.start}" data-hl-end="${mark.end}" title="点击取消该处高亮">${chunk}</mark>`;
+    }
+    if (inEv) {
+      chunk = `<span class="evidence-pin-span">${chunk}</span>`;
     }
     html += chunk;
   }
@@ -258,6 +305,8 @@ const viewState = {
   showBilingual: false,
   showSentences: false,
   showStrategy: false,
+  spotlightMode: false,
+  spotlightPara: null,
   fullscreen: false,
   fsLayout: null, // 'row' | 'col' (auto-detected on entry)
   splitPctRow: fsPrefs.splitPctRow,
@@ -265,6 +314,7 @@ const viewState = {
   answers: {}, // { [passageId]: { [qNum]: 'A' } }
   submitted: {}, // { [passageId]: { correctCount, total } }
   evidencePara: null,
+  evidenceLink: null, // { qNum, paraId, quote }
   timerSeconds: 0,
   timerRunning: false,
   savedScroll: { article: 0, quiz: 0 }
@@ -380,14 +430,27 @@ function filterReadings(readings) {
 }
 
 function buildArticleInnerHtml(passage, highlightMap, showStrategyNow) {
+  const activeSpotId =
+    viewState.spotlightPara && passage.paragraphs.some((p) => p.id === viewState.spotlightPara)
+      ? viewState.spotlightPara
+      : passage.paragraphs[0]?.id ?? null;
+  if (viewState.spotlightMode && viewState.spotlightPara == null) {
+    viewState.spotlightPara = activeSpotId;
+  }
+
   const paragraphsHtml = passage.paragraphs
     .map((p) => {
       const zoneKey = `p:${p.id}`;
       const isEvidence = viewState.evidencePara === p.id;
+      const isSpot = viewState.spotlightMode && activeSpotId === p.id;
+      const evSpan =
+        viewState.evidenceLink && viewState.evidenceLink.paraId === p.id
+          ? findEvidenceSpan(p.en, viewState.evidenceLink.quote)
+          : null;
       return `
-        <div class="reading-para ${isEvidence ? 'is-evidence' : ''}" data-para-id="${p.id}">
+        <div class="reading-para ${isEvidence ? 'is-evidence' : ''} ${isSpot ? 'is-spotlight-active' : ''}" data-para-id="${p.id}">
           <p class="reading-para-en">
-            <span class="reading-para-num">P${p.id}</span><span class="reading-para-en-text" data-hl-zone-root="${zoneKey}">${renderAnnotatedText(p.en, passage.key_words, highlightMap[zoneKey], zoneKey)}</span>
+            <span class="reading-para-num">P${p.id}</span><span class="reading-para-en-text" data-hl-zone-root="${zoneKey}">${renderAnnotatedText(p.en, passage.key_words, highlightMap[zoneKey], zoneKey, evSpan)}</span>
           </p>
           ${viewState.showBilingual && p.cn ? `<p class="reading-para-cn">${escapeHtml(p.cn)}</p>` : ''}
         </div>
@@ -421,6 +484,12 @@ function buildArticleInnerHtml(passage, highlightMap, showStrategyNow) {
         </section>`
       : '';
 
+  const spotBanner = viewState.spotlightMode
+    ? `<div class="spotlight-hint-bar" id="reading-spotlight-bar">
+         <span>聚光精读：当前聚焦第 <strong id="spotlight-para-label">P${activeSpotId}</strong> / ${passage.paragraphs.length} 段 · 点击任意段落或按 <kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> 逐段推进</span>
+       </div>`
+    : '';
+
   return `
     <h3 class="reading-article-title">${escapeHtml(passage.title)}</h3>
     <div class="reading-article-meta">
@@ -428,8 +497,9 @@ function buildArticleInnerHtml(passage, highlightMap, showStrategyNow) {
         viewState.fullscreen ? '选中文字后点顶部「标黄 / 标红」标记 · 点击已标色文字取消' : '点击虚线高亮词或划词选中任意单词可收藏'
       }
     </div>
+    ${spotBanner}
     ${showStrategyNow ? `<div class="strategy-card"><strong>精读主旨与破题导引：</strong>${escapeHtml(passage.strategy_tip)}</div>` : ''}
-    <div id="reading-paragraphs">${paragraphsHtml}</div>
+    <div id="reading-paragraphs" class="${viewState.spotlightMode ? 'is-spotlight-mode' : ''}">${paragraphsHtml}</div>
     ${sentencesHtml}
   `;
 }
@@ -467,8 +537,9 @@ function buildQuizInnerHtml(passage, ansMap, subResult, highlightMap) {
           const chosen = ansMap[q.number] || '';
           const isGraded = Boolean(subResult);
           const isCorrect = isGraded && chosen === q.answer;
+          const isLinked = Boolean(viewState.evidenceLink && viewState.evidenceLink.qNum === q.number);
           return `
-            <div class="quiz-item">
+            <div class="quiz-item ${isLinked ? 'is-evidence-linked' : ''}" data-q-card="${q.number}">
               <p class="quiz-stem">
                 <span class="tabular" style="color:var(--text-tertiary);margin-right:4px;">${q.number}.</span>
                 <span class="quiz-stem-text" data-hl-zone-root="${zoneKey}">${renderAnnotatedText(q.stem, [], highlightMap[zoneKey], zoneKey)}</span>
@@ -508,13 +579,13 @@ function buildQuizInnerHtml(passage, ansMap, subResult, highlightMap) {
 
               ${
                 isGraded
-                  ? `<div class="quiz-explain">
+                  ? `<div class="quiz-explain ${isLinked ? 'is-linked' : ''}" data-explain-q="${q.number}" data-explain-para="${q.evidence_paragraph || ''}">
                       <div><strong>解析：</strong>${escapeHtml(q.explanation || '暂无解析')}</div>
                       ${
                         q.evidence_paragraph
-                          ? `<div style="margin-top:7px;">
-                              <button type="button" class="btn btn-sm btn-subtle" data-locate-para="${q.evidence_paragraph}">
-                                定位原文第 ${q.evidence_paragraph} 段
+                          ? `<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                              <button type="button" class="btn btn-sm ${isLinked ? 'btn-primary' : 'btn-subtle'}" data-locate-para="${q.evidence_paragraph}" data-locate-q="${q.number}">
+                                ${isLinked ? `收起线索连线 · 第 ${q.evidence_paragraph} 段` : `连线定位 · 原文第 ${q.evidence_paragraph} 段`}
                               </button>
                             </div>`
                           : ''
@@ -549,6 +620,8 @@ export function renderReading(container, ctx, params = {}) {
     viewState.filterQuery = '';
     viewState.libraryOpen = false;
     viewState.evidencePara = null;
+    viewState.evidenceLink = null;
+    viewState.spotlightPara = null;
     viewState.fullscreen = false;
   }
 
@@ -829,6 +902,7 @@ export function renderReading(container, ctx, params = {}) {
               <button type="button" class="btn btn-sm btn-subtle" id="btn-font-dec" title="缩小字号">A-</button>
               <span class="tabular" style="font-size:12px;color:var(--text-tertiary);min-width:30px;text-align:center;">${fontSize}px</span>
               <button type="button" class="btn btn-sm btn-subtle" id="btn-font-inc" title="放大字号">A+</button>
+              <button type="button" class="btn btn-sm ${viewState.spotlightMode ? 'btn-primary' : 'btn-subtle'}" id="btn-toggle-spotlight" title="逐段聚光聚焦（支持 ↑/↓ 推进）">聚光精读</button>
               <button type="button" class="btn btn-sm ${viewState.showBilingual ? 'btn-primary' : 'btn-subtle'}" id="btn-toggle-bilingual">双语</button>
               <button type="button" class="btn btn-sm ${viewState.showSentences ? 'btn-primary' : 'btn-subtle'}" id="btn-toggle-sentences">长难句</button>
               ${passage.strategy_tip ? `<button type="button" class="btn btn-sm ${showStrategyNow ? 'btn-primary' : 'btn-subtle'}" id="btn-toggle-strategy">导引</button>` : ''}
@@ -854,6 +928,8 @@ export function renderReading(container, ctx, params = {}) {
             ${buildQuizInnerHtml(passage, ansMap, subResult, highlightMap)}
           </section>
         </div>
+
+        <svg class="evidence-connector-svg is-fs" id="reading-evidence-svg" aria-hidden="true"></svg>
       </div>
     `;
   } else {
@@ -967,6 +1043,7 @@ export function renderReading(container, ctx, params = {}) {
         </div>
 
         <div class="reading-toolbar-group">
+          <button type="button" class="btn btn-sm ${viewState.spotlightMode ? 'btn-primary' : ''}" id="btn-toggle-spotlight" title="当前阅读段落 100% 清晰，其余段落柔和退暗，支持 ↑/↓ 逐段推进">聚光精读</button>
           ${passage.strategy_tip ? `<button type="button" class="btn btn-sm ${showStrategyNow ? 'btn-primary' : ''}" id="btn-toggle-strategy">精读破题导引</button>` : ''}
           <button type="button" class="btn btn-sm ${viewState.showBilingual ? 'btn-primary' : ''}" id="btn-toggle-bilingual">逐段双语对照</button>
           <button type="button" class="btn btn-sm ${viewState.showSentences ? 'btn-primary' : ''}" id="btn-toggle-sentences">长难句拆解 (${(passage.sentences || []).length})</button>
@@ -982,37 +1059,201 @@ export function renderReading(container, ctx, params = {}) {
           ${buildQuizInnerHtml(passage, ansMap, subResult, highlightMap)}
         </section>
       </div>
+
+      <svg class="evidence-connector-svg" id="reading-evidence-svg" aria-hidden="true"></svg>
     `;
   }
 
   restoreScroll();
   if (viewState.timerRunning) startTimer();
 
+  // =========================================================================
+  // #2a Live SVG Terracotta Dashed Bezier Evidence Connector
+  // =========================================================================
+  const evidenceSvg = container.querySelector('#reading-evidence-svg');
+  const articlePane = container.querySelector('#reading-article-pane');
+  const quizPane = container.querySelector('#reading-quiz-pane');
+  let evRaf = 0;
+
+  function drawEvidenceConnector() {
+    evRaf = 0;
+    if (!evidenceSvg) return;
+    const link = viewState.evidenceLink;
+    if (!link || !articlePane || !quizPane) {
+      evidenceSvg.innerHTML = '';
+      return;
+    }
+
+    const qCard = quizPane.querySelector(`.quiz-item[data-q-card="${link.qNum}"] .quiz-explain`) ||
+      quizPane.querySelector(`.quiz-item[data-q-card="${link.qNum}"]`);
+    const targetPin =
+      articlePane.querySelector(`.reading-para[data-para-id="${link.paraId}"] .evidence-pin-span`) ||
+      articlePane.querySelector(`.reading-para[data-para-id="${link.paraId}"]`);
+
+    if (!qCard || !targetPin) {
+      evidenceSvg.innerHTML = '';
+      return;
+    }
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    evidenceSvg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+
+    const aRect = articlePane.getBoundingClientRect();
+    const qRect = quizPane.getBoundingClientRect();
+    const srcRect = qCard.getBoundingClientRect();
+    const dstRect = targetPin.getBoundingClientRect();
+
+    // Hide gracefully if either endpoint is completely scrolled out of viewport
+    if (
+      srcRect.bottom < 0 ||
+      srcRect.top > vh ||
+      dstRect.bottom < 0 ||
+      dstRect.top > vh
+    ) {
+      evidenceSvg.innerHTML = '';
+      return;
+    }
+
+    const clampY = (val, box) =>
+      Math.max(Math.max(12, box.top + 10), Math.min(Math.min(vh - 12, box.bottom - 10), val));
+    const clampX = (val, box) =>
+      Math.max(Math.max(12, box.left + 10), Math.min(Math.min(vw - 12, box.right - 10), val));
+
+    const sideBySide = aRect.right <= qRect.left + 24;
+    let x1;
+    let y1;
+    let x2;
+    let y2;
+    let d;
+
+    if (sideBySide) {
+      x1 = Math.max(qRect.left, srcRect.left) + 2;
+      y1 = clampY(srcRect.top + Math.min(34, srcRect.height * 0.45), qRect);
+      x2 = Math.min(aRect.right - 6, dstRect.right + 6);
+      y2 = clampY(dstRect.top + dstRect.height * 0.5, aRect);
+      const dx = Math.max(48, Math.abs(x1 - x2) * 0.48);
+      d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 - dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 + dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    } else {
+      x1 = clampX(srcRect.left + Math.min(44, srcRect.width * 0.25), qRect);
+      y1 = Math.max(qRect.top + 4, srcRect.top + 4);
+      x2 = clampX(dstRect.left + dstRect.width * 0.5, aRect);
+      y2 = Math.min(aRect.bottom - 4, dstRect.bottom);
+      const dy = Math.max(36, Math.abs(y1 - y2) * 0.42);
+      d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${(y1 - dy).toFixed(1)}, ${x2.toFixed(1)} ${(y2 + dy).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    }
+
+    evidenceSvg.innerHTML = `
+      <path class="evidence-curve-glow" d="${d}"/>
+      <path class="evidence-curve" d="${d}"/>
+      <circle class="evidence-pin-dot" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4"/>
+      <circle class="evidence-pin-halo" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="7.5"/>
+      <circle class="evidence-pin-dot" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4"/>
+    `;
+  }
+
+  function scheduleEvidenceDraw() {
+    if (evRaf) return;
+    evRaf = window.requestAnimationFrame(drawEvidenceConnector);
+  }
+
+  const onViewportShift = () => scheduleEvidenceDraw();
+  articlePane?.addEventListener('scroll', onViewportShift, { passive: true });
+  quizPane?.addEventListener('scroll', onViewportShift, { passive: true });
+  window.addEventListener('scroll', onViewportShift, { passive: true });
+  window.addEventListener('resize', onViewportShift, { passive: true });
+
+  ctx.registerCleanup(() => {
+    if (evRaf) window.cancelAnimationFrame(evRaf);
+    window.removeEventListener('scroll', onViewportShift);
+    window.removeEventListener('resize', onViewportShift);
+  });
+
+  if (viewState.evidenceLink) {
+    scheduleEvidenceDraw();
+  }
+
+  // =========================================================================
+  // #2b Spotlight Paragraph Focus Stepping (Click + ↑ / ↓)
+  // =========================================================================
+  function focusSpotlightPara(paraId, shouldScroll = true) {
+    if (!passage.paragraphs.some((p) => p.id === paraId)) return;
+    viewState.spotlightPara = paraId;
+    container.querySelectorAll('.reading-para').forEach((el) => {
+      el.classList.toggle('is-spotlight-active', Number(el.getAttribute('data-para-id')) === paraId);
+    });
+    const lbl = container.querySelector('#spotlight-para-label');
+    if (lbl) lbl.textContent = `P${paraId}`;
+    if (shouldScroll) {
+      const target = container.querySelector(`.reading-para[data-para-id="${paraId}"]`);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    scheduleEvidenceDraw();
+  }
+
+  ctx.setKeyHandler((e) => {
+    if (!viewState.spotlightMode) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (e.target && e.target.getAttribute('role') === 'separator') return;
+    e.preventDefault();
+    const ids = passage.paragraphs.map((p) => p.id);
+    const curIdx = Math.max(0, ids.indexOf(viewState.spotlightPara));
+    const nextIdx = e.key === 'ArrowDown' ? Math.min(ids.length - 1, curIdx + 1) : Math.max(0, curIdx - 1);
+    focusSpotlightPara(ids[nextIdx], true);
+  });
+
   function switchPassageById(id) {
     stopTimer();
     viewState.passageId = id;
     viewState.libraryOpen = false;
     viewState.evidencePara = null;
+    viewState.evidenceLink = null;
+    viewState.spotlightPara = null;
     viewState.showStrategy = false;
     viewState.timerSeconds = 0;
     viewState.savedScroll = { article: 0, quiz: 0 };
-    renderReading(container, ctx);
+    runViewTransition(() => renderReading(container, ctx), { kind: 'fade' });
   }
 
-  // Enter / Exit fullscreen
-  container.querySelector('#btn-enter-fs')?.addEventListener('click', () => {
+  // Enter / Exit fullscreen with View Transition morph (#1)
+  container.querySelector('#btn-enter-fs')?.addEventListener('click', (e) => {
     captureScroll();
-    viewState.fullscreen = true;
-    if (!viewState.fsLayout) viewState.fsLayout = getDefaultFsLayout();
-    renderReading(container, ctx);
+    const art = container.querySelector('#reading-article-pane');
+    if (art) art.style.viewTransitionName = 'reading-canvas';
+    runViewTransition(
+      () => {
+        viewState.fullscreen = true;
+        if (!viewState.fsLayout) viewState.fsLayout = getDefaultFsLayout();
+        renderReading(container, ctx);
+        const nextArt = container.querySelector('#reading-article-pane');
+        if (nextArt) nextArt.style.viewTransitionName = 'reading-canvas';
+      },
+      { originEvent: e, kind: 'morph' }
+    ).finally(() => {
+      const nextArt = container.querySelector('#reading-article-pane');
+      if (nextArt) nextArt.style.viewTransitionName = '';
+    });
   });
 
-  container.querySelector('#btn-fs-exit')?.addEventListener('click', () => {
+  container.querySelector('#btn-fs-exit')?.addEventListener('click', (e) => {
     captureScroll();
     hideSelectionPopover();
-    viewState.fullscreen = false;
-    document.body.classList.remove('is-reading-fs');
-    renderReading(container, ctx);
+    const art = container.querySelector('#reading-article-pane');
+    if (art) art.style.viewTransitionName = 'reading-canvas';
+    runViewTransition(
+      () => {
+        viewState.fullscreen = false;
+        document.body.classList.remove('is-reading-fs');
+        renderReading(container, ctx);
+        const nextArt = container.querySelector('#reading-article-pane');
+        if (nextArt) nextArt.style.viewTransitionName = 'reading-canvas';
+      },
+      { originEvent: e, kind: 'morph' }
+    ).finally(() => {
+      const nextArt = container.querySelector('#reading-article-pane');
+      if (nextArt) nextArt.style.viewTransitionName = '';
+    });
   });
 
   // Switch Row (Left/Right) vs Column (Top/Bottom)
@@ -1058,6 +1299,7 @@ export function renderReading(container, ctx, params = {}) {
       else viewState.splitPctCol = pct;
       fsArticleEl.style.flex = `0 0 ${pct}%`;
       resizerEl.setAttribute('aria-valuenow', String(Math.round(pct)));
+      scheduleEvidenceDraw();
     };
 
     const endDrag = () => {
@@ -1066,6 +1308,7 @@ export function renderReading(container, ctx, params = {}) {
       resizerEl.classList.remove('is-dragging');
       document.body.classList.remove('is-resizing-split');
       saveFsPrefs({ splitPctRow: viewState.splitPctRow, splitPctCol: viewState.splitPctCol });
+      scheduleEvidenceDraw();
     };
 
     if (window.PointerEvent) {
@@ -1134,6 +1377,7 @@ export function renderReading(container, ctx, params = {}) {
       fsArticleEl.style.flex = `0 0 ${nextPct}%`;
       resizerEl.setAttribute('aria-valuenow', String(Math.round(nextPct)));
       saveFsPrefs({ splitPctRow: viewState.splitPctRow, splitPctCol: viewState.splitPctCol });
+      scheduleEvidenceDraw();
     });
   }
 
@@ -1196,6 +1440,15 @@ export function renderReading(container, ctx, params = {}) {
     });
   });
 
+  container.querySelector('#btn-toggle-spotlight')?.addEventListener('click', () => {
+    viewState.spotlightMode = !viewState.spotlightMode;
+    if (viewState.spotlightMode && !viewState.spotlightPara) {
+      viewState.spotlightPara = passage.paragraphs[0]?.id ?? null;
+    }
+    showToast(viewState.spotlightMode ? '已开启聚光精读 · 点击段落或按 ↑/↓ 逐段推进' : '已关闭聚光精读');
+    rerenderKeepScroll();
+  });
+
   container.querySelector('#btn-toggle-strategy')?.addEventListener('click', () => {
     viewState.showStrategy = !showStrategyNow;
     rerenderKeepScroll();
@@ -1214,9 +1467,7 @@ export function renderReading(container, ctx, params = {}) {
   // Click delegation on both article & quiz panes:
   // - Clicking an existing yellow/red <mark> (collapsed selection) removes that highlight
   // - Clicking a dashed .kw-highlight opens the word-collector popover
-  const articlePane = container.querySelector('#reading-article-pane');
-  const quizPane = container.querySelector('#reading-quiz-pane');
-
+  // - In Spotlight mode, clicking any paragraph focuses it immediately
   const handleZoneClick = (e) => {
     const sel = window.getSelection();
     if (sel && !sel.isCollapsed) return; // Don't treat drag-selection release as a click
@@ -1238,6 +1489,15 @@ export function renderReading(container, ctx, params = {}) {
         sourceTitle: passage.subtitle || passage.title,
         canHighlight: false
       });
+      return;
+    }
+
+    if (viewState.spotlightMode) {
+      const paraEl = e.target.closest('.reading-para[data-para-id]');
+      if (paraEl) {
+        const pid = Number(paraEl.getAttribute('data-para-id'));
+        if (Number.isFinite(pid)) focusSpotlightPara(pid, false);
+      }
     }
   };
 
@@ -1283,12 +1543,26 @@ export function renderReading(container, ctx, params = {}) {
     });
   }
 
-  // Timer controls
+  // Timer controls + #9a Exam Entry Ritual on fresh timed start
   container.querySelector('#btn-reading-timer')?.addEventListener('click', () => {
-    if (viewState.timerRunning) stopTimer();
-    else startTimer();
     const btn = container.querySelector('#btn-reading-timer');
-    if (btn) btn.textContent = viewState.timerRunning ? '暂停' : '计时';
+    if (viewState.timerRunning) {
+      stopTimer();
+      if (btn) btn.textContent = '计时';
+    } else if (viewState.timerSeconds === 0) {
+      playExamEntryRitual({
+        title: '静心入座 · 限时精读',
+        subtitle: `${meta.short} 真题阅读 · 建议用时 ${passage.recommended_minutes || 10} 分钟`,
+        onComplete: () => {
+          startTimer();
+          const curBtn = container.querySelector('#btn-reading-timer');
+          if (curBtn) curBtn.textContent = '暂停';
+        }
+      });
+    } else {
+      startTimer();
+      if (btn) btn.textContent = '暂停';
+    }
   });
 
   container.querySelector('#btn-reading-timer-reset')?.addEventListener('click', () => {
@@ -1324,19 +1598,51 @@ export function renderReading(container, ctx, params = {}) {
     delete viewState.submitted[passage.id];
     viewState.answers[passage.id] = {};
     viewState.evidencePara = null;
+    viewState.evidenceLink = null;
     viewState.timerSeconds = 0;
     rerenderKeepScroll();
   });
 
-  container.querySelectorAll('[data-locate-para]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const paraNum = Number(btn.getAttribute('data-locate-para'));
-      viewState.evidencePara = paraNum;
-      container.querySelectorAll('.reading-para').forEach((el) => {
-        el.classList.toggle('is-evidence', Number(el.getAttribute('data-para-id')) === paraNum);
-      });
-      const target = container.querySelector(`.reading-para[data-para-id="${paraNum}"]`);
+  // Toggle terracotta Bezier evidence line from question explanation to exact evidence sentence/paragraph
+  function toggleEvidenceLink(qNum, paraNum) {
+    if (viewState.evidenceLink && viewState.evidenceLink.qNum === qNum) {
+      viewState.evidenceLink = null;
+      viewState.evidencePara = null;
+      rerenderKeepScroll();
+      return;
+    }
+    const qObj = passage.questions.find((x) => x.number === qNum);
+    const quote = extractEvidenceQuote(qObj?.explanation || '');
+    viewState.evidencePara = paraNum;
+    viewState.evidenceLink = { qNum, paraId: paraNum, quote };
+    if (viewState.spotlightMode) viewState.spotlightPara = paraNum;
+    rerenderKeepScroll();
+
+    window.requestAnimationFrame(() => {
+      const target =
+        container.querySelector(`.reading-para[data-para-id="${paraNum}"] .evidence-pin-span`) ||
+        container.querySelector(`.reading-para[data-para-id="${paraNum}"]`);
       target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Redraw line continuously while smooth-scroll settles
+      [60, 180, 320, 520].forEach((ms) => window.setTimeout(scheduleEvidenceDraw, ms));
+    });
+  }
+
+  container.querySelectorAll('[data-locate-para]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const paraNum = Number(btn.getAttribute('data-locate-para'));
+      const qNum = Number(btn.getAttribute('data-locate-q'));
+      toggleEvidenceLink(qNum, paraNum);
+    });
+  });
+
+  container.querySelectorAll('.quiz-explain[data-explain-para]').forEach((box) => {
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      const paraNum = Number(box.getAttribute('data-explain-para'));
+      const qNum = Number(box.getAttribute('data-explain-q'));
+      if (paraNum && qNum) toggleEvidenceLink(qNum, paraNum);
     });
   });
 }
