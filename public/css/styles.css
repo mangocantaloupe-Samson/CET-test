@@ -2794,10 +2794,12 @@ select:focus-visible,
   gap: 8px;
   max-height: 480px;
   overflow-y: auto;
-  padding-right: 4px;
+  overscroll-behavior: contain;
+  padding-right: 6px;
 }
 
 .transcript-seg {
+  flex: 0 0 auto;
   padding: 13px 15px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-hairline);
@@ -5237,6 +5239,7 @@ html[data-theme="dark"][data-dayphase="night"] body::before {
 
 .transcript-seg {
   position: relative;
+  flex: 0 0 auto;
   overflow: hidden;
 }
 
