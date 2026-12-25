@@ -4015,6 +4015,12 @@ body.is-reading-fs {
   overflow: hidden;
 }
 
+/* Prevent route-enter transform animation on .view-root from trapping position:fixed overlay */
+body.is-reading-fs .view-root {
+  animation: none !important;
+  transform: none !important;
+}
+
 body.is-reading-fs .xmas-garland-bar,
 body.is-reading-fs .xmas-snow-canvas,
 body.is-reading-fs .mobile-nav {
@@ -4038,12 +4044,20 @@ body.is-resizing-split {
 /* iOS Safari friendly CSS fullscreen overlay (no requestFullscreen dependency) */
 .reading-fs-overlay {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   z-index: 9999;
+  overflow: hidden;
   background-color: var(--bg-canvas);
   display: flex;
   flex-direction: column;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
 
 .reading-fs-bar {
@@ -4202,6 +4216,14 @@ body.is-resizing-split {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   background-color: var(--bg-surface);
+}
+
+.reading-fs-body[data-layout="row"] > .reading-fs-pane {
+  height: 100%;
+}
+
+.reading-fs-body[data-layout="col"] > .reading-fs-pane {
+  width: 100%;
 }
 
 .reading-fs-article {
@@ -5002,11 +5024,20 @@ html[data-theme="dark"][data-dayphase="night"] body::before {
 /* ---- #2 Reading Evidence Connector Bezier Curve & Spotlight Mode ---- */
 .evidence-connector-svg {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
+  display: block;
   width: 100vw;
   height: 100vh;
   pointer-events: none;
   z-index: 42;
+}
+
+.evidence-connector-svg[hidden] {
+  display: none !important;
 }
 
 .evidence-connector-svg.is-fs {

@@ -928,9 +928,15 @@ export function renderReading(container, ctx, params = {}) {
             ${buildQuizInnerHtml(passage, ansMap, subResult, highlightMap)}
           </section>
         </div>
-
-        <svg class="evidence-connector-svg is-fs" id="reading-evidence-svg" aria-hidden="true"></svg>
       </div>
+
+      <svg
+        class="evidence-connector-svg is-fs"
+        id="reading-evidence-svg"
+        aria-hidden="true"
+        ${viewState.evidenceLink ? '' : 'hidden'}
+        style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:10000;"
+      ></svg>
     `;
   } else {
     container.innerHTML = `
@@ -1060,7 +1066,13 @@ export function renderReading(container, ctx, params = {}) {
         </section>
       </div>
 
-      <svg class="evidence-connector-svg" id="reading-evidence-svg" aria-hidden="true"></svg>
+      <svg
+        class="evidence-connector-svg"
+        id="reading-evidence-svg"
+        aria-hidden="true"
+        ${viewState.evidenceLink ? '' : 'hidden'}
+        style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:42;"
+      ></svg>
     `;
   }
 
@@ -1081,6 +1093,7 @@ export function renderReading(container, ctx, params = {}) {
     const link = viewState.evidenceLink;
     if (!link || !articlePane || !quizPane) {
       evidenceSvg.innerHTML = '';
+      evidenceSvg.hidden = true;
       return;
     }
 
@@ -1092,6 +1105,7 @@ export function renderReading(container, ctx, params = {}) {
 
     if (!qCard || !targetPin) {
       evidenceSvg.innerHTML = '';
+      evidenceSvg.hidden = true;
       return;
     }
 
@@ -1112,8 +1126,11 @@ export function renderReading(container, ctx, params = {}) {
       dstRect.top > vh
     ) {
       evidenceSvg.innerHTML = '';
+      evidenceSvg.hidden = true;
       return;
     }
+
+    evidenceSvg.hidden = false;
 
     const clampY = (val, box) =>
       Math.max(Math.max(12, box.top + 10), Math.min(Math.min(vh - 12, box.bottom - 10), val));
