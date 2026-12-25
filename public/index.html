@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=20261222pomo">
+  <link rel="stylesheet" href="./css/styles.css?v=20261225tomatogif">
   <script>
     (function () {
       try {
@@ -313,13 +313,21 @@
       <span class="pomo-pop-title" id="pomo-pop-status">专注番茄钟</span>
       <div class="pomo-pop-actions">
         <button type="button" class="btn btn-sm btn-subtle" id="btn-pomo-switch-phase">切至休息</button>
-        <button type="button" class="pomo-min-btn" id="btn-pomo-minimize" title="最小化为悬浮小番茄" aria-label="最小化为悬浮小番茄">
+        <button type="button" class="pomo-min-btn" id="btn-pomo-minimize" title="最小化为悬浮番茄娘" aria-label="最小化为悬浮番茄娘">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
             <path d="M5 12h14"/>
           </svg>
         </button>
       </div>
     </div>
+
+    <!-- Full Tomato-chan Portrait Frame (stacked GIFs for zero-flicker switch) -->
+    <div class="pomo-stage" id="pomo-stage" data-mode="idle">
+      <img class="pomo-stage-img is-idle" src="./assets/tomato-idle.gif" alt="番茄娘开心挥手待机" width="360" height="640" decoding="async">
+      <img class="pomo-stage-img is-study" src="./assets/tomato-study.gif" alt="番茄娘伏案专注学习" width="360" height="640" decoding="async">
+      <span class="pomo-stage-badge" id="pomo-stage-badge">待机中</span>
+    </div>
+
     <div class="pomo-big-time" id="pomo-big-time">25:00</div>
     <div class="pomo-presets">
       <button type="button" class="btn btn-sm" data-pomo-preset="25,5">25 / 5</button>
@@ -330,42 +338,31 @@
       <button type="button" class="btn btn-primary" id="btn-pomo-toggle">开始专注</button>
       <button type="button" class="btn" id="btn-pomo-reset">重置</button>
     </div>
+    <label class="pomo-hide-row">
+      <span>隐藏悬浮番茄娘</span>
+      <input type="checkbox" id="chk-pomo-hide-fab" class="pomo-hide-switch">
+    </label>
   </div>
 
-  <!-- Minimized Draggable Floating Tomato FAB -->
-  <button type="button" class="pomo-fab" id="pomo-fab" hidden aria-label="展开专注番茄钟">
-    <svg class="pomo-fab-ring" viewBox="0 0 58 58" aria-hidden="true">
-      <circle class="pomo-fab-ring-bg" cx="29" cy="29" r="26"></circle>
-      <circle class="pomo-fab-ring-fg" id="pomo-fab-ring" cx="29" cy="29" r="26"></circle>
-    </svg>
-    <svg class="pomo-fab-tomato" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="pomoGrad" cx="36%" cy="32%" r="66%">
-          <stop offset="0%" stop-color="#f28576"/>
-          <stop offset="56%" stop-color="#e05849"/>
-          <stop offset="100%" stop-color="#c33f31"/>
-        </radialGradient>
-      </defs>
-      <!-- Plump round tomato body -->
-      <ellipse cx="24" cy="27.5" rx="16.5" ry="14.2" fill="url(#pomoGrad)"/>
-      <!-- Subtle soft sheen highlight -->
-      <path d="M13.5 23.2c1.2-4.6 5.2-7.2 9.4-7.4" stroke="#fffdf9" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.52"/>
-      <circle cx="12.6" cy="27.2" r="1.5" fill="#fffdf9" fill-opacity="0.38"/>
-      <!-- Soft rosy cheeks -->
-      <ellipse cx="16.4" cy="30.8" rx="2.6" ry="1.4" fill="#ffb8ae" fill-opacity="0.46"/>
-      <ellipse cx="31.6" cy="30.8" rx="2.6" ry="1.4" fill="#ffb8ae" fill-opacity="0.46"/>
-      <!-- Minimalist green stem & calyx leaves -->
-      <path d="M24 14.2c-0.3-2.6 0.9-5.2 3.1-6.4" stroke="#3f7349" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M24 14.8c-2.6-2.8-6.4-2.8-8.8-0.6 2.8 0.5 5.4 1.6 7.8 3.2" fill="#4f945e"/>
-      <path d="M24 14.8c2.6-2.8 6.4-2.8 8.8-0.6-2.8 0.5-5.4 1.6-7.8 3.2" fill="#5da66d"/>
-      <path d="M24 15.2c-1.8 1.4-3.1 3.2-3.4 5.2 1.8-1 3.1-1.9 3.4-2.2 0.3 0.3 1.6 1.2 3.4 2.2-0.3-2-1.6-3.8-3.4-5.2z" fill="#437d50"/>
-    </svg>
-    <span class="pomo-fab-time" id="pomo-fab-time">25m</span>
-  </button>
+  <!-- Minimized Draggable Circular Tomato-chan Floating Badge -->
+  <div class="pomo-fab-wrap" id="pomo-fab-wrap" data-side="right" hidden>
+    <div class="pomo-fab-bubble" id="pomo-fab-bubble" role="status" aria-live="polite" hidden>番茄拿下！休息一下吧～</div>
+    <button type="button" class="pomo-fab" id="pomo-fab" data-mode="idle" aria-label="展开专注番茄钟">
+      <svg class="pomo-fab-ring" viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="pomo-fab-ring-bg" cx="32" cy="32" r="29"></circle>
+        <circle class="pomo-fab-ring-fg" id="pomo-fab-ring" cx="32" cy="32" r="29"></circle>
+      </svg>
+      <span class="pomo-fab-avatar" aria-hidden="true">
+        <img class="pomo-fab-img is-idle" src="./assets/tomato-idle.gif" alt="" width="360" height="640" decoding="async" draggable="false">
+        <img class="pomo-fab-img is-study" src="./assets/tomato-study.gif" alt="" width="360" height="640" decoding="async" draggable="false">
+      </span>
+      <span class="pomo-fab-time" id="pomo-fab-time">25:00</span>
+    </button>
+  </div>
 
   <!-- Global Toast Stack -->
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-  <script type="module" src="./js/main.js?v=20261222pomo"></script>
+  <script type="module" src="./js/main.js?v=20261225tomatogif"></script>
 </body>
 </html>

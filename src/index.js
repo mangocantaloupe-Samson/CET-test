@@ -1246,6 +1246,11 @@ export default {
       return serveAsset(env, request, url, null, 'private, no-store');
     }
 
+    // Static artwork assets: private 1-day cache (still auth-gated!) for instant zero-flicker GIF switches
+    if (pathname.startsWith('/assets/')) {
+      return serveAsset(env, request, url, null, 'private, max-age=86400');
+    }
+
     // Audio / CSS / JS: private cache only (preserves Range / 206 seeking for MP3s!)
     if (pathname.startsWith('/audio/') || pathname.startsWith('/css/') || pathname.startsWith('/js/')) {
       return serveAsset(env, request, url, null, 'private, max-age=300');

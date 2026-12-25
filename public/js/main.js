@@ -52,16 +52,50 @@ const appState = {
 // =========================================================================
 
 const POMO_FAB_POS_KEY = 'cet_pomo_fab_pos_v1';
-const POMO_RING_R = 26;
+const POMO_FAB_HIDDEN_KEY = 'cet_pomo_fab_hidden_v1';
+const POMO_RING_R = 29;
 const POMO_RING_CIRC = 2 * Math.PI * POMO_RING_R;
+const POMO_IDLE_GIF = './assets/tomato-idle.gif';
+const POMO_STUDY_GIF = './assets/tomato-study.gif';
 
 const pomo = {
   phase: 'focus',
   remaining: (store.state.pomodoro?.focusMin || 25) * 60,
   running: false,
   minimized: false,
-  intervalId: null
+  fabHidden: loadFabHidden(),
+  intervalId: null,
+  tuckTimerId: null,
+  bubbleTimerId: null
 };
+
+function loadFabHidden() {
+  try {
+    return localStorage.getItem(POMO_FAB_HIDDEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function saveFabHidden(hidden) {
+  try {
+    localStorage.setItem(POMO_FAB_HIDDEN_KEY, hidden ? '1' : '0');
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function preloadTomatoGifs() {
+  try {
+    [POMO_IDLE_GIF, POMO_STUDY_GIF].forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  } catch {
+    // ignore
+  }
+}
 
 function getPomoTotalSeconds() {
   const mins = pomo.phase === 'focus' ? store.state.pomodoro?.focusMin || 25 : store.state.pomodoro?.breakMin || 5;
@@ -70,14 +104,68 @@ function getPomoTotalSeconds() {
 
 function triggerPuling(el) {
   if (!el) return;
-  el.classList.remove('is-puling');
+  el.classList.remove('is-puling', 'is-cheering');
   void el.offsetWidth;
   el.classList.add('is-puling');
 }
 
-function formatFabRemaining(sec) {
-  if (sec >= 60) return `${Math.ceil(sec / 60)}m`;
-  return `${Math.max(0, sec)}s`;
+function cancelTuckTimer() {
+  if (pomo.tuckTimerId) {
+    window.clearTimeout(pomo.tuckTimerId);
+    pomo.tuckTimerId = null;
+  }
+}
+
+function clearTuckState() {
+  cancelTuckTimer();
+  document.getElementById('pomo-fab-wrap')?.classList.remove('is-tucked');
+}
+
+function scheduleFocusAutoTuck() {
+  cancelTuckTimer();
+  const wrap = document.getElementById('pomo-fab-wrap');
+  if (!wrap || wrap.hidden || pomo.fabHidden) return;
+  if (!pomo.running || pomo.phase !== 'focus') {
+    wrap.classList.remove('is-tucked');
+    return;
+  }
+  pomo.tuckTimerId = window.setTimeout(() => {
+    const curWrap = document.getElementById('pomo-fab-wrap');
+    if (
+      curWrap &&
+      !curWrap.hidden &&
+      !curWrap.classList.contains('is-dragging') &&
+      pomo.running &&
+      pomo.phase === 'focus'
+    ) {
+      curWrap.classList.add('is-tucked');
+    }
+  }, 5000);
+}
+
+function showCheerBubble(text) {
+  const wrap = document.getElementById('pomo-fab-wrap');
+  const fab = document.getElementById('pomo-fab');
+  const bubble = document.getElementById('pomo-fab-bubble');
+  if (!wrap || !fab || !bubble) return;
+
+  clearTuckState();
+  if (pomo.bubbleTimerId) {
+    window.clearTimeout(pomo.bubbleTimerId);
+    pomo.bubbleTimerId = null;
+  }
+
+  bubble.textContent = text;
+  bubble.hidden = false;
+  fab.classList.remove('is-puling', 'is-cheering');
+  void fab.offsetWidth;
+  fab.classList.add('is-cheering');
+
+  pomo.bubbleTimerId = window.setTimeout(() => {
+    bubble.hidden = true;
+    fab.classList.remove('is-cheering');
+    pomo.bubbleTimerId = null;
+  }, 3000);
 }
 
 function updatePomodoroUi() {
@@ -88,24 +176,44 @@ function updatePomodoroUi() {
   const popStatus = document.getElementById('pomo-pop-status');
   const toggleBtn = document.getElementById('btn-pomo-toggle');
   const phaseBtn = document.getElementById('btn-pomo-switch-phase');
+  const stage = document.getElementById('pomo-stage');
+  const stageBadge = document.getElementById('pomo-stage-badge');
   const fab = document.getElementById('pomo-fab');
   const fabTime = document.getElementById('pomo-fab-time');
   const fabRing = document.getElementById('pomo-fab-ring');
+  const hideChk = document.getElementById('chk-pomo-hide-fab');
 
   const formatted = formatClock(pomo.remaining);
+  const isStudying = pomo.running && pomo.phase === 'focus';
+  const gifMode = isStudying ? 'study' : 'idle';
+
   if (display) display.textContent = formatted;
   if (big) big.textContent = formatted;
   if (modeLabel) modeLabel.textContent = pomo.phase === 'focus' ? '专注' : '休息';
   if (popStatus) popStatus.textContent = pomo.phase === 'focus' ? '专注番茄钟' : '短暂休息中';
   if (toggleBtn) toggleBtn.textContent = pomo.running ? '暂停' : pomo.phase === 'focus' ? '开始专注' : '开始休息';
   if (phaseBtn) phaseBtn.textContent = pomo.phase === 'focus' ? '切至休息' : '切至专注';
+  if (hideChk) hideChk.checked = pomo.fabHidden;
+
+  if (stage) stage.setAttribute('data-mode', gifMode);
+  if (stageBadge) {
+    stageBadge.textContent = isStudying
+      ? '专注学习中'
+      : pomo.phase === 'break'
+        ? pomo.running
+          ? '休息挥手中'
+          : '准备休息'
+        : pomo.remaining < getPomoTotalSeconds()
+          ? '已暂停'
+          : '待机中';
+  }
 
   if (pill) {
-    pill.classList.toggle('is-running', pomo.running && pomo.phase === 'focus');
+    pill.classList.toggle('is-running', isStudying);
     pill.classList.toggle('is-break', pomo.running && pomo.phase === 'break');
   }
 
-  if (fabTime) fabTime.textContent = formatFabRemaining(pomo.remaining);
+  if (fabTime) fabTime.textContent = formatted;
   if (fabRing) {
     const total = getPomoTotalSeconds();
     const ratio = Math.min(1, Math.max(0, pomo.remaining / total));
@@ -113,7 +221,8 @@ function updatePomodoroUi() {
     fabRing.style.strokeDashoffset = (POMO_RING_CIRC * (1 - ratio)).toFixed(2);
   }
   if (fab) {
-    fab.classList.toggle('is-running', pomo.running && pomo.phase === 'focus');
+    fab.setAttribute('data-mode', gifMode);
+    fab.classList.toggle('is-running', isStudying);
     fab.classList.toggle('is-break', pomo.running && pomo.phase === 'break');
     fab.setAttribute(
       'aria-label',
@@ -128,6 +237,7 @@ function stopPomo() {
     pomo.intervalId = null;
   }
   pomo.running = false;
+  clearTuckState();
   updatePomodoroUi();
 }
 
@@ -135,6 +245,7 @@ function startPomo() {
   if (pomo.intervalId) return;
   pomo.running = true;
   updatePomodoroUi();
+  scheduleFocusAutoTuck();
   pomo.intervalId = window.setInterval(() => {
     if (pomo.remaining <= 1) {
       playSoftChime();
@@ -142,9 +253,14 @@ function startPomo() {
       pomo.phase = finishedPhase === 'focus' ? 'break' : 'focus';
       pomo.remaining = (pomo.phase === 'focus' ? store.state.pomodoro.focusMin : store.state.pomodoro.breakMin) * 60;
       stopPomo();
-      const fab = document.getElementById('pomo-fab');
-      if (fab && !fab.hidden) triggerPuling(fab);
-      showToast(finishedPhase === 'focus' ? '本轮专注完成！建议短暂休息 5 分钟。' : '休息结束，继续下一轮专注吧！', 4000);
+      const msg =
+        finishedPhase === 'focus' ? '番茄拿下！休息一下吧～' : '休息充好电啦，继续出发！';
+      const wrap = document.getElementById('pomo-fab-wrap');
+      if (wrap && !wrap.hidden && !pomo.fabHidden) {
+        showCheerBubble(msg);
+      } else {
+        showToast(msg, 3500);
+      }
     } else {
       pomo.remaining -= 1;
       updatePomodoroUi();
@@ -181,38 +297,65 @@ function saveFabPos(pos) {
 }
 
 function initPomodoro() {
+  preloadTomatoGifs();
+
   const pill = document.getElementById('btn-pomo-pill');
   const popover = document.getElementById('pomo-popover');
   const minBtn = document.getElementById('btn-pomo-minimize');
+  const wrap = document.getElementById('pomo-fab-wrap');
   const fab = document.getElementById('pomo-fab');
+  const hideChk = document.getElementById('chk-pomo-hide-fab');
   const toggleBtn = document.getElementById('btn-pomo-toggle');
   const resetBtn = document.getElementById('btn-pomo-reset');
   const switchPhaseBtn = document.getElementById('btn-pomo-switch-phase');
 
-  const FAB_SIZE = 58;
-  const EDGE_GAP = 14;
+  const EDGE_GAP = 12;
   let fabPos = loadFabPos();
+
+  function getFabSize() {
+    return window.innerWidth <= 640 ? 54 : 64;
+  }
 
   function getSafeBottomPx() {
     if (document.body.classList.contains('is-reading-fs')) return 20;
-    return window.innerWidth <= 920 ? 80 : 24;
+    return window.innerWidth <= 920 ? 82 : 24;
   }
 
   function applyFabDockPosition(animate = false) {
-    if (!fab) return;
+    if (!wrap) return;
+    const size = getFabSize();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const minTop = 70;
-    const maxTop = Math.max(minTop, vh - FAB_SIZE - getSafeBottomPx());
+    const minTop = document.body.classList.contains('is-reading-fs') ? 68 : 72;
+    const maxTop = Math.max(minTop, vh - size - getSafeBottomPx());
     const side = fabPos ? fabPos.side : 'right';
     const top = fabPos ? Math.min(maxTop, Math.max(minTop, Math.round(vh * fabPos.yPct))) : maxTop;
-    const left = side === 'left' ? EDGE_GAP : Math.max(EDGE_GAP, vw - FAB_SIZE - EDGE_GAP);
+    const left = side === 'left' ? EDGE_GAP : Math.max(EDGE_GAP, vw - size - EDGE_GAP);
 
-    fab.classList.toggle('is-snapping', animate);
-    fab.style.left = `${left}px`;
-    fab.style.top = `${top}px`;
-    fab.style.right = 'auto';
-    fab.style.bottom = 'auto';
+    wrap.setAttribute('data-side', side);
+    wrap.classList.toggle('is-snapping', animate);
+    wrap.style.left = `${left}px`;
+    wrap.style.top = `${top}px`;
+    wrap.style.right = 'auto';
+    wrap.style.bottom = 'auto';
+  }
+
+  function showFab(withBounce = true) {
+    if (!wrap || pomo.fabHidden) return;
+    pomo.minimized = true;
+    wrap.hidden = false;
+    applyFabDockPosition(false);
+    clearTuckState();
+    if (withBounce) triggerPuling(fab);
+    scheduleFocusAutoTuck();
+  }
+
+  function hideFab() {
+    if (!wrap) return;
+    clearTuckState();
+    const bubble = document.getElementById('pomo-fab-bubble');
+    if (bubble) bubble.hidden = true;
+    wrap.hidden = true;
   }
 
   function positionPopover() {
@@ -233,7 +376,7 @@ function initPomodoro() {
   function openPopover() {
     if (!popover) return;
     pomo.minimized = false;
-    if (fab) fab.hidden = true;
+    hideFab();
     popover.classList.remove('is-closing');
     positionPopover();
     popover.hidden = false;
@@ -242,26 +385,16 @@ function initPomodoro() {
 
   function closePopover(minimizeToFab = false) {
     if (!popover || popover.hidden) {
-      if (minimizeToFab && fab) {
-        pomo.minimized = true;
-        fab.hidden = false;
-        applyFabDockPosition(false);
-        triggerPuling(fab);
-      }
+      if (minimizeToFab && !pomo.fabHidden) showFab(true);
       return;
     }
     pill?.setAttribute('aria-expanded', 'false');
-    if (minimizeToFab) {
+    if (minimizeToFab && !pomo.fabHidden) {
       popover.classList.add('is-closing');
       window.setTimeout(() => {
         popover.hidden = true;
         popover.classList.remove('is-closing');
-        pomo.minimized = true;
-        if (fab) {
-          fab.hidden = false;
-          applyFabDockPosition(false);
-          triggerPuling(fab);
-        }
+        showFab(true);
       }, 140);
     } else {
       popover.hidden = true;
@@ -282,13 +415,24 @@ function initPomodoro() {
     closePopover(true);
   });
 
+  hideChk?.addEventListener('change', () => {
+    pomo.fabHidden = Boolean(hideChk.checked);
+    saveFabHidden(pomo.fabHidden);
+    if (pomo.fabHidden) {
+      hideFab();
+      showToast('已隐藏悬浮番茄娘，仅保留顶部栏计时');
+    } else {
+      showToast('已开启悬浮番茄娘，最小化后将在边缘陪伴学习');
+    }
+  });
+
   document.addEventListener('click', (e) => {
     if (
       popover &&
       !popover.hidden &&
       !popover.contains(e.target) &&
       !pill?.contains(e.target) &&
-      !fab?.contains(e.target)
+      !wrap?.contains(e.target)
     ) {
       closePopover(false);
     }
@@ -302,11 +446,21 @@ function initPomodoro() {
 
   window.addEventListener('resize', () => {
     if (popover && !popover.hidden) positionPopover();
-    if (fab && !fab.hidden) applyFabDockPosition(false);
+    if (wrap && !wrap.hidden) applyFabDockPosition(false);
   });
 
-  // Floating Tomato Drag + Magnetic Left/Right Edge Snap + Tap to Expand
-  if (fab) {
+  // Auto-snap tightly to edge whenever entering fullscreen reading mode
+  if (window.MutationObserver) {
+    const fsObserver = new MutationObserver(() => {
+      if (wrap && !wrap.hidden) {
+        applyFabDockPosition(true);
+      }
+    });
+    fsObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // Floating Tomato-chan Drag + Magnetic Left/Right Edge Snap + Wake & Expand on Tap
+  if (wrap && fab) {
     let dragging = false;
     let moved = false;
     let startX = 0;
@@ -314,27 +468,28 @@ function initPomodoro() {
     let originLeft = 0;
     let originTop = 0;
 
-    fab.addEventListener('pointerdown', (e) => {
+    wrap.addEventListener('pointerdown', (e) => {
       if (e.button !== undefined && e.button !== 0) return;
+      clearTuckState(); // Wake immediately on touch/press
       dragging = true;
       moved = false;
       startX = e.clientX;
       startY = e.clientY;
-      const rect = fab.getBoundingClientRect();
+      const rect = wrap.getBoundingClientRect();
       originLeft = rect.left;
       originTop = rect.top;
-      fab.classList.remove('is-snapping');
-      fab.classList.add('is-dragging');
-      if (typeof fab.setPointerCapture === 'function') {
+      wrap.classList.remove('is-snapping');
+      wrap.classList.add('is-dragging');
+      if (typeof wrap.setPointerCapture === 'function') {
         try {
-          fab.setPointerCapture(e.pointerId);
+          wrap.setPointerCapture(e.pointerId);
         } catch {
           // ignore
         }
       }
     });
 
-    fab.addEventListener('pointermove', (e) => {
+    wrap.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
@@ -343,18 +498,19 @@ function initPomodoro() {
       }
       if (!moved) return;
       e.preventDefault();
+      const size = getFabSize();
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const nextLeft = Math.min(vw - FAB_SIZE - 4, Math.max(4, originLeft + dx));
-      const nextTop = Math.min(vh - FAB_SIZE - 12, Math.max(12, originTop + dy));
-      fab.style.left = `${nextLeft}px`;
-      fab.style.top = `${nextTop}px`;
+      const nextLeft = Math.min(vw - size - 4, Math.max(4, originLeft + dx));
+      const nextTop = Math.min(vh - size - 12, Math.max(12, originTop + dy));
+      wrap.style.left = `${nextLeft}px`;
+      wrap.style.top = `${nextTop}px`;
     });
 
     const finishFabDrag = (cancelled = false) => {
       if (!dragging) return;
       dragging = false;
-      fab.classList.remove('is-dragging');
+      wrap.classList.remove('is-dragging');
 
       if (!moved && !cancelled) {
         triggerPuling(fab);
@@ -364,30 +520,32 @@ function initPomodoro() {
         return;
       }
 
-      const rect = fab.getBoundingClientRect();
+      const rect = wrap.getBoundingClientRect();
+      const size = getFabSize();
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const side = rect.left + rect.width / 2 < vw / 2 ? 'left' : 'right';
-      const minTop = 70;
-      const maxTop = Math.max(minTop, vh - FAB_SIZE - getSafeBottomPx());
+      const minTop = document.body.classList.contains('is-reading-fs') ? 68 : 72;
+      const maxTop = Math.max(minTop, vh - size - getSafeBottomPx());
       const clampedTop = Math.min(maxTop, Math.max(minTop, rect.top));
       fabPos = { side, yPct: clampedTop / vh };
       saveFabPos(fabPos);
       applyFabDockPosition(true);
       triggerPuling(fab);
+      scheduleFocusAutoTuck();
     };
 
-    fab.addEventListener('pointerup', () => finishFabDrag(false));
-    fab.addEventListener('pointercancel', () => finishFabDrag(true));
+    wrap.addEventListener('pointerup', () => finishFabDrag(false));
+    wrap.addEventListener('pointercancel', () => finishFabDrag(true));
 
-    // Prevent native ghost drag or duplicate click action
-    fab.addEventListener('dragstart', (e) => e.preventDefault());
+    // Prevent native image drag or duplicate click events
+    wrap.addEventListener('dragstart', (e) => e.preventDefault());
     fab.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
     });
 
-    // Keyboard activation support for accessibility
+    // Keyboard activation support
     fab.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
